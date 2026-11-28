@@ -1,0 +1,51 @@
+/* The Digital signatures page (SigningPage.jsx). Everything else comes from styles.css. */
+
+.signing-first-title { margin-top: 0; }
+.signing-systems { margin-top: 14px; }
+.signing-systems div { grid-template-columns: 15rem minmax(0, 1fr); }
+
+/* The short answer above the table of "Hôm nay ký được gì". */
+.signing-answer { max-width: 46em; margin: 0; padding-left: 16px; border-left: 3px solid var(--green); font-size: 17.5px; }
+/* A small note under a heading: how far a table or a list was checked. */
+.signing-note { max-width: 46em; margin: 18px 0 20px; color: var(--ink-2); font-size: 14.5px; }
+.signing-app-lists .signing-note { margin: 4px 0 0; }
+
+/* What each row of "Hôm nay ký được gì" has been checked against, under its text. */
+.signing-today tbody th { width: 30%; }
+.signing-check { display: block; margin-top: 10px; font-size: 14.5px; }
+.signing-check strong { color: var(--ink); font-weight: 600; }
+
+.signing-apps-head .screen { margin-top: 0; }
+.signing-disclaimer { max-width: 38em; margin-top: 28px; padding: 18px 20px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--mist); font-size: 15.5px; }
+.signing-disclaimer h3 { font-size: 17px; font-weight: 600; }
+.signing-disclaimer p { margin-top: 8px; color: var(--ink-2); }
+
+.signing-app { margin-top: clamp(56px, 7vw, 88px); padding-top: 28px; border-top: 2px solid var(--ink); }
+.signing-app-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; }
+.signing-app-head h3 { font-size: clamp(26px, 2.8vw, 34px); font-weight: 800; line-height: 1.1; letter-spacing: -.025em; }
+.signing-app-head p { color: var(--ink-2); font-size: 16.5px; }
+.signing-facts { margin-top: 22px; }
+.signing-facts div:first-child { border-top: 1px solid var(--line); }
+/* Screenshots of an app block (Ký số CaramOS): two side by side, one under the other on narrow screens. */
+.signing-app-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; margin-top: 30px; }
+.signing-app-shots .screen { margin: 0; }
+.signing-app-shots img { width: 100%; height: auto; }
+.signing-app-lists { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 52em; }
+.signing-app-lists .list-title { margin-top: 30px; }
+.signing-know { display: grid; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+.signing-know li { position: relative; padding-left: 22px; }
+.signing-know li::before { content: ''; position: absolute; top: .78em; left: 1px; width: 10px; height: 2px; background: var(--ink-2); }
+.signing-app > .text-link { margin-top: 24px; }
+
+.signing-help { display: grid; gap: 14px; justify-items: start; align-content: start; padding-top: 6px; }
+.signing-help .muted { font-size: 15.5px; }
+
+@media (max-width: 960px) {
+  .signing-apps-head .screen { margin-top: 8px; }
+}
+
+@media (max-width: 760px) {
+  .signing-app-shots { grid-template-columns: minmax(0, 1fr); }
+  .signing-systems div { grid-template-columns: minmax(0, 1fr); }
+  .signing-today tbody th { width: auto; }
+}

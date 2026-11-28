@@ -6,6 +6,8 @@ import {
 import { pathOf } from './routes.js';
 import { diagrams } from './diagrams.js';
 import { FeatureDiagram } from './FeatureDiagram.jsx';
+import { SigningPage } from './SigningPage.jsx';
+import { ContactPage } from './ContactPage.jsx';
 import { DongHanhButton, DongHanhHero, DongHanhSection, HERO_ID } from './DongHanh.jsx';
 
 // Downloads open in a new tab, as before the redesign, so the install steps stay open beside them.
@@ -20,8 +22,10 @@ export function App({ page, lang }) {
   if (page === 'support') return <SupportPage />;
   const body = page === 'education' ? <EducationPage lang={lang} />
     : page === 'business' ? <BusinessPage lang={lang} />
-      : <Landing lang={lang} />;
-  const home = page !== 'education' && page !== 'business';
+      : page === 'signing' ? <SigningPage lang={lang} />
+        : page === 'contact' ? <ContactPage lang={lang} />
+          : <Landing lang={lang} />;
+  const home = page === 'home';
   return <>{body}<DongHanhButton lang={lang} heroId={home ? HERO_ID : undefined} /></>;
 }
 
@@ -93,7 +97,7 @@ function Logo() {
 // The same header on every page. Menu anchors (#features) are home page sections, so other pages link to them on
 // the home page; Giáo dục and Doanh nghiệp are pages. Below 1280 px the menu folds behind a Menu button.
 // cta: [label, href, short label for phones]; the home page's is Tải về.
-function Header({ t, page, lang, cta }) {
+export function Header({ t, page, lang, cta }) {
   const [label, , hreflang, short] = t.otherLanguage;
   const home = pathOf('home', lang);
   const here = pathOf(page, lang);
@@ -265,7 +269,7 @@ function Rich({ text }) {
     : <Fragment key={index}>{part}</Fragment>));
 }
 
-function SectionHead({ id, title, lead, children }) {
+export function SectionHead({ id, title, lead, children }) {
   return <header className="section-head">
     <h2 id={id}>{title}</h2>
     {lead && <p>{lead}</p>}
@@ -312,7 +316,7 @@ function Editions({ t }) {
 }
 
 // eager: the picture is in the first screen, so it loads at once and before the other pictures.
-function Shot({ image, overlay, eager }) {
+export function Shot({ image, overlay, eager }) {
   const [src, alt, width, height] = image;
   const size = width ? { width, height } : sizeOf(src);
   return <div className={`shot${overlay ? ' has-overlay' : ''}`}>
@@ -554,14 +558,16 @@ function Faq({ t }) {
 }
 
 // Questions and answers as plain HTML. scripts/prerender.mjs describes the same items as FAQPage JSON-LD on the
-// home, Education and Business pages.
-function Questions({ id, title, items }) {
+// home, Education, Business and Digital signatures pages. An answer can end with a link: [question, answer,
+// [label, href]].
+export function Questions({ id, title, items }) {
   return <section className="section faq" id={id} aria-labelledby={`${id}-title`}>
     <SectionHead id={`${id}-title`} title={title} />
     <div className="faq-list">
-      {items.map(([question, answer], index) => <details key={question} open={index === 0}>
+      {items.map(([question, answer, link], index) => <details key={question} open={index === 0}>
         <summary><h3>{question}</h3></summary>
         <p>{answer}</p>
+        {link && <p><a href={link[1]}>{link[0]}</a></p>}
       </details>)}
     </div>
   </section>;
@@ -638,7 +644,7 @@ function Download({ t }) {
   </section>;
 }
 
-function Footer({ t }) {
+export function Footer({ t }) {
   return <footer className="site-footer">
     <div className="site-footer-inner">
       <p className="brand" translate="no"><Logo /><span>CaramOS</span></p>
@@ -649,11 +655,11 @@ function Footer({ t }) {
 }
 
 // GitHub's mark (octicons mark-github, MIT licence), filled, in the colour of the text around it.
-function GithubMark() {
+export function GithubMark() {
   return <svg className="github-mark" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg>;
 }
 
-function SvgIcon({ name }) {
+export function SvgIcon({ name }) {
   const paths = {
     locale: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></>,
     palette: <><path d="M12 3a9 9 0 0 0 0 18h1.2a1.8 1.8 0 0 0 1.2-3.1 1.7 1.7 0 0 1 1.1-2.9H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z" /><path d="M7.5 10h.01M10 7h.01M14 7h.01M16.5 10h.01" /></>,
@@ -861,7 +867,7 @@ function BusinessPage({ lang }) {
   </>;
 }
 
-function Facts({ items }) {
+export function Facts({ items }) {
   return <dl className="hero-facts">{items.map(([term, detail]) => <div key={term}><dt>{term}</dt><dd>{detail}</dd></div>)}</dl>;
 }
 

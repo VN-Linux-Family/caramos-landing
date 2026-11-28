@@ -351,7 +351,8 @@ code, kbd, pre { font-family: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', 
 
 /* Footer */
 .site-footer { border-top: 1px solid rgba(255, 255, 255, .1); background: var(--green-deep); color: var(--on-deep); }
-.site-footer-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; width: var(--page); margin: 0 auto; padding: 28px 0 40px; font-size: 15px; }
+/* 88px below: the floating Đồng hành button (.dh-float, 20px + 44px from the bottom) never covers the last row of links. */
+.site-footer-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; width: var(--page); margin: 0 auto; padding: 28px 0 88px; font-size: 15px; }
 .site-footer .brand { color: #fff; }
 .site-footer ul { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 0 auto; padding: 0; list-style: none; }
 .site-footer a { color: #e8f0e9; }

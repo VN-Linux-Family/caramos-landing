@@ -1,0 +1,126 @@
+import React from 'react';
+import { copy } from './content.js';
+import { Header, Footer, Facts, Questions, SectionHead, Shot } from './App.jsx';
+import './signing.css';
+
+// Links to the makers of the two apps by others: a plain link, not a recommendation for search engines.
+const external = { rel: 'nofollow noopener' };
+
+// /chu-ky-so/ and /en/digital-signatures/: what signing with a digital signature does on CaramOS today, and the
+// three apps of the App Center's "Chữ ký số" step. What works today comes first, right under the hero. The App
+// Center's links and "Tìm hiểu thêm" buttons open the app blocks (#ky-so-caramos, #vgca-xeonline, #ky-so-da-nang, the
+// same in both languages). Words are in signing-content.js; an app block may carry screenshots (`figures`).
+export function SigningPage({ lang }) {
+  const t = copy[lang];
+  const s = t.signing;
+  const a = s.anchors;
+  return <>
+    <a className="skip-link" href="#main">{t.skip}</a>
+    <Header t={t} page="signing" lang={lang} />
+    <main id="main" className="page-main signing">
+      <section className="page-hero is-business" aria-labelledby="page-title">
+        <div className="page-hero-copy">
+          <h1 id="page-title" className="page-title">{s.hero.title}</h1>
+          <p className="page-lead">{s.hero.lead}</p>
+          <p className="status-note"><strong>{s.hero.status[0]}</strong> {s.hero.status[1]}</p>
+          <div className="hero-actions is-single">
+            <a className="btn btn-amber btn-large" href={`#${a.apps}`}><span>{s.hero.cta}</span></a>
+            <a className="text-link" href={`#${a.help}`}>{s.hero.helpLink}</a>
+          </div>
+        </div>
+        <figure className="page-hero-media hero-figure">
+          <Shot image={s.hero.image} eager />
+          <figcaption>{s.hero.caption}</figcaption>
+        </figure>
+        <Facts items={s.hero.facts} />
+      </section>
+
+      <section className="section" id={a.today} aria-labelledby={`${a.today}-title`}>
+        <SectionHead id={`${a.today}-title`} title={s.today.title} />
+        <p className="signing-answer">{s.today.answer}</p>
+        <p className="signing-note">{s.today.note}</p>
+        <table className="settings-table signing-today">
+          <thead><tr>{s.today.head.map((cell) => <th key={cell} scope="col">{cell}</th>)}</tr></thead>
+          <tbody>{s.today.rows.map(([task, text, checked]) => <tr key={task}>
+            <th scope="row">{task}</th>
+            <td>{text}<span className="signing-check"><strong>{s.today.checkLabel}</strong> {checked}</span></td>
+          </tr>)}</tbody>
+        </table>
+      </section>
+
+      <section className="section page-split" id={a.what} aria-labelledby={`${a.what}-title`}>
+        <div>
+          <h2 id={`${a.what}-title`} className="page-h2">{s.what.title}</h2>
+          <p className="page-intro">{s.what.lead}</p>
+        </div>
+        <div>
+          <h3 className="list-title signing-first-title">{s.what.systemsTitle}</h3>
+          <dl className="security-list signing-systems">{s.what.systems.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="keys-title">
+        <SectionHead id="keys-title" title={s.keys.title} />
+        <div className="extras-list is-three">{s.keys.items.map(([title, text]) => <div key={title}><h3>{title}</h3><p>{text}</p></div>)}</div>
+      </section>
+
+      <section className="section" id={a.apps} aria-labelledby={`${a.apps}-title`}>
+        <div className="page-split signing-apps-head">
+          <div>
+            <h2 id={`${a.apps}-title`} className="page-h2">{s.apps.title}</h2>
+            <p className="page-intro">{s.apps.lead}</p>
+            <aside className="signing-disclaimer" aria-labelledby="disclaimer-title">
+              <h3 id="disclaimer-title">{s.apps.disclaimerTitle}</h3>
+              {s.apps.disclaimer.map((text) => <p key={text}>{text}</p>)}
+              <p>{s.apps.disclaimerContact[0]} <a href={s.apps.disclaimerContact[2]}>{s.apps.disclaimerContact[1]}</a>.</p>
+            </aside>
+          </div>
+          <Figure figure={s.apps.dialog} />
+        </div>
+        {s.apps.items.map((app) => <article key={app.id} id={app.id} className="signing-app" aria-labelledby={`${app.id}-title`}>
+          <header className="signing-app-head">
+            <h3 id={`${app.id}-title`}>{app.name}</h3>
+            <p>{app.maker}</p>
+          </header>
+          <dl className="security-list signing-facts">{app.facts.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+          {app.figures && <div className="signing-app-shots">{app.figures.map((figure) => <Figure key={figure[0]} figure={figure} />)}</div>}
+          <div className="signing-app-lists">
+            <div>
+              <h4 className="list-title">{app.canTitle}</h4>
+              <ul className="ticks">{app.can.map((item) => <li key={item}>{item}</li>)}</ul>
+            </div>
+            <div>
+              <h4 className="list-title">{app.knowTitle}</h4>
+              {app.knowNote && <p className="signing-note">{app.knowNote}</p>}
+              <ul className="signing-know">{app.know.map((item) => <li key={item}>{item}</li>)}</ul>
+            </div>
+          </div>
+          {app.link && <a className="text-link" href={app.link[1]} {...external}>{app.link[0]}</a>}
+        </article>)}
+      </section>
+
+      <section className="section page-split" id={a.help} aria-labelledby={`${a.help}-title`}>
+        <div>
+          <h2 id={`${a.help}-title`} className="page-h2">{s.help.title}</h2>
+          <p className="page-intro">{s.help.lead}</p>
+        </div>
+        <div className="signing-help">
+          <a className="btn btn-amber btn-large" href={s.help.mail}><span>{s.help.button}</span></a>
+          <p className="muted">{s.help.note}</p>
+        </div>
+      </section>
+
+      <Questions id={a.faq} title={s.faq.title} items={s.faq.items} />
+    </main>
+    <Footer t={t} />
+  </>;
+}
+
+// A screenshot with its caption and its own pixel size: figure = [src, alt, caption, width, height].
+function Figure({ figure }) {
+  const [src, alt, caption, width, height] = figure;
+  return <figure className="screen">
+    <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+    <figcaption>{caption}</figcaption>
+  </figure>;
+}

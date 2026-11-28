@@ -2,6 +2,8 @@
 
 // The release offered is in server/release.js, which the download counter (functions/tai) reads too.
 import { VERSION, r2Url } from '../server/release.js';
+import { signingCopy } from './signing-content.js';
+import { contactCopy } from './contact-content.js';
 
 export { VERSION };
 
@@ -1058,7 +1060,7 @@ Object.assign(copy.vi, {
   copyCommand: 'Chép lệnh',
   copiedCommand: 'Đã chép',
   footerNote: 'CaramOS, Linux cho người Việt, là dự án của Vietnam Linux Family. Mã nguồn theo giấy phép GPL-3.0.',
-  footerLinks: [['Linux cho trường học', '/giao-duc/'], ['Linux cho doanh nghiệp', '/doanh-nghiep/'], ['GitHub', links.repo], ['Báo lỗi', links.issues], ['Ảnh hình nền', '/wallpapers/'], ['Ủng hộ', '/support/']],
+  footerLinks: [['Linux cho trường học', '/giao-duc/'], ['Linux cho doanh nghiệp', '/doanh-nghiep/'], ['Chữ ký số', '/chu-ky-so/'], ['Liên hệ', '/lien-he/'], ['GitHub', links.repo], ['Báo lỗi', links.issues], ['Ảnh hình nền', '/wallpapers/'], ['Ủng hộ', '/support/']],
   releaseScrollHint: 'Cuộn trong khung để xem các bản trước.',
 });
 
@@ -1186,7 +1188,7 @@ Object.assign(copy.en, {
   copyCommand: 'Copy',
   copiedCommand: 'Copied',
   footerNote: 'CaramOS, Linux for Vietnamese users, is a Vietnam Linux Family project, licensed under the GPL-3.0.',
-  footerLinks: [['Linux for schools', '/en/education/'], ['Linux for businesses', '/en/business/'], ['GitHub', links.repo], ['Report a bug', links.issues], ['Wallpaper photos', '/wallpapers/'], ['Support us', '/support/']],
+  footerLinks: [['Linux for schools', '/en/education/'], ['Linux for businesses', '/en/business/'], ['Digital signatures', '/en/digital-signatures/'], ['Contact', '/en/contact/'], ['GitHub', links.repo], ['Report a bug', links.issues], ['Wallpaper photos', '/wallpapers/'], ['Support us', '/support/']],
   releaseScrollHint: 'Scroll inside the list for earlier releases.',
 });
 
@@ -1628,7 +1630,7 @@ Object.assign(copy.vi, {
         ['Có cần Internet hay dịch vụ đám mây không?', 'Không cần đám mây. Máy quản lý là một máy CaramOS trong văn phòng; thiết lập, kiểm kê và hỗ trợ từ xa đi trong mạng LAN của công ty. Internet chỉ cần để tải phần mềm và bản cập nhật.'],
         ['Công ty có xem được nhân viên làm gì không?', 'Không. CaramOS Doanh nghiệp không có tính năng chụp màn hình, ghi phím, lưu lịch sử web hay định vị máy. IT chỉ thấy màn hình của nhân viên khi nhân viên đồng ý cho hỗ trợ từ xa, và nhân viên bấm Dừng được bất cứ lúc nào.'],
         ['Có quản lý được máy Windows không?', 'Không. CaramOS Doanh nghiệp chỉ quản lý máy chạy CaramOS, bản Cinnamon hoặc Xfce.'],
-        ['Dùng MISA, hóa đơn điện tử, chữ ký số được không?', 'Dịch vụ chạy trên trình duyệt, như MISA AMIS hay meInvoice, thì mở bằng trình duyệt trên CaramOS. MISA SME cài trên Windows thì không chạy trên CaramOS; bạn mở máy Windows có MISA từ xa bằng Remmina. Với chữ ký số, ký số từ xa (MISA eSign, VNPT SmartCA) là cách ít phải cài nhất. Khi công ty chặn USB lưu trữ, token ký số vẫn dùng được.'],
+        ['Dùng MISA, hóa đơn điện tử, chữ ký số được không?', 'Dịch vụ chạy trên trình duyệt, như MISA AMIS hay meInvoice, thì mở bằng trình duyệt trên CaramOS. MISA SME cài trên Windows thì không chạy trên CaramOS; bạn mở máy Windows có MISA từ xa bằng Remmina. Với chữ ký số, ký số từ xa (MISA eSign, VNPT SmartCA) là cách ít phải cài nhất. Khi công ty chặn USB lưu trữ, token ký số vẫn dùng được.', ['Xem trang Chữ ký số', '/chu-ky-so/']],
         ['Máy quản lý hỏng thì sao?', 'Khôi phục từ bản sao lưu sang một máy khác. Bản sao lưu có mật khẩu riêng; các máy nhân viên tự tìm lại máy quản lý mới, không phải ghép lại từng máy.'],
         ['Doanh nghiệp có nên dùng Linux không?', 'Nên, với máy văn phòng chủ yếu soạn văn bản, làm bảng tính, dùng web, Zalo và máy in. Những máy đó chạy CaramOS miễn phí, không tốn tiền bản quyền hệ điều hành. Máy cần phần mềm chỉ có bản Windows thì giữ Windows có bản quyền. Chạy thử từ USB và bấm Lưu báo cáo trong Kiểm tra driver để biết từng máy có hợp không.'],
         ['Linux có cần mua bản quyền không?', 'CaramOS thì không. CaramOS là phần mềm tự do theo giấy phép GPL-3.0, công ty cài bao nhiêu máy cũng được và không trả phí bản quyền. ONLYOFFICE Desktop Editors và LibreOffice cũng miễn phí, công ty dùng được. Phần mềm trả phí thì vẫn cần giấy phép, kể cả khi chạy trên Linux.'],
@@ -1928,7 +1930,7 @@ Object.assign(copy.en, {
         ['Does it need the internet or a cloud service?', 'No cloud. The admin computer is a CaramOS computer in your office; settings, inventory and remote help travel on the company network. The internet is needed only for downloading software and updates.'],
         ['Can the company see what staff do?', 'No. CaramOS Business has no screenshot, keystroke logging, browsing history or location feature. IT sees an employee’s screen only when the employee accepts remote help, and the employee can stop it at any time.'],
         ['Can it manage Windows computers?', 'No. CaramOS Business manages computers running CaramOS, Cinnamon or Xfce, only.'],
-        ['Do MISA, e-invoices and digital signatures work?', 'Services that run in a browser, such as MISA AMIS or meInvoice, open in a browser on CaramOS. MISA SME, which installs on Windows, does not run on CaramOS; open the Windows computer that has it remotely with Remmina. For digital signatures, remote signing (MISA eSign, VNPT SmartCA) needs the least installing. When the company blocks USB storage, signing tokens still work.'],
+        ['Do MISA, e-invoices and digital signatures work?', 'Services that run in a browser, such as MISA AMIS or meInvoice, open in a browser on CaramOS. MISA SME, which installs on Windows, does not run on CaramOS; open the Windows computer that has it remotely with Remmina. For digital signatures, remote signing (MISA eSign, VNPT SmartCA) needs the least installing. When the company blocks USB storage, signing tokens still work.', ['See the Digital signatures page', '/en/digital-signatures/']],
         ['What if the admin computer fails?', 'Restore its backup on another computer. The backup has its own passphrase, and staff computers find the new admin computer by themselves, with no re-pairing.'],
         ['Should a company use Linux?', 'Yes, for office computers that mostly handle documents, spreadsheets, the web, Zalo and printing. Those computers run CaramOS for free, with no operating system licence to buy. A computer that needs Windows-only software keeps a licensed Windows. Try each computer from a USB stick and click Save report in Driver Check to see whether it fits.'],
         ['Does Linux need a licence?', 'Not CaramOS. CaramOS is free software under the GPL-3.0: a company can install it on as many computers as it likes, with no licence fee. ONLYOFFICE Desktop Editors and LibreOffice are free for companies too. Paid software still needs a licence, even on Linux.'],
@@ -2007,11 +2009,14 @@ export function srcSetOf(src) {
 
 // Typography for every visible string: curly quotes instead of straight ones, a no-break space between a number and
 // its unit so "2,7 GB" never splits across two lines, and word joiners around the dash of a range so "52–79 MB" or
-// "8:00–12:00" stays whole; the ▸ of a menu path stays with the word before it ("Mới ▸ Thư mục").
+// "8:00–12:00" stays whole; the ▸ of a menu path stays with the word before it ("Mới ▸ Thư mục"); MISA-CA never
+// breaks at its hyphen.
 export function typeset(value) {
   if (typeof value === 'string') {
     return value.replace(/"([^"]*)"/g, '“$1”').replace(/(\d) (GB|MB|MiB|KB|GHz|giây|phút)(?![\p{L}])/gu, '$1 $2')
-      .replace(/(\d)–(\d)/g, '$1\u2060–\u2060$2').replace(/ ▸/g, '\u00a0▸');
+      .replace(/(\d)–(\d)/g, '$1\u2060–\u2060$2').replace(/ ▸/g, '\u00a0▸')
+      // A word joiner keeps provider names such as MISA-CA, FPT-CA and VNPT-CA on one line.
+      .replace(/([A-Za-z])-CA\b/g, '$1-\u2060CA');
   }
   if (Array.isArray(value)) return value.map(typeset);
   if (value && typeof value === 'object') {
@@ -2019,6 +2024,15 @@ export function typeset(value) {
   }
   return value;
 }
+// The Digital signatures page (/chu-ky-so/, /en/digital-signatures/); its words are in signing-content.js.
+const signing = signingCopy(links);
+Object.assign(copy.vi, { signing: signing.vi });
+Object.assign(copy.en, { signing: signing.en });
+// The Contact page (/lien-he/, /en/contact/); its words are in contact-content.js.
+const contact = contactCopy(links);
+Object.assign(copy.vi, { contact: contact.vi });
+Object.assign(copy.en, { contact: contact.en });
+
 typeset(copy.vi);
 typeset(copy.en);
 

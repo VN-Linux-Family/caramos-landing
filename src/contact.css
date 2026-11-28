@@ -1,0 +1,6 @@
+/* The Contact page (ContactPage.jsx). The channel list is the home page's (.channel-list in styles.css). */
+
+.page-hero.is-text { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy"; padding-bottom: 0; }
+.page-hero.is-text .page-lead { max-width: 40em; }
+.contact-h2 { font-size: clamp(24px, 2.6vw, 32px); }
+.contact-mail { margin-top: 24px; }

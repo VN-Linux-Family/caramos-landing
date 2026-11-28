@@ -8,6 +8,10 @@
 //   /en/education/    schools (en)         dist/en/education/index.html
 //   /doanh-nghiep/    companies (vi)       dist/doanh-nghiep/index.html
 //   /en/business/     companies (en)       dist/en/business/index.html
+//   /chu-ky-so/       digital signatures   dist/chu-ky-so/index.html
+//   /en/digital-signatures/  (en)          dist/en/digital-signatures/index.html
+//   /lien-he/         contact (vi)         dist/lien-he/index.html
+//   /en/contact/      contact (en)         dist/en/contact/index.html
 //   /support/         donation page        dist/support/index.html
 //
 // It also writes dist/404.html (Cloudflare Pages then answers unknown paths with a real 404), dist/sitemap.xml and
@@ -77,6 +81,16 @@ const keywordsOf = {
       'bộ văn phòng miễn phí'],
     en: ['Linux for business', 'Linux for companies in Vietnam', 'free operating system for companies',
       'office computer management', 'IT asset inventory', 'remote support', 'free office suite'],
+  },
+  signing: {
+    vi: ['chữ ký số trên Linux', 'USB token trên Linux', 'ký PDF trên Linux', 'kiểm tra chữ ký số PDF', 'ký số Ubuntu',
+      'ký số Linux Mint', 'kê khai thuế trên Linux'],
+    en: ['digital signatures on Linux', 'USB token on Linux', 'sign PDF on Linux', 'check PDF signatures',
+      'Vietnamese digital signature'],
+  },
+  contact: {
+    vi: ['liên hệ CaramOS', 'Vietnam Linux Family', 'cộng đồng Linux Việt Nam'],
+    en: ['contact CaramOS', 'Vietnam Linux Family', 'Vietnamese Linux community'],
   },
 };
 const keywords = (page, lang) => keywordsOf[page][lang].join(', ');
@@ -173,8 +187,9 @@ function landingGraph(lang, url) {
   };
 }
 
-// The Education and Business pages: a WebPage in the same graph as the home page, with its audience, its
-// questions as FAQPage and a breadcrumb back home. The Business page also describes CaramOS Doanh nghiệp itself;
+// The Education, Business, Digital signatures and Contact pages: a WebPage (ContactPage for Contact) in the same
+// graph as the home page, with its audience (Education and Business), its questions as FAQPage (where it has
+// questions) and a breadcrumb back home. The Business page also describes CaramOS Doanh nghiệp itself;
 // the Education page names the two classroom tools it sets up (Veyon, Epoptes).
 function pageGraph(lang, url, page) {
   const t = copy[lang];
@@ -182,6 +197,29 @@ function pageGraph(lang, url, page) {
   const home = `${SITE}${pathOf('home', lang)}`;
   const inLanguage = lang === 'vi' ? 'vi-VN' : 'en-US';
   const businessApp = `${SITE}/doanh-nghiep/#software`;
+  // CaramOS's own signing app, the first block of the Digital signatures page (#ky-so-caramos).
+  const signingApp = `${SITE}/chu-ky-so/#ky-so-caramos`;
+  const signingExtra = page === 'signing'
+    ? [{
+      '@type': 'SoftwareApplication',
+      '@id': signingApp,
+      name: 'Ký số CaramOS',
+      alternateName: 'CaramOS Digital Signatures',
+      description: lang === 'vi'
+        ? 'Hai công cụ của CaramOS: kiểm tra chữ ký số trong file PDF, và ký file PDF bằng USB token. Phần ký mới thử với token giả lập, chưa thử với token thật.'
+        : 'Two CaramOS tools: check the digital signatures in PDF files, and sign PDF files with a USB token. Signing tried with a software token so far, not with a real token.',
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'CaramOS (Linux)',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
+      featureList: lang === 'vi' ? ['Kiểm tra chữ ký PDF', 'Ký PDF bằng USB token'] : ['Check PDF signatures', 'Sign PDF files with a USB token'],
+      license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+      url: `${urlOf('signing', lang)}#ky-so-caramos`,
+      inLanguage: ['vi-VN', 'en-US'],
+      isPartOf: { '@id': `${SITE}/#software` },
+      publisher: { '@id': org['@id'] },
+    }]
+    : [];
   const extra = page === 'business'
     ? [{
       '@type': 'SoftwareApplication',
@@ -211,17 +249,17 @@ function pageGraph(lang, url, page) {
         publisher: { '@id': org['@id'] },
       },
       {
-        '@type': 'WebPage',
+        '@type': page === 'contact' ? 'ContactPage' : 'WebPage',
         '@id': `${url}#webpage`,
         url,
         name: p.seo.title,
         description: p.seo.description,
         inLanguage,
         isPartOf: { '@id': `${SITE}/#website` },
-        about: page === 'business' ? [{ '@id': businessApp }, { '@id': `${SITE}/#software` }] : { '@id': `${SITE}/#software` },
-        audience: page === 'education'
-          ? { '@type': 'EducationalAudience', educationalRole: 'teacher' }
-          : { '@type': 'BusinessAudience' },
+        about: page === 'business' ? [{ '@id': businessApp }, { '@id': `${SITE}/#software` }]
+          : page === 'signing' ? [{ '@id': signingApp }, { '@id': `${SITE}/#software` }] : { '@id': `${SITE}/#software` },
+        audience: page === 'education' ? { '@type': 'EducationalAudience', educationalRole: 'teacher' }
+          : page === 'business' ? { '@type': 'BusinessAudience' } : undefined,
         ...(page === 'education' ? {
           mentions: [
             { '@type': 'SoftwareApplication', name: 'Veyon', url: 'https://veyon.io/', applicationCategory: 'EducationalApplication' },
@@ -234,13 +272,14 @@ function pageGraph(lang, url, page) {
         dateModified: today,
       },
       ...extra,
-      faqNode(url, inLanguage, p.faq.items),
+      ...signingExtra,
+      ...(p.faq ? [faqNode(url, inLanguage, p.faq.items)] : []),
       {
         '@type': 'BreadcrumbList',
         '@id': `${url}#breadcrumb`,
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'CaramOS', item: home },
-          { '@type': 'ListItem', position: 2, name: t.menu.find(([, href]) => href === pathOf(page, lang))[0], item: url },
+          { '@type': 'ListItem', position: 2, name: p.navName || t.menu.find(([, href]) => href === pathOf(page, lang))[0], item: url },
         ],
       },
     ],
@@ -312,6 +351,8 @@ const imagePreload = (src) => `<link rel="preload" as="image" type="image/webp" 
 const pagePreload = {
   education: [...fontsPreload, imagePreload(`${shots}/lab-veyon-140.webp`)],
   business: [...fontsPreload, imagePreload(`${shots}/business-overview-030.webp`)],
+  signing: [...fontsPreload, imagePreload(copy.vi.signing.hero.image[0])],
+  contact: fontsPreload,
 };
 
 const urlOf = (page, lang) => `${SITE}${pathOf(page, lang)}`;
@@ -390,7 +431,7 @@ ${(alternatesForUrl || []).map(([hreflang, href]) => `    <xhtml:link rel="alter
   </url>`.replace(/\n\n/g, '\n');
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${['home', 'education', 'business'].flatMap((page) => ['vi', 'en'].map((lang) => urlEntry(urlOf(page, lang), alternatesOf(page)))).join('\n')}
+${['home', 'education', 'business', 'signing', 'contact'].flatMap((page) => ['vi', 'en'].map((lang) => urlEntry(urlOf(page, lang), alternatesOf(page)))).join('\n')}
 ${urlEntry(`${SITE}/wallpapers/`)}
 ${urlEntry(`${SITE}/support/`)}
 </urlset>
@@ -470,6 +511,22 @@ ${en.business.faq.items.map(([question, answer]) => `- **${question}** ${answer}
 ${vi.business.faq.items.map(([question, answer]) => `- **${question}** ${answer}`).join('\n')}
 
 Feedback and feature requests: ${links.contactEmail}.
+
+## Digital signatures on Linux and CaramOS (Chữ ký số trên Linux)
+
+${urlOf('signing', 'en')} (English), ${urlOf('signing', 'vi')} (Vietnamese). ${en.signing.seo.description}
+
+${en.signing.today.answer}
+
+${en.signing.today.rows.map(([task, text, checked]) => `- ${task}: ${text} Checked: ${checked}`).join('\n')}
+
+The App Center's "Chữ ký số" (Digital signatures) step: ${en.signing.apps.items.map((app) => `${app.name} (${app.maker.charAt(0).toLowerCase()}${app.maker.slice(1)})`).join('; ')}. ${en.signing.apps.disclaimer[0]}
+
+## Contact
+
+${urlOf('contact', 'en')} (English), ${urlOf('contact', 'vi')} (Vietnamese).
+
+${en.contact.channels.map(([, name, shown, text]) => `- ${name}: ${shown}. ${text}`).join('\n')}
 
 ## Frequently asked questions
 
