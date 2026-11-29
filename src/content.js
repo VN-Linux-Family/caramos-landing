@@ -312,6 +312,10 @@ export const copy = {
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
       // A hotfix: CaramOS's own programs only, no ISO (docs/release-version-tracking.md); VERSION stays the ISO's.
+      ['1.5.2.5', 'Trung tâm cập nhật ghi rõ mỗi bản cập nhật nhỏ thay đổi gì', [
+        'Trung tâm cập nhật và trang “Xem có gì mới” giờ hiện tiêu đề và ghi chú của từng bản cập nhật nhỏ mà máy nhận, như 1.5.2.3, 1.5.2.4 hay 1.5.2.5. Trước đây Trung tâm cập nhật không hiện ghi chú của các bản này; có bản chỉ hiện một dòng “Thông tin phiên bản”.',
+        'Máy bỏ qua vài bản rồi mới cập nhật thì thấy ghi chú của từng bản, mỗi bản một dòng.',
+      ]],
       ['1.5.2.4', 'Chữ ký số trong App Center: ký và kiểm tra file PDF', [
         'App Center có thêm bước Chữ ký số, với ba phần mềm và không phần mềm nào được chọn sẵn: Ký số CaramOS, VGCA_XeOnline và Ký số đa năng. Hai phần mềm của bên ngoài hiện thông báo những điểm cần biết trước khi cài.',
         'Ký số CaramOS: bấm chuột phải vào file PDF để kiểm tra chữ ký số, hoặc ký bằng USB token. Gói cài kèm một bản OpenSC có thêm bản vá lấy từ dự án OpenSC để đọc token Feitian ePass2003, loại mà phần lớn nhà cung cấp ở Việt Nam phát. Phần ký mới thử bằng token giả lập, chưa thử với token thật.',
@@ -727,6 +731,10 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.5.2.5', 'The Update Center says what each small update changes', [
+        'The Update Center and the “See what’s new” page now show the title and notes of each small update the computer receives, such as 1.5.2.3, 1.5.2.4 or 1.5.2.5. Before, the Update Center showed no notes for these updates; some showed only a “Version information” line.',
+        'A computer that skipped a few updates sees the notes of each one, one line per update.',
+      ]],
       ['1.5.2.4', 'Digital signatures in the App Center: sign and check PDF files', [
         'The App Center has a new Digital signatures step with three apps, none selected for you: CaramOS Digital Signatures, VGCA_XeOnline and Ký số đa năng. The two apps by others show what to know before you install them.',
         'CaramOS Digital Signatures: right-click a PDF file to check its digital signatures, or sign it with a USB token. It brings an OpenSC with patches from the OpenSC project that read the Feitian ePass2003 tokens most Vietnamese providers issue. Signing has been tried with emulated tokens only, not yet with a real token.',
