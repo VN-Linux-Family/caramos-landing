@@ -312,6 +312,11 @@ export const copy = {
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
       // A hotfix: CaramOS's own programs only, no ISO (docs/release-version-tracking.md); VERSION stays the ISO's.
+      ['1.5.2.4', 'Chữ ký số trong App Center: ký và kiểm tra file PDF', [
+        'App Center có thêm bước Chữ ký số, với ba phần mềm và không phần mềm nào được chọn sẵn: Ký số CaramOS, VGCA_XeOnline và Ký số đa năng. Hai phần mềm của bên ngoài hiện thông báo những điểm cần biết trước khi cài.',
+        'Ký số CaramOS: bấm chuột phải vào file PDF để kiểm tra chữ ký số, hoặc ký bằng USB token. Gói cài kèm một bản OpenSC có thêm bản vá lấy từ dự án OpenSC để đọc token Feitian ePass2003, loại mà phần lớn nhà cung cấp ở Việt Nam phát. Phần ký mới thử bằng token giả lập, chưa thử với token thật.',
+        'Chi tiết ở trang Chữ ký số, có đường dẫn ở cuối mỗi trang.',
+      ]],
       ['1.5.2.3', 'Máy kiểm tra cập nhật sau mỗi lần mở máy', [
         'Ngoài lần kiểm tra lúc nửa đêm, máy kiểm tra cập nhật khoảng 15 phút sau mỗi lần mở máy. Máy văn phòng hay phòng máy tắt trước nửa đêm giờ nhận bản sửa ngay trong ngày được dùng, không phải chờ tới lần mở máy sau.',
         'Lịch mới có hiệu lực từ lần mở máy đầu tiên sau khi cập nhật.',
@@ -722,6 +727,11 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.5.2.4', 'Digital signatures in the App Center: sign and check PDF files', [
+        'The App Center has a new Digital signatures step with three apps, none selected for you: CaramOS Digital Signatures, VGCA_XeOnline and Ký số đa năng. The two apps by others show what to know before you install them.',
+        'CaramOS Digital Signatures: right-click a PDF file to check its digital signatures, or sign it with a USB token. It brings an OpenSC with patches from the OpenSC project that read the Feitian ePass2003 tokens most Vietnamese providers issue. Signing has been tried with emulated tokens only, not yet with a real token.',
+        'Details are on the Digital signatures page, linked at the bottom of every page.',
+      ]],
       ['1.5.2.3', 'The computer checks for updates after each start', [
         'Besides the check at midnight, the computer checks for updates about 15 minutes after each start. Office and school computers that are off before midnight now get fixes on the day they are used, instead of at their next start.',
         'The new schedule applies from the first start after the update.',
