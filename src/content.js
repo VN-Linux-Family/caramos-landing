@@ -312,6 +312,13 @@ export const copy = {
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
       // A hotfix: CaramOS's own programs only, no ISO (docs/release-version-tracking.md); VERSION stays the ISO's.
+      ['1.5.2.6', 'Số phần trăm cạnh thanh âm lượng và độ sáng, bộ gõ tiếng Trung trong App Center', [
+        'Trung tâm điều khiển hiện số phần trăm cạnh các thanh âm lượng, micrô, độ sáng và độ sáng của từng màn hình, trên cả hai bản. Khung bật lên vẫn rộng như cũ. Bản Xfce thấy ngay sau khi cập nhật, bản Cinnamon thấy từ lần đăng nhập sau.',
+        'Bản Xfce: thêm đồng hồ của Xfce (Clock) vào thanh tác vụ thì đồng hồ có lịch âm tạm ẩn, để không có hai đồng hồ. Gỡ Clock ra thì đồng hồ có lịch âm hiện lại ngay; trước đây phải chờ tới lần đăng nhập sau.',
+        'Ứng dụng Máy tính ngăn chữ số của số dài theo hàng nghìn, theo định dạng số của máy: máy dùng tiếng Việt hiện 1.234.567,5. Ai đã tự tắt tùy chọn này thì vẫn giữ nguyên.',
+        'App Center 0.5.1 có thêm Bộ gõ tiếng Trung (Pinyin) ở bước Tiện ích thường dùng, không chọn sẵn; tải về khoảng 37 MB. Cài xong, đăng xuất rồi đăng nhập lại, bấm chuột phải vào biểu tượng bộ gõ trên thanh tác vụ, chọn Cấu hình, bỏ chọn ô “Only Show Current Language” để thấy Pinyin rồi thêm vào danh sách. Ctrl+Shift+F chuyển giữa chữ giản thể và phồn thể.',
+        'Trung tâm cập nhật có thêm ghi chú của 1.5.2.1 và 1.5.2.2: máy cập nhật từ 1.5.2 thấy đủ ghi chú từ 1.5.2.1 tới 1.5.2.6.',
+      ]],
       ['1.5.2.5', 'Trung tâm cập nhật ghi rõ mỗi bản cập nhật nhỏ thay đổi gì', [
         'Trung tâm cập nhật và trang “Xem có gì mới” giờ hiện tiêu đề và ghi chú của từng bản cập nhật nhỏ mà máy nhận, như 1.5.2.3, 1.5.2.4 hay 1.5.2.5. Trước đây Trung tâm cập nhật không hiện ghi chú của các bản này; có bản chỉ hiện một dòng “Thông tin phiên bản”.',
         'Máy bỏ qua vài bản rồi mới cập nhật thì thấy ghi chú của từng bản, mỗi bản một dòng.',
@@ -731,6 +738,13 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.5.2.6', 'Percentages beside the volume and brightness sliders, Chinese input in the App Center', [
+        'The Control Center shows the percentage beside the volume, microphone and brightness sliders, including the brightness of each display, on both editions. The pop-up keeps its width. Xfce shows it right after the update, Cinnamon from the next login.',
+        'Xfce edition: adding Xfce’s own Clock to the taskbar hides the clock with the lunar calendar, so there are not two clocks. Removing Clock brings the lunar clock back at once; before, it came back only at the next login.',
+        'The Calculator app groups the digits of long numbers by thousands, in the computer’s number format: 1.234.567,5 on a Vietnamese computer. If you turned this off yourself, it stays off.',
+        'App Center 0.5.1 offers Chinese input (Pinyin) in the Everyday tools step, not selected for you; it downloads about 37 MB. After installing, log out and back in, open Fcitx 5 Configuration (it is also in the right-click menu of the input method icon on the taskbar), untick “Only Show Current Language” to see Pinyin, then add it to the list. Ctrl+Shift+F switches between simplified and traditional characters.',
+        'The Update Center now also has the notes of 1.5.2.1 and 1.5.2.2: a computer updating from 1.5.2 sees every note from 1.5.2.1 to 1.5.2.6.',
+      ]],
       ['1.5.2.5', 'The Update Center says what each small update changes', [
         'The Update Center and the “See what’s new” page now show the title and notes of each small update the computer receives, such as 1.5.2.3, 1.5.2.4 or 1.5.2.5. Before, the Update Center showed no notes for these updates; some showed only a “Version information” line.',
         'A computer that skipped a few updates sees the notes of each one, one line per update.',
