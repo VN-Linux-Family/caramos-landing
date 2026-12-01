@@ -312,6 +312,13 @@ export const copy = {
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
       // A hotfix: CaramOS's own programs only, no ISO (docs/release-version-tracking.md); VERSION stays the ISO's.
+      ['1.5.2.7', 'Phòng máy: chiếu đúng màn hình chính, hỏi lại trước khi tắt máy, ghép máy cả khi tường lửa bật', [
+        'Máy giáo viên nối thêm máy chiếu hay màn hình thứ hai thì Chiếu màn hình (Demo) mặc định chiếu màn hình chính, nên máy học sinh thấy đầy màn hình. Trước đây Demo chiếu cả hai màn hình cạnh nhau, máy học sinh chỉ hiện hình ở nửa trên, phía dưới đen. Muốn chiếu màn hình khác hay cả hai, bấm mũi tên nhỏ dưới nút Demo rồi chọn.',
+        'Bấm Tắt máy, Khởi động lại hay Đăng xuất cho cả phòng thì Veyon Master hỏi lại trước, để không lỡ tay tắt nhầm, kể cả máy giáo viên nếu máy đó cũng nằm trong phòng.',
+        'Máy học sinh tìm được máy giáo viên cả khi tường lửa đang bật. Nếu vẫn không thấy, máy học sinh có thể gõ thẳng địa chỉ ghi trên trang ghép nối của máy giáo viên. Trang ghép nối trên máy giáo viên tự mở các cổng cần thiết khi tường lửa bật.',
+        'Veyon chỉ được cập nhật trên máy giáo viên; Veyon trên máy học sinh giữ nguyên. Nếu Veyon Master đang mở, đóng rồi mở lại để dùng bản mới.',
+        'Máy vừa thêm tài khoản mới khởi động lần đầu nhanh hơn: bộ gõ Lotus không còn bắt hệ thống nạp lại mọi dịch vụ, việc trước đây mất khoảng 13 giây trên máy yếu. Gõ tiếng Việt vẫn như cũ.',
+      ]],
       ['1.5.2.6', 'Số phần trăm cạnh thanh âm lượng và độ sáng, bộ gõ tiếng Trung trong App Center', [
         'Trung tâm điều khiển hiện số phần trăm cạnh các thanh âm lượng, micrô, độ sáng và độ sáng của từng màn hình, trên cả hai bản. Khung bật lên vẫn rộng như cũ. Bản Xfce thấy ngay sau khi cập nhật, bản Cinnamon thấy từ lần đăng nhập sau.',
         'Bản Xfce: thêm đồng hồ của Xfce (Clock) vào thanh tác vụ thì đồng hồ có lịch âm tạm ẩn, để không có hai đồng hồ. Gỡ Clock ra thì đồng hồ có lịch âm hiện lại ngay; trước đây phải chờ tới lần đăng nhập sau.',
@@ -738,6 +745,13 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.5.2.7', 'Computer Lab: Demo shows the main screen, power actions ask first, pairing works with the firewall on', [
+        'On a teacher’s computer with a projector or a second monitor, Demo shares the main screen by default, so the students see it full screen. Before, Demo shared both screens side by side, and the students’ computers showed them only in the top half, with black below. To share another screen or all of them, click the small arrow under the Demo button and pick one.',
+        'Power down, Reboot and Log off for the whole room ask first in Veyon Master, so one wrong click no longer turns computers off, including a teacher’s computer that is in the room too.',
+        'A student’s computer finds the teacher’s even with the firewall on. If it still does not, the student’s computer can take the address shown on the teacher’s pairing page. The teacher’s pairing page opens the ports it needs when the firewall is on.',
+        'Veyon updates only on the teacher’s computer; the students’ computers keep theirs. If Veyon Master is open, close it and open it again to use the new version.',
+        'A computer with a new account starts faster the first time: the Lotus input method no longer makes the system reload all its services, which took about 13 seconds on a slow computer. Vietnamese typing works as before.',
+      ]],
       ['1.5.2.6', 'Percentages beside the volume and brightness sliders, Chinese input in the App Center', [
         'The Control Center shows the percentage beside the volume, microphone and brightness sliders, including the brightness of each display, on both editions. The pop-up keeps its width. Xfce shows it right after the update, Cinnamon from the next login.',
         'Xfce edition: adding Xfce’s own Clock to the taskbar hides the clock with the lunar calendar, so there are not two clocks. Removing Clock brings the lunar clock back at once; before, it came back only at the next login.',
