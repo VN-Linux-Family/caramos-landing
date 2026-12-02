@@ -2064,12 +2064,12 @@ Object.assign(copy.vi, {
   typing: typing.vi,
   typingHome: {
     title: 'Bật máy lên là gõ được tiếng Việt',
-    lead: 'Cả hai bản CaramOS đều cài và bật sẵn bộ gõ Lotus, kiểu Telex, như máy Windows đã bật sẵn Unikey.',
+    lead: 'Cả hai bản CaramOS đều cài sẵn bộ gõ Lotus, kiểu Telex. Đăng nhập vào là gõ được, y như máy Windows bật sẵn Unikey.',
     points: [
-      'Gõ `tieengs Vieetj` ra “tiếng Việt”. Quen gõ VNI thì đổi trong Cài đặt Lotus.',
-      'Bấm Ctrl+Shift để chuyển sang tiếng Anh; chữ V ở khay hệ thống đổi thành chữ A.',
-      'Chạy thử từ USB, chưa cài vào máy, đã gõ được tiếng Việt.',
-      'Văn bản cũ gõ bằng phông .VnTime, VNI-Times: bấm chuột phải, chọn Chuyển mã sang Unicode.',
+      'Gõ `tieengs Vieetj` ra “tiếng Việt”. Quen VNI thì đổi trong Cài đặt Lotus.',
+      'Cần gõ tiếng Anh thì bấm Ctrl+Shift, chữ V ở thanh tác vụ đổi thành chữ A.',
+      'Chạy thử từ USB, chưa cài vào máy, cũng đã gõ được.',
+      'Văn bản cũ gõ bằng phông .VnTime, VNI-Times thì bấm chuột phải, chọn Chuyển mã sang Unicode.',
     ],
     image: [`${shots}/go-tieng-viet-150.webp`, 'Gõ tiếng Việt trong trình soạn thảo ngay sau khi cài CaramOS 1.5.2; khay hệ thống hiện chữ V'],
     link: 'Xem hướng dẫn gõ tiếng Việt trên Linux',
