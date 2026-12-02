@@ -1059,7 +1059,7 @@ Object.assign(copy.vi, {
       ['CaramOS có mất phí không?', 'Không. CaramOS miễn phí và mã nguồn mở theo giấy phép GPL-3.0, dù bạn dùng ở nhà, ở trường hay ở công ty. Tải ISO, cài và cập nhật đều không mất đồng nào. Mã nguồn công khai trên GitHub.'],
       ['Máy yếu, máy cũ RAM 2 GB thì dùng bản nào?', 'Dùng bản Xfce. Vừa bật máy, Task Manager báo khoảng 610 MB RAM trên máy 2 GB, ít hơn bản Cinnamon khoảng 170 MB. Máy từ 4 GB RAM dùng bản Cinnamon. Với máy cũ, bạn chạy thử từ USB trước để Kiểm tra driver báo máy còn thiếu driver gì.'],
       ['Máy cần cấu hình thế nào?', 'Máy 64-bit, khởi động bằng UEFI hoặc BIOS. RAM từ 2 GB với bản Xfce, khuyên dùng 4 GB. Ổ đĩa trống từ 20 GB, và một USB từ 4 GB để cài.'],
-      ['Linux có tiếng Việt và gõ tiếng Việt được không?', 'Trên CaramOS thì có ngay sau khi cài. Bản Cinnamon có giao diện tiếng Việt, bản Xfce thì chọn tiếng Việt lúc cài. Bộ gõ Lotus bật sẵn kiểu Telex; Ctrl+Shift chuyển giữa tiếng Việt và tiếng Anh, khay hệ thống hiện chữ V khi gõ tiếng Việt và chữ A trong ô vuông khi gõ tiếng Anh. Kiểu VNI chọn trong Cài đặt Lotus ▸ Tổng quan ▸ Kiểu gõ.', ['Xem cách gõ tiếng Việt trên Linux và trên CaramOS', '/go-tieng-viet/']],
+      ['Linux có tiếng Việt và gõ tiếng Việt được không?', 'Trên CaramOS thì có ngay sau khi cài. Bản Cinnamon có giao diện tiếng Việt, bản Xfce thì chọn tiếng Việt lúc cài. Bộ gõ Lotus bật sẵn kiểu Telex; Ctrl+Shift chuyển giữa tiếng Việt và tiếng Anh, khay hệ thống hiện chữ V khi gõ tiếng Việt và chữ A trong ô vuông khi gõ tiếng Anh. Kiểu VNI chọn trong Cài đặt Lotus ▸ Tổng quan ▸ Kiểu gõ.', ['Xem hướng dẫn gõ tiếng Việt trên Linux', '/go-tieng-viet/']],
       ['Linux có cài được Zalo không?', 'Trên CaramOS thì có. App Center cài Zalo cho Linux bằng một nút. Mở Zalo lần đầu, bạn quét mã QR bằng Zalo trên điện thoại để đăng nhập. Bản Zalo này do cộng đồng đóng gói, không phải bản chính thức của Zalo, và App Center có ghi rõ điều đó.'],
       ['Từ Windows chuyển sang có mang theo dữ liệu được không?', 'Được. Mở menu, tìm Chuyển dữ liệu từ Windows. Ứng dụng này chép tài liệu, ảnh, tệp nhận qua Zalo, dấu trang trình duyệt, thư Outlook và phông chữ từ ổ Windows, ổ cứng của máy cũ hay thư mục chia sẻ trên mạng, và không sửa gì trên máy Windows. Văn bản cũ gõ bằng phông TCVN3 hay VNI thì bấm chuột phải vào tệp, chọn Chuyển mã sang Unicode.'],
       ['Có thử trước khi cài được không?', 'Được. Ghi ISO ra USB rồi khởi động máy từ USB để chạy thử; chạy thử không đụng tới ổ cứng. Kiểm tra driver cho biết máy có hợp với CaramOS không. Muốn cài thì bấm biểu tượng Cài đặt CaramOS trên Desktop.'],
@@ -1188,7 +1188,7 @@ Object.assign(copy.en, {
       ['Does CaramOS cost anything?', 'No. CaramOS is free and open source under the GPL-3.0, at home, at school or at a company. Downloading, installing and updating cost nothing. The source code is public on GitHub.'],
       ['Which edition for a slow or old computer with 2 GB of RAM?', 'The Xfce edition. Right after boot, Task Manager shows about 610 MB of RAM on a 2 GB computer, about 170 MB less than the Cinnamon edition. Computers with 4 GB of RAM or more take Cinnamon. On an old computer, try CaramOS from a USB stick first, so Driver Check can tell you which drivers are missing.'],
       ['What does the computer need?', 'A 64-bit computer that boots with UEFI or BIOS. 2 GB of RAM for the Xfce edition, 4 GB recommended. 20 GB of free disk space, and a USB stick of 4 GB or more to install from.'],
-      ['Can Linux show and type Vietnamese?', 'On CaramOS, yes, right after installing. The Cinnamon edition has a Vietnamese interface; on Xfce, choose Vietnamese at install. The Lotus input method is on with Telex. Ctrl+Shift switches between Vietnamese and English, and the tray shows a V for Vietnamese and a boxed A for English. VNI is picked in Cài đặt Lotus ▸ Tổng quan ▸ Kiểu gõ.', ['How Vietnamese typing works on Linux and on CaramOS', '/en/vietnamese-typing/']],
+      ['Can Linux show and type Vietnamese?', 'On CaramOS, yes, right after installing. The Cinnamon edition has a Vietnamese interface; on Xfce, choose Vietnamese at install. The Lotus input method is on with Telex. Ctrl+Shift switches between Vietnamese and English, and the tray shows a V for Vietnamese and a boxed A for English. VNI is picked in Cài đặt Lotus ▸ Tổng quan ▸ Kiểu gõ.', ['Read the guide to Vietnamese typing on Linux', '/en/vietnamese-typing/']],
       ['Can Linux run Zalo?', 'On CaramOS, yes. The App Center installs Zalo for Linux with one click. The first time it opens, you sign in by scanning its QR code with Zalo on your phone. This Zalo is packaged by the community, not released by Zalo, and the App Center says so.'],
       ['Can I bring my files over from Windows?', 'Yes. Open the menu and look for Windows Data Transfer. It copies documents, pictures, the files received in Zalo, browser bookmarks, Outlook mail and fonts from the Windows disk, the old computer’s disk or a shared folder on the network, and changes nothing on the Windows side. For old documents typed in TCVN3 or VNI fonts, right-click the file and choose Convert to Unicode.'],
       ['Can I try it before installing?', 'Yes. Write the ISO to a USB stick and start the computer from it; trying CaramOS does not touch the hard disk. Driver Check tells you whether the computer suits CaramOS. To install, click the Install CaramOS icon on the Desktop.'],
@@ -2063,31 +2063,31 @@ const typing = typingCopy();
 Object.assign(copy.vi, {
   typing: typing.vi,
   typingHome: {
-    title: 'Gõ tiếng Việt ngay sau khi cài',
-    lead: 'Bộ gõ Lotus bật sẵn kiểu Telex trên cả hai bản CaramOS. Bạn không phải cài thêm bộ gõ hay gõ lệnh nào.',
+    title: 'Bật máy lên là gõ được tiếng Việt',
+    lead: 'Cả hai bản CaramOS đều cài và bật sẵn bộ gõ Lotus, kiểu Telex, như máy Windows đã bật sẵn Unikey.',
     points: [
       'Gõ `tieengs Vieetj` ra “tiếng Việt”. Quen gõ VNI thì đổi trong Cài đặt Lotus.',
-      'Ctrl+Shift chuyển giữa tiếng Việt và tiếng Anh. Khay hệ thống hiện chữ V khi gõ tiếng Việt, chữ A trong ô vuông khi gõ tiếng Anh.',
-      'Chạy thử từ USB cũng gõ được. Văn bản cũ gõ bằng phông .VnTime, VNI-Times thì bấm chuột phải, chọn Chuyển mã sang Unicode.',
-      'Giờ Việt Nam và cách ghi ngày tháng cũng đặt sẵn.',
+      'Bấm Ctrl+Shift để chuyển sang tiếng Anh; chữ V ở khay hệ thống đổi thành chữ A.',
+      'Chạy thử từ USB, chưa cài vào máy, đã gõ được tiếng Việt.',
+      'Văn bản cũ gõ bằng phông .VnTime, VNI-Times: bấm chuột phải, chọn Chuyển mã sang Unicode.',
     ],
     image: [`${shots}/go-tieng-viet-150.webp`, 'Gõ tiếng Việt trong trình soạn thảo ngay sau khi cài CaramOS 1.5.2; khay hệ thống hiện chữ V'],
-    link: 'Xem chi tiết: gõ tiếng Việt trên CaramOS',
+    link: 'Xem hướng dẫn gõ tiếng Việt trên Linux',
   },
 });
 Object.assign(copy.en, {
   typing: typing.en,
   typingHome: {
-    title: 'Type Vietnamese right after installing',
-    lead: 'The Lotus input method types Telex out of the box in both CaramOS editions. No input method to add, no command to type.',
+    title: 'Type Vietnamese from the first login',
+    lead: 'Both CaramOS editions come with the Lotus input method installed and on, typing Telex, like a Windows computer with Unikey already running.',
     points: [
-      '`tieengs Vieetj` gives “tiếng Việt”. Used to VNI? Switch in the Lotus settings.',
-      'Ctrl+Shift switches between Vietnamese and English. The tray shows a V for Vietnamese and a boxed A for English.',
-      'It types Vietnamese in the live session from USB too. Old documents typed in .VnTime or VNI-Times: right-click and choose Convert to Unicode.',
-      'Vietnam’s time zone and date formats are set too.',
+      '`tieengs Vieetj` gives “tiếng Việt”. Prefer VNI? Switch in the Lotus settings.',
+      'Press Ctrl+Shift for English; the V in the tray turns into an A.',
+      'The live session from USB types Vietnamese too, before you install.',
+      'Old documents typed in .VnTime or VNI-Times: right-click and choose Convert to Unicode.',
     ],
     image: [`${shots}/go-tieng-viet-150.webp`, 'Typing Vietnamese in the text editor right after installing CaramOS 1.5.2; the tray shows V'],
-    link: 'Read more: Vietnamese typing on CaramOS',
+    link: 'Read the guide to Vietnamese typing on Linux',
   },
 });
 
