@@ -301,6 +301,18 @@ export const copy = {
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
       // A hotfix: CaramOS's own programs only, no ISO (docs/release-version-tracking.md); VERSION stays the ISO's.
+      ['1.5.2.10', 'Phòng máy: Veyon Master tự tìm lại máy học sinh khi máy đổi địa chỉ IP', [
+        'Router cấp cho máy học sinh một địa chỉ IP khác, chẳng hạn sau khi router khởi động lại hay máy tắt vài ngày, thì máy giáo viên tự tìm lại máy đó trong vài phút. Trước đây Veyon Master báo máy đó không kết nối được, hoặc hiện màn hình của máy khác trong ô của nó.',
+        'Phần này chạy trên máy giáo viên, máy học sinh không phải làm gì. Cập nhật xong, trên máy giáo viên đóng Veyon Master rồi mở lại một lần. Không phải ghép lại máy nào.',
+        'App Center 0.5.2 có hai bản Veyon cho Phòng máy, ở bước Lập trình, Toán, Khoa học và soạn bài giảng: Veyon 4.11 (bản mới) và Veyon 4.7 (bản cũ, như trên CaramOS 1.4). Cài bản nào thì máy dùng bản đó. Thầy cô đổi riêng máy giáo viên hay cả phòng đều được, máy giáo viên và máy học sinh dùng hai bản khác nhau vẫn làm việc với nhau.',
+        'App Center có thêm chút màu của CaramOS: nút phụ màu xanh nhạt, vạch cam nhỏ trước tiêu đề mỗi mục.',
+      ]],
+      ['1.5.2.9', 'Kiểm tra driver có giao diện mới, chút xanh và cam của CaramOS', [
+        'Kiểm tra driver được làm lại cho giống App Center: phần cứng của máy xếp thành một danh sách gọn, mỗi dòng ghi Hoạt động, Cần xử lý hay Không hoạt động bằng chữ màu, việc cần làm nằm ngay phía trên.',
+        'Kiểm tra driver có biểu tượng mới: con chip có trái khế của CaramOS ở giữa.',
+        'Kiểm tra driver, Góp ý & hỗ trợ và Update Center có thêm chút màu của CaramOS: nút phụ màu xanh nhạt thay cho nút xám, vạch cam nhỏ trước tiêu đề mỗi mục.',
+        'Cửa sổ nào đang mở thì đóng rồi mở lại để thấy giao diện mới.',
+      ]],
       ['1.5.2.8', 'Tự động cập nhật không còn bật Update Center lên lúc đăng nhập', [
         'Khi đã bật Tự động cập nhật, Update Center không còn tự mở lúc đăng nhập chỉ vì có bản cập nhật đang chờ. Máy tự cài khi có mạng, khi cắm sạc, hay ở lần bật máy sau.',
         'Bản cập nhật chờ quá ba ngày thì có một thông báo nhỏ với nút Cập nhật ngay, mỗi ngày nhiều nhất một lần.',
@@ -728,6 +740,18 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.5.2.10', 'Computer Lab: Veyon Master finds students’ computers again when their IP address changes', [
+        'When the router gives a student’s computer another IP address, for example after the router restarted or the computer was off for some days, the teacher’s computer finds it again within a few minutes. Before, Veyon Master showed that computer as unreachable, or another computer’s screen in its tile.',
+        'This runs on the teacher’s computer; the students’ computers need nothing. After the update, close Veyon Master on the teacher’s computer and open it again once. No computer needs to be paired again.',
+        'App Center 0.5.2 has two Veyon versions for Computer Lab, in the Programming, maths, science and lessons step: Veyon 4.11 (new) and Veyon 4.7 (old, as in CaramOS 1.4). A computer uses the one installed. Change only the teacher’s computer or the whole room; a teacher and students on different versions still work together.',
+        'The App Center gets a touch of CaramOS colour: light green secondary buttons, a small orange mark before each section title.',
+      ]],
+      ['1.5.2.9', 'A new look for Driver Check, with a touch of CaramOS green and orange', [
+        'Driver Check is rebuilt to match the App Center: this computer’s hardware is one tidy list, each line saying Works, Needs attention or Not working in colour, with what to do right above it.',
+        'Driver Check has a new icon: a chip with the CaramOS starfruit at its heart.',
+        'Driver Check, Feedback & Help and the Update Center get a touch of CaramOS colour: light green secondary buttons instead of grey ones, and a small orange mark before each section title.',
+        'Close an open window and open it again to see the new look.',
+      ]],
       ['1.5.2.8', 'Automatic updates no longer open the Update Center at login', [
         'With automatic updates on, the Update Center no longer opens at login just because an update waits. The computer installs it by itself once it has a network, is plugged in, or at the next start.',
         'An update that has waited more than three days gets a small notification with Update now, once a day at most.',
