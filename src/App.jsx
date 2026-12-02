@@ -8,6 +8,7 @@ import { diagrams } from './diagrams.js';
 import { FeatureDiagram } from './FeatureDiagram.jsx';
 import { SigningPage } from './SigningPage.jsx';
 import { ContactPage } from './ContactPage.jsx';
+import { TypingPage } from './TypingPage.jsx';
 import { DongHanhButton, DongHanhHero, DongHanhSection, HERO_ID } from './DongHanh.jsx';
 
 // Downloads open in a new tab, as before the redesign, so the install steps stay open beside them.
@@ -23,8 +24,9 @@ export function App({ page, lang }) {
   const body = page === 'education' ? <EducationPage lang={lang} />
     : page === 'business' ? <BusinessPage lang={lang} />
       : page === 'signing' ? <SigningPage lang={lang} />
-        : page === 'contact' ? <ContactPage lang={lang} />
-          : <Landing lang={lang} />;
+        : page === 'typing' ? <TypingPage lang={lang} />
+          : page === 'contact' ? <ContactPage lang={lang} />
+            : <Landing lang={lang} />;
   const home = page === 'home';
   return <>{body}<DongHanhButton lang={lang} heroId={home ? HERO_ID : undefined} /></>;
 }
@@ -74,6 +76,7 @@ function Landing({ lang }) {
       <Backing t={t} />
       <WhatsNew t={t} />
       <Editions t={t} />
+      <Typing t={t} lang={lang} />
       <Orgs t={t} lang={lang} />
       <Features t={t} />
       <DailyWallpaper t={t} />
@@ -312,6 +315,25 @@ function Editions({ t }) {
       </tbody>
     </table>
     <p className="footnote">{e.footnote}</p>
+  </section>;
+}
+
+// Vietnamese typing, the first thing a Vietnamese user checks, in short, with a link to its own page (/go-tieng-viet/).
+function Typing({ t, lang }) {
+  const g = t.typingHome;
+  const [src, alt] = g.image;
+  return <section className="section typing-home" id="go-tieng-viet" aria-labelledby="go-tieng-viet-title">
+    <div className="feature page-feature">
+      <div className="feature-text">
+        <h2 id="go-tieng-viet-title" className="page-h2">{g.title}</h2>
+        <p className="feature-lead">{g.lead}</p>
+        <ul className="ticks">{g.points.map((point) => <li key={point}><Rich text={point} /></li>)}</ul>
+        <a className="btn btn-outline typing-home-link" href={pathOf('typing', lang)}>{g.link}</a>
+      </div>
+      <div className="feature-media">
+        <img className="media-main" src={src} alt={alt} {...sizeOf(src)} loading="lazy" decoding="async" />
+      </div>
+    </div>
   </section>;
 }
 

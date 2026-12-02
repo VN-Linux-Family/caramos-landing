@@ -10,6 +10,8 @@
 //   /en/business/     companies (en)       dist/en/business/index.html
 //   /chu-ky-so/       digital signatures   dist/chu-ky-so/index.html
 //   /en/digital-signatures/  (en)          dist/en/digital-signatures/index.html
+//   /go-tieng-viet/   Vietnamese typing    dist/go-tieng-viet/index.html
+//   /en/vietnamese-typing/   (en)          dist/en/vietnamese-typing/index.html
 //   /lien-he/         contact (vi)         dist/lien-he/index.html
 //   /en/contact/      contact (en)         dist/en/contact/index.html
 //   /support/         donation page        dist/support/index.html
@@ -65,9 +67,9 @@ const org = {
 const keywordsOf = {
   home: {
     vi: ['Linux cho người Việt', 'hệ điều hành Linux tiếng Việt', 'Linux tiếng Việt', 'hệ điều hành miễn phí',
-      'thay thế Windows', 'Linux Mint tiếng Việt', 'gõ tiếng Việt trên Linux', 'Zalo trên Linux', 'máy tính cũ'],
+      'thay thế Windows', 'Linux Mint tiếng Việt', 'Zalo trên Linux', 'máy tính cũ'],
     en: ['Linux for Vietnamese users', 'Vietnamese Linux distribution', 'free operating system', 'Windows alternative',
-      'Linux Mint', 'Vietnamese typing on Linux', 'Zalo on Linux'],
+      'Linux Mint', 'Zalo on Linux'],
   },
   education: {
     vi: ['Linux cho trường học', 'Linux cho giáo dục', 'phòng máy Tin học', 'quản lý phòng máy',
@@ -87,6 +89,12 @@ const keywordsOf = {
       'ký số Linux Mint', 'kê khai thuế trên Linux'],
     en: ['digital signatures on Linux', 'USB token on Linux', 'sign PDF on Linux', 'check PDF signatures',
       'Vietnamese digital signature'],
+  },
+  typing: {
+    vi: ['gõ tiếng Việt trên Linux', 'bộ gõ tiếng Việt cho Linux', 'Unikey cho Linux', 'gõ tiếng Việt Ubuntu',
+      'gõ tiếng Việt Linux Mint', 'bộ gõ Lotus', 'fcitx5 Lotus', 'Telex', 'VNI', 'Chuyển mã sang Unicode'],
+    en: ['Vietnamese typing on Linux', 'Vietnamese input method for Linux', 'Unikey for Linux', 'Vietnamese typing Ubuntu',
+      'fcitx5 Lotus', 'Telex', 'VNI'],
   },
   contact: {
     vi: ['liên hệ CaramOS', 'Vietnam Linux Family', 'cộng đồng Linux Việt Nam'],
@@ -266,6 +274,14 @@ function pageGraph(lang, url, page) {
             { '@type': 'SoftwareApplication', name: 'Epoptes', url: 'https://epoptes.org/', applicationCategory: 'EducationalApplication' },
           ],
         } : {}),
+        ...(page === 'typing' ? {
+          mentions: [
+            { '@type': 'SoftwareApplication', name: 'Lotus (fcitx5-lotus)', url: 'https://github.com/LotusInputMethod/fcitx5-lotus', operatingSystem: 'Linux', license: 'https://www.gnu.org/licenses/gpl-3.0.html' },
+            { '@type': 'SoftwareApplication', name: 'fcitx5-unikey', url: 'https://github.com/fcitx/fcitx5-unikey', operatingSystem: 'Linux' },
+            { '@type': 'SoftwareApplication', name: 'ibus-unikey', operatingSystem: 'Linux' },
+            { '@type': 'SoftwareApplication', name: 'IBus Bamboo', url: 'https://github.com/BambooEngine/ibus-bamboo', operatingSystem: 'Linux' },
+          ],
+        } : {}),
         keywords: keywords(page, lang),
         breadcrumb: { '@id': `${url}#breadcrumb` },
         primaryImageOfPage: ogImage,
@@ -352,6 +368,7 @@ const pagePreload = {
   education: [...fontsPreload, imagePreload(`${shots}/lab-veyon-140.webp`)],
   business: [...fontsPreload, imagePreload(`${shots}/business-overview-030.webp`)],
   signing: [...fontsPreload, imagePreload(copy.vi.signing.hero.image[0])],
+  typing: [...fontsPreload, imagePreload(copy.vi.typing.hero.image[0])],
   contact: fontsPreload,
 };
 
@@ -431,7 +448,7 @@ ${(alternatesForUrl || []).map(([hreflang, href]) => `    <xhtml:link rel="alter
   </url>`.replace(/\n\n/g, '\n');
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${['home', 'education', 'business', 'signing', 'contact'].flatMap((page) => ['vi', 'en'].map((lang) => urlEntry(urlOf(page, lang), alternatesOf(page)))).join('\n')}
+${['home', 'education', 'business', 'signing', 'typing', 'contact'].flatMap((page) => ['vi', 'en'].map((lang) => urlEntry(urlOf(page, lang), alternatesOf(page)))).join('\n')}
 ${urlEntry(`${SITE}/wallpapers/`)}
 ${urlEntry(`${SITE}/support/`)}
 </urlset>
@@ -441,6 +458,8 @@ ${urlEntry(`${SITE}/support/`)}
 const vi = copy.vi;
 const en = copy.en;
 const news = en.whatsNew;
+// Keys and commands on the typing page are written {{like this}} (src/typing-content.js); plain text drops the marks.
+const plain = (text) => text.replace(/\{\{|\}\}/g, '');
 const llms = `# CaramOS
 
 > ${en.faq.items[0][1]}
@@ -521,6 +540,28 @@ ${en.signing.today.answer}
 ${en.signing.today.rows.map(([task, text, checked]) => `- ${task}: ${text} Checked: ${checked}`).join('\n')}
 
 The App Center's "Chữ ký số" (Digital signatures) step: ${en.signing.apps.items.map((app) => `${app.name} (${app.maker.charAt(0).toLowerCase()}${app.maker.slice(1)})`).join('; ')}. ${en.signing.apps.disclaimer[0]}
+
+## Vietnamese typing on Linux and CaramOS (Gõ tiếng Việt trên Linux)
+
+${urlOf('typing', 'en')} (English), ${urlOf('typing', 'vi')} (Vietnamese). ${en.typing.seo.description}
+
+${en.typing.hero.lead}
+
+${plain([...en.typing.caramos.steps.map(([title, text]) => `- ${title}: ${text}`), ...en.typing.caramos.also.map((item) => `- ${item}`)].join('\n'))}
+
+Typing styles of Lotus: ${plain(en.typing.change.rows.map(([style, text]) => `${style} (${text.charAt(0).toLowerCase()}${text.slice(1).replace(/\.$/, '')})`).join('; '))}. ${en.typing.change.charset}
+
+Input methods on other distributions: ${en.typing.others.rows.map(([name, base, source, note]) => `${name}, on ${base}, from ${source.charAt(0).toLowerCase()}${source.slice(1)}: ${note}`).join(' ')}
+
+What does not work yet: ${en.typing.limits.items.join(' ')}
+
+### ${en.typing.faq.title}
+
+${en.typing.faq.items.map(([question, answer]) => `- **${question}** ${answer}`).join('\n')}
+
+### ${vi.typing.faq.title}
+
+${vi.typing.faq.items.map(([question, answer]) => `- **${question}** ${answer}`).join('\n')}
 
 ## Contact
 
