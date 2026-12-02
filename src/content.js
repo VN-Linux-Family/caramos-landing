@@ -4,6 +4,7 @@
 import { VERSION, r2Url } from '../server/release.js';
 import { signingCopy } from './signing-content.js';
 import { contactCopy } from './contact-content.js';
+import { typingCopy } from './typing-content.js';
 
 export { VERSION };
 
@@ -225,18 +226,6 @@ export const copy = {
           'Menu Start và menu chuột phải bo tròn góc, như các đảo của thanh tác vụ.',
         ],
         media: { type: 'single', main: [`${shots}/desktop-dark.webp`, 'CaramOS ở chế độ tối'] },
-      },
-      {
-        id: 'vietnamese', tag: 'Tiếng Việt',
-        title: 'Gõ tiếng Việt ngay sau khi cài',
-        lead: 'Cài xong là gõ được tiếng Việt, không phải cài thêm bộ gõ. Giờ Việt Nam và cách ghi ngày tháng cũng đặt sẵn.',
-        points: [
-          'Bộ gõ Fcitx5 + Lotus bật sẵn kiểu Telex. Muốn gõ VNI thì chọn trong Cài đặt Lotus ▸ Tổng quan ▸ Kiểu gõ.',
-          'Ctrl+Shift chuyển giữa tiếng Việt và tiếng Anh. Khay hệ thống hiện chữ V khi gõ tiếng Việt, chữ A trong ô vuông khi gõ tiếng Anh.',
-          'Ứng dụng cài từ Flathub vẫn gõ được tiếng Việt và dùng phông hệ thống như thường.',
-          'Đổi sang ngôn ngữ khác trong Cài đặt thì cả hệ thống đổi theo.',
-        ],
-        media: { type: 'single', main: [`${shots}/go-tieng-viet-150.webp`, 'Gõ tiếng Việt trong trình soạn thảo ngay sau khi cài CaramOS 1.5.2; khay hệ thống hiện chữ V'] },
       },
     ],
     printers: {
@@ -660,18 +649,6 @@ export const copy = {
         ],
         media: { type: 'single', main: [`${shots}/desktop-dark.webp`, 'CaramOS in dark mode'] },
       },
-      {
-        id: 'vietnamese', tag: 'Vietnamese',
-        title: 'Type Vietnamese right after installing',
-        lead: 'Once CaramOS is installed, Vietnamese typing works with no extra input method to add. Vietnam’s time zone and date formats are set too.',
-        points: [
-          'Fcitx5 + Lotus is on, with Telex by default. To type with VNI, pick it in Cài đặt Lotus ▸ Tổng quan ▸ Kiểu gõ (the Lotus settings).',
-          'Ctrl+Shift switches between Vietnamese and English. The tray shows a V while you type Vietnamese and a boxed A for English.',
-          'Apps installed from Flathub type Vietnamese and use the system fonts as usual.',
-          'Pick another language in Settings and the whole system follows.',
-        ],
-        media: { type: 'single', main: [`${shots}/go-tieng-viet-150.webp`, 'Typing Vietnamese in the text editor right after installing CaramOS 1.5.2; the tray shows V'] },
-      },
     ],
     printers: {
       tag: 'New in 1.3.9',
@@ -1082,7 +1059,7 @@ Object.assign(copy.vi, {
       ['CaramOS có mất phí không?', 'Không. CaramOS miễn phí và mã nguồn mở theo giấy phép GPL-3.0, dù bạn dùng ở nhà, ở trường hay ở công ty. Tải ISO, cài và cập nhật đều không mất đồng nào. Mã nguồn công khai trên GitHub.'],
       ['Máy yếu, máy cũ RAM 2 GB thì dùng bản nào?', 'Dùng bản Xfce. Vừa bật máy, Task Manager báo khoảng 610 MB RAM trên máy 2 GB, ít hơn bản Cinnamon khoảng 170 MB. Máy từ 4 GB RAM dùng bản Cinnamon. Với máy cũ, bạn chạy thử từ USB trước để Kiểm tra driver báo máy còn thiếu driver gì.'],
       ['Máy cần cấu hình thế nào?', 'Máy 64-bit, khởi động bằng UEFI hoặc BIOS. RAM từ 2 GB với bản Xfce, khuyên dùng 4 GB. Ổ đĩa trống từ 20 GB, và một USB từ 4 GB để cài.'],
-      ['Linux có tiếng Việt và gõ tiếng Việt được không?', 'Trên CaramOS thì có ngay sau khi cài. Bản Cinnamon có giao diện tiếng Việt, bản Xfce thì chọn tiếng Việt lúc cài. Bộ gõ Lotus bật sẵn kiểu Telex; Ctrl+Shift chuyển giữa tiếng Việt và tiếng Anh, khay hệ thống hiện chữ V khi gõ tiếng Việt và chữ A trong ô vuông khi gõ tiếng Anh. Kiểu VNI chọn trong Cài đặt Lotus ▸ Tổng quan ▸ Kiểu gõ.'],
+      ['Linux có tiếng Việt và gõ tiếng Việt được không?', 'Trên CaramOS thì có ngay sau khi cài. Bản Cinnamon có giao diện tiếng Việt, bản Xfce thì chọn tiếng Việt lúc cài. Bộ gõ Lotus bật sẵn kiểu Telex; Ctrl+Shift chuyển giữa tiếng Việt và tiếng Anh, khay hệ thống hiện chữ V khi gõ tiếng Việt và chữ A trong ô vuông khi gõ tiếng Anh. Kiểu VNI chọn trong Cài đặt Lotus ▸ Tổng quan ▸ Kiểu gõ.', ['Xem cách gõ tiếng Việt trên Linux và trên CaramOS', '/go-tieng-viet/']],
       ['Linux có cài được Zalo không?', 'Trên CaramOS thì có. App Center cài Zalo cho Linux bằng một nút. Mở Zalo lần đầu, bạn quét mã QR bằng Zalo trên điện thoại để đăng nhập. Bản Zalo này do cộng đồng đóng gói, không phải bản chính thức của Zalo, và App Center có ghi rõ điều đó.'],
       ['Từ Windows chuyển sang có mang theo dữ liệu được không?', 'Được. Mở menu, tìm Chuyển dữ liệu từ Windows. Ứng dụng này chép tài liệu, ảnh, tệp nhận qua Zalo, dấu trang trình duyệt, thư Outlook và phông chữ từ ổ Windows, ổ cứng của máy cũ hay thư mục chia sẻ trên mạng, và không sửa gì trên máy Windows. Văn bản cũ gõ bằng phông TCVN3 hay VNI thì bấm chuột phải vào tệp, chọn Chuyển mã sang Unicode.'],
       ['Có thử trước khi cài được không?', 'Được. Ghi ISO ra USB rồi khởi động máy từ USB để chạy thử; chạy thử không đụng tới ổ cứng. Kiểm tra driver cho biết máy có hợp với CaramOS không. Muốn cài thì bấm biểu tượng Cài đặt CaramOS trên Desktop.'],
@@ -1107,7 +1084,7 @@ Object.assign(copy.vi, {
   copyCommand: 'Chép lệnh',
   copiedCommand: 'Đã chép',
   footerNote: 'CaramOS, Linux cho người Việt, là dự án của Vietnam Linux Family. Mã nguồn theo giấy phép GPL-3.0.',
-  footerLinks: [['Linux cho trường học', '/giao-duc/'], ['Linux cho doanh nghiệp', '/doanh-nghiep/'], ['Chữ ký số', '/chu-ky-so/'], ['Liên hệ', '/lien-he/'], ['GitHub', links.repo], ['Báo lỗi', links.issues], ['Ảnh hình nền', '/wallpapers/'], ['Ủng hộ', '/support/']],
+  footerLinks: [['Gõ tiếng Việt trên Linux', '/go-tieng-viet/'], ['Linux cho trường học', '/giao-duc/'], ['Linux cho doanh nghiệp', '/doanh-nghiep/'], ['Chữ ký số', '/chu-ky-so/'], ['Liên hệ', '/lien-he/'], ['GitHub', links.repo], ['Báo lỗi', links.issues], ['Ảnh hình nền', '/wallpapers/'], ['Ủng hộ', '/support/']],
   releaseScrollHint: 'Cuộn trong khung để xem các bản trước.',
 });
 
@@ -1211,7 +1188,7 @@ Object.assign(copy.en, {
       ['Does CaramOS cost anything?', 'No. CaramOS is free and open source under the GPL-3.0, at home, at school or at a company. Downloading, installing and updating cost nothing. The source code is public on GitHub.'],
       ['Which edition for a slow or old computer with 2 GB of RAM?', 'The Xfce edition. Right after boot, Task Manager shows about 610 MB of RAM on a 2 GB computer, about 170 MB less than the Cinnamon edition. Computers with 4 GB of RAM or more take Cinnamon. On an old computer, try CaramOS from a USB stick first, so Driver Check can tell you which drivers are missing.'],
       ['What does the computer need?', 'A 64-bit computer that boots with UEFI or BIOS. 2 GB of RAM for the Xfce edition, 4 GB recommended. 20 GB of free disk space, and a USB stick of 4 GB or more to install from.'],
-      ['Can Linux show and type Vietnamese?', 'On CaramOS, yes, right after installing. The Cinnamon edition has a Vietnamese interface; on Xfce, choose Vietnamese at install. The Lotus input method is on with Telex. Ctrl+Shift switches between Vietnamese and English, and the tray shows a V for Vietnamese and a boxed A for English. VNI is picked in Cài đặt Lotus ▸ Tổng quan ▸ Kiểu gõ.'],
+      ['Can Linux show and type Vietnamese?', 'On CaramOS, yes, right after installing. The Cinnamon edition has a Vietnamese interface; on Xfce, choose Vietnamese at install. The Lotus input method is on with Telex. Ctrl+Shift switches between Vietnamese and English, and the tray shows a V for Vietnamese and a boxed A for English. VNI is picked in Cài đặt Lotus ▸ Tổng quan ▸ Kiểu gõ.', ['How Vietnamese typing works on Linux and on CaramOS', '/en/vietnamese-typing/']],
       ['Can Linux run Zalo?', 'On CaramOS, yes. The App Center installs Zalo for Linux with one click. The first time it opens, you sign in by scanning its QR code with Zalo on your phone. This Zalo is packaged by the community, not released by Zalo, and the App Center says so.'],
       ['Can I bring my files over from Windows?', 'Yes. Open the menu and look for Windows Data Transfer. It copies documents, pictures, the files received in Zalo, browser bookmarks, Outlook mail and fonts from the Windows disk, the old computer’s disk or a shared folder on the network, and changes nothing on the Windows side. For old documents typed in TCVN3 or VNI fonts, right-click the file and choose Convert to Unicode.'],
       ['Can I try it before installing?', 'Yes. Write the ISO to a USB stick and start the computer from it; trying CaramOS does not touch the hard disk. Driver Check tells you whether the computer suits CaramOS. To install, click the Install CaramOS icon on the Desktop.'],
@@ -1236,7 +1213,7 @@ Object.assign(copy.en, {
   copyCommand: 'Copy',
   copiedCommand: 'Copied',
   footerNote: 'CaramOS, Linux for Vietnamese users, is a Vietnam Linux Family project, licensed under the GPL-3.0.',
-  footerLinks: [['Linux for schools', '/en/education/'], ['Linux for businesses', '/en/business/'], ['Digital signatures', '/en/digital-signatures/'], ['Contact', '/en/contact/'], ['GitHub', links.repo], ['Report a bug', links.issues], ['Wallpaper photos', '/wallpapers/'], ['Support us', '/support/']],
+  footerLinks: [['Vietnamese typing on Linux', '/en/vietnamese-typing/'], ['Linux for schools', '/en/education/'], ['Linux for businesses', '/en/business/'], ['Digital signatures', '/en/digital-signatures/'], ['Contact', '/en/contact/'], ['GitHub', links.repo], ['Report a bug', links.issues], ['Wallpaper photos', '/wallpapers/'], ['Support us', '/support/']],
   releaseScrollHint: 'Scroll inside the list for earlier releases.',
 });
 
@@ -2080,6 +2057,39 @@ Object.assign(copy.en, { signing: signing.en });
 const contact = contactCopy(links);
 Object.assign(copy.vi, { contact: contact.vi });
 Object.assign(copy.en, { contact: contact.en });
+// The Vietnamese typing page (/go-tieng-viet/, /en/vietnamese-typing/); its words are in typing-content.js. The home
+// page's typing section (typingHome) sums it up and links to it.
+const typing = typingCopy();
+Object.assign(copy.vi, {
+  typing: typing.vi,
+  typingHome: {
+    title: 'Gõ tiếng Việt ngay sau khi cài',
+    lead: 'Bộ gõ Lotus bật sẵn kiểu Telex trên cả hai bản CaramOS. Bạn không phải cài thêm bộ gõ hay gõ lệnh nào.',
+    points: [
+      'Gõ `tieengs Vieetj` ra “tiếng Việt”. Quen gõ VNI thì đổi trong Cài đặt Lotus.',
+      'Ctrl+Shift chuyển giữa tiếng Việt và tiếng Anh. Khay hệ thống hiện chữ V khi gõ tiếng Việt, chữ A trong ô vuông khi gõ tiếng Anh.',
+      'Chạy thử từ USB cũng gõ được. Văn bản cũ gõ bằng phông .VnTime, VNI-Times thì bấm chuột phải, chọn Chuyển mã sang Unicode.',
+      'Giờ Việt Nam và cách ghi ngày tháng cũng đặt sẵn.',
+    ],
+    image: [`${shots}/go-tieng-viet-150.webp`, 'Gõ tiếng Việt trong trình soạn thảo ngay sau khi cài CaramOS 1.5.2; khay hệ thống hiện chữ V'],
+    link: 'Xem chi tiết: gõ tiếng Việt trên CaramOS',
+  },
+});
+Object.assign(copy.en, {
+  typing: typing.en,
+  typingHome: {
+    title: 'Type Vietnamese right after installing',
+    lead: 'The Lotus input method types Telex out of the box in both CaramOS editions. No input method to add, no command to type.',
+    points: [
+      '`tieengs Vieetj` gives “tiếng Việt”. Used to VNI? Switch in the Lotus settings.',
+      'Ctrl+Shift switches between Vietnamese and English. The tray shows a V for Vietnamese and a boxed A for English.',
+      'It types Vietnamese in the live session from USB too. Old documents typed in .VnTime or VNI-Times: right-click and choose Convert to Unicode.',
+      'Vietnam’s time zone and date formats are set too.',
+    ],
+    image: [`${shots}/go-tieng-viet-150.webp`, 'Typing Vietnamese in the text editor right after installing CaramOS 1.5.2; the tray shows V'],
+    link: 'Read more: Vietnamese typing on CaramOS',
+  },
+});
 
 typeset(copy.vi);
 typeset(copy.en);

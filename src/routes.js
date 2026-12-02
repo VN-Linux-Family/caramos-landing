@@ -1,7 +1,8 @@
 // Every page of the site, in one list that both the browser (src/entry-client.jsx) and the prerender
 // (scripts/prerender.mjs) read, so a page added here is rendered to HTML and found again when it hydrates.
 //
-//   page       what App renders ('home', 'education', 'business', 'signing', 'contact', 'support')
+//   page       what App renders ('home', 'education', 'business', 'signing', 'typing', 'contact',
+//              'support')
 //   lang       'vi' or 'en'
 //   path       the URL, always with a trailing slash; dist/<path>/index.html
 export const routes = [
@@ -13,6 +14,8 @@ export const routes = [
   { page: 'business', lang: 'en', path: '/en/business/' },
   { page: 'signing', lang: 'vi', path: '/chu-ky-so/' },
   { page: 'signing', lang: 'en', path: '/en/digital-signatures/' },
+  { page: 'typing', lang: 'vi', path: '/go-tieng-viet/' },
+  { page: 'typing', lang: 'en', path: '/en/vietnamese-typing/' },
   { page: 'contact', lang: 'vi', path: '/lien-he/' },
   { page: 'contact', lang: 'en', path: '/en/contact/' },
   { page: 'support', lang: 'vi', path: '/support/' },

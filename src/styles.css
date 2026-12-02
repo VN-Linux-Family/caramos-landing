@@ -746,3 +746,6 @@ code, kbd, pre { font-family: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', 
 }
 @media (prefers-reduced-motion: reduce) { .dh-bar span, .dh-card-bar span, .dh-card-qr img, .dh-float .dh-toggle, .hero-shot img { transition: none; } }
 @media print { .dh-float { display: none; } }
+
+/* The home page's Vietnamese typing section (Typing in App.jsx), linking to /go-tieng-viet/. */
+.typing-home-link { margin-top: 28px; }
