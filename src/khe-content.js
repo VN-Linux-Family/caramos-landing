@@ -45,7 +45,8 @@ export const kheCopy = {
       'bạn cứ làm việc', 'cả dữ liệu cũ', 'đúng chữ, đúng trang', 'ngày âm', 'bằng một nút', 'trước khi cài',
       'ở cùng một chỗ', 'ngay trên thanh tác vụ', 'như Windows', 'một lần bấm', 'bản 1.5', 'bản nào?', 'tiếng Việt',
       'văn phòng?', 'khó không?', 'hình nền', 'một nút', 'ở đâu?', 'có sẵn', 'không cần cài lại', 'từng bản',
-      'về CaramOS', 'cộng đồng', 'tới CaramOS', 'ở trường', 'ở công ty',
+      'về CaramOS', 'cộng đồng', 'tới CaramOS', 'ở trường', 'ở công ty', 'dữ liệu đi theo', 'không phải cài lại máy',
+      'còn nữa', 'trên Linux',
     ],
     typing: {
       aria: 'Gõ t, i, e, e, n, g, s thì bộ gõ Lotus đổi thành chữ “tiếng”; chữ đang gõ có gạch chân.',
@@ -207,6 +208,7 @@ export const kheCopy = {
       'in one place', 'from the taskbar', 'like Windows', 'since 1.5', 'suits your computer?', 'a whole office?',
       'hard to use?', 'every day', 'its driver', 'stock Linux Mint?', 'built in', 'without reinstalling',
       'Release notes', 'about CaramOS', 'the community', 'find CaramOS', 'first login', 'computer labs', 'at a company',
+      'no reinstall', 'And more', 'on Linux',
     ],
     typing: {
       aria: 'Typing t, i, e, e, n, g, s, the Lotus input method turns the letters into “tiếng”; the word being typed is underlined.',

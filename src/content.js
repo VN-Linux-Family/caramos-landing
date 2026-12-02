@@ -5,6 +5,7 @@ import { VERSION, r2Url } from '../server/release.js';
 import { signingCopy } from './signing-content.js';
 import { contactCopy } from './contact-content.js';
 import { typingCopy } from './typing-content.js';
+import { pagesCopy } from './pages-content.js';
 
 export { VERSION };
 
@@ -1001,7 +1002,7 @@ Object.assign(copy.vi, {
   },
   skip: 'Bỏ qua, tới nội dung chính',
   // Anchors (#…) are sections of the home page; paths are pages of their own.
-  menu: [['Chọn bản cài', '#editions'], ['Tính năng', '#features'], ['Giáo dục', '/giao-duc/'], ['Doanh nghiệp', '/doanh-nghiep/'], ['Máy in', '#printers'], ['Nâng cấp', '#ota'], ['Có gì mới', '#release-notes'], ['Hỏi đáp', '#faq']],
+  menu: [['Chọn bản cài', '#editions'], ['Tính năng', '/tinh-nang/'], ['Giáo dục', '/giao-duc/'], ['Doanh nghiệp', '/doanh-nghiep/'], ['Driver, máy in', '/driver-may-in/'], ['Cập nhật', '/cap-nhat/'], ['Hỏi đáp', '/hoi-dap/']],
   navLabel: 'Mục chính',
   menuLabel: 'Menu',
   menuDownload: 'Tải về',
@@ -1120,7 +1121,7 @@ Object.assign(copy.vi, {
   copyCommand: 'Chép lệnh',
   copiedCommand: 'Đã chép',
   footerNote: 'CaramOS, Linux cho người Việt, là dự án của Vietnam Linux Family. Mã nguồn theo giấy phép GPL-3.0.',
-  footerLinks: [['Gõ tiếng Việt trên Linux', '/go-tieng-viet/'], ['Linux cho trường học', '/giao-duc/'], ['Linux cho doanh nghiệp', '/doanh-nghiep/'], ['Chữ ký số', '/chu-ky-so/'], ['Liên hệ', '/lien-he/'], ['GitHub', links.repo], ['Báo lỗi', links.issues], ['Ảnh hình nền', '/wallpapers/'], ['Ủng hộ', '/support/']],
+  footerLinks: [['Gõ tiếng Việt trên Linux', '/go-tieng-viet/'], ['Chuyển từ Windows', '/tu-windows/'], ['Driver và máy in', '/driver-may-in/'], ['Cập nhật', '/cap-nhat/'], ['Tính năng', '/tinh-nang/'], ['Linux cho trường học', '/giao-duc/'], ['Linux cho doanh nghiệp', '/doanh-nghiep/'], ['Chữ ký số', '/chu-ky-so/'], ['Hỏi đáp', '/hoi-dap/'], ['Cộng đồng', '/cong-dong/'], ['Liên hệ', '/lien-he/'], ['GitHub', links.repo], ['Báo lỗi', links.issues], ['Ảnh hình nền', '/wallpapers/'], ['Ủng hộ', '/support/']],
   releaseScrollHint: 'Cuộn trong khung để xem các bản trước.',
 });
 
@@ -1131,7 +1132,7 @@ Object.assign(copy.en, {
     ogAlt: 'Banner for CaramOS 1.5.2, Linux for Vietnamese users: it updates itself, shows lunar dates and makes moving from Windows easier. Beside it, the App Center’s app picker at the first login, in Vietnamese.',
   },
   skip: 'Skip to the main content',
-  menu: [['Which edition', '#editions'], ['Features', '#features'], ['Education', '/en/education/'], ['Business', '/en/business/'], ['Printers', '#printers'], ['Upgrade', '#ota'], ['What’s new', '#release-notes'], ['FAQ', '#faq']],
+  menu: [['Which edition', '#editions'], ['Features', '/en/features/'], ['Education', '/en/education/'], ['Business', '/en/business/'], ['Drivers, printers', '/en/drivers-and-printers/'], ['Updates', '/en/updates/'], ['FAQ', '/en/faq/']],
   navLabel: 'Main',
   menuLabel: 'Menu',
   menuDownload: 'Download',
@@ -1249,7 +1250,7 @@ Object.assign(copy.en, {
   copyCommand: 'Copy',
   copiedCommand: 'Copied',
   footerNote: 'CaramOS, Linux for Vietnamese users, is a Vietnam Linux Family project, licensed under the GPL-3.0.',
-  footerLinks: [['Vietnamese typing on Linux', '/en/vietnamese-typing/'], ['Linux for schools', '/en/education/'], ['Linux for businesses', '/en/business/'], ['Digital signatures', '/en/digital-signatures/'], ['Contact', '/en/contact/'], ['GitHub', links.repo], ['Report a bug', links.issues], ['Wallpaper photos', '/wallpapers/'], ['Support us', '/support/']],
+  footerLinks: [['Vietnamese typing on Linux', '/en/vietnamese-typing/'], ['Moving from Windows', '/en/from-windows/'], ['Drivers and printers', '/en/drivers-and-printers/'], ['Updates', '/en/updates/'], ['Features', '/en/features/'], ['Linux for schools', '/en/education/'], ['Linux for businesses', '/en/business/'], ['Digital signatures', '/en/digital-signatures/'], ['FAQ', '/en/faq/'], ['Community', '/en/community/'], ['Contact', '/en/contact/'], ['GitHub', links.repo], ['Report a bug', links.issues], ['Wallpaper photos', '/wallpapers/'], ['Support us', '/support/']],
   releaseScrollHint: 'Scroll inside the list for earlier releases.',
 });
 
@@ -2126,6 +2127,12 @@ Object.assign(copy.en, {
     link: 'Read the guide to Vietnamese typing on Linux',
   },
 });
+
+// The pages the home page's details moved to (/cap-nhat/, /tu-windows/, /driver-may-in/, /tinh-nang/, /hoi-dap/,
+// /cong-dong/) and the home page's showcase; their words are in pages-content.js.
+const pages = pagesCopy();
+Object.assign(copy.vi, pages.vi.pages, { showcase: pages.vi.showcase });
+Object.assign(copy.en, pages.en.pages, { showcase: pages.en.showcase });
 
 typeset(copy.vi);
 typeset(copy.en);

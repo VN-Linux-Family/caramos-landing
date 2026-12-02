@@ -10,8 +10,10 @@ import { SigningPage } from './SigningPage.jsx';
 import { ContactPage } from './ContactPage.jsx';
 import { TypingPage } from './TypingPage.jsx';
 import { DongHanhButton, DongHanhHero, DongHanhSection, HERO_ID } from './DongHanh.jsx';
-import { KheOrbit, KheLabel, Accent, TypingBoard, FlowBoard, FanBoard, DriverBoard, ConvertBoard, LabBoard, VersionStrip } from './Khe.jsx';
+import { KheOrbit, KheLabel, Accent, FlowBoard, FanBoard } from './Khe.jsx';
 import { kheCopy } from './khe-content.js';
+import { Showcase } from './Showcase.jsx';
+import { DetailPage, DETAIL_PAGES } from './DetailPage.jsx';
 
 // Downloads open in a new tab, as before the redesign, so the install steps stay open beside them.
 const newTab = { target: '_blank', rel: 'noopener noreferrer' };
@@ -28,18 +30,18 @@ export function App({ page, lang }) {
       : page === 'signing' ? <SigningPage lang={lang} />
         : page === 'typing' ? <TypingPage lang={lang} />
           : page === 'contact' ? <ContactPage lang={lang} />
-            : <Landing lang={lang} />;
+            : DETAIL_PAGES.includes(page) ? <DetailPage page={page} lang={lang} />
+              : <Showcase lang={lang} />;
   const home = page === 'home';
   return <>{body}<DongHanhButton lang={lang} heroId={home ? HERO_ID : undefined} /></>;
 }
 
-function Landing({ lang }) {
-  const t = copy[lang];
+// The GitHub numbers and contributors of the community block, loaded in the browser (the page shows fallback numbers
+// until they arrive).
+export function useGithubProject() {
   const [repo, setRepo] = useState(fallbackRepo);
   const [contributors, setContributors] = useState([]);
   const [githubError, setGithubError] = useState(false);
-  const [copied, setCopied] = useState('');
-
   useEffect(() => {
     const controller = new AbortController();
     Promise.all([fetch(githubApi.repo, { signal: controller.signal }), fetch(githubApi.contributors, { signal: controller.signal })])
@@ -51,7 +53,12 @@ function Landing({ lang }) {
       .catch((error) => { if (error.name !== 'AbortError') setGithubError(true); });
     return () => controller.abort();
   }, []);
+  return { repo, contributors, githubError };
+}
 
+// Copies a command; `copied` holds it for 1.8 s so its button can say so.
+export function useCopyCommand() {
+  const [copied, setCopied] = useState('');
   const copyCommand = async (command) => {
     try {
       await navigator.clipboard.writeText(command);
@@ -69,33 +76,10 @@ function Landing({ lang }) {
     setCopied(command);
     window.setTimeout(() => setCopied(''), 1800);
   };
-
-  return <>
-    <a className="skip-link" href="#main">{t.skip}</a>
-    <Header t={t} page="home" lang={lang} />
-    <main id="main" className="home-main">
-      <Hero t={t} lang={lang} />
-      <Backing t={t} lang={lang} />
-      <WhatsNew t={t} lang={lang} />
-      <Editions t={t} lang={lang} />
-      <Typing t={t} lang={lang} />
-      <Orgs t={t} lang={lang} />
-      <Features t={t} lang={lang} />
-      <DailyWallpaper t={t} lang={lang} />
-      <Printers t={t} lang={lang} />
-      <Compare t={t} lang={lang} />
-      <Extras t={t} lang={lang} />
-      <Upgrade t={t} lang={lang} copied={copied} onCopy={copyCommand} />
-      <ReleaseNotes t={t} lang={lang} />
-      <Faq t={t} lang={lang} />
-      <Community t={t} lang={lang} repo={repo} contributors={contributors} githubError={githubError} />
-      <Download t={t} />
-    </main>
-    <Footer t={t} />
-  </>;
+  return [copied, copyCommand];
 }
 
-function Logo() {
+export function Logo() {
   return <img className="logo" src="/assets/caramos-logo-64.png" alt="" width="32" height="32" />;
 }
 
@@ -180,7 +164,7 @@ function useTelex(frames, finalText) {
   return state;
 }
 
-function Hero({ t, lang }) {
+export function Hero({ t, lang }) {
   const telex = useTelex(t.telex, t.heroTyped);
   return <section className="hero has-orbit" id="overview" aria-labelledby="hero-title">
     <div className="hero-copy">
@@ -204,7 +188,7 @@ function Hero({ t, lang }) {
         </a>
       </div>
       <p className="hero-mirror">{t.mirrorLead} <a href={from(links.mirrorCinnamon, 'hero')}>{t.mirrorCinnamon}</a>, <a href={from(links.mirrorXfce, 'hero')}>{t.mirrorXfce}</a>.</p>
-      <p className="hero-links"><a href="#whats-new">{t.heroNew}</a><a href="#ota">{t.heroUpgrade}</a><a href="/support/">{t.heroDonate}</a><a href={links.repo}>{t.heroSource}</a></p>
+      <p className="hero-links"><a href={`${pathOf('featuresPage', lang)}#whats-new`}>{t.heroNew}</a><a href={`${pathOf('updatesPage', lang)}#ota`}>{t.heroUpgrade}</a><a href="/support/">{t.heroDonate}</a><a href={links.repo}>{t.heroSource}</a></p>
     </div>
     <KheOrbit lang={lang} />
     <div className="hero-side">
@@ -227,7 +211,7 @@ const unikornBadges = [
   ['https://unikorn.vn/api/widgets/badge/caramos/rank?theme=light&type=monthly', 250],
 ];
 
-function Backing({ t, lang }) {
+export function Backing({ t, lang }) {
   return <section className="backing" id="support" aria-labelledby="backing-title">
     <div className="backing-text">
       <h2 id="backing-title"><Accent text={t.supportTitle} lang={lang} /></h2>
@@ -245,20 +229,12 @@ function Backing({ t, lang }) {
   </section>;
 }
 
-// What the latest version brought (content.js whatsNew), right under the Unikorn band, where a first-time visitor
-// still sees it: blocks like the features further down, then the smaller changes, then the full release notes.
-// Each block opens with its animated diagram (Khe.jsx) when it has one, above its screenshot and its points.
-function WhatsNew({ t, lang }) {
+// What 1.5 brought, on the features page: the heading and lead of content.js whatsNew, then its smaller changes.
+// Its big blocks have their own pages (automatic updates, Windows) or sit above on the features page (lunar dates).
+export function WhatsNewMore({ t, lang }) {
   const w = t.whatsNew;
-  const k = kheCopy[lang];
-  const boards = {
-    'auto-update': <><FlowBoard data={k.flows.update} latest={t.releaseNotes[0][0]} /><VersionStrip lang={lang} base={VERSION} notes={t.releaseNotes} /></>,
-    'windows-transfer': <FanBoard data={k.fans.move} />,
-    'windows-documents': <ConvertBoard lang={lang} />,
-  };
   return <section className="section whats-new" id="whats-new" aria-labelledby="whats-new-title">
-    <SectionHead id="whats-new-title" title={w.title} lead={w.lead} label="whats-new" lang={lang} />
-    {w.blocks.map((feature, index) => <Feature key={feature.id} feature={feature} flip={index % 2 === 1} board={boards[feature.id]} lang={lang} />)}
+    <SectionHead id="whats-new-title" title={w.title} lead={w.lead} lang={lang} />
     <div className="whats-new-more">
       <h3>{w.moreTitle}</h3>
       <ul className="extras-list whats-new-list">
@@ -267,14 +243,14 @@ function WhatsNew({ t, lang }) {
           <p>{text}{href && <> <a href={href}>{w.moreLink}</a></>}</p>
         </li>)}
       </ul>
-      <a className="text-link" href="#release-notes">{w.allNotes}</a>
+      <a className="text-link" href={`${pathOf('updatesPage', lang)}#release-notes`}>{w.allNotes}</a>
     </div>
   </section>;
 }
 
 // A sentence with `command` parts, which show as code (the release notes quote commands that way). A command wraps
 // only between its words, never inside --auto-update.
-function Rich({ text }) {
+export function Rich({ text }) {
   const parts = text.split('`');
   if (parts.length < 3) return text;
   return parts.map((part, index) => (index % 2
@@ -294,14 +270,14 @@ export function SectionHead({ id, title, lead, children, label, lang }) {
   </header>;
 }
 
-function Editions({ t, lang }) {
+export function Editions({ t, lang }) {
   const e = t.editions;
   const columns = [
     ['cinnamon', e.cinnamon, links.download, links.checksums, 'btn-amber', links.mirrorCinnamon],
     ['xfce', e.xfce, links.downloadXfce, links.checksumsXfce, 'btn-green', links.mirrorXfce],
   ];
   return <section className="section editions" id="editions" aria-labelledby="editions-title">
-    <SectionHead id="editions-title" title={e.title} lead={e.lead} label="editions" lang={lang} />
+    <SectionHead id="editions-title" title={e.title} lead={e.lead} lang={lang} />
     <div className="editions-shots">
       {columns.map(([key, edition]) => <figure key={key} id={key}>
         <img src={edition.image[0]} srcSet={srcSetOf(edition.image[0])} sizes="(max-width: 760px) 100vw, 50vw" alt={edition.image[1]} width="1280" height="800" loading="lazy" decoding="async" />
@@ -332,31 +308,6 @@ function Editions({ t, lang }) {
   </section>;
 }
 
-// Vietnamese typing, the first thing a Vietnamese user checks, in short, with a link to its own page (/go-tieng-viet/).
-function Typing({ t, lang }) {
-  const g = t.typingHome;
-  const [src, alt] = g.image;
-  return <section className="section typing-home" id="go-tieng-viet" aria-labelledby="go-tieng-viet-title">
-    <header className="section-head is-khe">
-      <div>
-        <KheLabel id="typing" lang={lang} />
-        <h2 id="go-tieng-viet-title"><Accent text={g.title} lang={lang} /></h2>
-      </div>
-      <p>{g.lead}</p>
-    </header>
-    <div className="khe-stage"><TypingBoard lang={lang} /></div>
-    <div className="khe-body">
-      <div className="feature-media">
-        <img className="media-main" src={src} alt={alt} {...sizeOf(src)} loading="lazy" decoding="async" />
-      </div>
-      <div className="feature-text">
-        <ul className="ticks">{g.points.map((point) => <li key={point}><Rich text={point} /></li>)}</ul>
-        <a className="btn btn-outline typing-home-link" href={pathOf('typing', lang)}>{g.link}</a>
-      </div>
-    </div>
-  </section>;
-}
-
 // eager: the picture is in the first screen, so it loads at once and before the other pictures.
 export function Shot({ image, overlay, eager }) {
   const [src, alt, width, height] = image;
@@ -377,57 +328,11 @@ function Screen({ figure, window: isWindow }) {
   </figure>;
 }
 
-// Schools and companies on the home page, each with its real screen and a link to its own page: the school lab
-// with the picture on the left, the company manager (free) with the picture on the right. id="school" keeps
-// the old #school links working.
-function Orgs({ t, lang }) {
-  const { title, lead, education: e, business: b } = t.orgs;
-  return <section className="section orgs" id="school" aria-labelledby="orgs-title">
-    <SectionHead id="orgs-title" title={title} lead={lead} label="orgs" lang={lang} />
-    <article className="khe-feature" aria-labelledby="orgs-edu-title">
-      <header className="khe-feature-head">
-        <h3 id="orgs-edu-title"><Accent text={e.title} lang={lang} /></h3>
-        <p className="feature-lead">{e.who}</p>
-      </header>
-      <div className="khe-stage"><LabBoard lang={lang} /></div>
-      <div className="khe-body">
-        <Shot image={e.image} overlay={e.overlay} />
-        <div className="feature-text">
-          <ul className="ticks">{e.points.map((point) => <li key={point}>{point}</li>)}</ul>
-          <a className="btn btn-green orgs-link" href={pathOf('education', lang)}>{e.link}</a>
-        </div>
-      </div>
-    </article>
-    <article className="khe-feature is-flipped" id="business" aria-labelledby="orgs-biz-title">
-      <header className="khe-feature-head">
-        <h3 id="orgs-biz-title"><Accent text={b.title} lang={lang} /></h3>
-        <p className="feature-lead">{b.who}</p>
-      </header>
-      <div className="khe-stage"><FanBoard data={kheCopy[lang].fans.business} /></div>
-      <div className="khe-body">
-        <Shot image={b.image} />
-        <div className="feature-text">
-          <p className="orgs-status">{b.status}</p>
-          <ul className="ticks">{b.points.map((point) => <li key={point}>{point}</li>)}</ul>
-          <a className="btn btn-green orgs-link" href={pathOf('business', lang)}>{b.link}</a>
-        </div>
-      </div>
-    </article>
-  </section>;
-}
-
-function Features({ t, lang }) {
-  const k = kheCopy[lang];
-  const boards = {
-    'app-center': <FlowBoard data={k.flows.appCenter} />,
-    'driver-check': <DriverBoard lang={lang} />,
-    help: <FlowBoard data={k.flows.help} />,
-  };
-  return <section className="section features" id="features" aria-labelledby="features-title">
-    <SectionHead id="features-title" title={t.featuresTitle} lead={t.featuresLead} label="features" lang={lang} />
-    {t.features.map((feature, index) => <Feature key={feature.id} feature={feature} flip={index % 2 === 1} board={boards[feature.id]} lang={lang} />)}
+// The pictures from the boot menu to the desktop, on the features page.
+export function Gallery({ t }) {
+  return <section className="section gallery-section" id="gallery" aria-labelledby="gallery-title">
     <div className="gallery">
-      <h3>{t.galleryTitle}</h3>
+      <h2 id="gallery-title">{t.galleryTitle}</h2>
       <div className="gallery-row">
         {t.gallery.map(([src, alt, caption]) => <figure key={src}>
           <img src={src} alt={alt} {...sizeOf(src)} loading="lazy" decoding="async" />
@@ -438,9 +343,9 @@ function Features({ t, lang }) {
   </section>;
 }
 
-// A block of the home page: its heading and lead, its animated diagram when it has one (board), then its
+// A block of a detail page: its heading and lead, its animated diagram when it has one (board), then its
 // screenshot and its points side by side.
-function Feature({ feature, flip, board, lang }) {
+export function Feature({ feature, flip, board, lang }) {
   const { id, title, lead, points, media, link, wide } = feature;
   return <article className={`khe-feature${board ? ' has-board' : ''}${wide ? ' is-wide' : flip ? ' is-flipped' : ''}`} id={`feature-${id}`}>
     <header className="khe-feature-head">
@@ -458,7 +363,7 @@ function Feature({ feature, flip, board, lang }) {
   </article>;
 }
 
-function FeatureMedia({ media }) {
+export function FeatureMedia({ media }) {
   if (media.type === 'duo') {
     // Two pictures side by side with a caption each. Each grows with its pixel width, so both show at one scale.
     return <div className="feature-media is-duo">
@@ -482,9 +387,9 @@ function FeatureMedia({ media }) {
   </div>;
 }
 
-function DailyWallpaper({ t, lang }) {
+export function DailyWallpaper({ t, lang }) {
   const d = t.daily;
-  return <section className="daily" aria-labelledby="daily-title">
+  return <section className="daily" id="hinh-nen" aria-labelledby="daily-title">
     <div className="daily-text">
       <h2 id="daily-title"><Accent text={d.title} lang={lang} /></h2>
       <div>
@@ -508,10 +413,10 @@ function DailyWallpaper({ t, lang }) {
   </section>;
 }
 
-function Printers({ t, lang }) {
+export function Printers({ t, lang }) {
   const p = t.printers;
   return <section className="section printers" id="printers" aria-labelledby="printers-title">
-    <SectionHead id="printers-title" title={p.title} lead={p.lead} label="printers" lang={lang} />
+    <SectionHead id="printers-title" title={p.title} lead={p.lead} lang={lang} />
     <div className="khe-stage"><FlowBoard data={kheCopy[lang].flows.printers} /></div>
     <div className="printers-intro">
       <div>
@@ -551,10 +456,10 @@ function ModelList({ models, note }) {
   </ul>;
 }
 
-function Compare({ t, lang }) {
+export function Compare({ t, lang }) {
   const c = t.compare;
-  return <section className="section compare" aria-labelledby="compare-title">
-    <SectionHead id="compare-title" title={c.title} lead={c.lead} label="compare" lang={lang} />
+  return <section className="section compare" id="so-voi-mint" aria-labelledby="compare-title">
+    <SectionHead id="compare-title" title={c.title} lead={c.lead} lang={lang} />
     <table className="compare-table">
       <thead><tr>{c.head.map((cell, index) => index === 0 ? <td key="corner" /> : <th key={cell} scope="col">{cell}</th>)}</tr></thead>
       <tbody>{c.rows.map(([label, ours, theirs]) => <tr key={label}><th scope="row">{label}</th><td>{ours}</td><td>{theirs}</td></tr>)}</tbody>
@@ -562,9 +467,9 @@ function Compare({ t, lang }) {
   </section>;
 }
 
-function Extras({ t, lang }) {
-  return <section className="section extras" aria-labelledby="extras-title">
-    <SectionHead id="extras-title" title={t.extrasTitle} lead={t.extrasLead} label="extras" lang={lang} />
+export function Extras({ t, lang }) {
+  return <section className="section extras" id="co-san" aria-labelledby="extras-title">
+    <SectionHead id="extras-title" title={t.extrasTitle} lead={t.extrasLead} lang={lang} />
     <ul className="extras-list">
       {t.extras.map(([, title, text]) => <li key={title}>
         <h3>{title}</h3>
@@ -574,13 +479,13 @@ function Extras({ t, lang }) {
   </section>;
 }
 
-function Upgrade({ t, lang, copied, onCopy }) {
+export function Upgrade({ t, lang, copied, onCopy }) {
   const commands = [
     [t.otaInstallLabel, installCommand, t.otaInstallHint, t.otaCopyInstallLabel],
     [t.otaUpgradeLabel, upgradeCommand, t.otaUpgradeHint, t.otaCopyUpgradeLabel],
   ];
   return <section className="section upgrade" id="ota" aria-labelledby="ota-title">
-    <SectionHead id="ota-title" title={t.otaTitle} lead={t.otaLead} label="ota" lang={lang} />
+    <SectionHead id="ota-title" title={t.otaTitle} lead={t.otaLead} lang={lang} />
     <div className="khe-stage"><FanBoard data={kheCopy[lang].fans.upgrade} from={t.otaSteps} to={[`CaramOS ${VERSION}`]} /></div>
     <ol className="upgrade-flow" aria-label={t.otaFlowLabel}>
       {t.otaFlow.map(([src, alt, caption]) => <li key={src}>
@@ -602,10 +507,10 @@ function Upgrade({ t, lang, copied, onCopy }) {
   </section>;
 }
 
-function ReleaseNotes({ t, lang }) {
+export function ReleaseNotes({ t, lang }) {
   const entries = [...t.releaseNotes, t.initialRelease];
   return <section className="section release-notes" id="release-notes" aria-labelledby="release-title">
-    <SectionHead id="release-title" title={t.releaseNotesTitle} lead={t.releaseNotesLead(entries[0][0])} label="release" lang={lang} />
+    <SectionHead id="release-title" title={t.releaseNotesTitle} lead={t.releaseNotesLead(entries[0][0])} lang={lang} />
     <div className="release-list" role="region" aria-label={t.releaseListLabel} tabIndex={0}>
       {entries.map(([version, title, items], index) => <article key={version} className={`release${index === 0 ? ' is-latest' : ''}`}>
         <p className="release-version">{version}{index === 0 && <span>{t.releaseCurrent}</span>}</p>
@@ -619,34 +524,35 @@ function ReleaseNotes({ t, lang }) {
   </section>;
 }
 
-function Faq({ t, lang }) {
-  return <Questions id="faq" title={t.faq.title} items={t.faq.items} label="faq" lang={lang} />;
-}
-
 // Questions and answers as plain HTML. scripts/prerender.mjs describes the same items as FAQPage JSON-LD on the
-// home, Education, Business and Digital signatures pages. An answer can end with a link: [question, answer,
-// [label, href]].
-export function Questions({ id, title, items, label, lang }) {
+// home page (its short list), the FAQ page and the Education, Business and Digital signatures pages. An answer can
+// end with a link: [question, answer, [label, href]]. bare: the list alone, under a page heading that already
+// names it (the FAQ page). more: [label, href] under the list.
+export function Questions({ id, title, items, label, lang, bare, more }) {
+  const list = <div className="faq-list">
+    {items.map(([question, answer, link], index) => <details key={question} open={index === 0}>
+      <summary><h3>{question}</h3></summary>
+      <p>{answer}</p>
+      {link && <p><a href={link[1]}>{link[0]}</a></p>}
+    </details>)}
+  </div>;
+  if (bare) return <section className="section faq is-bare" id={id}>{list}</section>;
   return <section className="section faq" id={id} aria-labelledby={`${id}-title`}>
     <SectionHead id={`${id}-title`} title={title} label={label} lang={lang} />
-    <div className="faq-list">
-      {items.map(([question, answer, link], index) => <details key={question} open={index === 0}>
-        <summary><h3>{question}</h3></summary>
-        <p>{answer}</p>
-        {link && <p><a href={link[1]}>{link[0]}</a></p>}
-      </details>)}
-    </div>
+    {list}
+    {more && <a className="btn btn-outline faq-more" href={more[1]}>{more[0]}</a>}
   </section>;
 }
 
-function Community({ t, lang, repo, contributors, githubError }) {
+// bare: without its heading, under the community page's own.
+export function Community({ t, lang, repo, contributors, githubError, bare }) {
   const stats = [
     [compactNumber(repo.stargazers_count), t.starsLabel],
     [compactNumber(repo.forks_count), t.forksLabel],
     [compactNumber(repo.open_issues_count), t.issuesLabel],
   ];
-  return <section className="section community" id="ecosystem" aria-labelledby="community-title">
-    <SectionHead id="community-title" title={t.communityTitle} lead={t.communityLead} label="community" lang={lang} />
+  return <section className="section community" id="ecosystem" aria-labelledby={bare ? undefined : 'community-title'}>
+    {!bare && <SectionHead id="community-title" title={t.communityTitle} lead={t.communityLead} lang={lang} />}
     <ul className="channel-list">
       {t.ecosystem.map(([icon, name, desc, meta, , url]) => <li key={name}>
         <a href={url}>
@@ -685,7 +591,7 @@ function Community({ t, lang, repo, contributors, githubError }) {
   </section>;
 }
 
-function Download({ t }) {
+export function Download({ t }) {
   return <section className="download" id="download" aria-labelledby="download-title">
     <div className="download-inner">
       <div className="download-text">

@@ -12,6 +12,13 @@
 //   /en/digital-signatures/  (en)          dist/en/digital-signatures/index.html
 //   /go-tieng-viet/   Vietnamese typing    dist/go-tieng-viet/index.html
 //   /en/vietnamese-typing/   (en)          dist/en/vietnamese-typing/index.html
+//   /cap-nhat/        updates (vi)         dist/cap-nhat/index.html          (the pages the home page's details
+//   /en/updates/      updates (en)                                            moved to, 2/12/2026)
+//   /tu-windows/      from Windows (vi)    /en/from-windows/
+//   /driver-may-in/   drivers, printers    /en/drivers-and-printers/
+//   /tinh-nang/       features (vi)        /en/features/
+//   /hoi-dap/         FAQ (vi)             /en/faq/
+//   /cong-dong/       community (vi)       /en/community/
 //   /lien-he/         contact (vi)         dist/lien-he/index.html
 //   /en/contact/      contact (en)         dist/en/contact/index.html
 //   /support/         donation page        dist/support/index.html
@@ -27,6 +34,7 @@ const dist = join(root, 'dist');
 const server = await import(pathToFileURL(join(root, 'dist-ssr', 'entry-server.js')).href);
 const {
   render, copy, VERSION, links, SITE, RELEASE_DATE, shots, heroShot, srcSetOf, routes, pathOf, diagrams, diagramWarnings,
+  HOME_FAQ,
 } = server;
 
 // A line that no longer fits its box in a diagram (src/diagrams.js) is worth a look before deploying.
@@ -99,6 +107,41 @@ const keywordsOf = {
   contact: {
     vi: ['liên hệ CaramOS', 'Vietnam Linux Family', 'cộng đồng Linux Việt Nam'],
     en: ['contact CaramOS', 'Vietnam Linux Family', 'Vietnamese Linux community'],
+  },
+  updatesPage: {
+    vi: ['cập nhật CaramOS', 'nâng cấp CaramOS', 'tự động cập nhật Linux', 'nâng cấp không cài lại', 'CaramOS có gì mới',
+      'Trung tâm cập nhật'],
+    en: ['CaramOS updates', 'upgrade CaramOS', 'automatic updates on Linux', 'upgrade without reinstalling',
+      'CaramOS release notes'],
+  },
+  windowsPage: {
+    vi: ['chuyển từ Windows sang Linux', 'chuyển dữ liệu từ Windows', 'thay thế Windows', 'Windows 10 hết hỗ trợ',
+      'văn bản .VnTime', 'chuyển mã sang Unicode', 'phông Carlito'],
+    en: ['move from Windows to Linux', 'Windows data transfer', 'Windows alternative', 'Windows 10 end of support',
+      '.VnTime documents', 'convert to Unicode'],
+  },
+  hardwarePage: {
+    vi: ['cài driver trên Linux', 'Kiểm tra driver', 'driver NVIDIA Linux', 'Wi-Fi Broadcom Linux',
+      'máy in Canon trên Linux', 'driver Canon LBP2900 Linux', 'Canon CAPT'],
+    en: ['drivers on Linux', 'Driver Check', 'NVIDIA driver Linux', 'Broadcom Wi-Fi Linux', 'Canon printer on Linux',
+      'Canon LBP2900 Linux driver', 'Canon CAPT'],
+  },
+  featuresPage: {
+    vi: ['tính năng CaramOS', 'App Center', 'cài Zalo trên Linux', 'Control Center', 'lịch âm trên Linux',
+      'Góp ý và hỗ trợ', 'thanh tác vụ như Windows'],
+    en: ['CaramOS features', 'App Center', 'Zalo on Linux', 'Control Center', 'lunar calendar on Linux',
+      'Feedback and Help', 'taskbar like Windows'],
+  },
+  faqPage: {
+    vi: ['câu hỏi thường gặp CaramOS', 'hỏi đáp Linux', 'Linux có mất phí không', 'máy yếu dùng Linux',
+      'Linux có cài được Zalo không', 'Linux dùng Word Excel'],
+    en: ['CaramOS FAQ', 'Linux questions', 'is Linux free', 'Linux on old computers', 'Zalo on Linux',
+      'Word and Excel on Linux'],
+  },
+  communityPage: {
+    vi: ['cộng đồng CaramOS', 'Vietnam Linux Family', 'cộng đồng Linux Việt Nam', 'mã nguồn CaramOS', 'đóng góp CaramOS'],
+    en: ['CaramOS community', 'Vietnam Linux Family', 'Vietnamese Linux community', 'CaramOS source code',
+      'contribute to CaramOS'],
   },
 };
 const keywords = (page, lang) => keywordsOf[page][lang].join(', ');
@@ -190,7 +233,8 @@ function landingGraph(lang, url) {
         license: 'https://www.gnu.org/licenses/gpl-3.0.html',
         targetProduct: { '@id': software },
       },
-      faqNode(url, inLanguage, t.faq.items),
+      // The home page shows a short list of questions (Showcase.jsx HOME_FAQ); the FAQ page has them all.
+      faqNode(url, inLanguage, HOME_FAQ.map((index) => t.faq.items[index])),
     ],
   };
 }
@@ -289,7 +333,7 @@ function pageGraph(lang, url, page) {
       },
       ...extra,
       ...signingExtra,
-      ...(p.faq ? [faqNode(url, inLanguage, p.faq.items)] : []),
+      ...(page === 'faqPage' ? [faqNode(url, inLanguage, t.faq.items)] : p.faq ? [faqNode(url, inLanguage, p.faq.items)] : []),
       {
         '@type': 'BreadcrumbList',
         '@id': `${url}#breadcrumb`,
@@ -370,6 +414,12 @@ const pagePreload = {
   signing: [...fontsPreload, imagePreload(copy.vi.signing.hero.image[0])],
   typing: [...fontsPreload, imagePreload(copy.vi.typing.hero.image[0])],
   contact: fontsPreload,
+  updatesPage: fontsPreload,
+  windowsPage: fontsPreload,
+  hardwarePage: fontsPreload,
+  featuresPage: fontsPreload,
+  faqPage: fontsPreload,
+  communityPage: fontsPreload,
 };
 
 const urlOf = (page, lang) => `${SITE}${pathOf(page, lang)}`;
@@ -448,7 +498,7 @@ ${(alternatesForUrl || []).map(([hreflang, href]) => `    <xhtml:link rel="alter
   </url>`.replace(/\n\n/g, '\n');
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${['home', 'education', 'business', 'signing', 'typing', 'contact'].flatMap((page) => ['vi', 'en'].map((lang) => urlEntry(urlOf(page, lang), alternatesOf(page)))).join('\n')}
+${['home', 'updatesPage', 'windowsPage', 'hardwarePage', 'featuresPage', 'faqPage', 'communityPage', 'education', 'business', 'signing', 'typing', 'contact'].flatMap((page) => ['vi', 'en'].map((lang) => urlEntry(urlOf(page, lang), alternatesOf(page)))).join('\n')}
 ${urlEntry(`${SITE}/wallpapers/`)}
 ${urlEntry(`${SITE}/support/`)}
 </urlset>
@@ -466,6 +516,7 @@ const llms = `# CaramOS
 
 - Version: ${VERSION}, released ${RELEASE_DATE}. Website: ${SITE}/ (Vietnamese), ${SITE}/en/ (English).
 - For schools: ${urlOf('education', 'en')}. For companies: ${urlOf('business', 'en')}.
+- Updates and release notes: ${urlOf('updatesPage', 'en')}. Moving from Windows: ${urlOf('windowsPage', 'en')}. Drivers and printers: ${urlOf('hardwarePage', 'en')}. Features: ${urlOf('featuresPage', 'en')}. FAQ: ${urlOf('faqPage', 'en')}. Community: ${urlOf('communityPage', 'en')}. Vietnamese versions: ${['updatesPage', 'windowsPage', 'hardwarePage', 'featuresPage', 'faqPage', 'communityPage'].map((page) => urlOf(page, 'vi')).join(', ')}.
 - Download the Cinnamon edition (2.9 GB, computers with 4 GB of RAM or more): ${links.isoCinnamon}
 - Download the Xfce edition (2.7 GB, 2 GB computers and school labs): ${links.isoXfce}
 - Checksums: ${links.checksums} and ${links.checksumsXfce}
