@@ -10,6 +10,7 @@ import { SigningPage } from './SigningPage.jsx';
 import { ContactPage } from './ContactPage.jsx';
 import { TypingPage } from './TypingPage.jsx';
 import { DongHanhButton, DongHanhHero, DongHanhSection, HERO_ID } from './DongHanh.jsx';
+import { KheOrbit, TypingBoard, UpdateBoard, VersionStrip, MoveBoard, LabBoard } from './Khe.jsx';
 
 // Downloads open in a new tab, as before the redesign, so the install steps stay open beside them.
 const newTab = { target: '_blank', rel: 'noopener noreferrer' };
@@ -74,7 +75,7 @@ function Landing({ lang }) {
     <main id="main">
       <Hero t={t} lang={lang} />
       <Backing t={t} />
-      <WhatsNew t={t} />
+      <WhatsNew t={t} lang={lang} />
       <Editions t={t} />
       <Typing t={t} lang={lang} />
       <Orgs t={t} lang={lang} />
@@ -180,7 +181,7 @@ function useTelex(frames, finalText) {
 
 function Hero({ t, lang }) {
   const telex = useTelex(t.telex, t.heroTyped);
-  return <section className="hero" id="overview" aria-labelledby="hero-title">
+  return <section className="hero has-orbit" id="overview" aria-labelledby="hero-title">
     <div className="hero-copy">
       <h1 id="hero-title" className="hero-title" aria-label={`${t.heroLine} ${t.heroTyped}`}>
         <span className="hero-line">{t.heroLine}</span>{' '}
@@ -204,6 +205,7 @@ function Hero({ t, lang }) {
       <p className="hero-mirror">{t.mirrorLead} <a href={from(links.mirrorCinnamon, 'hero')}>{t.mirrorCinnamon}</a>, <a href={from(links.mirrorXfce, 'hero')}>{t.mirrorXfce}</a>.</p>
       <p className="hero-links"><a href="#whats-new">{t.heroNew}</a><a href="#ota">{t.heroUpgrade}</a><a href="/support/">{t.heroDonate}</a><a href={links.repo}>{t.heroSource}</a></p>
     </div>
+    <KheOrbit lang={lang} />
     <div className="hero-side">
       <figure className="hero-shot">
         <img src={heroShot} srcSet={srcSetOf(heroShot)} sizes="(max-width: 960px) 100vw, 880px" alt={t.heroShotAlt} {...sizeOf(heroShot)} fetchPriority="high" />
@@ -244,11 +246,16 @@ function Backing({ t }) {
 
 // What the latest version brought (content.js whatsNew), right under the Unikorn band, where a first-time visitor
 // still sees it: blocks like the features further down, then the smaller changes, then the full release notes.
-function WhatsNew({ t }) {
+// Automatic updates and Windows Data Transfer each get their animated diagram (Khe.jsx) under the screenshot.
+function WhatsNew({ t, lang }) {
   const w = t.whatsNew;
+  const boards = {
+    'auto-update': <><UpdateBoard lang={lang} latest={t.releaseNotes[0][0]} /><VersionStrip lang={lang} base={VERSION} notes={t.releaseNotes} /></>,
+    'windows-transfer': <MoveBoard lang={lang} />,
+  };
   return <section className="section whats-new" id="whats-new" aria-labelledby="whats-new-title">
     <SectionHead id="whats-new-title" title={w.title} lead={w.lead} />
-    {w.blocks.map((feature, index) => <Feature key={feature.id} feature={feature} flip={index % 2 === 1} />)}
+    {w.blocks.map((feature, index) => <Fragment key={feature.id}><Feature feature={feature} flip={index % 2 === 1} />{boards[feature.id]}</Fragment>)}
     <div className="whats-new-more">
       <h3>{w.moreTitle}</h3>
       <ul className="extras-list whats-new-list">
@@ -334,6 +341,7 @@ function Typing({ t, lang }) {
         <img className="media-main" src={src} alt={alt} {...sizeOf(src)} loading="lazy" decoding="async" />
       </div>
     </div>
+    <TypingBoard lang={lang} />
   </section>;
 }
 
@@ -373,6 +381,7 @@ function Orgs({ t, lang }) {
         <a className="btn btn-green orgs-link" href={pathOf('education', lang)}>{e.link}</a>
       </div>
     </article>
+    <LabBoard lang={lang} />
     <article className="orgs-biz" id="business" aria-labelledby="orgs-biz-title">
       <Shot image={b.image} />
       <div className="orgs-text">
