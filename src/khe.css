@@ -37,11 +37,14 @@
 
 /* ---------- hero with the orbit ---------- */
 .hero.has-orbit { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); grid-template-areas: "copy orbit" "shot shot" "facts facts"; }
-.hero.has-orbit .hero-side { justify-items: center; }
-.hero.has-orbit .hero-shot { justify-self: center; width: min(100%, 980px); cursor: auto; }
+/* Under the title: the first-login screenshot and the Đồng hành card side by side in one pale panel. */
+.hero.has-orbit .hero-side { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(24px, 3.5vw, 48px); align-items: center; padding: clamp(18px, 3vw, 40px); border: 1px solid var(--line); border-radius: 24px; background: var(--mist); }
+.hero.has-orbit .hero-shot { justify-self: stretch; width: 100%; margin: 0; cursor: auto; }
 .hero.has-orbit .hero-shot:hover { z-index: 2; }
-.hero.has-orbit .hero-shot:hover img { transform: none; box-shadow: var(--shadow); }
-.hero.has-orbit .dh-card { justify-self: start; margin-left: max(0px, calc((100% - 980px) / 2 + 24px)); }
+.hero.has-orbit .hero-shot img, .hero.has-orbit .hero-shot:hover img { transform: none; box-shadow: 0 30px 60px -38px rgba(21, 41, 29, .5), 0 2px 8px rgba(21, 41, 29, .06); }
+.hero.has-orbit .dh-card { justify-self: stretch; width: auto; margin: 0; padding: 20px; background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 24px 50px -36px rgba(21, 41, 29, .4); }
+.dh-card-lead { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.55; }
+.dh-card-other { justify-content: center; width: 100%; min-height: 44px; padding: 8px 16px; font-size: 14.5px; text-align: center; text-wrap: balance; }
 
 .khe-orbit { --R: 42%; grid-area: orbit; position: relative; justify-self: end; width: min(100%, 580px); aspect-ratio: 1; }
 .khe-fruit { position: absolute; inset: 15%; width: 70%; height: 70%; overflow: visible; }
@@ -211,9 +214,10 @@
 @media (max-width: 960px) {
   .khe-orbit { justify-self: center; }
   .hero.has-orbit { grid-template-areas: "copy" "orbit" "shot" "facts"; grid-template-columns: minmax(0, 1fr); }
+  .hero.has-orbit .hero-side { grid-template-columns: minmax(0, 1fr); }
   .hero.has-orbit .hero-shot { width: 100%; margin-right: 0; }
   .hero.has-orbit .hero-shot img { border-right: 1px solid var(--line); border-radius: 12px; }
-  .hero.has-orbit .dh-card { margin-left: 14px; }
+  .hero.has-orbit .dh-card { justify-self: center; width: 100%; max-width: 480px; margin: 0; }
   .versions { grid-template-columns: minmax(0, 1fr); }
   .backing { grid-template-columns: minmax(0, 1fr); }
   .section-head.is-khe, .khe-feature-head { grid-template-columns: minmax(0, 1fr); }
@@ -222,6 +226,10 @@
 }
 
 @media (max-width: 760px) {
+  /* On a phone the panel and the card give their padding to the account number, which must show whole. */
+  .hero.has-orbit .hero-side { padding: 10px; border-radius: 18px; }
+  .hero.has-orbit .dh-card { padding: 16px; }
+  .dh-card .dh-card-bank code { font-size: 13.5px; }
   .khe-orbit { --R: 38%; width: 100%; }
   .khe-fruit { inset: 19%; width: 62%; height: 62%; }
   .orbit-chip { gap: 0; padding: 6px 9px; font-size: 12.5px; }
@@ -253,3 +261,9 @@
   .khe-dot, .khe-stage::before { display: none; }
   .tp-field .caret { animation: none; }
 }
+
+/* The account and the transfer note shrink with an ellipsis, so their copy buttons stay inside the card. */
+.dh-card-bank > div, .dh-card-bank code { min-width: 0; }
+
+/* The narrowest phones: the QR above, the account and the note below at full width. */
+@media (max-width: 380px) { .hero.has-orbit .dh-card-pay { grid-template-columns: minmax(0, 1fr); justify-items: start; } }

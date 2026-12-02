@@ -187,20 +187,26 @@ export function DongHanhHero({ lang }) {
   const qr = status && !full ? qrUrl(status) : '';
   const bank = status && status.bank && status.bank.account ? status.bank : null;
   const recent = status && status.recent ? status.recent.slice(0, 4) : [];
+  // No QR to show (the numbers did not load, or no receiving account is set): the other ways to give instead of
+  // an empty QR square.
+  const noPay = !full && !qr && !bank && Boolean(status || failed);
   return <section className={`dh-card${full ? ' is-full' : ''}`} id={HERO_ID} aria-labelledby={titleId}>
     <div className="dh-card-head">
       <h2 id={titleId}><Heart />{t.title}</h2>
       <span className="dh-card-month">{status ? t.month(status.month) : ''}</span>
     </div>
-    <p className="dh-card-amount">
-      <strong>{status ? t.money(status.total) : ' '}</strong>
-      {status && <span>{t.of(t.money(status.goal))}</span>}
-      {status && <b>{t.percent(percent)}</b>}
-    </p>
-    <div className="dh-card-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100}
-      aria-valuenow={Math.min(percent, 100)} aria-label={t.progressLabel(percent)}>
-      <span style={{ width: `${Math.min(percent, 100)}%` }} />
-    </div>
+    <p className="dh-card-lead">{t.lead}</p>
+    {!(failed && !status) && <>
+      <p className="dh-card-amount">
+        <strong>{status ? t.money(status.total) : ' '}</strong>
+        {status && <span>{t.of(t.money(status.goal))}</span>}
+        {status && <b>{t.percent(percent)}</b>}
+      </p>
+      <div className="dh-card-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100}
+        aria-valuenow={Math.min(percent, 100)} aria-label={t.progressLabel(percent)}>
+        <span style={{ width: `${Math.min(percent, 100)}%` }} />
+      </div>
+    </>}
     <p className="dh-card-people">
       {recent.length > 0 && <span className="dh-faces" aria-hidden="true">
         {recent.map((item, index) => <span key={`${item.at}-${index}`} className="dh-face"
@@ -210,7 +216,7 @@ export function DongHanhHero({ lang }) {
     </p>
     {full
       ? <p className="dh-card-thanks">{t.full}</p>
-      : <div className="dh-card-pay">
+      : noPay ? <a className="btn btn-outline dh-card-other" href="/support/">{t.other}</a> : <div className="dh-card-pay">
           <figure className="dh-card-qr">
             {qr ? <img src={qr} alt={t.qrAlt} width="96" height="96" /> : <span className="dh-qr-blank" />}
           </figure>
@@ -225,7 +231,7 @@ export function DongHanhHero({ lang }) {
             </div>
           </dl>
         </div>}
-    {!full && <p className="dh-card-note">{t.cardNote}{lang === 'en' && <>{' '}<a href="/support/">{t.other}</a></>}</p>}
+    {!full && !noPay && <p className="dh-card-note">{t.cardNote}{lang === 'en' && <>{' '}<a href="/support/">{t.other}</a></>}</p>}
   </section>;
 }
 
