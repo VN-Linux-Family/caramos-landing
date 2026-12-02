@@ -301,6 +301,12 @@ export const copy = {
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
       // A hotfix: CaramOS's own programs only, no ISO (docs/release-version-tracking.md); VERSION stays the ISO's.
+      ['1.5.2.8', 'Tự động cập nhật không còn bật Update Center lên lúc đăng nhập', [
+        'Khi đã bật Tự động cập nhật, Update Center không còn tự mở lúc đăng nhập chỉ vì có bản cập nhật đang chờ. Máy tự cài khi có mạng, khi cắm sạc, hay ở lần bật máy sau.',
+        'Bản cập nhật chờ quá ba ngày thì có một thông báo nhỏ với nút Cập nhật ngay, mỗi ngày nhiều nhất một lần.',
+        'Update Center vẫn tự mở khi cần bạn làm gì đó: lần tự cập nhật trước bị lỗi, ổ đĩa gần đầy, hay ba lần bật máy vẫn chưa cài xong.',
+        'USB chạy thử và máy có ổ hệ thống đóng băng không còn tự mở Update Center.',
+      ]],
       ['1.5.2.7', 'Phòng máy: chiếu đúng màn hình chính, hỏi lại trước khi tắt máy, ghép máy cả khi tường lửa bật', [
         'Máy giáo viên nối thêm máy chiếu hay màn hình thứ hai thì Chiếu màn hình (Demo) mặc định chiếu màn hình chính, nên máy học sinh thấy đầy màn hình. Trước đây Demo chiếu cả hai màn hình cạnh nhau, máy học sinh chỉ hiện hình ở nửa trên, phía dưới đen. Muốn chiếu màn hình khác hay cả hai, bấm mũi tên nhỏ dưới nút Demo rồi chọn.',
         'Bấm Tắt máy, Khởi động lại hay Đăng xuất cho cả phòng thì Veyon Master hỏi lại trước, để không lỡ tay tắt nhầm, kể cả máy giáo viên nếu máy đó cũng nằm trong phòng.',
@@ -722,6 +728,12 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.5.2.8', 'Automatic updates no longer open the Update Center at login', [
+        'With automatic updates on, the Update Center no longer opens at login just because an update waits. The computer installs it by itself once it has a network, is plugged in, or at the next start.',
+        'An update that has waited more than three days gets a small notification with Update now, once a day at most.',
+        'The Update Center still opens when you need to do something: the last automatic update failed, the disk is almost full, or three starts did not finish the update.',
+        'The live USB and computers with a frozen system drive no longer open the Update Center by themselves.',
+      ]],
       ['1.5.2.7', 'Computer Lab: Demo shows the main screen, power actions ask first, pairing works with the firewall on', [
         'On a teacher’s computer with a projector or a second monitor, Demo shares the main screen by default, so the students see it full screen. Before, Demo shared both screens side by side, and the students’ computers showed them only in the top half, with black below. To share another screen or all of them, click the small arrow under the Demo button and pick one.',
         'Power down, Reboot and Log off for the whole room ask first in Veyon Master, so one wrong click no longer turns computers off, including a teacher’s computer that is in the room too.',
