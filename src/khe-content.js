@@ -1,9 +1,16 @@
-// Words of the "khế" pieces of the home page (Khe.jsx): the orbit around the starfruit in the hero, and the
-// animated diagrams beside the screenshots. Every fact here is in content.js already (features, whatsNew, orgs,
-// release notes); the diagrams only show it moving. Vietnamese is written first; English follows it.
+// Words of the "khế" home page (Khe.jsx): the orbit around the starfruit in the hero, the section labels and the
+// green accent words of the headings, and the animated diagrams that open each block. Every fact here is already
+// in content.js (features, whatsNew, orgs, printers, otaSteps, release notes); the diagrams only show it moving.
+// Vietnamese is written first; English follows it.
 //
-// orbit   [icon, label, href]: the pieces that circle the starfruit, in order. Add a piece by adding a line; the
-//         circle spaces them evenly. href is a home page anchor or a page of the site.
+// orbit     [icon, label, href]: the parts that circle the starfruit, in order. A new part is one more line; the
+//           circle spaces them evenly. href is a home page anchor or a page of the site.
+// sections  [number, name] above each home section heading, by section id.
+// accents   phrases shown in green when a heading contains them (the first one found).
+// flows     steps [icon, title, small text]; detour: a box above the line between step `after` and the next one;
+//           loop: the dashed way back, with its label; end: the small text of the last step once the dot arrives.
+// fans      from → hub → to. mode 'pair': item i goes to target i. 'broadcast': each item goes to every target.
+//           'converge': every item goes to the one target.
 
 export const kheCopy = {
   vi: {
@@ -18,6 +25,27 @@ export const kheCopy = {
       ['school', 'Giáo dục', '/giao-duc/'],
       ['building', 'Doanh nghiệp', '/doanh-nghiep/'],
       ['pen', 'Chữ ký số', '/chu-ky-so/'],
+      ['help', 'Hỗ trợ', '#feature-help'],
+    ],
+    sections: {
+      'whats-new': ['01', 'Có gì mới'],
+      editions: ['02', 'Chọn bản cài'],
+      typing: ['03', 'Tiếng Việt'],
+      orgs: ['04', 'Trường học, công ty'],
+      features: ['05', 'Dùng hằng ngày'],
+      printers: ['06', 'Máy in'],
+      compare: ['07', 'So với Linux Mint'],
+      extras: ['08', 'Có sẵn trong máy'],
+      ota: ['09', 'Nâng cấp'],
+      release: ['10', 'Từng bản'],
+      faq: ['11', 'Hỏi đáp'],
+      community: ['12', 'Cộng đồng'],
+    },
+    accents: [
+      'bạn cứ làm việc', 'cả dữ liệu cũ', 'đúng chữ, đúng trang', 'ngày âm', 'bằng một nút', 'trước khi cài',
+      'ở cùng một chỗ', 'ngay trên thanh tác vụ', 'như Windows', 'một lần bấm', 'bản 1.5', 'bản nào?', 'tiếng Việt',
+      'văn phòng?', 'khó không?', 'hình nền', 'một nút', 'ở đâu?', 'có sẵn', 'không cần cài lại', 'từng bản',
+      'về CaramOS', 'cộng đồng', 'tới CaramOS', 'ở trường', 'ở công ty',
     ],
     typing: {
       aria: 'Gõ t, i, e, e, n, g, s thì bộ gõ Lotus đổi thành chữ “tiếng”; chữ đang gõ có gạch chân.',
@@ -28,38 +56,105 @@ export const kheCopy = {
       switchHint: 'Ctrl+Shift chuyển giữa tiếng Việt và tiếng Anh',
       preedit: 'Chữ đang gõ có gạch chân. Gõ xong một chữ thì gạch chân mất.',
     },
-    update: {
-      aria: 'Mở máy, khoảng 15 phút sau máy kiểm tra bản mới, tải về khi có mạng, tự cài trong lúc bạn làm việc, xong thì có thông báo. Máy hoãn khi pin dưới 50% chưa cắm sạc, đang dùng mạng tính dung lượng hay ổ đĩa sắp đầy.',
-      steps: [
-        ['power', 'Mở máy', 'làm việc như mọi ngày'],
-        ['search', 'Kiểm tra', 'khoảng 15 phút sau'],
-        ['download', 'Tải về', 'khi có mạng'],
-        ['update', 'Tự cài', 'trong lúc bạn làm việc'],
-        ['check', 'Xong', 'có một thông báo nhỏ'],
-      ],
-      installed: (version) => `đã cài ${version}`,
-      holdTitle: 'Hoãn lại một chút',
-      holdText: 'Pin dưới 50% chưa cắm sạc, mạng tính dung lượng, ổ đĩa sắp đầy',
-      loop: 'Lần mở máy sau, máy lại kiểm tra',
-      versionsLabel: 'Các bản cập nhật nhỏ',
-      versionsCount: (count, base) => `bản cập nhật nhỏ sau ${base}, máy tự nhận cả. Bấm từng ô để xem bản đó sửa gì.`,
+    flows: {
+      update: {
+        aria: 'Mở máy, khoảng 15 phút sau máy kiểm tra bản mới, tải về khi có mạng, tự cài trong lúc bạn làm việc, xong thì có thông báo. Máy hoãn khi pin dưới 50% chưa cắm sạc, đang dùng mạng tính dung lượng hay ổ đĩa sắp đầy.',
+        steps: [
+          ['power', 'Mở máy', 'làm việc như mọi ngày'],
+          ['search', 'Kiểm tra', 'khoảng 15 phút sau'],
+          ['download', 'Tải về', 'khi có mạng'],
+          ['update', 'Tự cài', 'trong lúc bạn làm việc'],
+          ['check', 'Xong', 'có một thông báo nhỏ'],
+        ],
+        detour: { after: 2, title: 'Hoãn lại một chút', text: 'Pin dưới 50% chưa cắm sạc, mạng tính dung lượng, ổ đĩa sắp đầy' },
+        loop: 'Lần mở máy sau, máy lại kiểm tra',
+        end: (latest) => `đã cài ${latest}`,
+      },
+      appCenter: {
+        aria: 'Lần đầu đăng nhập App Center tự mở với các ứng dụng hay dùng đã chọn sẵn; bấm Cài một lần rồi cứ dùng máy trong lúc CaramOS tải và cài. Trên trang apps.vietnamlinuxfamily.net, nút Cài trên CaramOS mở đúng ứng dụng trong App Center.',
+        steps: [
+          ['apps', 'Mở App Center', 'lần đầu đăng nhập là tự mở'],
+          ['check', 'Chọn ứng dụng', 'ứng dụng hay dùng đã chọn sẵn'],
+          ['download', 'Bấm Cài một lần', 'rồi cứ dùng máy'],
+          ['update', 'Tải và cài', 'trong lúc bạn dùng máy'],
+        ],
+        detour: { after: 0, title: 'Hoặc từ trang web', text: 'Bấm Cài trên CaramOS ở apps.vietnamlinuxfamily.net' },
+      },
+      help: {
+        aria: 'Bấm dấu hỏi Góp ý và hỗ trợ ở góc phải thanh tác vụ, đính kèm ảnh hay video, kèm thông tin máy khi bạn đồng ý; cộng đồng Vietnam Linux Family duyệt và trả lời bằng tiếng Việt, bạn nhận thông báo khi có người trả lời.',
+        steps: [
+          ['help', 'Bấm dấu hỏi', 'Góp ý & hỗ trợ, góc phải thanh tác vụ'],
+          ['camera', 'Đính kèm ảnh, video', 'làm mờ được chỗ riêng tư'],
+          ['shield', 'Kèm thông tin máy', 'khi bạn đồng ý, đã bỏ tên máy và IP'],
+          ['people', 'Cộng đồng VNLF', 'duyệt rồi trả lời bằng tiếng Việt'],
+          ['bell', 'Có thông báo', 'khi có người trả lời'],
+        ],
+      },
+      printers: {
+        aria: 'Cắm máy in Canon, Kiểm tra driver báo máy in chưa có driver, bấm cài driver và nhập mật khẩu, rồi in.',
+        steps: [
+          ['plug', 'Cắm máy in', 'Canon LBP2900, LBP3300, LBP6300dn…'],
+          ['chip', 'Kiểm tra driver', 'báo “Máy in chưa có driver”'],
+          ['download', 'Bấm cài driver', 'nhập mật khẩu, đồng ý điều khoản của Canon'],
+          ['printer', 'In', 'rút ra cắm lại vẫn in được'],
+        ],
+        end: () => 'đã in xong',
+      },
     },
-    move: {
-      aria: 'Màn hình nền, tài liệu, tệp Zalo, dấu trang, thư Outlook và phông chữ đi qua Chuyển dữ liệu từ Windows sang máy CaramOS.',
-      from: 'Trên máy Windows',
-      to: 'Trên CaramOS',
-      tool: 'Chuyển dữ liệu từ Windows',
-      toolNote: 'Chỉ chép, không sửa gì trên máy Windows',
-      items: [
-        ['Màn hình nền', 'Màn hình nền'],
-        ['Tài liệu, Ảnh, Tải về', 'Tài liệu, Ảnh, Tải về'],
-        ['Tệp nhận qua Zalo', 'Tệp Zalo'],
-        ['Dấu trang Chrome, Edge, Cốc Cốc', 'Dấu trang cho Firefox'],
-        ['Thư Outlook (.pst)', 'Thư mở bằng Thunderbird'],
-        ['Phông chữ', 'Phông chữ'],
-      ],
-      waiting: 'đang chờ',
-      copied: 'đã chép',
+    fans: {
+      move: {
+        mode: 'pair',
+        aria: 'Màn hình nền, tài liệu, tệp Zalo, dấu trang, thư Outlook và phông chữ đi qua Chuyển dữ liệu từ Windows sang máy CaramOS.',
+        fromLabel: 'Trên máy Windows',
+        from: ['Màn hình nền', 'Tài liệu, Ảnh, Tải về', 'Tệp nhận qua Zalo', 'Dấu trang Chrome, Edge, Cốc Cốc', 'Thư Outlook (.pst)', 'Phông chữ'],
+        hub: ['Chuyển dữ liệu từ Windows', 'Chỉ chép, không sửa gì trên máy Windows'],
+        toLabel: 'Trên CaramOS',
+        to: ['Màn hình nền', 'Tài liệu, Ảnh, Tải về', 'Tệp Zalo', 'Dấu trang cho Firefox', 'Thư mở bằng Thunderbird', 'Phông chữ'],
+        waiting: 'đang chờ',
+        done: () => 'đã chép',
+      },
+      business: {
+        mode: 'broadcast',
+        aria: 'Từ máy quản lý, hình nền, trình duyệt, máy in, Wi-Fi và USB được đặt cho các máy nhân viên trong mạng công ty.',
+        fromLabel: 'Bạn đặt',
+        from: ['Hình nền', 'Trình duyệt', 'Máy in', 'Wi-Fi', 'USB'],
+        hub: ['Máy quản lý', 'Cho cả công ty hoặc từng phòng ban'],
+        toLabel: 'Máy nhân viên',
+        to: ['Máy 01', 'Máy 02', 'Máy 03', 'Máy 04'],
+        waiting: 'đang chờ',
+        done: (item) => `nhận ${item === 'USB' || item === 'Wi-Fi' ? item : item.toLowerCase()}`,
+      },
+      upgrade: {
+        mode: 'converge',
+        aria: 'Máy từ 1.0.2 chờ thông báo rồi bấm Cập nhật, máy 1.0.1 chạy lệnh cài Trung tâm cập nhật một lần, cần ngay thì chạy lệnh nâng cấp; Trung tâm cập nhật đưa máy lên bản mới mà không phải cài lại, dữ liệu vẫn nguyên.',
+        fromLabel: 'Máy bạn đang ở',
+        hub: ['Trung tâm cập nhật', 'Không phải cài lại máy'],
+        toLabel: 'Sau khi nâng cấp',
+        waiting: 'đang chờ',
+        done: () => 'dữ liệu vẫn nguyên',
+      },
+    },
+    driver: {
+      aria: 'Cửa sổ Kiểm tra driver: card màn hình NVIDIA và Wi-Fi Broadcom cần xử lý, mỗi dòng có nút cài driver; mạng dây, âm thanh, Bluetooth và webcam hoạt động.',
+      window: 'Kiểm tra driver',
+      todoTitle: 'Việc cần làm',
+      todos: [['Card màn hình NVIDIA', 'Chưa cài driver của NVIDIA', 'Cài driver'], ['Wi-Fi Broadcom', 'Chưa có driver Wi-Fi', 'Cài driver']],
+      listTitle: 'Phần cứng của máy',
+      devices: ['Card màn hình NVIDIA', 'Wi-Fi Broadcom', 'Mạng dây', 'Âm thanh', 'Bluetooth', 'Webcam'],
+      ok: 'Hoạt động',
+      need: 'Cần xử lý',
+      busy: 'Đang cài',
+      doneButton: 'Đã xong',
+      doneNote: 'Đã cài driver',
+    },
+    convert: {
+      aria: 'Văn bản cũ gõ bằng phông .VnTime hiện “CéNG HßA X· HéI”; bấm chuột phải, chọn Chuyển mã sang Unicode, tệp mới có “(Unicode)” trong tên hiện đúng “CỘNG HÒA XÃ HỘI”, tệp cũ giữ nguyên.',
+      oldLabel: 'Văn bản cũ, phông .VnTime',
+      oldText: 'CéNG HßA X· HéI',
+      action: ['Chuyển mã sang Unicode', 'bấm chuột phải vào tệp'],
+      newLabel: 'Tệp mới “(Unicode)”',
+      newText: 'CỘNG HÒA XÃ HỘI',
+      keep: 'Tệp cũ giữ nguyên',
     },
     lab: {
       aria: 'Máy giáo viên nối với 12 máy học sinh: chiếu màn hình lên cả phòng, khóa màn hình cả phòng; máy học sinh đổi địa chỉ IP thì máy giáo viên tự tìm lại.',
@@ -74,6 +169,10 @@ export const kheCopy = {
         ip: (name) => `${name} nhận địa chỉ IP mới. Máy giáo viên tự tìm lại trong vài phút, không phải ghép lại.`,
       },
     },
+    versions: {
+      label: 'Các bản cập nhật nhỏ',
+      caption: (count, base) => `bản cập nhật nhỏ sau ${base}, máy tự nhận cả. Bấm từng ô để xem bản đó sửa gì.`,
+    },
   },
   en: {
     orbitLabel: 'The parts of CaramOS',
@@ -87,6 +186,27 @@ export const kheCopy = {
       ['school', 'Education', '/en/education/'],
       ['building', 'Business', '/en/business/'],
       ['pen', 'Signatures', '/en/digital-signatures/'],
+      ['help', 'Help', '#feature-help'],
+    ],
+    sections: {
+      'whats-new': ['01', 'What’s new'],
+      editions: ['02', 'Editions'],
+      typing: ['03', 'Vietnamese'],
+      orgs: ['04', 'Schools and companies'],
+      features: ['05', 'Every day'],
+      printers: ['06', 'Printers'],
+      compare: ['07', 'Versus Linux Mint'],
+      extras: ['08', 'Built in'],
+      ota: ['09', 'Upgrade'],
+      release: ['10', 'Every version'],
+      faq: ['11', 'FAQ'],
+      community: ['12', 'Community'],
+    },
+    accents: [
+      'while you work', 'your files along', 'letters and pages', 'on the clock', 'one click away', 'before installing',
+      'in one place', 'from the taskbar', 'like Windows', 'since 1.5', 'suits your computer?', 'a whole office?',
+      'hard to use?', 'every day', 'its driver', 'stock Linux Mint?', 'built in', 'without reinstalling',
+      'Release notes', 'about CaramOS', 'the community', 'find CaramOS', 'first login', 'computer labs', 'at a company',
     ],
     typing: {
       aria: 'Typing t, i, e, e, n, g, s, the Lotus input method turns the letters into “tiếng”; the word being typed is underlined.',
@@ -97,38 +217,105 @@ export const kheCopy = {
       switchHint: 'Ctrl+Shift switches between Vietnamese and English',
       preedit: 'The word being typed is underlined until it is finished.',
     },
-    update: {
-      aria: 'Start the computer; about 15 minutes later it checks for a new version, downloads it when online, installs it while you work and says when it is done. It waits while the battery is under 50% and unplugged, on a metered connection, or when the disk is nearly full.',
-      steps: [
-        ['power', 'Start', 'work as every day'],
-        ['search', 'Check', 'about 15 minutes later'],
-        ['download', 'Download', 'when online'],
-        ['update', 'Install', 'while you work'],
-        ['check', 'Done', 'one small notification'],
-      ],
-      installed: (version) => `${version} installed`,
-      holdTitle: 'Wait a little',
-      holdText: 'Battery under 50% and unplugged, metered connection, disk nearly full',
-      loop: 'At the next start, it checks again',
-      versionsLabel: 'Small updates',
-      versionsCount: (count, base) => `small updates since ${base}, all installed by the computers themselves. Pick one to see what it fixed.`,
+    flows: {
+      update: {
+        aria: 'Start the computer; about 15 minutes later it checks for a new version, downloads it when online, installs it while you work and says when it is done. It waits while the battery is under 50% and unplugged, on a metered connection, or when the disk is nearly full.',
+        steps: [
+          ['power', 'Start', 'work as every day'],
+          ['search', 'Check', 'about 15 minutes later'],
+          ['download', 'Download', 'when online'],
+          ['update', 'Install', 'while you work'],
+          ['check', 'Done', 'one small notification'],
+        ],
+        detour: { after: 2, title: 'Wait a little', text: 'Battery under 50% and unplugged, metered connection, disk nearly full' },
+        loop: 'At the next start, it checks again',
+        end: (latest) => `${latest} installed`,
+      },
+      appCenter: {
+        aria: 'At the first login the App Center opens with common apps already picked; click Install once and keep working while CaramOS downloads and installs them. On apps.vietnamlinuxfamily.net, Install on CaramOS opens the App Center on that app.',
+        steps: [
+          ['apps', 'App Center opens', 'by itself at the first login'],
+          ['check', 'Pick apps', 'common ones already picked'],
+          ['download', 'Click Install once', 'then keep working'],
+          ['update', 'Download, install', 'while you use the computer'],
+        ],
+        detour: { after: 0, title: 'Or from the website', text: 'Install on CaramOS at apps.vietnamlinuxfamily.net' },
+      },
+      help: {
+        aria: 'Click the question mark of Feedback and Help on the right of the taskbar, attach a picture or a video, add the computer’s details if you agree; the Vietnam Linux Family community reviews and answers in Vietnamese, and you are notified of answers.',
+        steps: [
+          ['help', 'Click the ?', 'Feedback & Help, right of the taskbar'],
+          ['camera', 'Attach a picture', 'blur private parts first'],
+          ['shield', 'Add the details', 'if you agree, without name or IP'],
+          ['people', 'VNLF community', 'reviews and answers'],
+          ['bell', 'A notification', 'when someone answers'],
+        ],
+      },
+      printers: {
+        aria: 'Plug in the Canon printer, Driver Check says it has no driver, click to install the driver and type your password, then print.',
+        steps: [
+          ['plug', 'Plug it in', 'Canon LBP2900, LBP3300, LBP6300dn…'],
+          ['chip', 'Driver Check', 'says “Printer has no driver”'],
+          ['download', 'Install the driver', 'password, then Canon’s terms'],
+          ['printer', 'Print', 'still works after unplugging'],
+        ],
+        end: () => 'printed',
+      },
     },
-    move: {
-      aria: 'Desktop, documents, Zalo files, bookmarks, Outlook mail and fonts go through Windows Data Transfer to the CaramOS computer.',
-      from: 'On the Windows computer',
-      to: 'On CaramOS',
-      tool: 'Windows Data Transfer',
-      toolNote: 'Copies only, changes nothing on Windows',
-      items: [
-        ['Desktop', 'Desktop'],
-        ['Documents, Pictures, Downloads', 'Documents, Pictures, Downloads'],
-        ['Files received in Zalo', 'Zalo files'],
-        ['Chrome, Edge, Cốc Cốc bookmarks', 'Bookmarks for Firefox'],
-        ['Outlook mail (.pst)', 'Mail for Thunderbird'],
-        ['Fonts', 'Fonts'],
-      ],
-      waiting: 'waiting',
-      copied: 'copied',
+    fans: {
+      move: {
+        mode: 'pair',
+        aria: 'Desktop, documents, Zalo files, bookmarks, Outlook mail and fonts go through Windows Data Transfer to the CaramOS computer.',
+        fromLabel: 'On the Windows computer',
+        from: ['Desktop', 'Documents, Pictures, Downloads', 'Files received in Zalo', 'Chrome, Edge, Cốc Cốc bookmarks', 'Outlook mail (.pst)', 'Fonts'],
+        hub: ['Windows Data Transfer', 'Copies only, changes nothing on Windows'],
+        toLabel: 'On CaramOS',
+        to: ['Desktop', 'Documents, Pictures, Downloads', 'Zalo files', 'Bookmarks for Firefox', 'Mail for Thunderbird', 'Fonts'],
+        waiting: 'waiting',
+        done: () => 'copied',
+      },
+      business: {
+        mode: 'broadcast',
+        aria: 'From the admin computer, wallpaper, browser, printers, Wi-Fi and USB are set for the staff computers on the company network.',
+        fromLabel: 'You set',
+        from: ['Wallpaper', 'Browser', 'Printers', 'Wi-Fi', 'USB'],
+        hub: ['Admin computer', 'For the whole company or one department'],
+        toLabel: 'Staff computers',
+        to: ['PC 01', 'PC 02', 'PC 03', 'PC 04'],
+        waiting: 'waiting',
+        done: (item) => `got ${item === 'USB' || item === 'Wi-Fi' ? item : item.toLowerCase()}`,
+      },
+      upgrade: {
+        mode: 'converge',
+        aria: 'A computer from 1.0.2 waits for the notification and clicks Update, a 1.0.1 computer runs the Update Center install command once, and anyone in a hurry runs the upgrade command; the Update Center brings it to the new version without reinstalling, with data kept.',
+        fromLabel: 'Your computer runs',
+        hub: ['Update Center', 'No reinstall'],
+        toLabel: 'After the upgrade',
+        waiting: 'waiting',
+        done: () => 'data kept',
+      },
+    },
+    driver: {
+      aria: 'The Driver Check window: the NVIDIA graphics card and the Broadcom Wi-Fi need attention, each with an Install driver button; wired network, sound, Bluetooth and webcam work.',
+      window: 'Driver Check',
+      todoTitle: 'To do',
+      todos: [['NVIDIA graphics card', 'No NVIDIA driver yet', 'Install driver'], ['Broadcom Wi-Fi', 'No Wi-Fi driver yet', 'Install driver']],
+      listTitle: 'This computer’s hardware',
+      devices: ['NVIDIA graphics card', 'Broadcom Wi-Fi', 'Wired network', 'Sound', 'Bluetooth', 'Webcam'],
+      ok: 'Working',
+      need: 'Needs attention',
+      busy: 'Installing',
+      doneButton: 'Done',
+      doneNote: 'Driver installed',
+    },
+    convert: {
+      aria: 'An old document typed in .VnTime shows “CéNG HßA X· HéI”; right-click, Convert to Unicode, and the new file with “(Unicode)” in its name reads “CỘNG HÒA XÃ HỘI”; the old file stays.',
+      oldLabel: 'Old document, .VnTime font',
+      oldText: 'CéNG HßA X· HéI',
+      action: ['Convert to Unicode', 'right-click the file'],
+      newLabel: 'New “(Unicode)” file',
+      newText: 'CỘNG HÒA XÃ HỘI',
+      keep: 'The old file stays as it was',
     },
     lab: {
       aria: 'The teacher’s computer connected to 12 pupils’ computers: the screen shown to the whole lab, every screen locked; when a pupil’s computer gets a new IP address, the teacher’s computer finds it again.',
@@ -142,6 +329,10 @@ export const kheCopy = {
         lock: 'Lock screens: the whole lab stops to listen.',
         ip: (name) => `${name} gets a new IP address. The teacher’s computer finds it again within minutes, with no new pairing.`,
       },
+    },
+    versions: {
+      label: 'Small updates',
+      caption: (count, base) => `small updates since ${base}, all installed by the computers themselves. Pick one to see what it fixed.`,
     },
   },
 };
