@@ -301,6 +301,12 @@ export const copy = {
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
       // A hotfix: CaramOS's own programs only, no ISO (docs/release-version-tracking.md); VERSION stays the ISO's.
+      ['1.5.3.1', 'Start Menu tìm đúng app, thanh tác vụ Xfce không tự đổi kiểu nữa', [
+        'Start Menu (bản Cinnamon) tìm đúng app hơn và nhanh hơn: gõ có dấu hay không dấu đều ra cùng kết quả, "cai dat" ra Cài đặt Hệ thống. Tên tiếng Anh và những từ quen dùng bên Windows như "task manager", "máy in" cũng tìm được.',
+        'Gõ tên app chưa cài, như "zalo" hay "chrome", hoặc tên phần mềm Windows, như "word" hay "photoshop": Start Menu hiện mục Cài thêm từ App Center với app làm được việc đó.',
+        'Bản Xfce: có máy từng tự đổi sang kiểu thanh tác vụ gốc của Xfce, một thanh ở trên và một dock nhỏ ở dưới. Giờ chuyện đó không xảy ra nữa. Máy nào đã bị đổi thì mở Settings, bấm Khôi phục giao diện CaramOS: thanh tác vụ và menu Start về như lúc mới cài, file, ứng dụng và hình nền giữ nguyên.',
+        'Một số máy cài từ CaramOS 1.0.11 trở về trước đứng ở màn hình "Đang cập nhật CaramOS: xong 0/68 bước" gần một tiếng mỗi lần bật máy. Lần bật máy sau khi nhận bản này, máy cập nhật xong trong vài phút rồi vào màn hình đăng nhập như thường.',
+      ]],
       ['1.5.2.10', 'Phòng máy: Veyon Master tự tìm lại máy học sinh khi máy đổi địa chỉ IP', [
         'Router cấp cho máy học sinh một địa chỉ IP khác, chẳng hạn sau khi router khởi động lại hay máy tắt vài ngày, thì máy giáo viên tự tìm lại máy đó trong vài phút. Trước đây Veyon Master báo máy đó không kết nối được, hoặc hiện màn hình của máy khác trong ô của nó.',
         'Phần này chạy trên máy giáo viên, máy học sinh không phải làm gì. Cập nhật xong, trên máy giáo viên đóng Veyon Master rồi mở lại một lần. Không phải ghép lại máy nào.',
@@ -740,6 +746,12 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.5.3.1', 'The Start Menu finds the right app, and the Xfce taskbar keeps its look', [
+        'The Start Menu (Cinnamon edition) finds the right app faster: typing with or without Vietnamese accents gives the same results. English names and words people know from Windows, such as "task manager" or "printer", work too.',
+        'Type the name of an app that is not installed, such as "zalo" or "chrome", or of a Windows program, such as "word" or "photoshop": the Start Menu shows Install from the App Center with an app that does the job.',
+        'Xfce edition: some computers switched by themselves to Xfce’s own taskbar, a bar at the top and a small dock at the bottom. That no longer happens. On a computer that switched, open Settings and click Restore CaramOS Look: the taskbar and the Start menu go back to how a new install has them, and files, apps and the wallpaper stay.',
+        'Some computers installed from CaramOS 1.0.11 or older waited at "Updating CaramOS: 0 of 68 steps done" for almost an hour each time they started. At the first start after this update they finish within minutes and the login screen comes as usual.',
+      ]],
       ['1.5.2.10', 'Computer Lab: Veyon Master finds students’ computers again when their IP address changes', [
         'When the router gives a student’s computer another IP address, for example after the router restarted or the computer was off for some days, the teacher’s computer finds it again within a few minutes. Before, Veyon Master showed that computer as unreachable, or another computer’s screen in its tile.',
         'This runs on the teacher’s computer; the students’ computers need nothing. After the update, close Veyon Master on the teacher’s computer and open it again once. No computer needs to be paired again.',
