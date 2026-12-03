@@ -178,8 +178,8 @@ function landingGraph(lang, url) {
         publisher: { '@id': org['@id'] },
         author: { '@id': org['@id'] },
         hasPart: [
-          { '@type': 'SoftwareApplication', name: 'CaramOS Cinnamon', softwareVersion: VERSION, operatingSystem: 'Linux', applicationCategory: 'OperatingSystem', downloadUrl: links.isoCinnamon, fileSize: '2.9 GB', memoryRequirements: '4 GB RAM' },
-          { '@type': 'SoftwareApplication', name: 'CaramOS Xfce', softwareVersion: VERSION, operatingSystem: 'Linux', applicationCategory: 'OperatingSystem', downloadUrl: links.isoXfce, fileSize: '2.7 GB', memoryRequirements: '2 GB RAM' },
+          { '@type': 'SoftwareApplication', name: 'CaramOS Cinnamon', softwareVersion: VERSION, operatingSystem: 'Linux', applicationCategory: 'OperatingSystem', downloadUrl: links.isoCinnamon, fileSize: '3.0 GB', memoryRequirements: '4 GB RAM' },
+          { '@type': 'SoftwareApplication', name: 'CaramOS Xfce', softwareVersion: VERSION, operatingSystem: 'Linux', applicationCategory: 'OperatingSystem', downloadUrl: links.isoXfce, fileSize: '2.9 GB', memoryRequirements: '2 GB RAM' },
         ],
       },
       {
@@ -466,8 +466,8 @@ const llms = `# CaramOS
 
 - Version: ${VERSION}, released ${RELEASE_DATE}. Website: ${SITE}/ (Vietnamese), ${SITE}/en/ (English).
 - For schools: ${urlOf('education', 'en')}. For companies: ${urlOf('business', 'en')}.
-- Download the Cinnamon edition (2.9 GB, computers with 4 GB of RAM or more): ${links.isoCinnamon}
-- Download the Xfce edition (2.7 GB, 2 GB computers and school labs): ${links.isoXfce}
+- Download the Cinnamon edition (3.0 GB, computers with 4 GB of RAM or more): ${links.isoCinnamon}
+- Download the Xfce edition (2.9 GB, 2 GB computers and school labs): ${links.isoXfce}
 - Checksums: ${links.checksums} and ${links.checksumsXfce}
 - Release notes: ${links.release}
 - Source code (GPL-3.0): ${links.repo}
