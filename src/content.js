@@ -300,6 +300,12 @@ export const copy = {
     releaseScrollHint: 'Cuộn để xem các bản trước ↓',
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
+      // 1.5.4.1: OTA only (tag ota-1.5.4.1); the ISO stays 1.5.4.
+      ['1.5.4.1', 'Thống kê số máy hằng ngày biết thêm máy dùng ở trường hay ở công ty', [
+        'Mỗi ngày một lần, máy vẫn báo cho trang CaramOS rằng máy đang được dùng, kèm phiên bản và bản Cinnamon hay Xfce. Từ bản này, máy báo thêm nó thuộc Phòng máy (máy giáo viên hay học sinh), thuộc CaramOS Doanh nghiệp (máy quản lý hay nhân viên), hay không thuộc nhóm nào.',
+        'Các máy cùng một phòng máy, hoặc cùng một công ty, gửi kèm một mã nhóm giống nhau để biết mỗi nơi có bao nhiêu máy. Mã này đổi mỗi ngày và không chứa tên trường, tên công ty hay tên máy. Không gửi gì khác.',
+        'Muốn tắt hẳn việc đếm máy: chạy `sudo caramos-ota --stats off`.',
+      ]],
       // 1.5.4 (3/12): OTA (tag ota-1.5.4) and an ISO (tag v1.5.4) on the same commit; VERSION in server/release.js names it.
       ['1.5.4', 'Ứng dụng của CaramOS tự lên bản mới, loa màn hình không còn to hết cỡ lúc bật máy', [
         'CaramOS Doanh nghiệp, Ký số và plugin thanh tác vụ Xfce giờ tự lên bản mới cùng CaramOS, giống App Center, không phải mở Trình quản lý cập nhật nữa. Máy chưa cài ứng dụng nào thì không bị cài thêm.',
@@ -755,6 +761,11 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.5.4.1', 'The daily count of computers also tells whether they are used in a school or a company', [
+        'Once a day the computer still tells the CaramOS site that it is in use, with its version and edition. From this version it also says whether it is in a Computer Lab (a teacher’s or a student’s computer), in CaramOS Business (the admin or an employee), or neither.',
+        'The computers of one lab, or of one company, send the same group number, so the count shows how many computers each place has. The number changes every day and names no school, company or computer. Nothing else is sent.',
+        'To turn the count off: run `sudo caramos-ota --stats off`.',
+      ]],
       ['1.5.4', 'CaramOS’s own apps update themselves, and monitor speakers no longer start at full volume', [
         'CaramOS Business, the digital signature tools and the Xfce taskbar plugin now update with CaramOS, like the App Center, without opening the Update Manager. Nothing is installed on a computer that does not have them.',
         'A computer with CaramOS Business gets version 0.4.0 in this update. The admin computer can hand its role to another computer over the network: open Backup, click Hand over to another machine, then type the code on the new computer. Employees’ computers follow the new one without pairing again. The app also has a new icon.',
