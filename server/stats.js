@@ -66,8 +66,18 @@ export async function readStats(db, now = new Date()) {
       + 'GROUP BY reason ORDER BY n DESC').bind(from30),
     recent: db.prepare('SELECT at, edition, version, mirror, country, region, city, source, os, kind, reason FROM downloads '
       + 'ORDER BY id DESC LIMIT 50'),
-    active: db.prepare('SELECT day, COUNT(*) AS total, SUM(edition = \'cinnamon\') AS cinnamon, SUM(edition = \'xfce\') AS xfce '
+    active: db.prepare('SELECT day, COUNT(*) AS total, SUM(edition = \'cinnamon\') AS cinnamon, SUM(edition = \'xfce\') AS xfce, '
+      + "SUM(setting = 'home') AS home, SUM(setting = 'school') AS school, SUM(setting = 'business') AS business, "
+      + 'SUM(setting IS NULL) AS unknown, '
+      + "COUNT(DISTINCT CASE WHEN setting = 'school' THEN COALESCE(org, id) END) AS labs, "
+      + "COUNT(DISTINCT CASE WHEN setting = 'business' THEN COALESCE(org, id) END) AS businesses "
       + 'FROM active_machines WHERE day >= ?1 GROUP BY day ORDER BY day DESC').bind(activeFrom),
+    // The places of the newest day: one row per lab or business (org), largest first. A computer that could not read
+    // its group counts as a place of its own.
+    activePlaces: db.prepare('SELECT setting, COUNT(*) AS n, '
+      + "SUM(role IN ('teacher', 'admin')) AS heads, SUM(role IN ('student', 'employee')) AS members "
+      + "FROM active_machines WHERE day = (SELECT MAX(day) FROM active_machines) AND setting IN ('school', 'business') "
+      + 'GROUP BY setting, COALESCE(org, id) ORDER BY n DESC LIMIT 100'),
     activeVersions: db.prepare('SELECT version, COUNT(*) AS n FROM active_machines '
       + 'WHERE day = (SELECT MAX(day) FROM active_machines) GROUP BY version ORDER BY n DESC'),
   };
@@ -97,6 +107,33 @@ function table(head, rows) {
   const th = head.map((h, i) => `<th${numeric[i] ? ' class="num"' : ''}>${escapeHtml(h)}</th>`).join('');
   const body = rows.map((cells) => `<tr>${cells.map((c, i) => `<td${numeric[i] ? ' class="num"' : ''}>${escapeHtml(c ?? 0)}</td>`).join('')}</tr>`).join('');
   return `<table><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table>`;
+}
+
+// Where the computers of the newest day are used: how many at home, in labs, in businesses, and how many places.
+function settingsSection(stats) {
+  const day = stats.active[0];
+  if (!day) return '';
+  const places = stats.activePlaces || [];
+  const count = (setting) => places.filter((p) => p.setting === setting).length;
+  const summary = table(['Nơi dùng', 'Máy', 'Số nơi'], [
+    ['Máy lẻ: không thuộc Phòng máy hay CaramOS Doanh nghiệp', day.home ?? 0, null],
+    ['Trường học: Phòng máy', day.school ?? 0, `${count('school')} phòng máy`],
+    ['Doanh nghiệp: CaramOS Doanh nghiệp', day.business ?? 0, `${count('business')} doanh nghiệp`],
+    ['Chưa rõ: máy chưa lên CaramOS 1.5.4.1', day.unknown ?? 0, null],
+  ].map(([label, n, where]) => [label, n, where ?? '']));
+  const numbered = { school: 0, business: 0 };
+  const rows = places.map((p) => {
+    numbered[p.setting] += 1;
+    const name = p.setting === 'school' ? `Phòng máy ${numbered.school}` : `Doanh nghiệp ${numbered.business}`;
+    const parts = p.setting === 'school'
+      ? [p.heads ? `${p.heads} máy giáo viên` : null, p.members ? `${p.members} máy học sinh` : null]
+      : [p.heads ? `${p.heads} máy quản lý` : null, p.members ? `${p.members} máy nhân viên` : null];
+    return [name, p.n, parts.filter(Boolean).join(', ')];
+  });
+  return `<h2>Máy dùng ở đâu (ngày ${escapeHtml(`${day.day.slice(8)}/${day.day.slice(5, 7)}`)})</h2>
+<p class="dim">Từ CaramOS 1.5.4.1, máy báo thêm nó thuộc Phòng máy hay CaramOS Doanh nghiệp, kèm một mã nhóm chung cho các máy cùng một phòng máy hoặc cùng một doanh nghiệp. Mã đổi mỗi ngày và không chứa tên trường, công ty hay máy, nên chỉ đếm được trong từng ngày. Một trường có nhiều phòng máy (mỗi phòng một máy giáo viên) thì tính thành nhiều phòng.</p>
+<div class="grid"><section>${summary}</section>
+<section><h2>Từng phòng máy, từng doanh nghiệp</h2>${table(['Nơi', 'Máy', 'Gồm'], rows)}</section></div>`;
 }
 
 function dailyChart(stats) {
@@ -145,7 +182,7 @@ tr:last-child td{border-bottom:0}.grid{display:grid;grid-template-columns:repeat
 .bar{flex:1;height:100%;display:flex;flex-direction:column-reverse;position:relative}.bar span{display:block;width:100%}
 .bar .c{background:var(--c);border-radius:3px 3px 0 0}.bar .x{background:var(--x)}.bar small{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;color:var(--dim)}
 .legend{color:var(--dim);font-size:13px}.legend span{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px}
-.legend .c{background:var(--c)}.legend .x{background:var(--x)}.scroll{overflow-x:auto}
+.legend .c{background:var(--c)}.legend .x{background:var(--x)}.scroll{overflow-x:auto}.wide{grid-column:1/-1}
 </style></head><body><main>
 <h1>Thống kê CaramOS</h1>
 <p class="dim">Cập nhật lúc ${escapeHtml(vietnamTime(now.toISOString()))}. Ngày tính theo giờ Việt Nam. Trang này không có trên Google; đừng chia sẻ đường dẫn.</p>
@@ -164,10 +201,13 @@ ${dailyChart(stats)}
 </div>
 <h2>50 lượt bấm gần nhất</h2>
 <div class="scroll">${table(['Lúc', 'Bản', 'Tải từ', 'Nơi', 'Nguồn', 'Máy', 'Tính'], stats.recent.map((r) => [vietnamTime(r.at), `${EDITION[r.edition] || r.edition} ${r.version}`, MIRROR[r.mirror] || r.mirror, place(r), SOURCE[r.source] || r.source, OS[r.os] || r.os, KIND[r.kind] || 'Có']))}</div>
+${settingsSection(stats)}
 <h2>Máy đang dùng CaramOS mỗi ngày</h2>
 <p class="dim">Mỗi máy báo một lần một ngày (ngày theo giờ UTC) bằng một mã đổi mỗi ngày; máy tắt thống kê thì không báo.${lastActive ? ` Ngày gần nhất: ${escapeHtml(lastActive.total)} máy.` : ''}</p>
 <div class="grid">
-<section>${table(['Ngày', 'Tất cả', 'Cinnamon', 'Xfce'], stats.active.map((r) => [`${r.day.slice(8)}/${r.day.slice(5, 7)}`, r.total, r.cinnamon, r.xfce]))}</section>
+<section class="wide scroll">${table(['Ngày', 'Tất cả', 'Cinnamon', 'Xfce', 'Máy lẻ', 'Phòng máy: máy', 'Số phòng máy', 'Doanh nghiệp: máy', 'Số doanh nghiệp', 'Chưa rõ'],
+  stats.active.map((r) => [`${r.day.slice(8)}/${r.day.slice(5, 7)}`, r.total, r.cinnamon, r.xfce, r.home ?? 0, r.school ?? 0, r.labs ?? 0,
+    r.business ?? 0, r.businesses ?? 0, r.unknown ?? 0]))}</section>
 <section><h2>Phiên bản đang chạy (ngày gần nhất)</h2>${table(['Phiên bản', 'Máy'], stats.activeVersions.map((r) => [r.version, r.n]))}</section>
 </div>
 </main></body></html>`;

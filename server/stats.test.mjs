@@ -19,14 +19,16 @@ function stats(overrides = {}) {
     filtered: [{ reason: 'may-chu', n: 5, month: 5 }, { reason: 'bam-lai', n: 2, month: 1 }],
     recent: [{ at: '2026-11-25T03:04:05Z', edition: 'xfce', version: '1.5.1', mirror: 'r2', country: 'VN', region: 'Hanoi', city: 'Hanoi', source: 'edu', os: 'windows', kind: 'nguoi', reason: null },
       { at: '2026-11-25T03:00:00Z', edition: 'cinnamon', version: '1.5.1', mirror: 'r2', country: 'US', region: 'Virginia', city: 'Ashburn', source: 'hero', os: 'mac', kind: 'bot', reason: 'may-chu' }],
-    active: [{ day: '2026-11-25', total: 40, cinnamon: 30, xfce: 10 }],
+    active: [{ day: '2026-11-25', total: 40, cinnamon: 30, xfce: 10, home: 6, school: 25, business: 7, unknown: 2, labs: 1, businesses: 2 }],
+    activePlaces: [{ setting: 'school', n: 25, heads: 1, members: 24 }, { setting: 'business', n: 5, heads: 1, members: 4 },
+      { setting: 'business', n: 2, heads: 0, members: 2 }],
     activeVersions: [{ version: '1.5.1', n: 35 }, { version: '1.5.0', n: 5 }],
     ...overrides,
   };
 }
 
 function fakeDb(data) {
-  const order = ['totals', 'editions', 'versions', 'daily', 'places', 'sources', 'systems', 'filtered', 'recent', 'active', 'activeVersions'];
+  const order = ['totals', 'editions', 'versions', 'daily', 'places', 'sources', 'systems', 'filtered', 'recent', 'active', 'activePlaces', 'activeVersions'];
   const statement = { bind: () => statement };
   return {
     prepare: () => statement,
@@ -62,6 +64,10 @@ test('the right key shows the page, private and without scripts', async () => {
   const html = await response.text();
   assert.match(html, /<meta name="robots" content="noindex, nofollow, noarchive">/);
   assert.doesNotMatch(html, /<script/i);
+  for (const text of ['Phòng máy 1', '1 máy giáo viên, 24 máy học sinh', 'Doanh nghiệp 2', '2 máy nhân viên', '2 doanh nghiệp',
+    'chưa lên CaramOS 1.5.4.1']) {
+    assert.ok(html.includes(text), text);
+  }
   for (const text of ['Thống kê CaramOS', 'Hanoi (Việt Nam)', 'SourceForge (dự phòng)', 'facebook.com', 'Windows', '40 máy', '12:00 25/11',
     'Máy chủ trong trung tâm dữ liệu', 'Không: máy']) {
     assert.ok(html.includes(text), text);
@@ -79,12 +85,12 @@ test('what visitors send is escaped', () => {
 
 test('an empty database still renders', () => {
   const html = renderStats(stats({ totals: { total: 0, today: 0, week: 0, month: 0 }, editions: [], versions: [], daily: [],
-    places: [], sources: [], systems: [], recent: [], active: [], activeVersions: [] }));
+    places: [], sources: [], systems: [], recent: [], active: [], activePlaces: [], activeVersions: [] }));
   assert.ok(html.includes('Chưa có số liệu.'));
 });
 
 test('only people are counted; the rest is listed by reason (real SQL)', async () => {
-  const db = sqliteD1(['0002_active_machines.sql', '0003_downloads.sql', '0005_download_kinds.sql']);
+  const db = sqliteD1(['0002_active_machines.sql', '0003_downloads.sql', '0005_download_kinds.sql', '0006_active_setting.sql']);
   const insert = db.sqlite.prepare('INSERT INTO downloads (at, day, edition, version, mirror, country, region, city, source, os, kind, reason) '
     + "VALUES (?, ?, ?, '1.5.2', 'r2', ?, NULL, NULL, 'hero', 'windows', ?, ?)");
   insert.run('2026-11-27T03:00:00Z', '2026-11-27', 'cinnamon', 'VN', 'nguoi', null);
@@ -97,4 +103,30 @@ test('only people are counted; the rest is listed by reason (real SQL)', async (
   assert.deepEqual(result.places, [{ country: 'VN', region: null, city: null, n: 1 }]);
   assert.deepEqual(result.filtered, [{ reason: 'may-chu', n: 2, month: 2 }, { reason: 'bam-lai', n: 1, month: 1 }]);
   assert.deepEqual(result.recent.map((row) => row.kind), ['bot', 'bot', 'lap', 'nguoi']);
+});
+
+test('computers by setting and place, newest day (real SQL)', async () => {
+  const db = sqliteD1(['0002_active_machines.sql', '0003_downloads.sql', '0005_download_kinds.sql', '0006_active_setting.sql']);
+  const insert = db.sqlite.prepare("INSERT INTO active_machines (day, id, version, edition, setting, role, org) VALUES (?, ?, '1.5.4.1', 'xfce', ?, ?, ?)");
+  const lab = '0123456789abcdef';
+  const firm = 'fedcba9876543210';
+  insert.run('2026-12-04', 't', 'school', 'teacher', lab);
+  for (const id of ['s1', 's2', 's3']) insert.run('2026-12-04', id, 'school', 'student', lab);
+  insert.run('2026-12-04', 'a', 'business', 'admin', firm);
+  insert.run('2026-12-04', 'e1', 'business', 'employee', firm);
+  insert.run('2026-12-04', 'e2', 'business', 'employee', null);
+  insert.run('2026-12-04', 'h', 'home', null, null);
+  insert.run('2026-12-04', 'old', null, null, null);
+  insert.run('2026-12-03', 'yesterday', 'business', 'employee', 'aaaaaaaaaaaaaaaa');
+  const result = await readStats(db, new Date('2026-12-04T05:00:00Z'));
+  assert.deepEqual({ ...result.active[0] }, { day: '2026-12-04', total: 9, cinnamon: 0, xfce: 9, home: 1, school: 4, business: 3, unknown: 1,
+    labs: 1, businesses: 2 });
+  assert.deepEqual(result.activePlaces.map((row) => ({ ...row })), [
+    { setting: 'school', n: 4, heads: 1, members: 3 },
+    { setting: 'business', n: 2, heads: 1, members: 1 },
+    { setting: 'business', n: 1, heads: 0, members: 1 },
+  ]);
+  const html = renderStats(result, new Date('2026-12-04T05:00:00Z'));
+  assert.ok(html.includes('Phòng máy 1'));
+  assert.ok(html.includes('1 máy giáo viên, 3 máy học sinh'));
 });
