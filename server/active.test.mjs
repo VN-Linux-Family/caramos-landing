@@ -2,9 +2,12 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
 import { MAX_BODY, handleReport, methodNotAllowed, parseReport, utcDay } from './active.js';
+import { sqliteD1 } from './sqlite-d1.mjs';
 
 const ID = createHash('sha256').update('0123456789abcdef0123456789abcdef:2026-11-25:caramos-active').digest('hex');
 const GOOD = { id: ID, version: '1.5.2', edition: 'cinnamon' };
+const NONE = { setting: null, role: null, org: null };
+const ORG = 'a1b2c3d4e5f60718';
 
 function fakeDb() {
   const rows = new Map();
@@ -13,11 +16,11 @@ function fakeDb() {
     prepare(sql) {
       assert.match(sql, /^INSERT OR IGNORE INTO active_machines/);
       return {
-        bind(day, id, version, edition) {
+        bind(day, id, version, edition, setting, role, org) {
           return {
             async run() {
               const key = `${day}|${id}`;
-              if (!rows.has(key)) rows.set(key, { day, id, version, edition });
+              if (!rows.has(key)) rows.set(key, { day, id, version, edition, setting, role, org });
             },
           };
         },
@@ -40,9 +43,35 @@ test('utcDay is the UTC date', () => {
 });
 
 test('a well-formed report is accepted as it is', () => {
-  assert.deepEqual(parseReport(GOOD), GOOD);
-  assert.deepEqual(parseReport({ ...GOOD, edition: 'xfce', version: '1.5.2+test1' }), { ...GOOD, edition: 'xfce', version: '1.5.2+test1' });
-  assert.deepEqual(parseReport({ ...GOOD, version: '1.5.1~rc1' }), { ...GOOD, version: '1.5.1~rc1' });
+  assert.deepEqual(parseReport(GOOD), { ...GOOD, ...NONE });
+  assert.deepEqual(parseReport({ ...GOOD, edition: 'xfce', version: '1.5.2+test1' }), { ...GOOD, ...NONE, edition: 'xfce', version: '1.5.2+test1' });
+  assert.deepEqual(parseReport({ ...GOOD, version: '1.5.1~rc1' }), { ...GOOD, ...NONE, version: '1.5.1~rc1' });
+});
+
+test('where the computer is used (1.5.4.1 on)', () => {
+  assert.deepEqual(parseReport({ ...GOOD, setting: 'home' }), { ...GOOD, ...NONE, setting: 'home' });
+  assert.deepEqual(parseReport({ ...GOOD, setting: 'school', role: 'student', org: ORG }),
+    { ...GOOD, setting: 'school', role: 'student', org: ORG });
+  assert.deepEqual(parseReport({ ...GOOD, setting: 'business', role: 'admin', org: ORG }),
+    { ...GOOD, setting: 'business', role: 'admin', org: ORG });
+  // A business computer whose admin key could not be read still says where it is.
+  assert.deepEqual(parseReport({ ...GOOD, setting: 'business', role: 'employee' }),
+    { ...GOOD, setting: 'business', role: 'employee', org: null });
+  for (const bad of [
+    { ...GOOD, setting: 'office' },
+    { ...GOOD, setting: 'home', role: 'admin' },
+    { ...GOOD, setting: 'home', org: ORG },
+    { ...GOOD, setting: 'school' },
+    { ...GOOD, setting: 'school', role: 'admin', org: ORG },
+    { ...GOOD, setting: 'business', role: 'teacher', org: ORG },
+    { ...GOOD, setting: 'business', role: 'admin', org: ORG.toUpperCase() },
+    { ...GOOD, setting: 'business', role: 'admin', org: `${ORG}00` },
+    { ...GOOD, setting: 'business', role: 'admin', org: 42 },
+    { ...GOOD, role: 'admin' },
+    { ...GOOD, org: ORG },
+  ]) {
+    assert.equal(parseReport(bad), null, JSON.stringify(bad));
+  }
 });
 
 test('anything else in a report is refused', () => {
@@ -70,10 +99,20 @@ test('a report is counted once per computer per day', async () => {
   assert.equal((await handleReport(post(GOOD), db, now)).status, 204);
   assert.equal((await handleReport(post(GOOD), db, now)).status, 204);
   assert.equal(db.rows.size, 1);
-  assert.deepEqual([...db.rows.values()][0], { day: '2026-11-25', ...GOOD });
+  assert.deepEqual([...db.rows.values()][0], { day: '2026-11-25', ...GOOD, ...NONE });
   const other = createHash('sha256').update('another').digest('hex');
   await handleReport(post({ ...GOOD, id: other, edition: 'xfce' }), db, now);
   assert.equal(db.rows.size, 2);
+});
+
+test('the setting reaches the table (real SQL)', async () => {
+  const db = sqliteD1(['0002_active_machines.sql', '0006_active_setting.sql']);
+  const now = new Date('2026-12-03T15:00:00Z');
+  const other = createHash('sha256').update('another').digest('hex');
+  assert.equal((await handleReport(post(GOOD), db, now)).status, 204);
+  assert.equal((await handleReport(post({ ...GOOD, id: other, setting: 'business', role: 'employee', org: ORG }), db, now)).status, 204);
+  assert.deepEqual(db.sqlite.prepare('SELECT id, setting, role, org FROM active_machines ORDER BY setting').all().map((row) => ({ ...row })),
+    [{ id: GOOD.id, setting: null, role: null, org: null }, { id: other, setting: 'business', role: 'employee', org: ORG }]);
 });
 
 test('the answer says nothing and is never cached', async () => {

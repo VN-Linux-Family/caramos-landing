@@ -2,6 +2,9 @@
 //
 // Once a day, the daily update check of each computer (caramos-ota) posts to /api/active:
 //   {"id": "<64 hex>", "version": "1.5.2", "edition": "cinnamon" | "xfce"}
+// and from caramos-ota 1.5.4.1 on also where the computer is used (migrations/0006_active_setting.sql):
+//   "setting": "home" | "school" | "business", "role": "teacher" | "student" | "admin" | "employee" (not at home),
+//   "org": "<16 hex>" shared on that day by the computers of one lab or one business (optional).
 // id is the SHA-256 of the computer's /etc/machine-id, the UTC day and a fixed word, made on the computer. It changes
 // every day, so the days of one computer cannot be linked and no computer can be identified; counting the distinct ids
 // of a day gives the number of computers switched on that day. Users can turn the report off on their computer
@@ -13,22 +16,39 @@ export const MAX_BODY = 1024;
 const ID = /^[0-9a-f]{64}$/;
 const VERSION = /^[0-9]{1,3}(\.[0-9]{1,3}){1,3}([~+-][0-9A-Za-z.~+-]{1,24})?$/;
 export const EDITIONS = new Set(['cinnamon', 'xfce']);
+// The roles of each setting; a computer at home has none.
+export const ROLES = { home: new Set(), school: new Set(['teacher', 'student']), business: new Set(['admin', 'employee']) };
+const ORG = /^[0-9a-f]{16}$/;
+const FIELDS = new Set(['id', 'version', 'edition', 'setting', 'role', 'org']);
 
 // "YYYY-MM-DD" of a moment in UTC, the day the computer's id is made for.
 export function utcDay(now = new Date()) {
   return now.toISOString().slice(0, 10);
 }
 
-// The report, checked: {id, version, edition}, or null when anything is missing, extra or malformed.
+// The report, checked: {id, version, edition, setting, role, org} (the last three null when not sent), or null when
+// anything is missing, extra, malformed or does not fit together.
 export function parseReport(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
-  const keys = Object.keys(value).sort().join(',');
-  if (keys !== 'edition,id,version') return null;
+  const keys = Object.keys(value);
+  if (keys.some((key) => !FIELDS.has(key)) || !['id', 'version', 'edition'].every((key) => key in value)) return null;
   const { id, version, edition } = value;
   if (typeof id !== 'string' || !ID.test(id)) return null;
   if (typeof version !== 'string' || version.length > 32 || !VERSION.test(version)) return null;
   if (typeof edition !== 'string' || !EDITIONS.has(edition)) return null;
-  return { id, version, edition };
+  const report = { id, version, edition, setting: null, role: null, org: null };
+  if (!('setting' in value)) return ('role' in value || 'org' in value) ? null : report;
+  const { setting } = value;
+  if (typeof setting !== 'string' || !Object.hasOwn(ROLES, setting)) return null;
+  report.setting = setting;
+  if (setting === 'home') return ('role' in value || 'org' in value) ? null : report;
+  if (typeof value.role !== 'string' || !ROLES[setting].has(value.role)) return null;
+  report.role = value.role;
+  if ('org' in value) {
+    if (typeof value.org !== 'string' || !ORG.test(value.org)) return null;
+    report.org = value.org;
+  }
+  return report;
 }
 
 function reply(status, body) {
@@ -52,8 +72,9 @@ export async function handleReport(request, db, now = new Date()) {
   }
   const report = parseReport(value);
   if (!report) return reply(400, { error: 'bad report' });
-  await db.prepare('INSERT OR IGNORE INTO active_machines (day, id, version, edition) VALUES (?, ?, ?, ?)')
-    .bind(utcDay(now), report.id, report.version, report.edition).run();
+  await db.prepare('INSERT OR IGNORE INTO active_machines (day, id, version, edition, setting, role, org) '
+    + 'VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .bind(utcDay(now), report.id, report.version, report.edition, report.setting, report.role, report.org).run();
   return reply(204);
 }
 
