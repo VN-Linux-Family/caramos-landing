@@ -300,12 +300,14 @@ export const copy = {
     releaseScrollHint: 'Cuộn để xem các bản trước ↓',
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
-      // A hotfix: CaramOS's own programs only, no ISO (docs/release-version-tracking.md); VERSION stays the ISO's.
+      // 1.5.3.1 also has an ISO (tag v1.5.3.1, 3/12): VERSION in server/release.js names it. The hotfixes before it
+      // changed CaramOS's own programs only, with no ISO (docs/release-version-tracking.md).
       ['1.5.3.1', 'Start Menu tìm đúng app, thanh tác vụ Xfce không tự đổi kiểu nữa', [
         'Start Menu (bản Cinnamon) tìm đúng app hơn và nhanh hơn: gõ có dấu hay không dấu đều ra cùng kết quả, "cai dat" ra Cài đặt Hệ thống. Tên tiếng Anh và những từ quen dùng bên Windows như "task manager", "máy in" cũng tìm được.',
         'Gõ tên app chưa cài, như "zalo" hay "chrome", hoặc tên phần mềm Windows, như "word" hay "photoshop": Start Menu hiện mục Cài thêm từ App Center với app làm được việc đó.',
         'Bản Xfce: có máy từng tự đổi sang kiểu thanh tác vụ gốc của Xfce, một thanh ở trên và một dock nhỏ ở dưới. Giờ chuyện đó không xảy ra nữa. Máy nào đã bị đổi thì mở Settings, bấm Khôi phục giao diện CaramOS: thanh tác vụ và menu Start về như lúc mới cài, file, ứng dụng và hình nền giữ nguyên.',
         'Một số máy cài từ CaramOS 1.0.11 trở về trước đứng ở màn hình "Đang cập nhật CaramOS: xong 0/68 bước" gần một tiếng mỗi lần bật máy. Lần bật máy sau khi nhận bản này, máy cập nhật xong trong vài phút rồi vào màn hình đăng nhập như thường.',
+        'Có file cài mới (ISO 1.5.3.1). USB chạy thử khởi động nhanh hơn trên máy yếu. Menu khởi động từ USB không còn ô đen. Trình cài đặt ghi đúng tên CaramOS, và nói rõ khi ổ đĩa không đủ chỗ để cài cạnh Windows. Máy mới cài có sẵn App Center 0.7.0.',
       ]],
       ['1.5.2.10', 'Phòng máy: Veyon Master tự tìm lại máy học sinh khi máy đổi địa chỉ IP', [
         'Router cấp cho máy học sinh một địa chỉ IP khác, chẳng hạn sau khi router khởi động lại hay máy tắt vài ngày, thì máy giáo viên tự tìm lại máy đó trong vài phút. Trước đây Veyon Master báo máy đó không kết nối được, hoặc hiện màn hình của máy khác trong ô của nó.',
@@ -751,6 +753,7 @@ export const copy = {
         'Type the name of an app that is not installed, such as "zalo" or "chrome", or of a Windows program, such as "word" or "photoshop": the Start Menu shows Install from the App Center with an app that does the job.',
         'Xfce edition: some computers switched by themselves to Xfce’s own taskbar, a bar at the top and a small dock at the bottom. That no longer happens. On a computer that switched, open Settings and click Restore CaramOS Look: the taskbar and the Start menu go back to how a new install has them, and files, apps and the wallpaper stay.',
         'Some computers installed from CaramOS 1.0.11 or older waited at "Updating CaramOS: 0 of 68 steps done" for almost an hour each time they started. At the first start after this update they finish within minutes and the login screen comes as usual.',
+        'A new install image (ISO 1.5.3.1). The live USB starts faster on weak computers. The USB boot menu no longer shows a black box. The installer names CaramOS, and says clearly when the disk has no room to install next to Windows. New installs come with App Center 0.7.0.',
       ]],
       ['1.5.2.10', 'Computer Lab: Veyon Master finds students’ computers again when their IP address changes', [
         'When the router gives a student’s computer another IP address, for example after the router restarted or the computer was off for some days, the teacher’s computer finds it again within a few minutes. Before, Veyon Master showed that computer as unreachable, or another computer’s screen in its tile.',
@@ -979,7 +982,7 @@ export const copy = {
 
 export const SITE = 'https://caramos.vietnamlinuxfamily.net';
 // The day VERSION is released: the JSON-LD's datePublished, llms.txt and the hero's last fact.
-export const RELEASE_DATE = '2026-11-25';
+export const RELEASE_DATE = '2026-12-03';
 const [releaseYear, releaseMonth, releaseDay] = RELEASE_DATE.split('-').map(Number);
 const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
   'November', 'December'];
@@ -1009,7 +1012,7 @@ Object.assign(copy.vi, {
     title: `Linux cho người Việt: CaramOS ${VERSION}, hệ điều hành miễn phí`,
     description: 'CaramOS là Linux cho người Việt, miễn phí và dựa trên Linux Mint. Cài xong là gõ tiếng Việt được, Zalo cài bằng một nút. Bản Xfce chạy cả trên máy cũ 2 GB RAM.',
     // The link preview (scripts/prerender.mjs ogImage) of every page.
-    ogAlt: 'Ảnh giới thiệu CaramOS 1.5.2, Linux cho người Việt: máy tự cập nhật, có âm lịch, chuyển từ Windows sang dễ hơn. Bên cạnh là cửa sổ Chọn ứng dụng cho máy ở lần đăng nhập đầu tiên.',
+    ogAlt: 'Ảnh giới thiệu CaramOS 1.5.3.1, Linux cho người Việt: máy tự cập nhật, có âm lịch, chuyển từ Windows sang dễ hơn. Bên cạnh là cửa sổ Chọn ứng dụng cho máy ở lần đăng nhập đầu tiên.',
   },
   skip: 'Bỏ qua, tới nội dung chính',
   // Anchors (#…) are sections of the home page; paths are pages of their own.
@@ -1140,7 +1143,7 @@ Object.assign(copy.en, {
   seo: {
     title: `Linux for Vietnamese users: CaramOS ${VERSION}, a free OS`,
     description: 'CaramOS is Linux for Vietnamese users: free, based on Linux Mint, with Vietnamese typing ready after install and Zalo one click away. Xfce runs on old 2 GB PCs.',
-    ogAlt: 'Banner for CaramOS 1.5.2, Linux for Vietnamese users: it updates itself, shows lunar dates and makes moving from Windows easier. Beside it, the App Center’s app picker at the first login, in Vietnamese.',
+    ogAlt: 'Banner for CaramOS 1.5.3.1, Linux for Vietnamese users: it updates itself, shows lunar dates and makes moving from Windows easier. Beside it, the App Center’s app picker at the first login, in Vietnamese.',
   },
   skip: 'Skip to the main content',
   menu: [['Which edition', '#editions'], ['Features', '#features'], ['Education', '/en/education/'], ['Business', '/en/business/'], ['Printers', '#printers'], ['Upgrade', '#ota'], ['What’s new', '#release-notes'], ['FAQ', '#faq']],
