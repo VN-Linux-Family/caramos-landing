@@ -300,6 +300,13 @@ export const copy = {
     releaseScrollHint: 'Cuộn để xem các bản trước ↓',
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
+      // 1.5.4 (3/12) goes through the OTA only (tag ota-1.5.4); the ISO stays 1.5.3.1, which VERSION names.
+      ['1.5.4', 'Ứng dụng của CaramOS tự lên bản mới, loa màn hình không còn to hết cỡ lúc bật máy', [
+        'CaramOS Doanh nghiệp, Ký số và plugin thanh tác vụ Xfce giờ tự lên bản mới cùng CaramOS, giống App Center, không phải mở Trình quản lý cập nhật nữa. Máy chưa cài ứng dụng nào thì không bị cài thêm.',
+        'Máy đã cài CaramOS Doanh nghiệp được nâng lên bản 0.4.0 ngay trong lần cập nhật này. Máy quản lý chuyển được vai trò sang một máy khác qua mạng: vào Sao lưu, bấm Chuyển sang máy khác, rồi nhập mã trên máy mới. Các máy nhân viên tự theo máy mới, không phải ghép lại. Ứng dụng cũng có biểu tượng mới.',
+        'Loa màn hình (cắm qua HDMI) và loa USB phát đúng mức trên thanh âm lượng ngay sau khi bật máy. Trước đây có máy phát to hết cỡ cho tới khi kéo thanh âm lượng một lần. Phần này có tác dụng từ lần đăng nhập sau khi cập nhật.',
+        'Bản này tới máy qua Update Center. File cài (ISO) vẫn là 1.5.3.1; cài từ ISO đó xong, máy tự lên 1.5.4.',
+      ]],
       // 1.5.3.1 also has an ISO (tag v1.5.3.1, 3/12): VERSION in server/release.js names it. The hotfixes before it
       // changed CaramOS's own programs only, with no ISO (docs/release-version-tracking.md).
       ['1.5.3.1', 'Start Menu tìm đúng app, thanh tác vụ Xfce không tự đổi kiểu nữa', [
@@ -748,6 +755,12 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.5.4', 'CaramOS’s own apps update themselves, and monitor speakers no longer start at full volume', [
+        'CaramOS Business, the digital signature tools and the Xfce taskbar plugin now update with CaramOS, like the App Center, without opening the Update Manager. Nothing is installed on a computer that does not have them.',
+        'A computer with CaramOS Business gets version 0.4.0 in this update. The admin computer can hand its role to another computer over the network: open Backup, click Hand over to another machine, then type the code on the new computer. Employees’ computers follow the new one without pairing again. The app also has a new icon.',
+        'Monitor speakers (on HDMI) and USB speakers play at the level the volume slider shows right after a start. Before, some computers played at full volume until the slider was moved once. This works from the first login after the update.',
+        'This release reaches computers through the Update Center. The install image (ISO) stays 1.5.3.1; a computer installed from it updates itself to 1.5.4.',
+      ]],
       ['1.5.3.1', 'The Start Menu finds the right app, and the Xfce taskbar keeps its look', [
         'The Start Menu (Cinnamon edition) finds the right app faster: typing with or without Vietnamese accents gives the same results. English names and words people know from Windows, such as "task manager" or "printer", work too.',
         'Type the name of an app that is not installed, such as "zalo" or "chrome", or of a Windows program, such as "word" or "photoshop": the Start Menu shows Install from the App Center with an app that does the job.',
