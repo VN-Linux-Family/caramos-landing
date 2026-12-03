@@ -92,9 +92,9 @@ export const copy = {
     heroTitle: 'CaramOS — bản phân phối Linux cho người dùng Việt Nam',
     heroLead: `Bản phát hành chính thức ${VERSION} trên nền Linux Mint 22.3 và Ubuntu 24.04 LTS, có hai bản: Cinnamon cho máy từ 4 GB RAM, và Xfce nhẹ hơn cho máy 2 GB và phòng máy ở trường. Tiếng Việt và bộ gõ Lotus có sẵn, App Center cài ứng dụng bằng một nút, Kiểm tra driver báo ngay máy còn thiếu gì, và cộng đồng Vietnam Linux Family ở ngay trên thanh tác vụ.`,
     downloadCinnamon: 'Tải bản Cinnamon',
-    downloadCinnamonNote: '2,9 GB, cho máy từ 4 GB RAM',
+    downloadCinnamonNote: '3,0 GB, cho máy từ 4 GB RAM',
     downloadXfce: 'Tải bản Xfce',
-    downloadXfceNote: '2,7 GB, cho máy 2 GB và phòng máy',
+    downloadXfceNote: '2,9 GB, cho máy 2 GB và phòng máy',
     mirrorLead: 'Không tải được? Dùng link dự phòng trên SourceForge:',
     mirrorCinnamon: 'bản Cinnamon',
     mirrorXfce: 'bản Xfce',
@@ -129,7 +129,7 @@ export const copy = {
         'Giao diện mặc định là tiếng Anh, đúng chữ trong sách Tin học (New, Folder, Copy, Paste…), học sinh nhìn sách là làm theo được. Chọn tiếng Việt lúc cài thì có giao diện tiếng Việt; gõ tiếng Việt vẫn như bình thường.',
         'Tệp: bấm chuột phải chọn New ▸ Folder, có sẵn mẫu Word, Excel, PowerPoint; khung bên trái là cây thư mục như Windows Explorer.',
       ],
-      download: 'Tải bản Xfce (2,7 GB)',
+      download: 'Tải bản Xfce (2,9 GB)',
       checksums: 'SHA256 bản Xfce',
       stackLabel: 'Đổi giữa hai ảnh chụp bản Xfce',
       images: [
@@ -255,7 +255,7 @@ export const copy = {
     statsTitle: 'Nhẹ hơn Linux Mint gốc, không đơ khi hết RAM',
     statsLead: 'Đo trên cùng một máy ảo (4 nhân, 6 GB RAM) với Linux Mint 22.3 Cinnamon gốc; RAM đo 5 phút sau khi khởi động.',
     stats: [
-      ['2,9 GB', 'ISO cài đặt', 'Linux Mint 22.3: 3,1 GB'],
+      ['3,0 GB', 'ISO cài đặt', 'Linux Mint 22.3: 3,1 GB'],
       ['865 MiB', 'RAM khi máy rảnh', 'Linux Mint 22.3: 941 MiB'],
       ['0 lần', 'đơ máy khi RAM cạn, nhờ earlyoom', 'Linux Mint 22.3 đơ hơn 30 phút (ổ cứng chậm)'],
       ['2029', 'hỗ trợ bảo mật', 'nền Ubuntu 24.04 LTS'],
@@ -502,9 +502,9 @@ export const copy = {
     ],
     downloadTitle: `Tải CaramOS ${VERSION}`,
     downloadLead:
-      'Bản Cinnamon (2,9 GB) cho máy từ 4 GB RAM. Bản Xfce (2,7 GB) nhẹ hơn, cho máy 2 GB và phòng máy ở trường. Nút tải lấy tệp từ máy chủ của CaramOS trên Cloudflare; không tải được thì dùng link dự phòng trên SourceForge. Tải xong, bạn kiểm tra mã SHA256, ghi ISO ra USB và chạy thử để Kiểm tra driver báo máy có hợp không. Hợp thì bấm biểu tượng Cài đặt CaramOS trên Desktop.',
-    downloadButton: 'Bản Cinnamon (2,9 GB)',
-    downloadXfceButton: 'Bản Xfce cho máy 2 GB (2,7 GB)',
+      'Bản Cinnamon (3,0 GB) cho máy từ 4 GB RAM. Bản Xfce (2,9 GB) nhẹ hơn, cho máy 2 GB và phòng máy ở trường. Nút tải lấy tệp từ máy chủ của CaramOS trên Cloudflare; không tải được thì dùng link dự phòng trên SourceForge. Tải xong, bạn kiểm tra mã SHA256, ghi ISO ra USB và chạy thử để Kiểm tra driver báo máy có hợp không. Hợp thì bấm biểu tượng Cài đặt CaramOS trên Desktop.',
+    downloadButton: 'Bản Cinnamon (3,0 GB)',
+    downloadXfceButton: 'Bản Xfce cho máy 2 GB (2,9 GB)',
     checksumsXfce: 'SHA256 bản Xfce',
     requirements: ['Máy 64-bit, UEFI hoặc BIOS', 'RAM từ 2 GB (bản Xfce), khuyên dùng 4 GB', 'Ổ đĩa trống từ 20 GB', 'USB từ 4 GB'],
     supportTitle: 'Giúp thêm người biết tới CaramOS',
@@ -540,9 +540,9 @@ export const copy = {
     heroTitle: 'CaramOS — a Linux distribution for Vietnamese users',
     heroLead: `The official ${VERSION} release, built on Linux Mint 22.3 and Ubuntu 24.04 LTS, in two editions: Cinnamon for computers with 4 GB of RAM or more, and the lighter Xfce for 2 GB computers and school labs. Vietnamese and the Lotus input method out of the box, an App Center that installs apps with one click, Driver Check that tells you what the computer is missing, and the Vietnam Linux Family community right on the taskbar.`,
     downloadCinnamon: 'Download Cinnamon',
-    downloadCinnamonNote: '2.9 GB, for 4 GB of RAM or more',
+    downloadCinnamonNote: '3.0 GB, for 4 GB of RAM or more',
     downloadXfce: 'Download Xfce',
-    downloadXfceNote: '2.7 GB, for 2 GB computers and school labs',
+    downloadXfceNote: '2.9 GB, for 2 GB computers and school labs',
     mirrorLead: 'Download not working? Use the SourceForge mirror:',
     mirrorCinnamon: 'Cinnamon',
     mirrorXfce: 'Xfce',
@@ -577,7 +577,7 @@ export const copy = {
         'The interface is English by default, with the same words as the Tin học textbooks (New, Folder, Copy, Paste…), so pupils can follow the book. Choosing Vietnamese at install gives a Vietnamese interface; Vietnamese typing works as usual.',
         'Files: right-click and choose New ▸ Folder, with Word, Excel and PowerPoint templates; the left pane is a folder tree like Windows Explorer.',
       ],
-      download: 'Download Xfce (2.7 GB)',
+      download: 'Download Xfce (2.9 GB)',
       checksums: 'Xfce SHA256',
       stackLabel: 'Switch between the two Xfce screenshots',
       images: [
@@ -703,7 +703,7 @@ export const copy = {
     statsTitle: 'Lighter than stock Linux Mint, no freeze when RAM runs out',
     statsLead: 'Measured on the same virtual machine (4 cores, 6 GB of RAM) as stock Linux Mint 22.3 Cinnamon; RAM 5 minutes after boot.',
     stats: [
-      ['2.9 GB', 'installer ISO', 'Linux Mint 22.3: 3.1 GB'],
+      ['3.0 GB', 'installer ISO', 'Linux Mint 22.3: 3.1 GB'],
       ['865 MiB', 'RAM at idle', 'Linux Mint 22.3: 941 MiB'],
       ['0 freezes', 'when RAM runs out, thanks to earlyoom', 'Linux Mint 22.3 froze for 30+ minutes (slow disk)'],
       ['2029', 'security support', 'Ubuntu 24.04 LTS base'],
@@ -948,9 +948,9 @@ export const copy = {
     ],
     downloadTitle: `Download CaramOS ${VERSION}`,
     downloadLead:
-      'The Cinnamon edition (2.9 GB) is for computers with 4 GB of RAM or more. The lighter Xfce edition (2.7 GB) is for 2 GB computers and school labs. The buttons download from CaramOS’s server on Cloudflare; if that fails, use the SourceForge mirror. After downloading, check the SHA256, write the ISO to a USB stick and try it, so Driver Check can tell whether the computer suits CaramOS. Then click the Install CaramOS icon on the Desktop.',
-    downloadButton: 'Cinnamon edition (2.9 GB)',
-    downloadXfceButton: 'Xfce edition for 2 GB (2.7 GB)',
+      'The Cinnamon edition (3.0 GB) is for computers with 4 GB of RAM or more. The lighter Xfce edition (2.9 GB) is for 2 GB computers and school labs. The buttons download from CaramOS’s server on Cloudflare; if that fails, use the SourceForge mirror. After downloading, check the SHA256, write the ISO to a USB stick and try it, so Driver Check can tell whether the computer suits CaramOS. Then click the Install CaramOS icon on the Desktop.',
+    downloadButton: 'Cinnamon edition (3.0 GB)',
+    downloadXfceButton: 'Xfce edition for 2 GB (2.9 GB)',
     checksumsXfce: 'Xfce SHA256',
     requirements: ['64-bit computer, UEFI or BIOS', '2 GB of RAM (Xfce edition), 4 GB recommended', '20 GB of free disk space', 'A USB stick of 4 GB or more'],
     supportTitle: 'Help more people find CaramOS',
@@ -1046,7 +1046,7 @@ Object.assign(copy.vi, {
       ['Dành cho', 'Máy từ 4 GB RAM', 'Máy 2 GB RAM, máy cũ, phòng máy ở trường'],
       ['RAM khi vừa bật máy*', 'Khoảng 780 MB', 'Khoảng 610 MB'],
       ['Giao diện', 'Tiếng Việt', 'Tiếng Anh, đúng chữ trong sách Tin học (New, Folder, Copy, Paste…). Chọn tiếng Việt lúc cài thì có giao diện tiếng Việt. Bộ gõ tiếng Việt chạy như bình thường.'],
-      ['Dung lượng ISO', '2,9 GB', '2,7 GB'],
+      ['Dung lượng ISO', '3,0 GB', '2,9 GB'],
     ],
     download: ['Tải bản Cinnamon', 'Tải bản Xfce'],
     checksum: 'Mã SHA256',
@@ -1096,7 +1096,7 @@ Object.assign(copy.vi, {
     lead: 'CaramOS dựa trên Linux Mint 22.3. Bọn mình đo bản Cinnamon của cả hai trên cùng một máy ảo (4 nhân, 6 GB RAM), RAM đo 5 phút sau khi khởi động.',
     head: ['', 'CaramOS', 'Linux Mint 22.3'],
     rows: [
-      ['ISO cài đặt', '2,9 GB', '3,1 GB'],
+      ['ISO cài đặt', '3,0 GB', '3,1 GB'],
       ['RAM khi máy rảnh', '865 MiB', '941 MiB'],
       ['Khi RAM cạn', 'Không đơ: earlyoom đóng ứng dụng tốn RAM nhất', 'Đơ hơn 30 phút (ổ cứng chậm)'],
       ['Cập nhật bảo mật', 'Đến 2029, nền Ubuntu 24.04 LTS', 'Đến 2029, nền Ubuntu 24.04 LTS'],
@@ -1176,7 +1176,7 @@ Object.assign(copy.en, {
       ['For', 'Computers with 4 GB of RAM or more', '2 GB computers, older machines, school computer labs'],
       ['RAM right after boot*', 'About 780 MB', 'About 610 MB'],
       ['Interface', 'Vietnamese', 'English, with the same words as the Tin học textbooks (New, Folder, Copy, Paste…). Choosing Vietnamese at install gives a Vietnamese interface. Vietnamese typing works either way.'],
-      ['ISO size', '2.9 GB', '2.7 GB'],
+      ['ISO size', '3.0 GB', '2.9 GB'],
     ],
     download: ['Download Cinnamon', 'Download Xfce'],
     checksum: 'SHA256',
@@ -1225,7 +1225,7 @@ Object.assign(copy.en, {
     lead: 'CaramOS is based on Linux Mint 22.3. We measured the Cinnamon edition of both on the same virtual machine (4 cores, 6 GB of RAM), RAM 5 minutes after boot.',
     head: ['', 'CaramOS', 'Linux Mint 22.3'],
     rows: [
-      ['Installer ISO', '2.9 GB', '3.1 GB'],
+      ['Installer ISO', '3.0 GB', '3.1 GB'],
       ['RAM when idle', '865 MiB', '941 MiB'],
       ['When RAM runs out', 'No freeze: earlyoom closes the hungriest app', 'Froze for over 30 minutes (slow disk)'],
       ['Security updates', 'Until 2029, on Ubuntu 24.04 LTS', 'Until 2029, on Ubuntu 24.04 LTS'],
@@ -1454,7 +1454,7 @@ Object.assign(copy.vi, {
       title: 'Linux cho trường học, chạy tốt cả trên máy 2 GB',
       lead: 'CaramOS miễn phí cho mọi máy trong phòng máy Tin học, kể cả phần mềm quản lý phòng máy. Giáo viên xem và điều khiển máy học sinh ngay trên máy của mình, qua mạng LAN của trường. Phần mềm học tập cài bằng một nút, và giao diện dùng đúng chữ trong sách Tin học.',
       download: 'Tải bản Xfce cho phòng máy',
-      downloadNote: '2,7 GB, chạy trên máy 2 GB RAM',
+      downloadNote: '2,9 GB, chạy trên máy 2 GB RAM',
       contact: 'Góp ý hoặc liên hệ',
       image: [`${shots}/lab-veyon-140.webp`, 'Veyon Master trên máy giáo viên thấy màn hình của một máy học sinh', 1072, 670],
       overlay: [`${shots}/lab-code-140.webp`, 'Công cụ Phòng máy hiện mã ghép nối 6 số trên máy giáo viên', 620, 433],
@@ -1549,7 +1549,7 @@ Object.assign(copy.vi, {
         ['Cho từng máy học sinh vào lớp', 'Trên mỗi máy học sinh mở Phòng máy, chọn Máy học sinh, chọn phòng và nhập mã 6 số.'],
         ['Cài phần mềm học tập', 'Mở App Center, ở bước Tin học cho các em và bước Lập trình, Toán, Khoa học và soạn bài giảng, chọn phần mềm cho môn học rồi bấm Cài, trên những máy cần.'],
       ],
-      downloads: ['Tải bản Xfce (2,7 GB)', 'Tải bản Cinnamon (2,9 GB)'],
+      downloads: ['Tải bản Xfce (2,9 GB)', 'Tải bản Cinnamon (3,0 GB)'],
     },
     faq: {
       title: 'Hỏi đáp về Linux cho trường học',
@@ -1756,7 +1756,7 @@ Object.assign(copy.en, {
       title: 'Linux for schools, even on 2 GB computers',
       lead: 'CaramOS is free on every computer in a school computer lab, lab management software included. The teacher watches and controls the pupils’ computers from their own, over the school network. Learning apps install with one click, and the interface uses the words of the Tin học textbooks.',
       download: 'Download Xfce for your lab',
-      downloadNote: '2.7 GB, runs on 2 GB of RAM',
+      downloadNote: '2.9 GB, runs on 2 GB of RAM',
       contact: 'Send feedback or get in touch',
       image: [`${shots}/lab-veyon-140.webp`, 'Veyon Master on the teacher’s computer showing a pupil’s screen', 1072, 670],
       overlay: [`${shots}/lab-code-140.webp`, 'The Computer Lab tool showing the 6-digit pairing code on the teacher’s computer', 620, 433],
@@ -1851,7 +1851,7 @@ Object.assign(copy.en, {
         ['Bring each pupil’s computer into the class', 'On each pupil’s computer open Computer Lab, choose Student’s computer, pick the room and type the 6-digit code.'],
         ['Install the learning apps', 'Open the App Center, tick the apps each subject needs at the Computer skills for children and Programming, maths, science and lessons steps, and click Install, on the computers that need them.'],
       ],
-      downloads: ['Download Xfce (2.7 GB)', 'Download Cinnamon (2.9 GB)'],
+      downloads: ['Download Xfce (2.9 GB)', 'Download Cinnamon (3.0 GB)'],
     },
     faq: {
       title: 'Questions schools ask about Linux',
@@ -2084,7 +2084,7 @@ export function srcSetOf(src) {
 }
 
 // Typography for every visible string: curly quotes instead of straight ones, a no-break space between a number and
-// its unit so "2,7 GB" never splits across two lines, and word joiners around the dash of a range so "52–79 MB" or
+// its unit so "2,9 GB" never splits across two lines, and word joiners around the dash of a range so "52–79 MB" or
 // "8:00–12:00" stays whole; the ▸ of a menu path stays with the word before it ("Mới ▸ Thư mục"); MISA-CA never
 // breaks at its hyphen.
 export function typeset(value) {
