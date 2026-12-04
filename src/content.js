@@ -300,6 +300,10 @@ export const copy = {
     releaseScrollHint: 'Cuộn để xem các bản trước ↓',
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
+      // 1.5.4.3: OTA only (tag ota-1.5.4.3); the ISO stays 1.5.4.
+      ['1.5.4.3', 'Cài và gỡ được WPS Office trên máy tiếng Việt', [
+        'Trên máy cài bằng tiếng Việt, cài WPS Office trong App Center trước đây dừng giữa chừng. Từ đó mọi lần cài ứng dụng hay cập nhật khác đều báo lỗi, và gỡ WPS cũng không được. App Center 0.7.2 đã sửa lỗi này, còn bản cập nhật này tự cài nốt WPS trên máy đang bị kẹt.',
+      ]],
       // 1.5.4.2: OTA only (tag ota-1.5.4.2); the ISO stays 1.5.4.
       ['1.5.4.2', 'Máy còn ở CaramOS 1.0 lên được bản mới ngay khi đang dùng', [
         'Máy còn ở CaramOS 1.0 trước đây chỉ cài được bản mới lúc bật máy. Nếu lúc đó mạng chưa kịp vào, nhất là Wi-Fi chỉ kết nối sau khi đăng nhập, máy bỏ qua và cứ đứng ở bản cũ. Từ bản này, máy cài được ngay khi bạn đang dùng. Thanh tác vụ mới, gõ tiếng Việt ngay và biểu tượng App Center hiện từ lần đăng nhập sau.',
@@ -767,6 +771,9 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.5.4.3', 'WPS Office installs and removes on Vietnamese computers', [
+        'On computers installed in Vietnamese, installing WPS Office from the App Center used to stop half-way. After that every other install or update failed, and WPS could not be removed either. App Center 0.7.2 fixes it, and this update finishes WPS on computers that were stuck.',
+      ]],
       ['1.5.4.2', 'Computers still on CaramOS 1.0 update while in use', [
         'Computers still on CaramOS 1.0 could install a new version only while starting. When the network was not up yet, above all a Wi-Fi that connects only after login, they skipped it and stayed on their old version. From this version they update while you use them. The new taskbar, Vietnamese typing from the start and the App Center icon show from the next login.',
         'CaramOS Business employee computers show the new admin’s name after the admin role moves to another computer (CaramOS Business 0.4.1).',
