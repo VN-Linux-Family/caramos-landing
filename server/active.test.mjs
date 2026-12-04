@@ -6,7 +6,7 @@ import { sqliteD1 } from './sqlite-d1.mjs';
 
 const ID = createHash('sha256').update('0123456789abcdef0123456789abcdef:2026-11-25:caramos-active').digest('hex');
 const GOOD = { id: ID, version: '1.5.2', edition: 'cinnamon' };
-const NONE = { setting: null, role: null, org: null };
+const NONE = { setting: null, role: null, org: null, wait: null };
 const ORG = 'a1b2c3d4e5f60718';
 
 function fakeDb() {
@@ -16,11 +16,11 @@ function fakeDb() {
     prepare(sql) {
       assert.match(sql, /^INSERT OR IGNORE INTO active_machines/);
       return {
-        bind(day, id, version, edition, setting, role, org) {
+        bind(day, id, version, edition, setting, role, org, wait) {
           return {
             async run() {
               const key = `${day}|${id}`;
-              if (!rows.has(key)) rows.set(key, { day, id, version, edition, setting, role, org });
+              if (!rows.has(key)) rows.set(key, { day, id, version, edition, setting, role, org, wait });
             },
           };
         },
@@ -51,12 +51,12 @@ test('a well-formed report is accepted as it is', () => {
 test('where the computer is used (1.5.4.1 on)', () => {
   assert.deepEqual(parseReport({ ...GOOD, setting: 'home' }), { ...GOOD, ...NONE, setting: 'home' });
   assert.deepEqual(parseReport({ ...GOOD, setting: 'school', role: 'student', org: ORG }),
-    { ...GOOD, setting: 'school', role: 'student', org: ORG });
+    { ...GOOD, setting: 'school', role: 'student', org: ORG, wait: null });
   assert.deepEqual(parseReport({ ...GOOD, setting: 'business', role: 'admin', org: ORG }),
-    { ...GOOD, setting: 'business', role: 'admin', org: ORG });
+    { ...GOOD, setting: 'business', role: 'admin', org: ORG, wait: null });
   // A business computer whose admin key could not be read still says where it is.
   assert.deepEqual(parseReport({ ...GOOD, setting: 'business', role: 'employee' }),
-    { ...GOOD, setting: 'business', role: 'employee', org: null });
+    { ...GOOD, setting: 'business', role: 'employee', org: null, wait: null });
   for (const bad of [
     { ...GOOD, setting: 'office' },
     { ...GOOD, setting: 'home', role: 'admin' },
@@ -93,6 +93,28 @@ test('anything else in a report is refused', () => {
   }
 });
 
+test('why a newer version waits (1.5.4.2 on)', () => {
+  assert.deepEqual(parseReport({ ...GOOD, version: '1.0.16', wait: 'no-network' }), { ...GOOD, ...NONE, version: '1.0.16', wait: 'no-network' });
+  assert.deepEqual(parseReport({ ...GOOD, wait: 'failed', setting: 'home' }), { ...GOOD, ...NONE, setting: 'home', wait: 'failed' });
+  assert.deepEqual(parseReport({ ...GOOD, wait: 'in-use', setting: 'school', role: 'student', org: ORG }),
+    { ...GOOD, setting: 'school', role: 'student', org: ORG, wait: 'in-use' });
+  // A reason a newer caramos-ota adds is counted, as "other", rather than losing the computer.
+  assert.deepEqual(parseReport({ ...GOOD, wait: 'something-new' }), { ...GOOD, ...NONE, wait: 'other' });
+  for (const wait of ['', 'NO-NETWORK', 'no network', '-x', 'a'.repeat(33), 42, null, ['no-network']]) {
+    assert.equal(parseReport({ ...GOOD, wait }), null, JSON.stringify(wait));
+  }
+});
+
+test('the reason reaches the table (real SQL)', async () => {
+  const db = sqliteD1(['0002_active_machines.sql', '0006_active_setting.sql', '0007_active_wait.sql']);
+  const now = new Date('2026-12-04T15:00:00Z');
+  const other = createHash('sha256').update('another').digest('hex');
+  assert.equal((await handleReport(post({ ...GOOD, version: '1.0.16', wait: 'no-network' }), db, now)).status, 204);
+  assert.equal((await handleReport(post({ ...GOOD, id: other, setting: 'home' }), db, now)).status, 204);
+  assert.deepEqual(db.sqlite.prepare('SELECT version, wait FROM active_machines ORDER BY version').all().map((row) => ({ ...row })),
+    [{ version: '1.0.16', wait: 'no-network' }, { version: '1.5.2', wait: null }]);
+});
+
 test('a report is counted once per computer per day', async () => {
   const db = fakeDb();
   const now = new Date('2026-11-25T03:00:00Z');
@@ -106,7 +128,7 @@ test('a report is counted once per computer per day', async () => {
 });
 
 test('the setting reaches the table (real SQL)', async () => {
-  const db = sqliteD1(['0002_active_machines.sql', '0006_active_setting.sql']);
+  const db = sqliteD1(['0002_active_machines.sql', '0006_active_setting.sql', '0007_active_wait.sql']);
   const now = new Date('2026-12-03T15:00:00Z');
   const other = createHash('sha256').update('another').digest('hex');
   assert.equal((await handleReport(post(GOOD), db, now)).status, 204);

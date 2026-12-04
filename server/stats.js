@@ -80,12 +80,33 @@ export async function readStats(db, now = new Date()) {
       + 'GROUP BY setting, COALESCE(org, id) ORDER BY n DESC LIMIT 100'),
     activeVersions: db.prepare('SELECT version, COUNT(*) AS n FROM active_machines '
       + 'WHERE day = (SELECT MAX(day) FROM active_machines) GROUP BY version ORDER BY n DESC'),
+    // Why a newer version waits on the computers of the newest day (caramos-ota 1.5.4.2 on, migrations/0007).
+    activeWaits: db.prepare('SELECT version, wait, COUNT(*) AS n FROM active_machines '
+      + 'WHERE day = (SELECT MAX(day) FROM active_machines) AND wait IS NOT NULL GROUP BY version, wait ORDER BY n DESC'),
   };
   const names = Object.keys(queries);
   const results = await db.batch(names.map((name) => queries[name]));
   const data = Object.fromEntries(names.map((name, index) => [name, results[index].results || []]));
   return { today, from30, ...data, totals: data.totals[0] || { total: 0, today: 0, week: 0, month: 0 } };
 }
+
+// The reasons of caramos_ota.auto_update, as the stats page says them.
+const WAIT = {
+  'no-network': 'Lúc khởi động chưa có mạng',
+  'in-use': 'Đang có người dùng máy',
+  battery: 'Pin dưới 50%',
+  disk: 'Thiếu chỗ trống trên ổ đĩa',
+  metered: 'Mạng tính theo dung lượng',
+  'gave-up': '3 lần khởi động chưa xong',
+  'time-limit': 'Hết giờ lúc khởi động',
+  'failed-before': 'Lần thử trước bị lỗi',
+  failed: 'Cập nhật bị lỗi',
+  'apt-busy': 'APT đang bận',
+  'ota-busy': 'Đang có lần cập nhật khác',
+  overlayroot: 'Ổ đĩa đóng băng',
+  live: 'Đang chạy thử từ USB',
+  other: 'Lý do khác',
+};
 
 function place(row) {
   const country = COUNTRY[row.country] || row.country || 'Không rõ';
@@ -209,6 +230,7 @@ ${settingsSection(stats)}
   stats.active.map((r) => [`${r.day.slice(8)}/${r.day.slice(5, 7)}`, r.total, r.cinnamon, r.xfce, r.home ?? 0, r.school ?? 0, r.labs ?? 0,
     r.business ?? 0, r.businesses ?? 0, r.unknown ?? 0]))}</section>
 <section><h2>Phiên bản đang chạy (ngày gần nhất)</h2>${table(['Phiên bản', 'Máy'], stats.activeVersions.map((r) => [r.version, r.n]))}</section>
+<section><h2>Máy có bản mới đang chờ, vì sao (ngày gần nhất)</h2><p class="dim">Từ caramos-ota 1.5.4.2: lý do lần tự cập nhật gần nhất chưa cài được bản mới.</p>${table(['Phiên bản', 'Lý do', 'Máy'], (stats.activeWaits || []).map((r) => [r.version, WAIT[r.wait] || r.wait, r.n]))}</section>
 </div>
 </main></body></html>`;
 }

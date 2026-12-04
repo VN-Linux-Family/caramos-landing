@@ -23,12 +23,13 @@ function stats(overrides = {}) {
     activePlaces: [{ setting: 'school', n: 25, heads: 1, members: 24 }, { setting: 'business', n: 5, heads: 1, members: 4 },
       { setting: 'business', n: 2, heads: 0, members: 2 }],
     activeVersions: [{ version: '1.5.1', n: 35 }, { version: '1.5.0', n: 5 }],
+    activeWaits: [{ version: '1.0.16', wait: 'no-network', n: 4 }, { version: '1.0.16', wait: 'something', n: 1 }],
     ...overrides,
   };
 }
 
 function fakeDb(data) {
-  const order = ['totals', 'editions', 'versions', 'daily', 'places', 'sources', 'systems', 'filtered', 'recent', 'active', 'activePlaces', 'activeVersions'];
+  const order = ['totals', 'editions', 'versions', 'daily', 'places', 'sources', 'systems', 'filtered', 'recent', 'active', 'activePlaces', 'activeVersions', 'activeWaits'];
   const statement = { bind: () => statement };
   return {
     prepare: () => statement,
@@ -65,7 +66,7 @@ test('the right key shows the page, private and without scripts', async () => {
   assert.match(html, /<meta name="robots" content="noindex, nofollow, noarchive">/);
   assert.doesNotMatch(html, /<script/i);
   for (const text of ['Phòng máy 1', '1 máy giáo viên, 24 máy học sinh', 'Doanh nghiệp 2', '2 máy nhân viên', '2 doanh nghiệp',
-    'chưa lên CaramOS 1.5.4.1']) {
+    'chưa lên CaramOS 1.5.4.1', 'Lúc khởi động chưa có mạng', 'something']) {
     assert.ok(html.includes(text), text);
   }
   for (const text of ['Thống kê CaramOS', 'Hanoi (Việt Nam)', 'SourceForge (dự phòng)', 'facebook.com', 'Windows', '40 máy', '12:00 25/11',
@@ -85,12 +86,12 @@ test('what visitors send is escaped', () => {
 
 test('an empty database still renders', () => {
   const html = renderStats(stats({ totals: { total: 0, today: 0, week: 0, month: 0 }, editions: [], versions: [], daily: [],
-    places: [], sources: [], systems: [], recent: [], active: [], activePlaces: [], activeVersions: [] }));
+    places: [], sources: [], systems: [], recent: [], active: [], activePlaces: [], activeVersions: [], activeWaits: [] }));
   assert.ok(html.includes('Chưa có số liệu.'));
 });
 
 test('only people are counted; the rest is listed by reason (real SQL)', async () => {
-  const db = sqliteD1(['0002_active_machines.sql', '0003_downloads.sql', '0005_download_kinds.sql', '0006_active_setting.sql']);
+  const db = sqliteD1(['0002_active_machines.sql', '0003_downloads.sql', '0005_download_kinds.sql', '0006_active_setting.sql', '0007_active_wait.sql']);
   const insert = db.sqlite.prepare('INSERT INTO downloads (at, day, edition, version, mirror, country, region, city, source, os, kind, reason) '
     + "VALUES (?, ?, ?, '1.5.2', 'r2', ?, NULL, NULL, 'hero', 'windows', ?, ?)");
   insert.run('2026-11-27T03:00:00Z', '2026-11-27', 'cinnamon', 'VN', 'nguoi', null);
@@ -106,7 +107,7 @@ test('only people are counted; the rest is listed by reason (real SQL)', async (
 });
 
 test('computers by setting and place, newest day (real SQL)', async () => {
-  const db = sqliteD1(['0002_active_machines.sql', '0003_downloads.sql', '0005_download_kinds.sql', '0006_active_setting.sql']);
+  const db = sqliteD1(['0002_active_machines.sql', '0003_downloads.sql', '0005_download_kinds.sql', '0006_active_setting.sql', '0007_active_wait.sql']);
   const insert = db.sqlite.prepare("INSERT INTO active_machines (day, id, version, edition, setting, role, org) VALUES (?, ?, '1.5.4.1', 'xfce', ?, ?, ?)");
   const lab = '0123456789abcdef';
   const firm = 'fedcba9876543210';
