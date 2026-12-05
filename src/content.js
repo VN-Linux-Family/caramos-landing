@@ -300,6 +300,13 @@ export const copy = {
     releaseScrollHint: 'Cuộn để xem các bản trước ↓',
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
+      // 1.5.4.4: OTA only (tag ota-1.5.4.4); the ISO stays 1.5.4.
+      ['1.5.4.4', 'Hàng đợi in, chụp màn hình hẹn giờ, Veyon 4.11.6', [
+        'Lỡ in vào máy in chưa bật hay chưa cắm, lệnh in cũ cứ nằm chờ ở đó. Giờ mở menu, gõ "hàng đợi in" là thấy lệnh in của mọi máy in, hủy hay chuyển sang máy in khác được ngay. Trên bản Cinnamon, lúc có lệnh in đang chờ, cạnh đồng hồ hiện thêm hình máy in kèm số lệnh in, bấm vào là mở Hàng đợi in.',
+        'Bản Xfce chụp được màn hình cả lúc đang mở menu: bấm Ctrl+PrtSc rồi mở menu, máy kêu tích mỗi giây, tới giây thứ 5 thì chụp cả màn hình và chép vào bộ nhớ tạm. Cả hai bản đều có thêm mục "Chụp màn hình sau 5 giây" trong menu.',
+        'Phòng máy lên Veyon 4.11.6: hết lỗi Veyon chạy nặng máy sau khi mạng rớt, và Chiếu màn hình (Demo) hiện đủ cả màn hình khi máy giáo viên để tỉ lệ hiển thị trên 100%. Phòng và mã ghép nối giữ nguyên.',
+        'App Center không còn tự chọn lại những ứng dụng gợi ý bạn đã bỏ chọn. Có thêm nút Bỏ chọn tất cả, và liên kết tìm thêm ứng dụng nằm ngay đầu trang (App Center 0.7.3).',
+      ]],
       // 1.5.4.3: OTA only (tag ota-1.5.4.3); the ISO stays 1.5.4.
       ['1.5.4.3', 'Cài và gỡ được WPS Office trên máy tiếng Việt', [
         'Trên máy cài bằng tiếng Việt, cài WPS Office trong App Center trước đây dừng giữa chừng. Từ đó mọi lần cài ứng dụng hay cập nhật khác đều báo lỗi, và gỡ WPS cũng không được. App Center 0.7.2 đã sửa lỗi này, còn bản cập nhật này tự cài nốt WPS trên máy đang bị kẹt.',
@@ -771,6 +778,12 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.5.4.4', 'Print Queue, timed screenshots, Veyon 4.11.6', [
+        'A job sent to a printer that is off or not plugged in used to wait there, unseen. Now search the menu for "Print Queue" to see the jobs of every printer, and cancel them or send them to another printer. On the Cinnamon edition, a printer with the number of waiting jobs shows next to the clock while something waits; click it to open Print Queue.',
+        'The Xfce edition takes screenshots of open menus too: press Ctrl+Print, then open the menu. The computer ticks once a second and after 5 seconds copies the whole screen to the clipboard. Both editions have "Screenshot in 5 Seconds" in the menu.',
+        'Computer Lab moves to Veyon 4.11.6: no more Veyon keeping the computer busy after the network drops, and Demo shows the whole screen when the teacher’s display scaling is above 100%. Rooms and pairing stay.',
+        'The App Center no longer ticks again the suggested apps you unticked. It has an Untick all button, and the link to more apps is at the top (App Center 0.7.3).',
+      ]],
       ['1.5.4.3', 'WPS Office installs and removes on Vietnamese computers', [
         'On computers installed in Vietnamese, installing WPS Office from the App Center used to stop half-way. After that every other install or update failed, and WPS could not be removed either. App Center 0.7.2 fixes it, and this update finishes WPS on computers that were stuck.',
       ]],
