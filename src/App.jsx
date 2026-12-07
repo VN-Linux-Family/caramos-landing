@@ -9,6 +9,7 @@ import { FeatureDiagram } from './FeatureDiagram.jsx';
 import { SigningPage } from './SigningPage.jsx';
 import { ContactPage } from './ContactPage.jsx';
 import { TypingPage } from './TypingPage.jsx';
+import { PrintersPage } from './PrintersPage.jsx';
 import { DongHanhButton, DongHanhHero, DongHanhSection, HERO_ID } from './DongHanh.jsx';
 
 // Downloads open in a new tab, as before the redesign, so the install steps stay open beside them.
@@ -25,6 +26,7 @@ export function App({ page, lang }) {
     : page === 'business' ? <BusinessPage lang={lang} />
       : page === 'signing' ? <SigningPage lang={lang} />
         : page === 'typing' ? <TypingPage lang={lang} />
+          : page === 'printing' ? <PrintersPage lang={lang} />
           : page === 'contact' ? <ContactPage lang={lang} />
             : <Landing lang={lang} />;
   const home = page === 'home';
@@ -80,7 +82,7 @@ function Landing({ lang }) {
       <Orgs t={t} lang={lang} />
       <Features t={t} />
       <DailyWallpaper t={t} />
-      <Printers t={t} />
+      <Printers t={t} lang={lang} />
       <Compare t={t} />
       <Extras t={t} />
       <Upgrade t={t} copied={copied} onCopy={copyCommand} />
@@ -465,7 +467,9 @@ function DailyWallpaper({ t }) {
   </section>;
 }
 
-function Printers({ t }) {
+// The home page's printer section; the printers page (PrintersPage.jsx) has the steps, the other printers and Print
+// Queue.
+function Printers({ t, lang }) {
   const p = t.printers;
   return <section className="section printers" id="printers" aria-labelledby="printers-title">
     <div className="printers-intro">
@@ -475,6 +479,7 @@ function Printers({ t }) {
         <ol className="steps">
           {p.steps.map(([title, text]) => <li key={title}><strong>{title}</strong><span>{text}</span></li>)}
         </ol>
+        <a className="btn btn-outline printers-page-link" href={pathOf('printing', lang)}>{t.printing.home.link}</a>
       </div>
       <img className="framed" src={p.image[0]} alt={p.image[1]} width="1000" height="540" loading="lazy" decoding="async" />
     </div>
@@ -498,7 +503,7 @@ function Printers({ t }) {
   </section>;
 }
 
-function ModelList({ models, note }) {
+export function ModelList({ models, note }) {
   // A break opportunity after each slash, so LBP3010/LBP3018/LBP3050 wraps on a phone instead of overflowing.
   return <ul className="model-list">
     {models.map(([name, experimental]) => <li key={name}>

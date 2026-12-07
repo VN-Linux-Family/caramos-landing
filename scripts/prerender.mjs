@@ -12,6 +12,8 @@
 //   /en/digital-signatures/  (en)          dist/en/digital-signatures/index.html
 //   /go-tieng-viet/   Vietnamese typing    dist/go-tieng-viet/index.html
 //   /en/vietnamese-typing/   (en)          dist/en/vietnamese-typing/index.html
+//   /may-in/          printers (vi)        dist/may-in/index.html
+//   /en/printers/     printers (en)        dist/en/printers/index.html
 //   /lien-he/         contact (vi)         dist/lien-he/index.html
 //   /en/contact/      contact (en)         dist/en/contact/index.html
 //   /support/         donation page        dist/support/index.html
@@ -95,6 +97,12 @@ const keywordsOf = {
       'gõ tiếng Việt Linux Mint', 'bộ gõ Lotus', 'fcitx5 Lotus', 'Telex', 'VNI', 'Chuyển mã sang Unicode'],
     en: ['Vietnamese typing on Linux', 'Vietnamese input method for Linux', 'Unikey for Linux', 'Vietnamese typing Ubuntu',
       'fcitx5 Lotus', 'Telex', 'VNI'],
+  },
+  printing: {
+    vi: ['máy in trên Linux', 'cài máy in Canon LBP2900 trên Linux', 'driver máy in Canon cho Linux', 'máy in Canon CAPT',
+      'captdriver', 'LBP6300dn Linux', 'hủy lệnh in', 'hàng đợi in'],
+    en: ['printers on Linux', 'Canon LBP2900 on Linux', 'Canon printer driver for Linux', 'Canon CAPT printer', 'captdriver',
+      'cancel a print job'],
   },
   contact: {
     vi: ['liên hệ CaramOS', 'Vietnam Linux Family', 'cộng đồng Linux Việt Nam'],
@@ -274,6 +282,11 @@ function pageGraph(lang, url, page) {
             { '@type': 'SoftwareApplication', name: 'Epoptes', url: 'https://epoptes.org/', applicationCategory: 'EducationalApplication' },
           ],
         } : {}),
+        ...(page === 'printing' ? {
+          mentions: [
+            { '@type': 'SoftwareApplication', name: 'captdriver', url: 'https://github.com/mounaiban/captdriver', operatingSystem: 'Linux', license: 'https://www.gnu.org/licenses/gpl-3.0.html' },
+          ],
+        } : {}),
         ...(page === 'typing' ? {
           mentions: [
             { '@type': 'SoftwareApplication', name: 'Lotus (fcitx5-lotus)', url: 'https://github.com/LotusInputMethod/fcitx5-lotus', operatingSystem: 'Linux', license: 'https://www.gnu.org/licenses/gpl-3.0.html' },
@@ -369,6 +382,7 @@ const pagePreload = {
   business: [...fontsPreload, imagePreload(`${shots}/business-overview-030.webp`)],
   signing: [...fontsPreload, imagePreload(copy.vi.signing.hero.image[0])],
   typing: [...fontsPreload, imagePreload(copy.vi.typing.hero.image[0])],
+  printing: [...fontsPreload],
   contact: fontsPreload,
 };
 
@@ -448,7 +462,7 @@ ${(alternatesForUrl || []).map(([hreflang, href]) => `    <xhtml:link rel="alter
   </url>`.replace(/\n\n/g, '\n');
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${['home', 'education', 'business', 'signing', 'typing', 'contact'].flatMap((page) => ['vi', 'en'].map((lang) => urlEntry(urlOf(page, lang), alternatesOf(page)))).join('\n')}
+${['home', 'education', 'business', 'signing', 'typing', 'printing', 'contact'].flatMap((page) => ['vi', 'en'].map((lang) => urlEntry(urlOf(page, lang), alternatesOf(page)))).join('\n')}
 ${urlEntry(`${SITE}/wallpapers/`)}
 ${urlEntry(`${SITE}/support/`)}
 </urlset>
@@ -562,6 +576,30 @@ ${en.typing.faq.items.map(([question, answer]) => `- **${question}** ${answer}`)
 ### ${vi.typing.faq.title}
 
 ${vi.typing.faq.items.map(([question, answer]) => `- **${question}** ${answer}`).join('\n')}
+
+## Printers on Linux and CaramOS (Máy in trên Linux)
+
+${urlOf('printing', 'en')} (English), ${urlOf('printing', 'vi')} (Vietnamese). ${en.printing.seo.description}
+
+${en.printing.hero.lead} ${en.printing.hero.status.join(' ')}
+
+Canon CAPT printers over USB (Driver Check): ${en.printing.usb.steps.map(([title, text]) => `${title}: ${text}`).join(' ')}
+
+Canon CAPT printers on the network: ${en.printing.lan.steps.map(([title, text]) => `${title}: ${text}`).join(' ')}
+
+Other printers: ${en.printing.others.lead} ${en.printing.others.drivers.map(([brand, text]) => `${brand}: ${text}`).join(' ')} ${en.printing.others.more}
+
+Print Queue: ${en.printing.queue.lead} ${en.printing.queue.steps.map(([title, text]) => `${title}: ${text}`).join(' ')}
+
+Not checked yet: ${en.printing.limits.items.join(' ')}
+
+### ${en.printing.faq.title}
+
+${en.printing.faq.items.map(([question, answer]) => `- **${question}** ${answer}`).join('\n')}
+
+### ${vi.printing.faq.title}
+
+${vi.printing.faq.items.map(([question, answer]) => `- **${question}** ${answer}`).join('\n')}
 
 ## Contact
 

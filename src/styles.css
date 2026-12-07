@@ -754,3 +754,5 @@ code, kbd, pre { font-family: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', 
 
 /* The home page's Vietnamese typing section (Typing in App.jsx), linking to /go-tieng-viet/. */
 .typing-home-link { margin-top: 28px; }
+/* The home page's printer section (Printers in App.jsx), linking to /may-in/. */
+.printers-page-link { margin-top: 28px; }

@@ -1,0 +1,35 @@
+/* The printers page (PrintersPage.jsx). Everything else comes from styles.css. */
+
+.printing-steps { margin-top: 0; }
+.page-split > div > .printing-steps { margin-top: 28px; }
+
+/* "Những máy in Canon … cài được" over the model lists, with the count beside it. */
+.printing-list-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: clamp(44px, 5vw, 60px) 0 14px; font-size: 20px; font-weight: 600; line-height: 1.3; }
+.printer-lists.printing-lists { margin-top: 0; padding-top: 0; border-top: 0; }
+.printer-lists.printing-lists h4 { margin-top: 0; }
+
+/* A short side note under steps: the IP address tip, where Print Queue comes from. */
+.printing-tip { max-width: 40em; margin-top: 24px; color: var(--ink-2); font-size: 15.5px; }
+.printing-tip strong { color: var(--ink); font-weight: 600; }
+
+.printing .extras-list { margin-top: 32px; }
+.printing-others-steps { margin-top: clamp(40px, 5vw, 56px); align-items: start; }
+.printing-others-steps .note-box { margin-top: 0; }
+
+/* Print Queue: the taskbar strip across, then the window and its right-click menu side by side. */
+.printing-shots { display: grid; gap: 28px; margin-top: clamp(40px, 5vw, 56px); }
+.printing-shots-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.printing-shots img { width: 100%; height: auto; }
+.printing-shots > .screen { max-width: 760px; }
+
+.printing-limits { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.printing-limits li { position: relative; padding-left: 22px; }
+.printing-limits li::before { content: ''; position: absolute; top: .78em; left: 1px; width: 10px; height: 2px; background: var(--ink-2); }
+.printing-limits + .text-link { margin-top: 20px; }
+
+/* The network printer dialog keeps its own size: it is a small window, not a screen. */
+.printing .screen.is-window img { width: 100%; max-width: 546px; height: auto; }
+
+@media (max-width: 760px) {
+  .printing-shots-pair { grid-template-columns: minmax(0, 1fr); }
+}

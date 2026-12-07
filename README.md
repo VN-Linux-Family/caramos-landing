@@ -16,6 +16,7 @@ is `src/routes.js`, which both sides read:
 | `/`, `/en/` | home page |
 | `/giao-duc/`, `/en/education/` | schools (Education) |
 | `/doanh-nghiep/`, `/en/business/` | companies (Business, in testing) |
+| `/may-in/`, `/en/printers/` | printers (Canon CAPT drivers in Driver Check, other printers, Print Queue); words in `src/printers-content.js` |
 | `/support/` | donations |
 
 - Every word is in `src/content.js` (`copy.vi`, `copy.en`); the components are in `src/App.jsx`.
@@ -24,11 +25,11 @@ is `src/routes.js`, which both sides read:
 
 ## Sửa sơ đồ
 
-Sơ đồ ở trang Giáo dục, Doanh nghiệp và Chữ ký số vẽ từ dữ liệu trong `src/diagrams.js`, không có ảnh nào. Sửa chữ, thêm ô hay dời
+Sơ đồ ở trang Giáo dục, Doanh nghiệp, Chữ ký số và Máy in vẽ từ dữ liệu trong `src/diagrams.js`, không có ảnh nào. Sửa chữ, thêm ô hay dời
 ô đều chỉ sửa tệp này. Cùng dữ liệu đó hiện thành hình SVG trên màn hình rộng, và thành danh sách trên điện thoại (dưới
 860 px) và cho trình đọc màn hình.
 
-Mỗi sơ đồ (`education`, `business`, `signing`) gồm:
+Mỗi sơ đồ (`education`, `business`, `signing`, `printers`) gồm:
 
 - `size: [rộng, cao]`: khung vẽ, tính theo đơn vị của sơ đồ; hình tự co giãn theo trang. Ô đặt ra ngoài khung thì tăng
   số này.
