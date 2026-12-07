@@ -63,7 +63,7 @@ function OutlineLinks({ links, words }) {
     {links.map((link) => <li key={`${link.to}-${link.text}`}>
       <span className="dg-arrow" aria-hidden="true">{link.both ? '↔' : '→'}</span>
       <span className="visually-hidden">{link.both ? words.both : words.to} </span>
-      <strong>{link.to}</strong>: {link.text}
+      <strong>{link.to}</strong>{link.text && `: ${link.text}`}
     </li>)}
   </ul>;
 }

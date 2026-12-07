@@ -1,13 +1,15 @@
 import React from 'react';
 import { copy } from './content.js';
-import { Header, Footer, Facts, Questions, SectionHead, Shot } from './App.jsx';
+import { Header, Footer, Facts, Questions, SectionHead, Shot, MapSection } from './App.jsx';
+import { diagrams } from './diagrams.js';
 import './signing.css';
 
 // Links to the makers of the two apps by others: a plain link, not a recommendation for search engines.
 const external = { rel: 'nofollow noopener' };
 
 // /chu-ky-so/ and /en/digital-signatures/: what signing with a digital signature does on CaramOS today, and the
-// three apps of the App Center's "Chữ ký số" step. What works today comes first, right under the hero. The App
+// three apps of the App Center's "Chữ ký số" step. A map (diagrams.js, `signing`) comes right under the hero, then
+// what works today. The App
 // Center's links and "Tìm hiểu thêm" buttons open the app blocks (#ky-so-caramos, #vgca-xeonline, #ky-so-da-nang, the
 // same in both languages). Words are in signing-content.js; an app block may carry screenshots (`figures`).
 export function SigningPage({ lang }) {
@@ -34,6 +36,8 @@ export function SigningPage({ lang }) {
         </figure>
         <Facts items={s.hero.facts} />
       </section>
+
+      <MapSection id={a.map} text={s.map} diagram={diagrams.signing} lang={lang} words={t.diagramWords} />
 
       <section className="section" id={a.today} aria-labelledby={`${a.today}-title`}>
         <SectionHead id={`${a.today}-title`} title={s.today.title} />

@@ -1,14 +1,16 @@
-// The diagrams of the Education and Business pages, as data. FeatureDiagram (App.jsx) draws each one as an SVG on
+// The diagrams of the Education, Business and Digital signatures pages, as data. FeatureDiagram (App.jsx) draws each one as an SVG on
 // wide screens and as a list on phones, both from this file. How to edit them: README.md, "Sửa sơ đồ".
 //
 // Coordinates are in the diagram's own units: `size` is [width, height] and the SVG scales to the page.
 //   groups  a tinted area with a label at its top left: { id, x, y, w, h, label: { vi, en } }
 //   nodes   a box: { id, x, y, w, title: { vi, en }, lines: { vi: [...], en: [...] }, group, tone, stack, list }
 //           Its height follows its text. A title or a line never wraps by itself: one string is one line.
-//           tone 'strong' is the deep green box; stack: 2 draws two cards behind it, for "many computers".
+//           tone 'strong' is the deep green box, 'start' the box to read first (green outline), 'note' a pale box
+//           with no outline (a side note), 'outside' a dashed one (an app by others), 'no' a pale amber one (what
+//           does not work yet); stack: 2 draws two cards behind it, for "many computers".
 //           list: true when each line is an item of its own (the outline then lists them instead of joining them
 //           into one sentence).
-//   edges   an arrow: { from, to, label: { vi: [...], en: [...] }, both, shift, via, side, dy }
+//   edges   an arrow: { from, to, label: { vi: [...], en: [...] }, both, shift, via, side, dy }; label may be left out
 //           from/to are node or group ids. The arrow runs straight when the two boxes face each other.
 //           shift moves a straight arrow sideways (two arrows between the same boxes).
 //           via lists corner points [x, y] for a bent arrow; the first and last legs meet the boxes straight on.
@@ -196,6 +198,121 @@ export const diagrams = {
         from: 'staff', to: 'server', both: true, side: 'left',
         label: { vi: ['Desktop, Tài liệu,', 'ổ dùng chung'], en: ['Desktop, Documents,', 'shared drives'] },
       },
+    ],
+  },
+
+  // The Digital signatures page (/chu-ky-so/): from what the reader needs to sign to the way to do it on CaramOS
+  // today. Every box says only what signing-content.js says, with the same caveats. Columns: the question and two
+  // notes (x 24–294), the three tasks (330–574), the ways (604–936); the bent arrows turn at x 312 and 589.
+  // tone 'start' marks the question to read first, 'note' the two side notes, 'strong' CaramOS's own app, 'outside'
+  // (dashed) an app by others, 'no' what does not work yet.
+  signing: {
+    size: [960, 880],
+    title: {
+      vi: 'Sơ đồ: cần ký gì thì dùng gì trên CaramOS',
+      en: 'Map: what you need to sign, and how on CaramOS',
+    },
+    summary: {
+      vi: 'Ký file PDF và kiểm tra chữ ký trong file PDF: Ký số CaramOS, mới thử với token giả lập; VGCA_XeOnline của bên ngoài ký PDF bằng token Bit4id theo tác giả. Kê khai thuế, BHXH, hóa đơn: ký số từ xa ít phải cài nhất; Ký số đa năng của FlyGo nói thay được chương trình ký của cổng, chưa thấy ai kiểm chứng; hoặc dùng máy Windows qua Remmina. Ký trong hệ thống quản lý văn bản của cơ quan nhà nước: chưa được trên Linux.',
+      en: 'Signing PDF files and checking their signatures: CaramOS Digital Signatures, tried with a software token only; VGCA_XeOnline, by others, signs PDFs with Bit4id tokens, the author says. Tax, social insurance and invoices: remote signing needs the least setup; FlyGo says Ký số đa năng replaces the portals’ signing program, unconfirmed; or use a Windows computer through Remmina. Signing in a state agency’s document management system: not possible on Linux yet.',
+    },
+    groups: [],
+    nodes: [
+      {
+        id: 'token', x: 24, y: 24, w: 270, tone: 'note',
+        title: { vi: 'USB token của bạn', en: 'Your USB token' },
+        lines: {
+          vi: ['Token ePass2003: Ký số', 'CaramOS cài kèm OpenSC', 'có bản vá để đọc.', 'Longmai, Bit4id, SafeNet:', 'cần thêm driver của hãng.'],
+          en: ['ePass2003: CaramOS Digital', 'Signatures brings a patched', 'OpenSC to read it.', 'Longmai, Bit4id, SafeNet:', 'the maker’s driver too.'],
+        },
+      },
+      {
+        id: 'need', x: 24, y: 472, w: 270, tone: 'start',
+        title: { vi: ['Bạn cần ký số', 'để làm gì?'], en: ['What do you need', 'to sign?'] },
+        lines: { vi: ['trên CaramOS, hôm nay'], en: ['on CaramOS, today'] },
+      },
+      {
+        id: 'where', x: 24, y: 726, w: 270, tone: 'note',
+        title: { vi: 'Cài ở đâu?', en: 'Where to get them' },
+        lines: {
+          vi: ['App Center, bước Chữ ký số.', 'Không có gì chọn sẵn.', 'Phần mềm bên ngoài hiện', 'thông báo trước khi cài.'],
+          en: ['App Center, Digital', 'signatures step. Nothing is', 'selected for you. Apps by', 'others show a notice first.'],
+        },
+      },
+      {
+        id: 'pdf', x: 330, y: 118, w: 244,
+        title: { vi: ['Ký file PDF,', 'kiểm tra chữ ký PDF'], en: ['Sign a PDF file,', 'check PDF signatures'] },
+      },
+      {
+        id: 'portals', x: 330, y: 472, w: 244,
+        title: { vi: ['Kê khai thuế, BHXH,', 'xuất hóa đơn'], en: ['File tax, social', 'insurance, invoices'] },
+        lines: { vi: ['ký trên cổng điện tử'], en: ['on the online portals'] },
+      },
+      {
+        id: 'agency', x: 330, y: 744, w: 244,
+        title: { vi: ['Ký trong hệ thống', 'quản lý văn bản', 'của cơ quan nhà nước'], en: ['Sign in a state', 'agency’s document', 'management system'] },
+        lines: { vi: ['chữ ký số của Ban Cơ yếu'], en: ['official-duty signatures'] },
+      },
+      {
+        id: 'caramos', x: 604, y: 24, w: 332, tone: 'strong',
+        title: { vi: 'Ký số CaramOS', en: 'CaramOS Digital Signatures' },
+        lines: {
+          vi: ['ký file PDF bằng USB token,', 'kiểm tra chữ ký trong file PDF;', 'mới thử với token giả lập'],
+          en: ['signs PDFs with a USB token,', 'checks the signatures in PDFs,', 'tried with a software token only'],
+        },
+      },
+      {
+        id: 'xeonline', x: 604, y: 147, w: 332, tone: 'outside',
+        title: { vi: 'VGCA_XeOnline', en: 'VGCA_XeOnline' },
+        lines: {
+          vi: ['bên ngoài: một dự án cá nhân.', 'Theo tác giả, ký PDF bằng', 'token Bit4id; chữ ký không', 'kèm dấu thời gian'],
+          en: ['by others: a personal project.', 'Signs PDFs with Bit4id tokens,', 'the author says; signatures', 'carry no timestamp'],
+        },
+      },
+      {
+        id: 'remote', x: 604, y: 307, w: 332,
+        title: { vi: 'Ký số từ xa', en: 'Remote signing' },
+        lines: {
+          vi: ['như VNPT SmartCA, MISA eSign:', 'ít phải cài nhất; hỏi xem', 'cổng bạn dùng có nhận không'],
+          en: ['such as VNPT SmartCA, MISA eSign:', 'the least to install; ask', 'whether your portal accepts it'],
+        },
+      },
+      {
+        id: 'flygo', x: 604, y: 430, w: 332, tone: 'outside',
+        title: { vi: 'Ký số đa năng', en: 'Ký số đa năng' },
+        lines: {
+          vi: ['bên ngoài, của FlyGo. Theo họ,', 'nó thay chương trình ký của cổng', 'cho token ePass2003 của MISA-CA,', 'FPT-CA, VNPT-CA. Chưa thấy ai', 'kiểm chứng với token thật'],
+          en: ['by others: FlyGo. FlyGo says it', 'replaces the portals’ signing', 'program for ePass2003 tokens', 'from MISA-CA, FPT-CA, VNPT-CA;', 'we have seen no one confirm it'],
+        },
+      },
+      {
+        id: 'remmina', x: 604, y: 595, w: 332,
+        title: { vi: 'Máy Windows qua Remmina', en: 'A Windows PC via Remmina' },
+        lines: {
+          vi: ['Remmina mở màn hình một máy', 'Windows Pro trong công ty;', 'token cắm vào máy Windows đó.', 'Chưa thử ký số qua Remmina'],
+          en: ['Remmina opens the screen of an', 'office Windows Pro computer;', 'the token goes in that computer.', 'Signing this way not yet tried'],
+        },
+      },
+      {
+        id: 'not-yet', x: 604, y: 755, w: 332, tone: 'no',
+        title: { vi: 'Chưa ký được trên Linux', en: 'Not possible on Linux yet' },
+        lines: {
+          vi: ['chương trình ký mà các hệ thống', 'này gọi tới chỉ có bản Windows'],
+          en: ['the signing program these', 'systems call is Windows-only'],
+        },
+      },
+    ],
+    outline: ['need', 'pdf', 'caramos', 'xeonline', 'portals', 'remote', 'flygo', 'remmina', 'agency', 'not-yet', 'token', 'where'],
+    edges: [
+      { from: 'need', to: 'pdf', via: [[312, 516], [312, 151]] },
+      { from: 'need', to: 'portals' },
+      { from: 'need', to: 'agency', via: [[312, 516], [312, 799]] },
+      { from: 'pdf', to: 'caramos', via: [[589, 151], [589, 78]] },
+      { from: 'pdf', to: 'xeonline', via: [[589, 151], [589, 212]] },
+      { from: 'portals', to: 'remote', via: [[589, 516], [589, 361]] },
+      { from: 'portals', to: 'flygo' },
+      { from: 'portals', to: 'remmina', via: [[589, 516], [589, 660]] },
+      { from: 'agency', to: 'not-yet' },
     ],
   },
 };

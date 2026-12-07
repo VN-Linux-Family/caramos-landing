@@ -893,8 +893,8 @@ export function Facts({ items }) {
   return <dl className="hero-facts">{items.map(([term, detail]) => <div key={term}><dt>{term}</dt><dd>{detail}</dd></div>)}</dl>;
 }
 
-// The diagram, on the theme's mist from edge to edge.
-function MapSection({ id, text, diagram, lang, words }) {
+// The diagram, on the theme's mist from edge to edge. The Digital signatures page uses it too.
+export function MapSection({ id, text, diagram, lang, words }) {
   return <section className="section band map" id={id} aria-labelledby={`${id}-title`}>
     <SectionHead id={`${id}-title`} title={text.title} lead={text.lead} />
     <FeatureDiagram diagram={diagram} lang={lang} id={`${id}-diagram`} words={words} />

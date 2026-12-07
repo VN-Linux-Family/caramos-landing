@@ -32,7 +32,7 @@ export function signingCopy(links) {
       },
       // The breadcrumb's name for this page (the page is not in the menu).
       navName: 'Chữ ký số',
-      anchors: { what: 'la-gi', today: 'hom-nay', apps: 'phan-mem', help: 'giup-thu', faq: 'hoi-dap', ...appAnchors },
+      anchors: { map: 'so-do', what: 'la-gi', today: 'hom-nay', apps: 'phan-mem', help: 'giup-thu', faq: 'hoi-dap', ...appAnchors },
       hero: {
         title: 'Chữ ký số trên Linux: làm được gì, chưa được\u00a0gì',
         lead: 'Chữ ký số là chữ ký và con dấu trên giấy tờ điện tử. CaramOS dựa trên Linux Mint và Ubuntu, nên phần lớn những gì ở đây cũng đúng với hai hệ đó. App Center của CaramOS có bước Chữ ký số với ba phần mềm, một của CaramOS và hai của bên ngoài.',
@@ -46,6 +46,11 @@ export function signingCopy(links) {
           ['Kê khai thuế, hóa đơn', 'ký số từ xa ít phải cài nhất; chương trình ký của các cổng chưa có bản Linux'],
           ['Văn bản cơ quan nhà nước', 'chưa ký được trên Linux'],
         ],
+      },
+      // The map under the hero (diagrams.js, `signing`): the same facts as the table below, as boxes and arrows.
+      map: {
+        title: 'Cần ký gì thì dùng gì',
+        lead: 'Bắt đầu từ việc bạn cần ký, đi theo mũi tên tới cách làm trên CaramOS hôm nay. Ô xanh đậm là phần mềm của CaramOS, ô viền nét đứt là phần mềm của bên ngoài mà bọn mình chưa kiểm chứng. Chi tiết từng dòng ở bảng bên dưới.',
       },
       today: {
         title: 'Hôm nay ký số được gì trên CaramOS',
@@ -217,7 +222,7 @@ export function signingCopy(links) {
         description: 'Digital signatures on Linux today: USB tokens, signing and checking PDFs, tax and invoice filing. Three apps in the CaramOS App Center, and what is untested.',
       },
       navName: 'Digital signatures',
-      anchors: { what: 'what', today: 'today', apps: 'apps', help: 'help-us-test', faq: 'questions', ...appAnchors },
+      anchors: { map: 'map', what: 'what', today: 'today', apps: 'apps', help: 'help-us-test', faq: 'questions', ...appAnchors },
       hero: {
         title: 'Digital signatures on Linux: what works, what does\u00a0not',
         lead: 'A digital signature is the signature and stamp on an electronic document. CaramOS is based on Linux Mint and Ubuntu, so most of this page applies to them too. The CaramOS App Center has a Digital signatures step with three apps, one by CaramOS and two by others.',
@@ -231,6 +236,10 @@ export function signingCopy(links) {
           ['Tax and invoices', 'remote signing needs the least setup; the portals’ signing programs have no Linux version'],
           ['State agency documents', 'cannot be signed on Linux yet'],
         ],
+      },
+      map: {
+        title: 'What you need to sign, and how',
+        lead: 'Start from what you need to sign and follow the arrows to the way to do it on CaramOS today. The dark green box is CaramOS’s own app; dashed boxes are apps by others that we have not checked. The table below has the details.',
       },
       today: {
         title: 'What you can sign on CaramOS today',
