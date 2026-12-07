@@ -5,6 +5,7 @@ import { VERSION, r2Url } from '../server/release.js';
 import { signingCopy } from './signing-content.js';
 import { contactCopy } from './contact-content.js';
 import { typingCopy } from './typing-content.js';
+import { printersCopy } from './printers-content.js';
 
 export { VERSION };
 
@@ -1179,7 +1180,7 @@ Object.assign(copy.vi, {
       ['Có thử trước khi cài được không?', 'Được. Ghi ISO ra USB rồi khởi động máy từ USB để chạy thử; chạy thử không đụng tới ổ cứng. Kiểm tra driver cho biết máy có hợp với CaramOS không. Muốn cài thì bấm biểu tượng Cài đặt CaramOS trên Desktop.'],
       ['CaramOS có tự cập nhật không?', 'Có, từ bản 1.5.0. Mỗi ngày máy kiểm tra bản CaramOS mới, có thì tự cài trong lúc bạn làm việc rồi báo khi xong. Máy hoãn khi đang dùng mạng tính dung lượng, pin dưới 50% mà chưa cắm sạc, ổ đĩa sắp đầy hoặc đang cài phần mềm khác. Muốn tự bấm cập nhật thì tắt Tự động cập nhật trong Trung tâm cập nhật (cần mật khẩu quản trị). Bản vá của Ubuntu và Linux Mint vẫn cài qua Trình quản lý cập nhật như trước.'],
       ['Đang dùng CaramOS bản cũ thì nâng cấp thế nào?', 'Máy từ CaramOS 1.0.2 trở lên có Trung tâm cập nhật. Khi có bản mới, bạn bấm Cập nhật; máy không phải cài lại và dữ liệu vẫn nguyên. Từ bản 1.5.0, các bản sau tự cài. Máy còn ở bản 1.0.1 thì chạy lệnh cài Trung tâm cập nhật một lần, lệnh có ở mục Nâng cấp trên trang này.'],
-      ['Máy in Canon có in được không?', 'Máy in laser Canon dùng CAPT như LBP2900, LBP3300, LBP6300dn cắm vào là Kiểm tra driver nhận ra và cài driver bằng một nút. Máy in phun Canon PIXMA và máy in hãng khác dùng driver có sẵn trong CaramOS, thêm trong mục Máy in.'],
+      ['Máy in Canon có in được không?', 'Máy in laser Canon dùng CAPT như LBP2900, LBP3300, LBP6300dn cắm vào là Kiểm tra driver nhận ra và cài driver bằng một nút. Máy in phun Canon PIXMA và máy in hãng khác dùng driver có sẵn trong CaramOS, thêm trong mục Máy in.', ['Xem trang Máy in trên Linux', '/may-in/']],
       ['CaramOS thay được Windows không?', 'Được, với việc hằng ngày như dùng Zalo, lướt web, soạn văn bản và bảng tính, họp trực tuyến hay xem phim. Thanh tác vụ, Start Menu và các phím tắt như Super+L, PrtSc dùng như trên Windows. Phần mềm chỉ có bản Windows, như Photoshop, AutoCAD hay game có chống gian lận, thì không chạy trên CaramOS.'],
       ['Windows 10 hết hỗ trợ thì chuyển sang CaramOS được không?', 'Được. Windows 10 hết hỗ trợ từ 14/10/2025. Máy cá nhân muốn nhận tiếp bản vá bảo mật phải đăng ký gói cập nhật mở rộng (ESU) của Microsoft, và gói này cũng chỉ kéo dài tới 12/10/2027. Nhiều máy cũ lại không lên được Windows 11 vì thiếu TPM 2.0 hay CPU đời mới. CaramOS miễn phí, chạy được trên máy 2 GB RAM và có cập nhật bảo mật đến 2029.'],
       ['Linux có dùng được Word, Excel không?', 'Có. Trên CaramOS, tệp Word, Excel và PowerPoint mở bằng ONLYOFFICE, CHITUP Office, WPS Office hoặc LibreOffice, cài từ App Center bằng một nút. Mở một tệp Word khi máy chưa có bộ văn phòng thì CaramOS gợi ý cài. Phông Carlito có cùng độ rộng chữ với Calibri, nên tài liệu từ Windows không xô dòng.'],
@@ -1198,7 +1199,7 @@ Object.assign(copy.vi, {
   copyCommand: 'Chép lệnh',
   copiedCommand: 'Đã chép',
   footerNote: 'CaramOS, Linux cho người Việt, là dự án của Vietnam Linux Family. Mã nguồn theo giấy phép GPL-3.0.',
-  footerLinks: [['Gõ tiếng Việt trên Linux', '/go-tieng-viet/'], ['Linux cho trường học', '/giao-duc/'], ['Linux cho doanh nghiệp', '/doanh-nghiep/'], ['Chữ ký số', '/chu-ky-so/'], ['Liên hệ', '/lien-he/'], ['GitHub', links.repo], ['Báo lỗi', links.issues], ['Ảnh hình nền', '/wallpapers/'], ['Ủng hộ', '/support/']],
+  footerLinks: [['Gõ tiếng Việt trên Linux', '/go-tieng-viet/'], ['Linux cho trường học', '/giao-duc/'], ['Linux cho doanh nghiệp', '/doanh-nghiep/'], ['Chữ ký số', '/chu-ky-so/'], ['Máy in trên Linux', '/may-in/'], ['Liên hệ', '/lien-he/'], ['GitHub', links.repo], ['Báo lỗi', links.issues], ['Ảnh hình nền', '/wallpapers/'], ['Ủng hộ', '/support/']],
   releaseScrollHint: 'Cuộn trong khung để xem các bản trước.',
 });
 
@@ -1308,7 +1309,7 @@ Object.assign(copy.en, {
       ['Can I try it before installing?', 'Yes. Write the ISO to a USB stick and start the computer from it; trying CaramOS does not touch the hard disk. Driver Check tells you whether the computer suits CaramOS. To install, click the Install CaramOS icon on the Desktop.'],
       ['Does CaramOS update itself?', 'Yes, since 1.5.0. The computer checks for a new CaramOS version every day, installs it while you work and tells you when it is done. It waits on a metered connection, on battery under 50% without the charger, when the disk is almost full, or while another program installs software. To update by hand, turn off Automatic updates in the Update Center (needs an administrator password). Ubuntu and Linux Mint fixes still install from the Update Manager as before.'],
       ['How do I upgrade an older CaramOS?', 'Computers on CaramOS 1.0.2 or later have the Update Center. When a new version is out, click Update; nothing is reinstalled and your data stays. From 1.5.0 on, new versions install themselves. Computers still on 1.0.1 run the Update Center installer once; the command is in the Upgrade section of this page.'],
-      ['Do Canon printers work?', 'Plug in a Canon CAPT laser printer such as the LBP2900, LBP3300 or LBP6300dn, and Driver Check recognizes it and installs the driver with one click. Canon PIXMA inkjets and other brands use the drivers already in CaramOS, added from Printers.'],
+      ['Do Canon printers work?', 'Plug in a Canon CAPT laser printer such as the LBP2900, LBP3300 or LBP6300dn, and Driver Check recognizes it and installs the driver with one click. Canon PIXMA inkjets and other brands use the drivers already in CaramOS, added from Printers.', ['See the Printers on Linux page', '/en/printers/']],
       ['Can CaramOS replace Windows?', 'Yes, for everyday work such as Zalo, the web, documents and spreadsheets, online meetings and films. The taskbar, the Start Menu and shortcuts such as Super+L and PrtSc work as on Windows. Windows-only software, such as Photoshop, AutoCAD or games with anti-cheat, does not run on CaramOS.'],
       ['Windows 10 support has ended. Can I move to CaramOS?', 'Yes. Windows 10 support ended on 14 October 2025. Home computers keep getting security fixes only through Microsoft’s Extended Security Updates (ESU), which you have to enrol in and which end on 12 October 2027. Many older computers cannot move to Windows 11, which needs TPM 2.0 and a recent CPU. CaramOS is free, runs on 2 GB of RAM and gets security updates until 2029.'],
       ['Can Linux open Word and Excel files?', 'Yes. On CaramOS, Word, Excel and PowerPoint files open in ONLYOFFICE, CHITUP Office, WPS Office or LibreOffice, each installed from the App Center with one click. Opening a Word file before an office suite is installed offers to install one. The Carlito font matches Calibri letter for letter in width, so documents from Windows keep their layout.'],
@@ -1327,7 +1328,7 @@ Object.assign(copy.en, {
   copyCommand: 'Copy',
   copiedCommand: 'Copied',
   footerNote: 'CaramOS, Linux for Vietnamese users, is a Vietnam Linux Family project, licensed under the GPL-3.0.',
-  footerLinks: [['Vietnamese typing on Linux', '/en/vietnamese-typing/'], ['Linux for schools', '/en/education/'], ['Linux for businesses', '/en/business/'], ['Digital signatures', '/en/digital-signatures/'], ['Contact', '/en/contact/'], ['GitHub', links.repo], ['Report a bug', links.issues], ['Wallpaper photos', '/wallpapers/'], ['Support us', '/support/']],
+  footerLinks: [['Vietnamese typing on Linux', '/en/vietnamese-typing/'], ['Linux for schools', '/en/education/'], ['Linux for businesses', '/en/business/'], ['Digital signatures', '/en/digital-signatures/'], ['Printers on Linux', '/en/printers/'], ['Contact', '/en/contact/'], ['GitHub', links.repo], ['Report a bug', links.issues], ['Wallpaper photos', '/wallpapers/'], ['Support us', '/support/']],
   releaseScrollHint: 'Scroll inside the list for earlier releases.',
 });
 
@@ -2206,6 +2207,14 @@ Object.assign(copy.en, {
     link: 'Read the guide to Vietnamese typing on Linux',
   },
 });
+// The printers page (/may-in/, /en/printers/; page 'printing', since `printers` is the home page's printer section);
+// its words are in printers-content.js. The model counts come from the lists the home page shows.
+const printing = printersCopy(links, {
+  usb: canonUsbPrinters.length + captdriverPrinters.length,
+  lan: networkPrinters.length,
+});
+Object.assign(copy.vi, { printing: printing.vi });
+Object.assign(copy.en, { printing: printing.en });
 
 typeset(copy.vi);
 typeset(copy.en);

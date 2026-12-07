@@ -1,4 +1,4 @@
-// The diagrams of the Education, Business and Digital signatures pages, as data. FeatureDiagram (App.jsx) draws each one as an SVG on
+// The diagrams of the Education, Business, Digital signatures and Printers pages, as data. FeatureDiagram (App.jsx) draws each one as an SVG on
 // wide screens and as a list on phones, both from this file. How to edit them: README.md, "Sửa sơ đồ".
 //
 // Coordinates are in the diagram's own units: `size` is [width, height] and the SVG scales to the page.
@@ -313,6 +313,108 @@ export const diagrams = {
       { from: 'portals', to: 'flygo' },
       { from: 'portals', to: 'remmina', via: [[589, 516], [589, 660]] },
       { from: 'agency', to: 'not-yet' },
+    ],
+  },
+
+  // The printers page (/may-in/): from the printer you have to paper in the tray, then a stuck job. Every box says
+  // only what printers-content.js says. Columns: the question and two notes (x 24–294), the three kinds of printer
+  // (316–606), the way through (648–936); the bent arrows turn at x 305 and 627. The right column reads top to
+  // bottom: install, ready, a stuck job, Print Queue.
+  printers: {
+    size: [960, 682],
+    title: {
+      vi: 'Sơ đồ: từ lúc cắm máy in tới lúc in ra giấy trên CaramOS',
+      en: 'Map: from plugging a printer in to paper in the tray on CaramOS',
+    },
+    summary: {
+      vi: 'Máy in laser Canon dùng CAPT cắm USB: Kiểm tra driver báo máy in chưa có driver, bấm một nút để cài captdriver hoặc driver của Canon. Máy in Canon CAPT trong mạng LAN: Kiểm tra driver, Thêm máy in…, nhập địa chỉ IP. Máy in HP, Brother, Epson, Canon PIXMA: nhiều mẫu có sẵn driver, chưa tự hiện thì thêm trong mục Máy in. Máy in sẵn sàng thì chọn nó khi in. Lệnh in kẹt hay in nhầm máy thì mở Hàng đợi in để hủy hoặc chuyển sang máy in khác. Cài không được thì bấm Nhờ giúp đỡ. Bọn mình mới thử với máy in giả lập.',
+      en: 'A Canon CAPT laser printer over USB: Driver Check reports that it has no driver; one click installs captdriver or Canon’s driver. A Canon CAPT printer on the network: Driver Check, Add printer…, type its IP address. HP, Brother, Epson and Canon PIXMA printers: many models have drivers already; if one does not show up, add it from Printers. Once the printer is ready, pick it when you print. A stuck job or the wrong printer: Print Queue cancels the job or moves it to another printer. If an install fails, click Ask for help. Tried with emulated printers only.',
+    },
+    groups: [],
+    nodes: [
+      {
+        id: 'tested', x: 24, y: 24, w: 270, tone: 'note',
+        title: { vi: 'Đã thử tới đâu?', en: 'How far we tested' },
+        lines: {
+          vi: ['mới thử với máy in giả lập,', 'chưa thử với máy in', 'Canon thật'],
+          en: ['with emulated printers', 'only, not yet with a real', 'Canon printer'],
+        },
+      },
+      {
+        id: 'need', x: 24, y: 225, w: 270, tone: 'start',
+        title: { vi: ['Bạn có', 'máy in nào?'], en: ['Which printer', 'do you have?'] },
+        lines: { vi: ['cắm USB hay nối', 'mạng văn phòng'], en: ['on USB or on', 'the office network'] },
+      },
+      {
+        id: 'help', x: 24, y: 548, w: 270, tone: 'note',
+        title: { vi: 'Cài không được?', en: 'Install failed?' },
+        lines: {
+          vi: ['bấm Nhờ giúp đỡ: yêu cầu', 'gửi kèm nhật ký cài đặt', 'và nhật ký máy in'],
+          en: ['click Ask for help: the', 'request carries the install', 'log and the printer log'],
+        },
+      },
+      {
+        id: 'usb', x: 316, y: 24, w: 290,
+        title: { vi: ['Canon laser CAPT,', 'cắm USB'], en: ['Canon CAPT laser,', 'over USB'] },
+        lines: {
+          vi: ['LBP2900, LBP3300, LBP6300…', 'cắm vào là có thông báo', '“Máy in chưa có driver”'],
+          en: ['LBP2900, LBP3300, LBP6300…', 'a notification comes up:', '“The printer has no driver”'],
+        },
+      },
+      {
+        id: 'lan', x: 316, y: 214, w: 290,
+        title: { vi: ['Canon laser CAPT', 'trong mạng LAN'], en: ['Canon CAPT laser', 'on the network'] },
+        lines: {
+          vi: ['LBP6300dn, LBP3310…', 'Kiểm tra driver ▸ Thêm', 'máy in…, nhập địa chỉ IP'],
+          en: ['LBP6300dn, LBP3310…', 'Driver Check ▸ Add', 'printer…, type its IP'],
+        },
+      },
+      {
+        id: 'other', x: 316, y: 404, w: 290,
+        title: { vi: ['HP, Brother, Epson,', 'Canon PIXMA…'], en: ['HP, Brother, Epson,', 'Canon PIXMA…'] },
+        lines: {
+          vi: ['nhiều mẫu có sẵn driver;', 'chưa tự hiện thì thêm', 'trong mục Máy in'],
+          en: ['many models have drivers;', 'not there? Add it', 'from Printers'],
+        },
+      },
+      {
+        id: 'install', x: 648, y: 24, w: 288,
+        title: { vi: 'Bấm một nút cài driver', en: 'One click installs it' },
+        lines: {
+          vi: ['captdriver cho LBP2900…;', 'driver của Canon thì đồng ý', 'điều khoản, tải khoảng 120 MB'],
+          en: ['captdriver for the LBP2900…;', 'Canon’s driver: agree to its', 'terms, about 120 MB'],
+        },
+      },
+      {
+        id: 'ready', x: 648, y: 240, w: 288, tone: 'strong',
+        title: { vi: 'Máy in sẵn sàng', en: 'The printer is ready' },
+        lines: { vi: ['khi in, chọn máy in này;', 'rút ra cắm lại vẫn in được'], en: ['pick it when you print;', 'it survives a replug'] },
+      },
+      {
+        id: 'stuck', x: 648, y: 388, w: 288,
+        title: { vi: ['Lệnh in kẹt', 'hay in nhầm máy?'], en: ['Stuck job, or the', 'wrong printer?'] },
+        lines: { vi: ['máy in đang tắt', 'hoặc chưa cắm'], en: ['the printer is off', 'or not plugged in'] },
+      },
+      {
+        id: 'queue', x: 648, y: 548, w: 288,
+        title: { vi: 'Hàng đợi in', en: 'Print Queue' },
+        lines: {
+          vi: ['thấy lệnh in của mọi máy in,', 'hủy, hoặc chuyển sang', 'máy in khác'],
+          en: ['every printer’s jobs in one', 'window: cancel them, or move', 'them to another printer'],
+        },
+      },
+    ],
+    outline: ['need', 'usb', 'install', 'lan', 'other', 'ready', 'stuck', 'queue', 'help', 'tested'],
+    edges: [
+      { from: 'need', to: 'usb', via: [[305, 280], [305, 89]] },
+      { from: 'need', to: 'lan' },
+      { from: 'need', to: 'other', via: [[305, 280], [305, 469]] },
+      { from: 'usb', to: 'install' },
+      { from: 'install', to: 'ready' },
+      { from: 'lan', to: 'ready', shift: -16 },
+      { from: 'other', to: 'ready', via: [[627, 469], [627, 308]] },
+      { from: 'ready', to: 'stuck' },
+      { from: 'stuck', to: 'queue' },
     ],
   },
 };
