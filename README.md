@@ -24,11 +24,11 @@ is `src/routes.js`, which both sides read:
 
 ## Sửa sơ đồ
 
-Sơ đồ ở trang Giáo dục và Doanh nghiệp vẽ từ dữ liệu trong `src/diagrams.js`, không có ảnh nào. Sửa chữ, thêm ô hay dời
+Sơ đồ ở trang Giáo dục, Doanh nghiệp và Chữ ký số vẽ từ dữ liệu trong `src/diagrams.js`, không có ảnh nào. Sửa chữ, thêm ô hay dời
 ô đều chỉ sửa tệp này. Cùng dữ liệu đó hiện thành hình SVG trên màn hình rộng, và thành danh sách trên điện thoại (dưới
 860 px) và cho trình đọc màn hình.
 
-Mỗi sơ đồ (`education`, `business`) gồm:
+Mỗi sơ đồ (`education`, `business`, `signing`) gồm:
 
 - `size: [rộng, cao]`: khung vẽ, tính theo đơn vị của sơ đồ; hình tự co giãn theo trang. Ô đặt ra ngoài khung thì tăng
   số này.
@@ -36,7 +36,8 @@ Mỗi sơ đồ (`education`, `business`) gồm:
 - `nodes`: các ô: `{ id, x, y, w, title: { vi, en }, lines: { vi: [...], en: [...] } }`.
   - Chiều cao tự tính theo số dòng.
   - Chữ không tự xuống dòng: mỗi chuỗi trong `lines` là một dòng. Tiêu đề hai dòng thì viết `title: { vi: ['…', '…'] }`.
-  - Thêm nếu cần: `group: 'id-của-vùng'` (ô nằm trong vùng), `tone: 'strong'` (ô xanh đậm), `stack: 2` (hai lớp phía
+  - Thêm nếu cần: `group: 'id-của-vùng'` (ô nằm trong vùng), `tone: 'strong'` (ô xanh đậm), `tone: 'start'` (ô đọc trước,
+    viền xanh), `tone: 'note'` (ô ghi chú nền nhạt, không viền), `tone: 'outside'` (viền nét đứt, phần mềm của bên ngoài), `tone: 'no'` (nền vàng nhạt, việc chưa làm được), `stack: 2` (hai lớp phía
     sau, nghĩa là nhiều máy), `list: true` (mỗi dòng là một mục riêng; bản danh sách sẽ liệt kê từng mục).
 - `edges`: mũi tên: `{ from, to, label: { vi: [...], en: [...] } }`. `from`, `to` là `id` của một ô hay một vùng.
   - Hai ô nằm đối diện nhau (cùng hàng hoặc cùng cột) thì mũi tên tự kẻ thẳng.

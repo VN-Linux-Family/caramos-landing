@@ -405,6 +405,11 @@ code, kbd, pre { font-family: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', 
 .dg-node.is-strong rect { fill: var(--green-deep); stroke: var(--green-deep); }
 .dg-node.is-strong .dg-title { fill: #fff; }
 .dg-node.is-strong .dg-lines { fill: var(--on-deep); }
+.dg-node.is-start rect { fill: var(--mist); stroke: var(--green); stroke-width: 2.5; }
+.dg-node.is-note rect { fill: var(--mist); stroke: none; }
+.dg-node.is-outside rect { stroke: var(--ink-2); stroke-dasharray: 7 5; }
+.dg-node.is-no rect { fill: #fff6e0; stroke: var(--amber); }
+.dg-node.is-no .dg-title { fill: var(--amber-ink); }
 .dg-label { fill: var(--ink); font-size: 14px; paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; }
 .dg-label.on-tint { stroke: var(--mist); }
 .dg-outline { margin: 0; padding: 0; list-style: none; }
