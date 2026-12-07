@@ -107,10 +107,12 @@ export function SigningPage({ lang }) {
         <div>
           <h2 id={`${a.help}-title`} className="page-h2">{s.help.title}</h2>
           <p className="page-intro">{s.help.lead}</p>
+          <ol className="steps">{s.help.steps.map(([title, text]) => <li key={title}><strong>{title}</strong><span>{text}</span></li>)}</ol>
         </div>
         <div className="signing-help">
           <a className="btn btn-amber btn-large" href={s.help.mail}><span>{s.help.button}</span></a>
-          <p className="muted">{s.help.note}</p>
+          <a className="text-link" href={s.help.download[1]}>{s.help.download[0]}</a>
+          <ul className="signing-know">{s.help.notes.map((note) => <li key={note}>{note}</li>)}</ul>
         </div>
       </section>
 
