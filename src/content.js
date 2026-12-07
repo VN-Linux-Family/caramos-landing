@@ -163,6 +163,7 @@ export const copy = {
           'Liên lạc: Zalo, Telegram, Zoom, Teams for Linux, Discord. Mở Zalo lần đầu, bạn quét mã QR bằng Zalo trên điện thoại là đăng nhập được.',
           'Mỗi ứng dụng ghi rõ ưu, nhược điểm, dung lượng và nguồn cài (Flathub, kho Ubuntu hay gói tải về), để bạn chọn cái hợp với máy.',
           'Không dùng nữa thì bấm Gỡ cạnh tên ứng dụng. App Center mở lại được từ Desktop hoặc menu.',
+          'Từ App Center 1.0, mục Đã cài cho bạn xem mọi thứ trên máy bằng tên dễ hiểu, kèm dung lượng, RAM và dịch vụ chạy nền. Gỡ thứ gì App Center cũng hỏi trước, và không cho gỡ phần máy cần để chạy.',
         ],
         media: { type: 'single', main: [`${shots}/app-center-store-150.webp`, 'App Center: các ứng dụng xếp theo mục Văn phòng, Giáo dục…, mỗi ứng dụng có dung lượng và nút Cài đặt; danh sách mục ở bên trái'] },
         link: ['Tìm thêm ứng dụng ở Kho ứng dụng VNLF', links.apps],
@@ -302,6 +303,8 @@ export const copy = {
     releaseNotes: [
       // 1.5.4.4: OTA only (tag ota-1.5.4.4); the ISO stays 1.5.4.
       ['1.5.4.4', 'Hàng đợi in, chụp màn hình hẹn giờ, Veyon 4.11.6', [
+        // App Center 1.0 (tag v1.0.0, 7/12) reaches every computer at the daily check, whatever its CaramOS version.
+        'Ngày 7/12, App Center lên bản 1.0, máy tự nhận trong vòng một ngày. Bên trái giờ có bốn mục: Gợi ý, Tìm ứng dụng, Đã cài và Cập nhật. Đã cài liệt kê mọi thứ trên máy bằng tên dễ hiểu, chia hai thẻ Ứng dụng của bạn và Hệ thống. Mỗi thứ có trang riêng ghi cài từ đâu, phiên bản, dung lượng, RAM, kèm nút Cập nhật, Cài lại, Gỡ; dịch vụ chạy nền thì bật, tắt và xem nhật ký được. Trước khi gỡ, App Center nói rõ thứ gì đi kèm và dịch vụ nào dừng, không cho gỡ phần máy cần để chạy. Mục Cập nhật cập nhật ngay từng ứng dụng hay tất cả, có lịch sử cập nhật. Muốn máy khác có đủ ứng dụng như máy này thì xuất danh sách ra tệp, mang sang máy kia mở ra rồi bấm cài.',
         'Lỡ in vào máy in chưa bật hay chưa cắm, lệnh in cũ cứ nằm chờ ở đó. Giờ mở menu, gõ "hàng đợi in" là thấy lệnh in của mọi máy in, hủy hay chuyển sang máy in khác được ngay. Trên bản Cinnamon, lúc có lệnh in đang chờ, cạnh đồng hồ hiện thêm hình máy in kèm số lệnh in, bấm vào là mở Hàng đợi in.',
         'Bản Xfce chụp được màn hình cả lúc đang mở menu: bấm Ctrl+PrtSc rồi mở menu, máy kêu tích mỗi giây, tới giây thứ 5 thì chụp cả màn hình và chép vào bộ nhớ tạm. Cả hai bản đều có thêm mục "Chụp màn hình sau 5 giây" trong menu.',
         'Phòng máy lên Veyon 4.11.6: hết lỗi Veyon chạy nặng máy sau khi mạng rớt, và Chiếu màn hình (Demo) hiện đủ cả màn hình khi máy giáo viên để tỉ lệ hiển thị trên 100%. Phòng và mã ghép nối giữ nguyên.',
@@ -641,6 +644,7 @@ export const copy = {
           'Chat: Zalo, Telegram, Zoom, Teams for Linux and Discord. The first time Zalo opens, scan its QR code with Zalo on your phone to sign in.',
           'Every app lists its strengths, weaknesses, size and source (Flathub, the Ubuntu archive or a downloaded package), so you can pick what suits your computer.',
           'Remove an app with the Remove button next to its name. The App Center opens again from the Desktop or the menu.',
+          'Since App Center 1.0, Installed shows everything on the computer by plain names, with disk space, memory and background services. The App Center asks before removing anything and will not remove what the computer needs to run.',
         ],
         media: { type: 'single', main: [`${shots}/app-center-store-150.webp`, 'The App Center: apps by section, Office, Education and more, each with its size and an Install button; the sections are on the left'] },
         link: ['Find more apps in the VNLF app directory', links.apps],
@@ -779,6 +783,7 @@ export const copy = {
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
       ['1.5.4.4', 'Print Queue, timed screenshots, Veyon 4.11.6', [
+        'On 7 December the App Center reached version 1.0; computers pick it up within a day. It now has four sections on the left: Suggestions, Find apps, Installed and Updates. Installed lists everything on the computer by plain names, in two tabs, Your apps and System. Each item has a page with where it came from, its version, disk space and memory, and Update, Reinstall and Remove; background services can be started, stopped and their logs read. Before removing, the App Center says what goes along and which services stop, and it will not remove what the computer needs to run. Updates updates one app or all of them right away and keeps a history. To give another computer the same apps, export the list to a file, open it there and click Install.',
         'A job sent to a printer that is off or not plugged in used to wait there, unseen. Now search the menu for "Print Queue" to see the jobs of every printer, and cancel them or send them to another printer. On the Cinnamon edition, a printer with the number of waiting jobs shows next to the clock while something waits; click it to open Print Queue.',
         'The Xfce edition takes screenshots of open menus too: press Ctrl+Print, then open the menu. The computer ticks once a second and after 5 seconds copies the whole screen to the clipboard. Both editions have "Screenshot in 5 Seconds" in the menu.',
         'Computer Lab moves to Veyon 4.11.6: no more Veyon keeping the computer busy after the network drops, and Demo shows the whole screen when the teacher’s display scaling is above 100%. Rooms and pairing stay.',
