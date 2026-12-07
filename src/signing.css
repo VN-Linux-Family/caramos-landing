@@ -49,3 +49,5 @@
   .signing-systems div { grid-template-columns: minmax(0, 1fr); }
   .signing-today tbody th { width: auto; }
 }
+/* What to watch for while trying it yourself, under the buttons of the help section. */
+.signing-help .signing-know { margin-top: 8px; color: var(--ink-2); font-size: 15.5px; }
