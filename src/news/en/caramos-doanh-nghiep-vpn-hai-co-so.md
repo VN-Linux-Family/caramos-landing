@@ -3,9 +3,9 @@ title: Run two offices with CaramOS Business: connect them over a VPN or Tailsca
 seoTitle: CaramOS Business across two offices: connect with a VPN
 description: Opening a second office? Connect the two over a VPN between routers, over Tailscale, or with a VPN on the admin machine only, then add the new machines with an enrolment file.
 date: 2026-12-08
-image: /assets/news/caramos-doanh-nghiep-vpn-hai-co-so.webp
-imageSize: 1144x764
-imageAlt: The CaramOS Business window on the admin machine with the Make an enrolment file dialog for the Cơ sở 2 department, working for 1 day and adding 2 machines
+image: /assets/news/caramos-business-two-offices-banner.webp
+imageSize: 1600x1040
+imageAlt: Diagram of two offices: the admin machine at the main office (192.168.1.0/24) connects to the employee machines at the second office (192.168.2.0/24) over an encrypted VPN or Tailscale link
 category: Guide
 tags: CaramOS Business, VPN, Tailscale, site-to-site, managing computers across offices, enrolment file
 ---
@@ -120,6 +120,8 @@ At the top of each settings page, **Applies to** lets you pick this department o
 ## Add the second office's machines with an enrolment file
 
 The 6-digit code only works when both machines are on the same LAN. Machines at the second office join with a file.
+
+![The CaramOS Business window on the admin machine with the Make an enrolment file dialog for the Cơ sở 2 department, working for 1 day and adding 2 machines](/assets/news/caramos-doanh-nghiep-vpn-hai-co-so.webp 1144x764)
 
 1. On the admin machine, go to **Employee machines**, press **Add machines**, then **Make an enrolment file…**. Pick the **Cơ sở 2** department, set it to work for **1** day, and let it add exactly as many machines as you need, for example **2**. Press **Choose where to save…**, pick a folder (the Desktop, say), keep the name `caramos-business-enroll.json` and press **Save**. If you connected the offices as in example 3, open the file in Text Editor, change the `admin_url` line as shown above and save it.
 2. Copy the file to the machine at the second office on a USB stick, or send it over Zalo.
