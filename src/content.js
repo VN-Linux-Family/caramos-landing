@@ -306,6 +306,10 @@ export const copy = {
     releaseScrollHint: 'Cuộn để xem các bản trước ↓',
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
+      // 1.5.4.5: OTA only (tag ota-1.5.4.5); the ISO stays 1.5.4.
+      ['1.5.4.5', 'Tạo được VPN OpenConnect từ Control Center', [
+        'Cần vào VPN OpenConnect (Cisco AnyConnect) của cơ quan hay trường học: cài OpenConnect trong App Center, rồi mở Control Center > VPN > "Mở cài đặt VPN". Trên bản Cinnamon, nút này giờ mở cửa sổ "Kết nối mạng": bấm dấu +, chọn Cisco AnyConnect or OpenConnect, bấm Create… rồi điền địa chỉ máy chủ. Trước đây nút này mở cửa sổ Mạng, chọn OpenConnect thì báo không tải được trình chỉnh sửa kết nối VPN. Nút mới có tác dụng từ lần đăng nhập sau.',
+      ]],
       // 1.5.4.4: OTA only (tag ota-1.5.4.4); the ISO stays 1.5.4.
       ['1.5.4.4', 'Hàng đợi in, chụp màn hình hẹn giờ, Veyon 4.11.6', [
         // App Center 1.0 (tag v1.0.0, 7/12) reaches every computer at the daily check, whatever its CaramOS version.
@@ -793,6 +797,9 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.5.4.5', 'OpenConnect VPNs from the Control Center', [
+        'To join an OpenConnect (Cisco AnyConnect) VPN at work or school: install OpenConnect from the App Center, then open Control Center > VPN > "Open VPN settings". On the Cinnamon edition this button now opens "Network Connections": press +, pick Cisco AnyConnect or OpenConnect, press Create… and fill in the server address. Before, it opened the Network window, where OpenConnect said it could not load the VPN connection editor. The new button works from the next login.',
+      ]],
       ['1.5.4.4', 'Print Queue, timed screenshots, Veyon 4.11.6', [
         'On 7 December the App Center reached version 1.0; computers pick it up within a day. It now has four sections on the left: Suggestions, Find apps, Installed and Updates. Installed lists everything on the computer by plain names, in two tabs, Your apps and System. Each item has a page with where it came from, its version, disk space and memory, and Update, Reinstall and Remove; background services can be started, stopped and their logs read. Before removing, the App Center says what goes along and which services stop, and it will not remove what the computer needs to run. Updates updates one app or all of them right away and keeps a history. To give another computer the same apps, export the list to a file, open it there and click Install.',
         'The same day the App Center reached 1.1. Suggestions no longer selects anything for you: each group is a list of check boxes, folded to keep things short; click a group to open it and tick what you need. Office suites gain CHITUP Office, an office suite made in Vietnam that opens Word, Excel, PowerPoint and PDF files and works offline. CHITUP is free for personal use, activated on 1 computer; it is closed source.',
