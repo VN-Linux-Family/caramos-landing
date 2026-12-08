@@ -331,6 +331,15 @@ code, kbd, pre { font-family: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', 
 .backing h2 { font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; line-height: 1.15; letter-spacing: -.03em; }
 .backing p { margin-top: 10px; color: var(--ink-2); font-size: 16px; }
 .backing-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+/* Partners: one quiet row under the Unikorn band; logos in one colour, full strength on hover. */
+.partners { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) auto; gap: clamp(20px, 3vw, 40px); align-items: center; width: var(--page); margin: clamp(20px, 2.5vw, 28px) auto 0; padding: clamp(18px, 2.2vw, 26px) clamp(24px, 3vw, 36px); border: 1px solid var(--line); border-radius: 16px; }
+.partners h2 { font-size: 18px; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; }
+.partners p { margin-top: 4px; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+.partner-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; margin: 0; padding: 0; list-style: none; }
+.partner-logos a { display: block; padding: 6px 0; opacity: .8; transition: opacity .15s ease; }
+.partner-logos a:hover { opacity: 1; }
+.partner-logos img { width: auto; height: 36px; }
+.partners-join { color: var(--ink-2); font-size: 15px; font-weight: 600; white-space: nowrap; }
 .unikorn-badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
 .unikorn-badges a { display: block; width: fit-content; }
 .unikorn-badges img { width: 100%; max-width: 256px; height: auto; }
@@ -588,6 +597,7 @@ code, kbd, pre { font-family: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', 
   .hero-shot { justify-self: stretch; width: auto; margin-right: calc((100vw - var(--page)) / -2); }
   .hero-shot img { border-right: 0; border-radius: 12px 0 0 12px; }
   .backing { grid-template-columns: minmax(0, 1fr); }
+  .partners { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .feature.is-wide .feature-text { grid-template-areas: "title" "lead" "points"; }
   .feature.is-wide .ticks { margin-top: 20px; }
   .orgs-edu, .orgs-biz, .feature, .feature.is-flipped, .feature.is-wide .feature-text, .printers-intro, .daily-text, .download-inner, .project, .printer-lists { grid-template-columns: minmax(0, 1fr); }

@@ -79,6 +79,7 @@ function Landing({ lang }) {
     <main id="main">
       <Hero t={t} lang={lang} />
       <Backing t={t} />
+      <Partners t={t} />
       <WhatsNew t={t} />
       <Editions t={t} />
       <Typing t={t} lang={lang} />
@@ -246,6 +247,24 @@ function Backing({ t }) {
         <a href={links.unikorn} {...newTab}><img src={src} alt={t.backing.badges[index]} width={width} height="64" loading="lazy" /></a>
       </li>)}
     </ul>
+  </section>;
+}
+
+// Partners, right under the Unikorn band: a label, each partner's logo in one colour (the ink of the page) linked to
+// its site, and a way to become one. The logos are SVG files in public/assets/partners/.
+function Partners({ t }) {
+  const p = t.partners;
+  return <section className="partners" aria-labelledby="partners-title">
+    <div className="partners-text">
+      <h2 id="partners-title">{p.title}</h2>
+      <p>{p.lead}</p>
+    </div>
+    <ul className="partner-logos">
+      {p.items.map(([name, href, src, width, height]) => <li key={name}>
+        <a href={href} title={name}><img src={src} alt={name} width={Math.round(36 * width / height)} height="36" loading="lazy" decoding="async" /></a>
+      </li>)}
+    </ul>
+    <a className="partners-join" href={p.join[1]}>{p.join[0]}</a>
   </section>;
 }
 
