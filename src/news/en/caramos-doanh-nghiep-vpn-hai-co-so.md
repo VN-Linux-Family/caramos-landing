@@ -3,7 +3,7 @@ title: Run two offices with CaramOS Business: connect them over a VPN or Tailsca
 seoTitle: CaramOS Business across two offices: connect with a VPN
 description: Opening a second office? Connect the two over a VPN between routers, over Tailscale, or with a VPN on the admin machine only, then add the new machines with an enrolment file.
 date: 2026-12-08
-image: /assets/news/caramos-business-two-offices-banner.webp
+image: /assets/news/caramos-business-two-offices.webp
 imageSize: 1600x1040
 imageAlt: Diagram of two offices: the admin machine at the main office (192.168.1.0/24) connects to the employee machines at the second office (192.168.2.0/24) over an encrypted VPN or Tailscale link
 category: Guide
