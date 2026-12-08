@@ -3,9 +3,9 @@ title: Quản lý máy ở hai cơ sở bằng CaramOS Doanh nghiệp: nối qua
 seoTitle: CaramOS Doanh nghiệp cho hai cơ sở: nối qua VPN
 description: Công ty có thêm cơ sở thứ hai? Nối hai nơi qua VPN trên router, Tailscale, hoặc chỉ cho máy quản lý nối VPN, rồi ghép máy ở cơ sở mới bằng tệp ghép máy.
 date: 2026-12-08
-image: /assets/news/caramos-doanh-nghiep-hai-co-so.webp
+image: /assets/news/caramos-doanh-nghiep-co-so-chinh-co-so-2.webp
 imageSize: 1600x1040
-imageAlt: Sơ đồ hai cơ sở: máy quản lý ở cơ sở chính (192.168.1.0/24) nối với các máy nhân viên ở cơ sở 2 (192.168.2.0/24) qua đường VPN hoặc Tailscale có mã hóa
+imageAlt: Cơ sở chính (máy quản lý 192.168.1.5) nối với cơ sở 2 (các máy nhân viên 192.168.2.x) qua đường VPN hoặc Tailscale có khóa. Dưới cùng: Quản lý máy ở hai cơ sở, nối qua VPN hoặc Tailscale
 category: Hướng dẫn
 tags: CaramOS Doanh nghiệp, VPN, Tailscale, site-to-site, quản lý máy nhiều cơ sở, tệp ghép máy
 ---
