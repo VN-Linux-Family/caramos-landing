@@ -43,6 +43,8 @@ export const links = {
 
 export const installCommand = 'curl -fsSL https://caramos.vietnamlinuxfamily.net/install-caramos-ota.sh | sudo bash';
 export const upgradeCommand = 'sudo caramos-ota --upgrade --yes';
+// Every link of a header menu (copy[lang].menu) with its groups opened: [[text, target], …].
+export const menuLinks = (menu) => menu.flatMap(([text, target]) => (Array.isArray(target) ? target : [[text, target]]));
 export const shots = '/assets/screenshots';
 // The first picture of the home page: the App Center at the first login (redesigned in 1.5.0). The prerender preloads
 // it and names it in the JSON-LD; its phone copy is in smallCopies.
@@ -156,7 +158,7 @@ export const copy = {
     featuresLead: 'Trên CaramOS thì không. Cài ứng dụng, cài driver, đổi thiết lập hay cập nhật máy đều làm bằng nút bấm, không phải gõ lệnh. Gặp khó thì bạn hỏi cộng đồng ngay trên thanh tác vụ.',
     features: [
       {
-        id: 'app-center', tag: 'Mới trong 1.3.0',
+        id: 'app-center', tab: 'Cài ứng dụng', tag: 'Mới trong 1.3.0',
         title: 'Cài Zalo, Chrome, bộ văn phòng bằng một nút',
         lead: 'Lần đầu đăng nhập, App Center mở ra với các ứng dụng hay dùng, chia theo nhóm. Đánh dấu những cái bạn cần, bấm Cài một lần, rồi cứ dùng máy trong lúc CaramOS tải và cài.',
         points: [
@@ -170,7 +172,7 @@ export const copy = {
         link: ['Tìm thêm ứng dụng ở Kho ứng dụng VNLF', links.apps],
       },
       {
-        id: 'driver-check', tag: 'Mới trong 1.3.0',
+        id: 'driver-check', tab: 'Kiểm tra máy', tag: 'Mới trong 1.3.0',
         title: 'Biết máy chạy được không, trước khi cài',
         lead: 'Chạy thử CaramOS từ USB là Kiểm tra driver báo máy còn thiếu gì: Wi-Fi, âm thanh, đồ họa hay máy in. Máy tính cũ nên qua bước này trước khi cài. Cài xong, Kiểm tra driver chạy lại ở lần đăng nhập đầu tiên, sau đó chỉ báo khi có vấn đề mới.',
         points: [
@@ -183,7 +185,7 @@ export const copy = {
       },
       // The Update Center block (automatic updates since 1.5.0) is in whatsNew for now.
       {
-        id: 'control-center', tag: 'Desktop',
+        id: 'control-center', tab: 'Cài đặt', tag: 'Desktop',
         title: 'Wi-Fi, âm lượng, chế độ tối ở cùng một chỗ',
         lead: 'Bấm góc phải thanh tác vụ là mở Control Center. Mạng, âm thanh, Bluetooth, chế độ tối và chế độ nguồn nằm chung một bảng.',
         points: [
@@ -195,7 +197,7 @@ export const copy = {
         media: { type: 'pair', main: [`${shots}/control-center-light.webp`, 'Control Center giao diện sáng'], second: [`${shots}/control-center-dark.webp`, 'Control Center giao diện tối'] },
       },
       {
-        id: 'help', tag: 'Mới trong 1.3.0',
+        id: 'help', tab: 'Trợ giúp', tag: 'Mới trong 1.3.0',
         title: 'Gặp khó thì hỏi ngay trên thanh tác vụ',
         lead: 'Bấm dấu hỏi Góp ý & hỗ trợ ở góc phải thanh tác vụ để nhờ giúp đỡ, báo lỗi hay góp ý. Lời nhắn đi thẳng tới cộng đồng Vietnam Linux Family, và người trong cộng đồng trả lời bằng tiếng Việt.',
         points: [
@@ -207,7 +209,7 @@ export const copy = {
         media: { type: 'stack', main: [`${shots}/help-form.webp`, 'Cửa sổ Góp ý & hỗ trợ'], overlay: [`${shots}/help-menu.webp`, 'Menu Góp ý & hỗ trợ với tình trạng các yêu cầu'] },
       },
       {
-        id: 'island-dock', tag: 'Desktop', wide: true,
+        id: 'island-dock', tab: 'Thanh tác vụ', tag: 'Desktop', wide: true,
         title: 'Thanh tác vụ quen tay như Windows',
         lead: 'Thanh tác vụ chia thành ba đảo bo tròn: Start Menu bên trái, ứng dụng ở giữa, đồng hồ và cài đặt nhanh bên phải. Người quen Windows nhìn là biết bấm vào đâu.',
         points: [
@@ -218,7 +220,7 @@ export const copy = {
         media: { type: 'wide', main: [`${shots}/island-dock.webp`, 'Ba đảo của thanh tác vụ CaramOS'], phone: `${shots}/island-dock-mobile.webp` },
       },
       {
-        id: 'look', tag: 'Giao diện',
+        id: 'look', tab: 'Giao diện', tag: 'Giao diện',
         title: 'Sáng hay tối, đổi bằng một lần bấm',
         lead: 'Từ menu khởi động tới màn hình chính dùng chung một giao diện: theme Cinnamon Delight, biểu tượng Tela Circle và phông Be Vietnam Pro.',
         points: [
@@ -263,6 +265,7 @@ export const copy = {
       ['2029', 'hỗ trợ bảo mật', 'nền Ubuntu 24.04 LTS'],
     ],
     extrasTitle: 'Những thứ nhỏ đã có sẵn',
+    extrasTab: 'Tiện ích nhỏ',
     extras: [
       ['palette', 'Bộ hình nền CaramOS', 'Năm hình nền vẽ riêng cho CaramOS, đổi theo chế độ sáng và tối.', 'Giao diện'],
       ['camera', 'Chụp màn hình nhanh', 'PrtSc chụp cả màn hình vào bộ nhớ tạm, Ctrl+V là dán vào Zalo hay Word. Super+Shift+S mở Flameshot để chọn vùng, vẽ, làm mờ rồi lưu.', 'Tiện ích'],
@@ -295,6 +298,7 @@ export const copy = {
       ['Cần nâng cấp ngay', 'Chạy sudo caramos-ota --upgrade --yes trong Terminal.'],
     ],
     releaseNotesTitle: 'Có gì mới qua từng bản',
+    releaseNotesTab: 'Lịch sử cập nhật',
     releaseNotesLead:
       (latest) => `${latest} là bản mới nhất. CaramOS phát hành chính thức từ bản 1.3.0; các bản 1.0.x trước đó là Open Beta. Cuộn danh sách để xem thay đổi đáng chú ý của từng bản.`,
     releaseListLabel: 'Danh sách các bản phát hành, cuộn để xem thêm',
@@ -639,7 +643,7 @@ export const copy = {
     featuresLead: 'Not on CaramOS. Installing apps and drivers, changing settings and updating all take a click, with no commands to type. When you are stuck, you ask the community right from the taskbar.',
     features: [
       {
-        id: 'app-center', tag: 'New in 1.3.0',
+        id: 'app-center', tab: 'Apps', tag: 'New in 1.3.0',
         title: 'Zalo, Chrome and an office suite, one click away',
         lead: 'At the first login, the App Center opens with the usual apps, in groups. Tick the ones you want, click Install once, then keep using the computer while CaramOS downloads and installs them.',
         points: [
@@ -653,7 +657,7 @@ export const copy = {
         link: ['Find more apps in the VNLF app directory', links.apps],
       },
       {
-        id: 'driver-check', tag: 'New in 1.3.0',
+        id: 'driver-check', tab: 'Hardware check', tag: 'New in 1.3.0',
         title: 'Know whether your computer works, before installing',
         lead: 'Try CaramOS from a USB stick and Driver Check tells you what the computer is missing: Wi-Fi, sound, graphics or a printer. Older computers should go through this step before installing. After installing, Driver Check runs again at the first login, then only speaks up about new problems.',
         points: [
@@ -666,7 +670,7 @@ export const copy = {
       },
       // The Update Center block (automatic updates since 1.5.0) is in whatsNew for now.
       {
-        id: 'control-center', tag: 'Desktop',
+        id: 'control-center', tab: 'Settings', tag: 'Desktop',
         title: 'Wi-Fi, volume and dark mode in one place',
         lead: 'Click the right end of the taskbar to open the Control Center. Network, sound, Bluetooth, dark mode and power mode share one panel.',
         points: [
@@ -678,7 +682,7 @@ export const copy = {
         media: { type: 'pair', main: [`${shots}/control-center-light.webp`, 'Control Center, light'], second: [`${shots}/control-center-dark.webp`, 'Control Center, dark'] },
       },
       {
-        id: 'help', tag: 'New in 1.3.0',
+        id: 'help', tab: 'Help', tag: 'New in 1.3.0',
         title: 'Stuck? Ask from the taskbar',
         lead: 'Click the Feedback & Help question mark at the right end of the taskbar to ask for help, report a bug or send feedback. Your message goes straight to the Vietnam Linux Family community, and people there answer in Vietnamese.',
         points: [
@@ -690,7 +694,7 @@ export const copy = {
         media: { type: 'stack', main: [`${shots}/help-form.webp`, 'The Feedback & Help window'], overlay: [`${shots}/help-menu.webp`, 'The Feedback & Help menu with the state of each request'] },
       },
       {
-        id: 'island-dock', tag: 'Desktop', wide: true,
+        id: 'island-dock', tab: 'Taskbar', tag: 'Desktop', wide: true,
         title: 'A taskbar that feels like Windows',
         lead: 'The taskbar is split into three rounded islands: the Start Menu on the left, your apps in the middle, the clock and quick settings on the right. Anyone used to Windows knows where to click.',
         points: [
@@ -701,7 +705,7 @@ export const copy = {
         media: { type: 'wide', main: [`${shots}/island-dock-en.webp`, 'The three islands of the CaramOS taskbar'], phone: `${shots}/island-dock-mobile-en.webp` },
       },
       {
-        id: 'look', tag: 'Look and feel',
+        id: 'look', tab: 'Look', tag: 'Look and feel',
         title: 'Light or dark, one click away',
         lead: 'The boot menu, the desktop and everything between share one look: the Cinnamon Delight theme, Tela Circle icons and the Be Vietnam Pro font.',
         points: [
@@ -746,6 +750,7 @@ export const copy = {
       ['2029', 'security support', 'Ubuntu 24.04 LTS base'],
     ],
     extrasTitle: 'Also built in',
+    extrasTab: 'Little extras',
     extras: [
       ['palette', 'CaramOS wallpapers', 'Five wallpapers drawn for CaramOS, following light and dark mode.', 'Look'],
       ['camera', 'Quick screenshots', 'PrtSc copies the whole screen to the clipboard, ready for Ctrl+V in Zalo or Word. Super+Shift+S opens Flameshot to pick an area, draw, blur and save.', 'Tools'],
@@ -778,6 +783,7 @@ export const copy = {
       ['Need it now', 'Run sudo caramos-ota --upgrade --yes in a terminal.'],
     ],
     releaseNotesTitle: 'Release notes',
+    releaseNotesTab: 'Release notes',
     releaseNotesLead:
       (latest) => `${latest} is the latest release. CaramOS has had official releases since 1.3.0; the 1.0.x releases before it were Open Beta. Scroll the list for the notable changes of each release.`,
     releaseListLabel: 'Releases, scroll for more',
@@ -1080,7 +1086,13 @@ Object.assign(copy.vi, {
   },
   skip: 'Bỏ qua, tới nội dung chính',
   // Anchors (#…) are sections of the home page; paths are pages of their own.
-  menu: [['Chọn bản cài', '#editions'], ['Tính năng', '#features'], ['Giáo dục', '/giao-duc/'], ['Doanh nghiệp', '/doanh-nghiep/'], ['Máy in', '#printers'], ['Nâng cấp', '#ota'], ['Có gì mới', '#release-notes'], ['Tin tức', '/tin-tuc/'], ['Hỏi đáp', '#faq']],
+  // The header menu: a group is [label, [[text, target], …]] and opens as a list; a plain item is [text, target].
+  menu: [
+    ['Sản phẩm', [['Chọn bản cài', '#editions'], ['Tính năng', '#features'], ['Có gì mới', '#whats-new'], ['Gõ tiếng Việt', '/go-tieng-viet/'], ['Máy in', '/may-in/'], ['Chữ ký số', '/chu-ky-so/']]],
+    ['Giải pháp', [['Giáo dục', '/giao-duc/'], ['Doanh nghiệp', '/doanh-nghiep/']]],
+    ['Hỗ trợ', [['Nâng cấp', '#ota'], ['Hỏi đáp', '#faq'], ['Cộng đồng', '#ecosystem'], ['Liên hệ', '/lien-he/']]],
+    ['Tin tức', '/tin-tuc/'],
+  ],
   navLabel: 'Mục chính',
   menuLabel: 'Menu',
   menuDownload: 'Tải về',
@@ -1129,6 +1141,7 @@ Object.assign(copy.vi, {
     title: 'Bạn lo cả phòng\u00a0máy hay cả văn\u00a0phòng?',
     lead: 'Trường học có công cụ Phòng máy để quản lý lớp học, và bản Xfce chạy trên máy 2 GB. Công ty có CaramOS Doanh nghiệp để quản lý máy nhân viên từ một máy. Cả hai đều miễn phí.',
     education: {
+      tab: 'Trường học',
       title: 'Phòng máy Tin học ở trường',
       who: 'Cho giáo viên Tin học và người lo phòng máy, kể cả phòng toàn máy cũ RAM 2 GB.',
       points: [
@@ -1142,6 +1155,7 @@ Object.assign(copy.vi, {
       overlay: [`${shots}/lab-code-140.webp`, 'Mã ghép nối 6 số trên máy giáo viên', 620, 433],
     },
     business: {
+      tab: 'Doanh nghiệp',
       title: 'Máy tính văn phòng ở công ty',
       who: 'Cho công ty muốn quản lý máy nhân viên chạy CaramOS từ một máy, ngay trong mạng LAN của mình.',
       status: 'Miễn phí, cài từ App Center ở bước Dùng cho công ty.',
@@ -1163,6 +1177,7 @@ Object.assign(copy.vi, {
     credit: (author, license) => `Ruộng bậc thang mùa lúa chín, Hà Giang. Ảnh: ${author}, ${license.toLowerCase() === 'public domain' ? 'thuộc phạm vi công cộng' : license}, Wikimedia Commons.`,
   },
   compare: {
+    tab: 'So với Mint gốc',
     title: 'CaramOS khác Linux Mint gốc ở đâu?',
     lead: 'CaramOS dựa trên Linux Mint 22.3. Bọn mình đo bản Cinnamon của cả hai trên cùng một máy ảo (4 nhân, 6 GB RAM), RAM đo 5 phút sau khi khởi động.',
     head: ['', 'CaramOS', 'Linux Mint 22.3'],
@@ -1196,6 +1211,7 @@ Object.assign(copy.vi, {
     ],
   },
   communityTitle: 'Làm cùng cộng đồng',
+  communityTabs: ['Kênh cộng đồng', 'Mã nguồn'],
   communityLead: 'Bạn hỏi đáp, góp ý và báo lỗi ở các kênh của Vietnam Linux Family, hoặc bấm dấu ? ở góc phải thanh tác vụ. Mã nguồn công khai trên GitHub, ai cũng gửi đóng góp được.',
   projectTitle: 'Mã nguồn',
   contributorsCount: (n) => `${n} commit`,
@@ -1217,7 +1233,12 @@ Object.assign(copy.en, {
     ogAlt: 'Banner for CaramOS 1.5.4, Linux for Vietnamese users: it updates itself, shows lunar dates and makes moving from Windows easier. Beside it, the App Center’s app picker at the first login, in Vietnamese.',
   },
   skip: 'Skip to the main content',
-  menu: [['Which edition', '#editions'], ['Features', '#features'], ['Education', '/en/education/'], ['Business', '/en/business/'], ['Printers', '#printers'], ['Upgrade', '#ota'], ['What’s new', '#release-notes'], ['News', '/en/news/'], ['FAQ', '#faq']],
+  menu: [
+    ['Product', [['Which edition', '#editions'], ['Features', '#features'], ['What’s new', '#whats-new'], ['Vietnamese typing', '/en/vietnamese-typing/'], ['Printers', '/en/printers/'], ['Digital signatures', '/en/digital-signatures/']]],
+    ['Solutions', [['Education', '/en/education/'], ['Business', '/en/business/']]],
+    ['Support', [['Upgrade', '#ota'], ['FAQ', '#faq'], ['Community', '#ecosystem'], ['Contact', '/en/contact/']]],
+    ['News', '/en/news/'],
+  ],
   navLabel: 'Main',
   menuLabel: 'Menu',
   menuDownload: 'Download',
@@ -1264,6 +1285,7 @@ Object.assign(copy.en, {
     title: 'Do you look after a whole lab, or a whole office?',
     lead: 'School computer labs get the Computer Lab tool and an Xfce edition that runs on 2 GB computers. Companies get CaramOS Business to manage staff computers from one computer. Both are free.',
     education: {
+      tab: 'Schools',
       title: 'School computer labs',
       who: 'For computing teachers and whoever runs the lab, even a lab full of old 2 GB computers.',
       points: [
@@ -1277,6 +1299,7 @@ Object.assign(copy.en, {
       overlay: [`${shots}/lab-code-140.webp`, 'The 6-digit pairing code on the teacher\'s computer', 620, 433],
     },
     business: {
+      tab: 'Businesses',
       title: 'Office computers at a company',
       who: 'For companies that want to manage staff computers running CaramOS from one computer, on their own network.',
       status: 'Free, installed from the App Center’s “For your company” step.',
@@ -1298,6 +1321,7 @@ Object.assign(copy.en, {
     credit: (author, license) => `Rice terraces at harvest time, Hà Giang. Photo: ${author}, ${license.toLowerCase() === 'public domain' ? 'public domain' : license}, Wikimedia Commons.`,
   },
   compare: {
+    tab: 'Compared with Mint',
     title: 'How is CaramOS different from stock Linux Mint?',
     lead: 'CaramOS is based on Linux Mint 22.3. We measured the Cinnamon edition of both on the same virtual machine (4 cores, 6 GB of RAM), RAM 5 minutes after boot.',
     head: ['', 'CaramOS', 'Linux Mint 22.3'],
@@ -1331,6 +1355,7 @@ Object.assign(copy.en, {
     ],
   },
   communityTitle: 'Built with the community',
+  communityTabs: ['Channels', 'Source code'],
   communityLead: 'Ask questions, send feedback and report bugs on the Vietnam Linux Family channels, or click the ? at the right of the taskbar. The source code is public on GitHub, and anyone can contribute.',
   projectTitle: 'Source code',
   contributorsCount: (n) => `${n} commits`,
@@ -1357,7 +1382,7 @@ Object.assign(copy.vi, {
     lead: `Máy tự cài bản mới trong lúc bạn làm việc. Chuyển từ Windows sang, bạn mang theo được dữ liệu và văn bản cũ. Lịch trên đồng hồ có ngày âm. Bản mới nhất là ${VERSION}, phát hành ngày ${releasedVi}; máy đang chạy CaramOS lên bản này không cần cài lại.`,
     blocks: [
       {
-        id: 'auto-update',
+        id: 'auto-update', tab: 'Tự cập nhật',
         title: 'Bản mới tự cài, bạn cứ làm việc',
         lead: 'Từ bản 1.5.0, Trung tâm cập nhật tự cài bản CaramOS mới trong lúc bạn làm việc. Cài xong, máy báo “CaramOS đã cập nhật lên …”. Dữ liệu và ứng dụng của bạn vẫn nguyên, không phải cài lại máy.',
         points: [
@@ -1371,7 +1396,7 @@ Object.assign(copy.vi, {
         link: ['Cách nâng cấp máy đang chạy bản cũ', '#ota'],
       },
       {
-        id: 'windows-transfer',
+        id: 'windows-transfer', tab: 'Chuyển từ Windows',
         title: 'Chuyển từ Windows sang, mang theo cả dữ liệu cũ',
         lead: 'Ứng dụng Chuyển dữ liệu từ Windows chép tài liệu, ảnh, dấu trang, thư Outlook và phông chữ từ máy cũ sang máy này. Ứng dụng chỉ chép, không sửa hay xóa gì trên máy Windows.',
         points: [
@@ -1384,7 +1409,7 @@ Object.assign(copy.vi, {
         media: { type: 'single', main: [`${shots}/windows-transfer-150.webp`, 'Chuyển dữ liệu từ Windows: chọn Màn hình nền, Tài liệu, Ảnh, Tải về, Nhạc, Video, tệp nhận qua Zalo và dấu trang trình duyệt để chép sang'] },
       },
       {
-        id: 'windows-documents',
+        id: 'windows-documents', tab: 'Văn bản cũ',
         title: 'Văn bản từ Windows vẫn đúng chữ, đúng trang',
         lead: 'CaramOS cài sẵn phông Carlito thay cho Calibri, lệnh Chuyển mã sang Unicode trong Tệp, và tám mẫu văn bản hành chính theo Nghị định 30.',
         points: [
@@ -1396,7 +1421,7 @@ Object.assign(copy.vi, {
         media: { type: 'stack', overlaySize: 'large', main: [`${shots}/unicode-convert-150.webp`, 'Chuyển mã sang Unicode xong: tệp “Công văn năm 2005 (Unicode).docx” nằm cạnh tệp cũ trong Tệp'], overlay: [`${shots}/nd30-menu-150.webp`, 'Menu chuột phải trong Tệp: Mới ▸ Văn bản hành chính với tám loại văn bản'] },
       },
       {
-        id: 'lunar',
+        id: 'lunar', tab: 'Lịch âm',
         title: 'Xem ngày âm ngay trên đồng hồ',
         lead: 'Bấm vào đồng hồ ở đảo bên phải thanh tác vụ: lịch hiện cả ngày âm, trên cả bản Cinnamon lẫn bản Xfce.',
         points: [
@@ -1414,6 +1439,7 @@ Object.assign(copy.vi, {
       },
     ],
     moreTitle: 'Cũng mới từ bản 1.5',
+    moreTab: 'Thay đổi khác',
     more: [
       ['Super+V mở lại những gì đã sao chép', 'Như Win+V trên Windows: bấm Super+V, gõ chữ để tìm, bấm Enter để dán. Lịch sử bắt đầu ghi từ lần bấm đầu tiên.'],
       ['Thanh tác vụ ở giữa hoặc bên trái', 'Ô Thanh tác vụ trong Control Center đặt ứng dụng ở giữa màn hình như Windows 11, hay sát nút menu như Windows 10.'],
@@ -1439,7 +1465,7 @@ Object.assign(copy.en, {
     lead: `New versions install themselves while you work. Moving from Windows brings your files and paperwork along. The clock’s calendar shows lunar dates. The latest version is ${VERSION}, released on ${releasedEn}; computers on CaramOS get it without reinstalling.`,
     blocks: [
       {
-        id: 'auto-update',
+        id: 'auto-update', tab: 'Auto updates',
         title: 'New versions install themselves while you work',
         lead: 'Since 1.5.0, the Update Center installs new CaramOS versions while you work, then tells you “CaramOS updated to …”. Your files and apps stay, with nothing to reinstall.',
         points: [
@@ -1453,7 +1479,7 @@ Object.assign(copy.en, {
         link: ['How to upgrade an older CaramOS', '#ota'],
       },
       {
-        id: 'windows-transfer',
+        id: 'windows-transfer', tab: 'Moving from Windows',
         title: 'Coming from Windows? Bring your files along',
         lead: 'The Windows Data Transfer app copies documents, pictures, bookmarks, Outlook mail and fonts from the old computer to this one. It only copies, and changes nothing on the Windows side.',
         points: [
@@ -1466,7 +1492,7 @@ Object.assign(copy.en, {
         media: { type: 'single', main: [`${shots}/windows-transfer-150.webp`, 'Windows Data Transfer: picking Desktop, Documents, Pictures, Downloads, Music, Videos, the Zalo files and the browser bookmarks to copy'] },
       },
       {
-        id: 'windows-documents',
+        id: 'windows-documents', tab: 'Old documents',
         title: 'Documents from Windows keep their letters and pages',
         lead: 'CaramOS comes with the Carlito font in place of Calibri, Convert to Unicode in Files, and eight official document templates laid out as Decree 30 sets out.',
         points: [
@@ -1478,7 +1504,7 @@ Object.assign(copy.en, {
         media: { type: 'stack', overlaySize: 'large', main: [`${shots}/unicode-convert-150.webp`, 'Convert to Unicode done: “Công văn năm 2005 (Unicode).docx” sits next to the old file in Files'], overlay: [`${shots}/nd30-menu-150.webp`, 'The right-click menu in Files, in Vietnamese: Mới ▸ Văn bản hành chính, with the eight kinds of documents'] },
       },
       {
-        id: 'lunar',
+        id: 'lunar', tab: 'Lunar calendar',
         title: 'Lunar dates right on the clock',
         lead: 'Click the clock in the right island of the taskbar: the calendar shows lunar dates too, on both the Cinnamon and the Xfce edition.',
         points: [
@@ -1496,6 +1522,7 @@ Object.assign(copy.en, {
       },
     ],
     moreTitle: 'Also new since 1.5',
+    moreTab: 'Other changes',
     more: [
       ['Super+V brings back what you copied', 'As Win+V on Windows: press Super+V, type to search, press Enter to paste. The history starts with your first press.'],
       ['Taskbar apps in the middle or on the left', 'The Taskbar tile in the Control Center puts your apps in the middle, as on Windows 11, or next to the menu button, as on Windows 10.'],
