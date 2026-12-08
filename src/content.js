@@ -1080,7 +1080,7 @@ Object.assign(copy.vi, {
   },
   skip: 'Bỏ qua, tới nội dung chính',
   // Anchors (#…) are sections of the home page; paths are pages of their own.
-  menu: [['Chọn bản cài', '#editions'], ['Tính năng', '#features'], ['Giáo dục', '/giao-duc/'], ['Doanh nghiệp', '/doanh-nghiep/'], ['Máy in', '#printers'], ['Nâng cấp', '#ota'], ['Có gì mới', '#release-notes'], ['Hỏi đáp', '#faq']],
+  menu: [['Chọn bản cài', '#editions'], ['Tính năng', '#features'], ['Giáo dục', '/giao-duc/'], ['Doanh nghiệp', '/doanh-nghiep/'], ['Máy in', '#printers'], ['Nâng cấp', '#ota'], ['Có gì mới', '#release-notes'], ['Tin tức', '/tin-tuc/'], ['Hỏi đáp', '#faq']],
   navLabel: 'Mục chính',
   menuLabel: 'Menu',
   menuDownload: 'Tải về',
@@ -1199,7 +1199,7 @@ Object.assign(copy.vi, {
   copyCommand: 'Chép lệnh',
   copiedCommand: 'Đã chép',
   footerNote: 'CaramOS, Linux cho người Việt, là dự án của Vietnam Linux Family. Mã nguồn theo giấy phép GPL-3.0.',
-  footerLinks: [['Gõ tiếng Việt trên Linux', '/go-tieng-viet/'], ['Linux cho trường học', '/giao-duc/'], ['Linux cho doanh nghiệp', '/doanh-nghiep/'], ['Chữ ký số', '/chu-ky-so/'], ['Máy in trên Linux', '/may-in/'], ['Liên hệ', '/lien-he/'], ['GitHub', links.repo], ['Báo lỗi', links.issues], ['Ảnh hình nền', '/wallpapers/'], ['Ủng hộ', '/support/']],
+  footerLinks: [['Tin tức', '/tin-tuc/'], ['Gõ tiếng Việt trên Linux', '/go-tieng-viet/'], ['Linux cho trường học', '/giao-duc/'], ['Linux cho doanh nghiệp', '/doanh-nghiep/'], ['Chữ ký số', '/chu-ky-so/'], ['Máy in trên Linux', '/may-in/'], ['Liên hệ', '/lien-he/'], ['GitHub', links.repo], ['Báo lỗi', links.issues], ['Ảnh hình nền', '/wallpapers/'], ['Ủng hộ', '/support/']],
   releaseScrollHint: 'Cuộn trong khung để xem các bản trước.',
 });
 
@@ -1210,7 +1210,7 @@ Object.assign(copy.en, {
     ogAlt: 'Banner for CaramOS 1.5.4, Linux for Vietnamese users: it updates itself, shows lunar dates and makes moving from Windows easier. Beside it, the App Center’s app picker at the first login, in Vietnamese.',
   },
   skip: 'Skip to the main content',
-  menu: [['Which edition', '#editions'], ['Features', '#features'], ['Education', '/en/education/'], ['Business', '/en/business/'], ['Printers', '#printers'], ['Upgrade', '#ota'], ['What’s new', '#release-notes'], ['FAQ', '#faq']],
+  menu: [['Which edition', '#editions'], ['Features', '#features'], ['Education', '/en/education/'], ['Business', '/en/business/'], ['Printers', '#printers'], ['Upgrade', '#ota'], ['What’s new', '#release-notes'], ['News', '/en/news/'], ['FAQ', '#faq']],
   navLabel: 'Main',
   menuLabel: 'Menu',
   menuDownload: 'Download',
@@ -1328,7 +1328,7 @@ Object.assign(copy.en, {
   copyCommand: 'Copy',
   copiedCommand: 'Copied',
   footerNote: 'CaramOS, Linux for Vietnamese users, is a Vietnam Linux Family project, licensed under the GPL-3.0.',
-  footerLinks: [['Vietnamese typing on Linux', '/en/vietnamese-typing/'], ['Linux for schools', '/en/education/'], ['Linux for businesses', '/en/business/'], ['Digital signatures', '/en/digital-signatures/'], ['Printers on Linux', '/en/printers/'], ['Contact', '/en/contact/'], ['GitHub', links.repo], ['Report a bug', links.issues], ['Wallpaper photos', '/wallpapers/'], ['Support us', '/support/']],
+  footerLinks: [['News', '/en/news/'], ['Vietnamese typing on Linux', '/en/vietnamese-typing/'], ['Linux for schools', '/en/education/'], ['Linux for businesses', '/en/business/'], ['Digital signatures', '/en/digital-signatures/'], ['Printers on Linux', '/en/printers/'], ['Contact', '/en/contact/'], ['GitHub', links.repo], ['Report a bug', links.issues], ['Wallpaper photos', '/wallpapers/'], ['Support us', '/support/']],
   releaseScrollHint: 'Scroll inside the list for earlier releases.',
 });
 

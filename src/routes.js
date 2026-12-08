@@ -1,10 +1,13 @@
+import { posts, newsBase, postPath } from './news.js';
+
 // Every page of the site, in one list that both the browser (src/entry-client.jsx) and the prerender
 // (scripts/prerender.mjs) read, so a page added here is rendered to HTML and found again when it hydrates.
 //
 //   page       what App renders ('home', 'education', 'business', 'signing', 'typing', 'printing', 'contact',
-//              'support')
+//              'news', 'article', 'support')
 //   lang       'vi' or 'en'
 //   path       the URL, always with a trailing slash; dist/<path>/index.html
+//   slug       for 'article', the post (src/news.js): one route per Markdown file in src/news/<lang>/
 export const routes = [
   { page: 'home', lang: 'vi', path: '/' },
   { page: 'home', lang: 'en', path: '/en/' },
@@ -20,6 +23,9 @@ export const routes = [
   { page: 'printing', lang: 'en', path: '/en/printers/' },
   { page: 'contact', lang: 'vi', path: '/lien-he/' },
   { page: 'contact', lang: 'en', path: '/en/contact/' },
+  { page: 'news', lang: 'vi', path: newsBase.vi },
+  { page: 'news', lang: 'en', path: newsBase.en },
+  ...posts.map((post) => ({ page: 'article', lang: post.lang, path: postPath(post), slug: post.slug })),
   { page: 'support', lang: 'vi', path: '/support/' },
 ];
 
@@ -32,7 +38,8 @@ export function routeOf(pathname) {
     || routes.find((route) => route.page === 'home' && route.lang === (/^\/en\//.test(path) ? 'en' : 'vi'));
 }
 
-// The path of a page in a language, or undefined when the site has no such page.
-export function pathOf(page, lang) {
-  return routes.find((route) => route.page === page && route.lang === lang)?.path;
+// The path of a page in a language, or undefined when the site has no such page. A post ('article') also needs
+// its slug.
+export function pathOf(page, lang, slug) {
+  return routes.find((route) => route.page === page && route.lang === lang && route.slug === slug)?.path;
 }

@@ -10,6 +10,7 @@ import { SigningPage } from './SigningPage.jsx';
 import { ContactPage } from './ContactPage.jsx';
 import { TypingPage } from './TypingPage.jsx';
 import { PrintersPage } from './PrintersPage.jsx';
+import { NewsIndexPage, ArticlePage, NewsHome } from './NewsPage.jsx';
 import { DongHanhButton, DongHanhHero, DongHanhSection, HERO_ID } from './DongHanh.jsx';
 
 // Downloads open in a new tab, as before the redesign, so the install steps stay open beside them.
@@ -20,7 +21,7 @@ const from = (href, place) => `${href}${href.includes('?') ? '&' : '?'}from=${pl
 // One page per route (src/routes.js), rendered at build time (scripts/prerender.mjs) and hydrated in the browser.
 // Every page but the support page (which has the whole panel) gets the Đồng hành button (src/DongHanh.jsx); on the
 // home page it stays hidden while the hero's Đồng hành card is on screen.
-export function App({ page, lang }) {
+export function App({ page, lang, slug }) {
   if (page === 'support') return <SupportPage />;
   const body = page === 'education' ? <EducationPage lang={lang} />
     : page === 'business' ? <BusinessPage lang={lang} />
@@ -28,6 +29,8 @@ export function App({ page, lang }) {
         : page === 'typing' ? <TypingPage lang={lang} />
           : page === 'printing' ? <PrintersPage lang={lang} />
           : page === 'contact' ? <ContactPage lang={lang} />
+          : page === 'news' ? <NewsIndexPage lang={lang} />
+          : page === 'article' ? <ArticlePage lang={lang} slug={slug} />
             : <Landing lang={lang} />;
   const home = page === 'home';
   return <>{body}<DongHanhButton lang={lang} heroId={home ? HERO_ID : undefined} /></>;
@@ -87,6 +90,7 @@ function Landing({ lang }) {
       <Extras t={t} />
       <Upgrade t={t} copied={copied} onCopy={copyCommand} />
       <ReleaseNotes t={t} />
+      <NewsHome lang={lang} />
       <Faq t={t} />
       <Community t={t} repo={repo} contributors={contributors} githubError={githubError} />
       <Download t={t} />
@@ -101,13 +105,14 @@ function Logo() {
 
 // The same header on every page. Menu anchors (#features) are home page sections, so other pages link to them on
 // the home page; Giáo dục and Doanh nghiệp are pages. Below 1280 px the menu folds behind a Menu button.
-// cta: [label, href, short label for phones]; the home page's is Tải về.
-export function Header({ t, page, lang, cta }) {
+// cta: [label, href, short label for phones]; the home page's is Tải về. A news post passes its slug and the page in
+// the other language (its translation, or the other news page).
+export function Header({ t, page, lang, cta, slug, otherHref: otherPage }) {
   const [label, , hreflang, short] = t.otherLanguage;
   const home = pathOf('home', lang);
-  const here = pathOf(page, lang);
+  const here = pathOf(page, lang, slug);
   const otherLang = lang === 'vi' ? 'en' : 'vi';
-  const otherHref = pathOf(page, otherLang) || pathOf('home', otherLang);
+  const otherHref = otherPage || pathOf(page, otherLang) || pathOf('home', otherLang);
   const hrefOf = (target) => (target.startsWith('#') && page !== 'home' ? `${home}${target}` : target);
   const [ctaLabel, ctaHref, ctaShort] = cta || [t.menuDownload, hrefOf('#download')];
   const [open, setOpen] = useState(false);

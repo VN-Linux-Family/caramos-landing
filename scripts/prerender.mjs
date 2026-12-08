@@ -17,10 +17,12 @@
 //   /lien-he/         contact (vi)         dist/lien-he/index.html
 //   /en/contact/      contact (en)         dist/en/contact/index.html
 //   /support/         donation page        dist/support/index.html
+//   /tin-tuc/         news (vi)            dist/tin-tuc/index.html, and one page per post: dist/tin-tuc/<slug>/index.html
+//   /en/news/         news (en)            dist/en/news/index.html, dist/en/news/<slug>/index.html
 //
-// It also writes dist/404.html (Cloudflare Pages then answers unknown paths with a real 404), dist/sitemap.xml and
-// dist/llms.txt.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+// It also writes dist/404.html (Cloudflare Pages then answers unknown paths with a real 404), dist/sitemap.xml,
+// dist/llms.txt and the news feeds dist/tin-tuc/rss.xml and dist/en/news/rss.xml.
+import { readFileSync, writeFileSync, mkdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -29,6 +31,7 @@ const dist = join(root, 'dist');
 const server = await import(pathToFileURL(join(root, 'dist-ssr', 'entry-server.js')).href);
 const {
   render, copy, VERSION, links, SITE, RELEASE_DATE, shots, heroShot, srcSetOf, routes, pathOf, diagrams, diagramWarnings,
+  posts, postsIn, postPath, translationOf, newsCopy, newsBase, textOf,
 } = server;
 
 // A line that no longer fits its box in a diagram (src/diagrams.js) is worth a look before deploying.
@@ -315,6 +318,130 @@ function pageGraph(lang, url, page) {
   };
 }
 
+// News (src/news.js). A post's day becomes midnight in Vietnam; the pictures are absolute URLs.
+const isoOf = (date) => `${date}T00:00:00+07:00`;
+const absolute = (path) => `${SITE}${path}`;
+const website = {
+  '@type': 'WebSite',
+  '@id': `${SITE}/#website`,
+  url: `${SITE}/`,
+  name: 'CaramOS',
+  inLanguage: ['vi-VN', 'en-US'],
+  publisher: { '@id': org['@id'] },
+};
+const wordsIn = (post) => post.blocks.map((block) => (block.parts ? textOf(block.parts) : (block.items || []).map(textOf).join(' ')))
+  .join(' ').split(/\s+/).filter(Boolean).length;
+
+// The news page: a CollectionPage listing every post of its language.
+function newsGraph(lang, url) {
+  const n = newsCopy[lang];
+  const home = `${SITE}${pathOf('home', lang)}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      org,
+      website,
+      {
+        '@type': 'CollectionPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: n.seo.title,
+        description: n.seo.description,
+        inLanguage: lang === 'vi' ? 'vi-VN' : 'en-US',
+        isPartOf: { '@id': `${SITE}/#website` },
+        about: { '@id': `${SITE}/#software` },
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: postsIn(lang).map((post, index) => ({ '@type': 'ListItem', position: index + 1, url: absolute(postPath(post)), name: post.title })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'CaramOS', item: home },
+          { '@type': 'ListItem', position: 2, name: n.navName, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+// One post: its WebPage, its picture, the NewsArticle itself (with the 16:9, 4:3 and 1:1 pictures Google asks for)
+// and the breadcrumb Home › News › post. A translated post names its translation.
+function articleGraph(post, url) {
+  const n = newsCopy[post.lang];
+  const inLanguage = post.lang === 'vi' ? 'vi-VN' : 'en-US';
+  const translation = translationOf(post);
+  const newsUrl = absolute(newsBase[post.lang]);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      org,
+      website,
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: post.seoTitle,
+        description: post.description,
+        inLanguage,
+        isPartOf: { '@id': `${SITE}/#website` },
+        primaryImageOfPage: { '@id': `${url}#primaryimage` },
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+        datePublished: isoOf(post.date),
+        dateModified: isoOf(post.updated),
+      },
+      {
+        '@type': 'ImageObject',
+        '@id': `${url}#primaryimage`,
+        url: absolute(post.image.src),
+        contentUrl: absolute(post.image.src),
+        width: post.image.width,
+        height: post.image.height,
+        caption: post.image.alt,
+        inLanguage,
+      },
+      {
+        '@type': 'NewsArticle',
+        '@id': `${url}#article`,
+        url,
+        headline: post.title,
+        alternativeHeadline: post.seoTitle !== post.title ? post.seoTitle : undefined,
+        description: post.description,
+        image: post.image.crops.map(absolute),
+        thumbnailUrl: absolute(post.image.small),
+        datePublished: isoOf(post.date),
+        dateModified: isoOf(post.updated),
+        author: { '@type': 'Organization', '@id': org['@id'], name: org.name, url: org.url },
+        publisher: { '@id': org['@id'] },
+        mainEntityOfPage: { '@id': `${url}#webpage` },
+        isPartOf: { '@type': 'CollectionPage', '@id': `${newsUrl}#webpage`, url: newsUrl, name: n.title },
+        inLanguage,
+        articleSection: post.category || undefined,
+        keywords: post.tags.join(', '),
+        about: { '@id': `${SITE}/#software` },
+        wordCount: wordsIn(post),
+        isAccessibleForFree: true,
+        ...(translation ? { [post.lang === 'vi' ? 'workTranslation' : 'translationOfWork']: { '@id': `${absolute(postPath(translation))}#article` } } : {}),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'CaramOS', item: `${SITE}${pathOf('home', post.lang)}` },
+          { '@type': 'ListItem', position: 2, name: n.navName, item: newsUrl },
+          { '@type': 'ListItem', position: 3, name: post.title, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+// The feed of each language's news, linked from the home and news pages.
+const feedOf = (lang) => [newsCopy[lang].rssTitle, `${SITE}${newsBase[lang]}rss.xml`];
+
 function headFor(page) {
   const tags = [
     `<title>${escape(page.title)}</title>`,
@@ -327,23 +454,41 @@ function headFor(page) {
   if (page.alternates) {
     for (const [hreflang, href] of page.alternates) tags.push(`<link rel="alternate" hreflang="${hreflang}" href="${href}" />`);
   }
+  for (const [title, href] of page.feeds || []) {
+    tags.push(`<link rel="alternate" type="application/rss+xml" title="${escape(title)}" href="${href}" />`);
+  }
+  // A news post has its own picture (1200 × 630) and says it is an article; every other page shares ogImage.
+  const image = page.image || { url: ogImage, width: 1200, height: 630 };
   tags.push(
     `<meta property="og:site_name" content="CaramOS" />`,
-    `<meta property="og:type" content="website" />`,
+    `<meta property="og:type" content="${page.article ? 'article' : 'website'}" />`,
     `<meta property="og:url" content="${page.url}" />`,
     `<meta property="og:title" content="${escape(page.title)}" />`,
     `<meta property="og:description" content="${escape(page.description)}" />`,
-    `<meta property="og:image" content="${ogImage}" />`,
+    `<meta property="og:image" content="${image.url}" />`,
     `<meta property="og:image:type" content="image/jpeg" />`,
-    `<meta property="og:image:width" content="1200" />`,
-    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:width" content="${image.width}" />`,
+    `<meta property="og:image:height" content="${image.height}" />`,
     `<meta property="og:image:alt" content="${escape(page.ogAlt)}" />`,
     `<meta property="og:locale" content="${page.lang === 'vi' ? 'vi_VN' : 'en_US'}" />`,
-    `<meta property="og:locale:alternate" content="${page.lang === 'vi' ? 'en_US' : 'vi_VN'}" />`,
+  );
+  if (!page.article || page.alternates) {
+    tags.push(`<meta property="og:locale:alternate" content="${page.lang === 'vi' ? 'en_US' : 'vi_VN'}" />`);
+  }
+  if (page.article) {
+    const { published, modified, section, tags: articleTags } = page.article;
+    tags.push(
+      `<meta property="article:published_time" content="${published}" />`,
+      `<meta property="article:modified_time" content="${modified}" />`,
+    );
+    if (section) tags.push(`<meta property="article:section" content="${escape(section)}" />`);
+    for (const tag of articleTags) tags.push(`<meta property="article:tag" content="${escape(tag)}" />`);
+  }
+  tags.push(
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escape(page.title)}" />`,
     `<meta name="twitter:description" content="${escape(page.description)}" />`,
-    `<meta name="twitter:image" content="${ogImage}" />`,
+    `<meta name="twitter:image" content="${image.url}" />`,
     `<meta name="twitter:image:alt" content="${escape(page.ogAlt)}" />`,
   );
   for (const href of page.preload || []) tags.push(href);
@@ -390,7 +535,7 @@ const urlOf = (page, lang) => `${SITE}${pathOf(page, lang)}`;
 // hreflang: each page and its translation, with the Vietnamese one as the default.
 const alternatesOf = (page) => [['vi', urlOf(page, 'vi')], ['en', urlOf(page, 'en')], ['x-default', urlOf(page, 'vi')]];
 
-for (const { page, lang, path } of routes) {
+for (const { page, lang, path, slug } of routes) {
   const t = copy[lang];
   const url = `${SITE}${path}`;
   const file = `${path.slice(1)}index.html`;
@@ -402,8 +547,41 @@ for (const { page, lang, path } of routes) {
       description: t.seo.description,
       ogAlt: t.seo.ogAlt,
       preload: heroPreload,
+      feeds: [feedOf(lang)],
       graph: landingGraph(lang, url),
       body: render(page, lang),
+    });
+  } else if (page === 'news') {
+    const n = newsCopy[lang];
+    build({
+      lang, file, url,
+      alternates: alternatesOf('news'),
+      title: n.seo.title,
+      description: n.seo.description,
+      ogAlt: t.seo.ogAlt,
+      preload: fontsPreload,
+      feeds: [feedOf(lang)],
+      graph: newsGraph(lang, url),
+      body: render(page, lang),
+    });
+  } else if (page === 'article') {
+    const post = posts.find((item) => item.lang === lang && item.slug === slug);
+    const translation = translationOf(post);
+    const own = [lang, url];
+    const other = translation && [translation.lang, absolute(postPath(translation))];
+    build({
+      lang, file, url,
+      // hreflang only between a post and its translation; the Vietnamese one is the default.
+      alternates: translation ? [own, other, ['x-default', lang === 'vi' ? url : other[1]]] : undefined,
+      title: post.seoTitle,
+      description: post.description,
+      ogAlt: post.image.alt,
+      image: { url: absolute(post.image.og), width: 1200, height: 630 },
+      article: { published: isoOf(post.date), modified: isoOf(post.updated), section: post.category, tags: post.tags },
+      preload: [...fontsPreload, `<link rel="preload" as="image" type="image/webp" href="${post.image.src}" imagesrcset="${post.image.small} 720w, ${post.image.src} ${post.image.width}w" imagesizes="(max-width: 860px) calc(100vw - 48px), 820px" fetchpriority="high" />`],
+      feeds: [feedOf(lang)],
+      graph: articleGraph(post, url),
+      body: render(page, lang, slug),
     });
   } else if (page === 'support') {
     build({
@@ -455,18 +633,71 @@ writeFileSync(join(dist, '404.html'), `<!doctype html>
 </html>
 `);
 
-const urlEntry = (loc, alternatesForUrl) => `  <url>
+// A news post's lastmod is the day it last changed, and its picture goes in as an image entry.
+const urlEntry = (loc, alternatesForUrl, { lastmod = today, image } = {}) => `  <url>
     <loc>${loc}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${lastmod}</lastmod>
 ${(alternatesForUrl || []).map(([hreflang, href]) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`).join('\n')}
-  </url>`.replace(/\n\n/g, '\n');
+${image ? `    <image:image><image:loc>${image}</image:loc></image:image>` : ''}
+  </url>`.replace(/\n\n+/g, '\n');
+const newsLastmod = (lang) => postsIn(lang).reduce((latest, post) => (post.updated > latest ? post.updated : latest), '') || today;
+const postAlternates = (post) => {
+  const translation = translationOf(post);
+  if (!translation) return undefined;
+  const vi = post.lang === 'vi' ? post : translation;
+  const en = post.lang === 'en' ? post : translation;
+  return [['vi', absolute(postPath(vi))], ['en', absolute(postPath(en))], ['x-default', absolute(postPath(vi))]];
+};
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${['home', 'education', 'business', 'signing', 'typing', 'printing', 'contact'].flatMap((page) => ['vi', 'en'].map((lang) => urlEntry(urlOf(page, lang), alternatesOf(page)))).join('\n')}
+${['vi', 'en'].map((lang) => urlEntry(urlOf('news', lang), alternatesOf('news'), { lastmod: newsLastmod(lang) })).join('\n')}
+${posts.map((post) => urlEntry(absolute(postPath(post)), postAlternates(post), { lastmod: post.updated, image: absolute(post.image.src) })).join('\n')}
 ${urlEntry(`${SITE}/wallpapers/`)}
 ${urlEntry(`${SITE}/support/`)}
 </urlset>
 `);
+
+// The news feeds, RSS 2.0, newest first. Dates are the day a post came out, at midnight in Vietnam.
+const xml = (text) => String(text).replace(/\u2060/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const rfc822 = (date) => {
+  const [year, month, day] = date.split('-').map(Number);
+  const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
+  return `${days[weekday]}, ${String(day).padStart(2, '0')} ${months[month - 1]} ${year} 00:00:00 +0700`;
+};
+for (const lang of ['vi', 'en']) {
+  const n = newsCopy[lang];
+  const list = postsIn(lang);
+  const feedUrl = `${SITE}${newsBase[lang]}rss.xml`;
+  const items = list.map((post) => {
+    const link = absolute(postPath(post));
+    const size = statSync(join(dist, post.image.og.slice(1))).size;
+    return `    <item>
+      <title>${xml(post.title)}</title>
+      <link>${link}</link>
+      <guid isPermaLink="true">${link}</guid>
+      <pubDate>${rfc822(post.date)}</pubDate>
+      <description>${xml(post.description)}</description>
+${post.category ? `      <category>${xml(post.category)}</category>\n` : ''}      <enclosure url="${absolute(post.image.og)}" length="${size}" type="image/jpeg" />
+    </item>`;
+  }).join('\n');
+  const out = join(dist, newsBase[lang].slice(1), 'rss.xml');
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${xml(n.rssTitle)}</title>
+    <link>${SITE}${newsBase[lang]}</link>
+    <atom:link href="${feedUrl}" rel="self" type="application/rss+xml" />
+    <description>${xml(n.seo.description)}</description>
+    <language>${lang === 'vi' ? 'vi-VN' : 'en-US'}</language>
+${list.length ? `    <lastBuildDate>${rfc822(newsLastmod(lang))}</lastBuildDate>\n` : ''}${items}
+  </channel>
+</rss>
+`);
+}
 
 // A plain-text summary for AI assistants that read /llms.txt (llmstxt.org); the same facts as the page.
 const vi = copy.vi;
@@ -601,6 +832,12 @@ ${en.printing.faq.items.map(([question, answer]) => `- **${question}** ${answer}
 
 ${vi.printing.faq.items.map(([question, answer]) => `- **${question}** ${answer}`).join('\n')}
 
+## News (Tin tức)
+
+${urlOf('news', 'en')} (English), ${urlOf('news', 'vi')} (Vietnamese). Feeds: ${feedOf('en')[1]}, ${feedOf('vi')[1]}.
+
+${posts.map((post) => `- ${post.date}, ${post.lang === 'vi' ? 'Vietnamese' : 'English'}: [${post.title}](${absolute(postPath(post))}). ${post.description}`).join('\n')}
+
 ## Contact
 
 ${urlOf('contact', 'en')} (English), ${urlOf('contact', 'vi')} (Vietnamese).
@@ -617,4 +854,4 @@ ${vi.faq.items.map(([question, answer]) => `### ${question}\n\n${answer}`).join(
 `;
 // Plain text: without the word joiners that keep number ranges whole on the page (typeset in src/content.js).
 writeFileSync(join(dist, 'llms.txt'), llms.replace(/\u2060/g, ''));
-console.log('wrote 404.html, sitemap.xml, llms.txt');
+console.log('wrote 404.html, sitemap.xml, llms.txt, tin-tuc/rss.xml, en/news/rss.xml');
