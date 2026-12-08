@@ -1091,9 +1091,9 @@ Object.assign(copy.vi, {
   // The partners band under the Unikorn band: each partner's logo in one colour, linked to its site.
   partners: {
     title: 'Đối tác đồng hành',
-    lead: 'Phần mềm Việt chạy trên CaramOS, cài từ App Center.',
+    lead: 'Phần mềm của người Việt, cài ngay từ App Center của CaramOS.',
     items: [['CHITUP Office', 'https://chitup.com/', '/assets/partners/chitup-office-mono.svg', 6564, 1228]],
-    join: ['Làm đối tác với CaramOS', '/lien-he/'],
+    join: ['Trở thành đối tác', '/lien-he/'],
   },
   backing: {
     donateLine: 'Muốn góp tiền duy trì dự án, bạn donate qua MoMo (nhận chuyển khoản từ mọi ngân hàng Việt Nam), PayPal, Ko-fi, Buy Me a Coffee hoặc USDT.',
@@ -1227,9 +1227,9 @@ Object.assign(copy.en, {
   projectRepoLink: 'Open CaramOS on GitHub',
   partners: {
     title: 'Partners',
-    lead: 'Vietnamese software that runs on CaramOS, installed from the App Center.',
+    lead: 'Software made in Vietnam, one click away in the CaramOS App Center.',
     items: [['CHITUP Office', 'https://chitup.com/', '/assets/partners/chitup-office-mono.svg', 6564, 1228]],
-    join: ['Partner with CaramOS', '/en/contact/'],
+    join: ['Become a partner', '/en/contact/'],
   },
   backing: {
     donateLine: 'To help pay for the project, donate through MoMo (transfers from any Vietnamese bank), PayPal, Ko-fi, Buy Me a Coffee or USDT.',
