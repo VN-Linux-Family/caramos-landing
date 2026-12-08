@@ -19,7 +19,8 @@
 //   tags         comma-separated; they go into the article's keywords
 //
 // Then the text, in a small part of Markdown: paragraphs, ## and ### headings, lists (- or 1.), > for a note,
-// ![alt](src WxH) for a picture, and inside a line **bold**, `code` and [links](url).
+// ![alt](src WxH) for a picture, a command or a file between two ``` lines (shown as written, with a Copy button),
+// and inside a line **bold**, `code` and [links](url).
 import { typeset } from './content.js';
 
 const files = import.meta.glob('./news/*/*.md', { query: '?raw', import: 'default', eager: true });
@@ -41,11 +42,13 @@ function inline(line) {
 }
 
 // The text of a post as blocks: { type: 'p' | 'h2' | 'h3' | 'note', parts }, { type: 'ul' | 'ol', items: [parts] },
-// { type: 'img', src, alt, width, height }. Headings get an id from their words, for links to a part of the post.
+// { type: 'img', src, alt, width, height }, { type: 'code', text }. Headings get an id from their words, for links to
+// a part of the post.
 function blocksOf(body, file) {
   const blocks = [];
   let paragraph = [];
   let list = null;
+  let code = null;
   const flush = () => {
     if (paragraph.length) blocks.push({ type: 'p', parts: inline(paragraph.join(' ')) });
     paragraph = [];
@@ -54,7 +57,18 @@ function blocksOf(body, file) {
   for (const raw of body.split('\n')) {
     const line = raw.trim();
     let match;
-    if (!line) {
+    if (code) {
+      // Inside ``` lines every line stays as written, spaces at the start too.
+      if (line.startsWith('```')) {
+        blocks.push({ type: 'code', text: code.join('\n') });
+        code = null;
+      } else {
+        code.push(raw.trimEnd());
+      }
+    } else if (line.startsWith('```')) {
+      flush();
+      code = [];
+    } else if (!line) {
       flush();
     } else if ((match = line.match(/^(#{2,3}) (.+)$/))) {
       flush();
@@ -81,9 +95,22 @@ function blocksOf(body, file) {
       paragraph.push(line);
     }
   }
+  if (code) throw new Error(`news post ${file}: a \`\`\` block is not closed`);
   flush();
   if (!blocks.length) throw new Error(`news post ${file} has no text`);
   return blocks;
+}
+
+// Typography (content.js, typeset) for the words of a post. Code stays exactly as written, so a command copied
+// from the page keeps its straight quotes and still runs.
+function typesetBlocks(blocks) {
+  const words = (parts) => parts.map((part) => (part.code !== undefined ? part : typeset(part)));
+  return blocks.map((block) => {
+    if (block.type === 'code') return block;
+    if (block.parts) return { ...block, parts: words(block.parts) };
+    if (block.items) return { ...block, items: block.items.map(words) };
+    return typeset(block);
+  });
 }
 
 // Back to Markdown-ish text, for a list item that goes on over two lines.
@@ -130,8 +157,8 @@ function parse(file, raw) {
     image: { src: meta.image, width, height, alt: meta.imageAlt },
     category: meta.category || '',
     tags: (meta.tags || '').split(',').map((tag) => tag.trim()).filter(Boolean),
-    blocks: blocksOf(raw.slice(head[0].length), file),
   });
+  post.blocks = typesetBlocks(blocksOf(raw.slice(head[0].length), file));
   // The pictures made from the main one (see the top of this file).
   const base = meta.image.replace(/\.webp$/, '');
   post.image.small = `${base}-720w.webp`;
@@ -180,6 +207,9 @@ export const newsCopy = typeset({
     empty: 'Chưa có bài nào.',
     breadcrumb: 'Đường dẫn',
     home: 'Trang chủ',
+    copy: 'Sao chép',
+    copied: 'Đã chép',
+    copiedStatus: 'Đã chép vào bộ nhớ tạm.',
     cta: {
       title: 'Chưa dùng CaramOS?',
       text: 'CaramOS miễn phí, có sẵn tiếng Việt và bộ gõ. Chạy thử từ USB trước, chưa cần cài vào máy.',
@@ -210,6 +240,9 @@ export const newsCopy = typeset({
     empty: 'No posts yet.',
     breadcrumb: 'Breadcrumb',
     home: 'Home',
+    copy: 'Copy',
+    copied: 'Copied',
+    copiedStatus: 'Copied to the clipboard.',
     cta: {
       title: 'New to CaramOS?',
       text: 'CaramOS is free and comes with Vietnamese and its input method. Try it from a USB stick before you install.',

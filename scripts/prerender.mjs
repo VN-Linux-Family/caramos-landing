@@ -329,7 +329,7 @@ const website = {
   inLanguage: ['vi-VN', 'en-US'],
   publisher: { '@id': org['@id'] },
 };
-const wordsIn = (post) => post.blocks.map((block) => (block.parts ? textOf(block.parts) : (block.items || []).map(textOf).join(' ')))
+const wordsIn = (post) => post.blocks.map((block) => (block.parts ? textOf(block.parts) : block.text ?? (block.items || []).map(textOf).join(' ')))
   .join(' ').split(/\s+/).filter(Boolean).length;
 
 // The news page: a CollectionPage listing every post of its language.

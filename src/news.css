@@ -50,6 +50,16 @@
 .article-body li + li { margin-top: .55em; }
 .article-body li::marker { color: var(--green); font-weight: 700; }
 .article-body code { padding: .1em .38em; border-radius: 6px; background: var(--mist); font-size: .9em; }
+/* A command or a file, laid out like the upgrade commands on the home page (.command-row): the text on the left
+   keeps its lines and scrolls sideways when one is long, the Copy button fills the right edge. */
+.article-code { display: flex; align-items: stretch; overflow: hidden; border-radius: 10px; background: var(--green-deep); color: #e8f0e9; }
+.article-code pre { flex: 1; min-width: 0; margin: 0; padding: 14px 16px; overflow-x: auto; font-size: 14.5px; line-height: 1.6; scrollbar-width: thin; }
+.article-body .article-code code { padding: 0; border-radius: 0; background: none; font-size: inherit; }
+.article-code button { flex: none; padding: 0 18px; border: 0; border-left: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .06); color: #fff; font: 600 14.5px 'Be Vietnam Pro', sans-serif; cursor: pointer; }
+.article-code button:hover { background: rgba(255, 255, 255, .14); }
+.article-code button:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; }
+/* Inline code breaks only at its spaces, never inside a word such as --accept-routes. */
+.article-body code .nobr { white-space: nowrap; }
 .article-note { padding: 16px 20px; border-left: 3px solid var(--amber); border-radius: 0 10px 10px 0; background: var(--mist); }
 .article-inline-figure { margin: 1.6em 0 0; }
 .article-inline-figure img { width: auto; max-width: 100%; margin: 0 auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
