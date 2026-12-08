@@ -6,6 +6,7 @@ import {
 import { pathOf } from './routes.js';
 import { diagrams } from './diagrams.js';
 import { FeatureDiagram } from './FeatureDiagram.jsx';
+import { Tabs } from './Tabs.jsx';
 import { SigningPage } from './SigningPage.jsx';
 import { ContactPage } from './ContactPage.jsx';
 import { TypingPage } from './TypingPage.jsx';
@@ -87,10 +88,7 @@ function Landing({ lang }) {
       <Features t={t} />
       <DailyWallpaper t={t} />
       <Printers t={t} lang={lang} />
-      <Compare t={t} />
-      <Extras t={t} />
       <Upgrade t={t} copied={copied} onCopy={copyCommand} />
-      <ReleaseNotes t={t} />
       <NewsHome lang={lang} />
       <Faq t={t} />
       <Community t={t} repo={repo} contributors={contributors} githubError={githubError} />
@@ -104,8 +102,11 @@ function Logo() {
   return <img className="logo" src="/assets/caramos-logo-64.png" alt="" width="32" height="32" />;
 }
 
-// The same header on every page. Menu anchors (#features) are home page sections, so other pages link to them on
-// the home page; Giáo dục and Doanh nghiệp are pages. Below 1280 px the menu folds behind a Menu button.
+// The same header on every page. The menu (content.js menu) is three groups and News: a group opens its list on
+// click, on hover with a mouse, and from the keyboard (Escape closes it). Every link is in the HTML from the start, so
+// search engines follow them all. Menu anchors (#features) are home page sections, so other pages link to them on
+// the home page. Below 1024 px the whole menu folds behind a Menu button, with each group's links listed under its
+// name.
 // cta: [label, href, short label for phones]; the home page's is Tải về. A news post passes its slug and the page in
 // the other language (its translation, or the other news page).
 export function Header({ t, page, lang, cta, slug, otherHref: otherPage }) {
@@ -117,31 +118,91 @@ export function Header({ t, page, lang, cta, slug, otherHref: otherPage }) {
   const hrefOf = (target) => (target.startsWith('#') && page !== 'home' ? `${home}${target}` : target);
   const [ctaLabel, ctaHref, ctaShort] = cta || [t.menuDownload, hrefOf('#download')];
   const [open, setOpen] = useState(false);
+  const [group, setGroup] = useState(-1);
   const headerRef = useRef(null);
   const toggleRef = useRef(null);
+  const groupRefs = useRef([]);
+  const closeTimer = useRef(0);
+  const pointer = useRef('');
 
   useEffect(() => {
-    if (!open) return undefined;
+    if (!open && group < 0) return undefined;
     const onKey = (event) => {
-      if (event.key === 'Escape') {
+      if (event.key !== 'Escape') return;
+      if (group >= 0) {
+        groupRefs.current[group]?.querySelector('button')?.focus();
+        setGroup(-1);
+      } else {
         setOpen(false);
         toggleRef.current?.focus();
       }
     };
-    const onPointer = (event) => { if (!headerRef.current?.contains(event.target)) setOpen(false); };
+    const onPointer = (event) => {
+      if (!headerRef.current?.contains(event.target)) setOpen(false);
+      if (group >= 0 && !groupRefs.current[group]?.contains(event.target)) setGroup(-1);
+    };
     document.addEventListener('keydown', onKey);
     document.addEventListener('pointerdown', onPointer);
     return () => {
       document.removeEventListener('keydown', onKey);
       document.removeEventListener('pointerdown', onPointer);
     };
-  }, [open]);
+  }, [open, group]);
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+
+  const closeAll = () => {
+    setOpen(false);
+    setGroup(-1);
+  };
+  // A mouse opens a group as it comes over it and closes it a moment after it leaves, so a diagonal move from the
+  // name to a link does not close the list. Touch and pen only open and close on a tap.
+  const hover = (index, entering) => (event) => {
+    if (event.pointerType !== 'mouse') return;
+    window.clearTimeout(closeTimer.current);
+    if (entering) setGroup(index);
+    else closeTimer.current = window.setTimeout(() => setGroup((current) => (current === index ? -1 : current)), 160);
+  };
+  const link = ([text, target]) => <a key={target} href={hrefOf(target)} aria-current={target === here ? 'page' : undefined} onClick={closeAll}>{text}</a>;
 
   return <header className={`site-header${open ? ' is-open' : ''}`} ref={headerRef}>
     <div className="site-header-inner">
       <a className="brand" href={page === 'home' ? '#main' : home} translate="no"><Logo /><span>CaramOS</span></a>
       <nav className="site-nav" id="site-menu" aria-label={t.navLabel}>
-        {t.menu.map(([text, target]) => <a key={target} href={hrefOf(target)} aria-current={target === here ? 'page' : undefined} onClick={() => setOpen(false)}>{text}</a>)}
+        {t.menu.map(([text, target], index) => {
+          if (!Array.isArray(target)) return link([text, target]);
+          const isOpen = group === index;
+          const current = target.some(([, href]) => href === here);
+          return <div
+            key={text}
+            className={`nav-group${isOpen ? ' is-open' : ''}${current ? ' is-current' : ''}`}
+            ref={(node) => { groupRefs.current[index] = node; }}
+            onPointerEnter={hover(index, true)}
+            onPointerLeave={hover(index, false)}
+            onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setGroup((value) => (value === index ? -1 : value)); }}
+          >
+            <button
+              type="button"
+              className="nav-group-toggle"
+              aria-expanded={isOpen}
+              aria-controls={`nav-group-${index}`}
+              onPointerDown={(event) => { pointer.current = event.pointerType; }}
+              // A mouse has already opened the list by coming over it: its click keeps the list open. A tap, Enter
+              // or Space opens and closes it.
+              onClick={() => {
+                const mouse = pointer.current === 'mouse';
+                pointer.current = '';
+                setGroup(mouse || !isOpen ? index : -1);
+              }}
+            >
+              {text}
+              <svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
+            </button>
+            <p className="nav-group-name" id={`nav-group-name-${index}`}>{text}</p>
+            <ul className="nav-panel" id={`nav-group-${index}`} aria-labelledby={`nav-group-name-${index}`}>
+              {target.map((item) => <li key={item[1]}>{link(item)}</li>)}
+            </ul>
+          </div>;
+        })}
         <a className="nav-github" href={links.repo}>GitHub</a>
       </nav>
       <div className="site-header-end">
@@ -269,22 +330,30 @@ function Partners({ t }) {
 }
 
 // What the latest version brought (content.js whatsNew), right under the Unikorn band, where a first-time visitor
-// still sees it: blocks like the features further down, then the smaller changes, then the full release notes.
+// still sees it. One tab per big change, then the smaller changes, then the notes of every release (the old
+// #release-notes section, whose links still open that tab).
 function WhatsNew({ t }) {
   const w = t.whatsNew;
+  const tabs = [
+    ...w.blocks.map((feature) => ({ key: feature.id, label: feature.tab, content: <Feature feature={feature} /> })),
+    {
+      key: 'more',
+      label: w.moreTab,
+      content: <div className="whats-new-more">
+        <h3>{w.moreTitle}</h3>
+        <ul className="extras-list whats-new-list">
+          {w.more.map(([title, text, href]) => <li key={title}>
+            <h4>{title}</h4>
+            <p>{text}{href && <> <a href={href}>{w.moreLink}</a></>}</p>
+          </li>)}
+        </ul>
+      </div>,
+    },
+    { key: 'notes', anchor: 'release-notes', label: t.releaseNotesTab, content: <ReleaseNotes t={t} /> },
+  ];
   return <section className="section whats-new" id="whats-new" aria-labelledby="whats-new-title">
     <SectionHead id="whats-new-title" title={w.title} lead={w.lead} />
-    {w.blocks.map((feature, index) => <Feature key={feature.id} feature={feature} flip={index % 2 === 1} />)}
-    <div className="whats-new-more">
-      <h3>{w.moreTitle}</h3>
-      <ul className="extras-list whats-new-list">
-        {w.more.map(([title, text, href]) => <li key={title}>
-          <h4>{title}</h4>
-          <p>{text}{href && <> <a href={href}>{w.moreLink}</a></>}</p>
-        </li>)}
-      </ul>
-      <a className="text-link" href="#release-notes">{w.allNotes}</a>
-    </div>
+    <Tabs id="whats-new" label={w.title} tabs={tabs} />
   </section>;
 }
 
@@ -383,14 +452,22 @@ function Screen({ figure, window: isWindow }) {
   </figure>;
 }
 
-// Schools and companies on the home page, each with its real screen and a link to its own page: the school lab
-// with the picture on the left, the company manager (free) with the picture on the right. id="school" keeps
-// the old #school links working.
+// Schools and companies on the home page, one tab each, with its real screen and a link to its own page.
+// id="school" keeps the old #school links working; #business opens the company tab.
 function Orgs({ t, lang }) {
   const { title, lead, education: e, business: b } = t.orgs;
+  const tabs = [
+    { key: 'edu', label: e.tab, content: <OrgsEdu e={e} lang={lang} /> },
+    { key: 'biz', label: b.tab, content: <OrgsBiz b={b} lang={lang} /> },
+  ];
   return <section className="section band orgs" id="school" aria-labelledby="orgs-title">
     <SectionHead id="orgs-title" title={title} lead={lead} />
-    <article className="orgs-edu" aria-labelledby="orgs-edu-title">
+    <Tabs id="orgs" label={title} tabs={tabs} />
+  </section>;
+}
+
+function OrgsEdu({ e, lang }) {
+  return <article className="orgs-edu" aria-labelledby="orgs-edu-title">
       <Shot image={e.image} overlay={e.overlay} />
       <div className="orgs-text">
         <h3 id="orgs-edu-title">{e.title}</h3>
@@ -398,8 +475,11 @@ function Orgs({ t, lang }) {
         <ul className="ticks">{e.points.map((point) => <li key={point}>{point}</li>)}</ul>
         <a className="btn btn-green orgs-link" href={pathOf('education', lang)}>{e.link}</a>
       </div>
-    </article>
-    <article className="orgs-biz" id="business" aria-labelledby="orgs-biz-title">
+    </article>;
+}
+
+function OrgsBiz({ b, lang }) {
+  return <article className="orgs-biz" id="business" aria-labelledby="orgs-biz-title">
       <Shot image={b.image} />
       <div className="orgs-text">
         <h3 id="orgs-biz-title">{b.title}</h3>
@@ -408,23 +488,20 @@ function Orgs({ t, lang }) {
         <ul className="ticks">{b.points.map((point) => <li key={point}>{point}</li>)}</ul>
         <a className="btn btn-green orgs-link" href={pathOf('business', lang)}>{b.link}</a>
       </div>
-    </article>
-  </section>;
+    </article>;
 }
 
+// One tab per feature, then how CaramOS differs from stock Linux Mint and the small things it adds (with the boot
+// screens), which used to be two sections of their own.
 function Features({ t }) {
+  const tabs = [
+    ...t.features.map((feature) => ({ key: feature.id, label: feature.tab, content: <Feature feature={feature} /> })),
+    { key: 'compare', label: t.compare.tab, content: <Compare t={t} /> },
+    { key: 'extras', label: t.extrasTab, content: <Extras t={t} /> },
+  ];
   return <section className="section features" id="features" aria-labelledby="features-title">
     <SectionHead id="features-title" title={t.featuresTitle} lead={t.featuresLead} />
-    {t.features.map((feature, index) => <Feature key={feature.id} feature={feature} flip={index % 2 === 1} />)}
-    <div className="gallery">
-      <h3>{t.galleryTitle}</h3>
-      <div className="gallery-row">
-        {t.gallery.map(([src, alt, caption]) => <figure key={src}>
-          <img src={src} alt={alt} {...sizeOf(src)} loading="lazy" decoding="async" />
-          <figcaption>{caption}</figcaption>
-        </figure>)}
-      </div>
-    </div>
+    <Tabs id="features" label={t.featuresTitle} tabs={tabs} />
   </section>;
 }
 
@@ -495,6 +572,7 @@ function DailyWallpaper({ t }) {
 // Queue.
 function Printers({ t, lang }) {
   const p = t.printers;
+  const usbCount = canonUsbPrinters.length + captdriverPrinters.length;
   return <section className="section printers" id="printers" aria-labelledby="printers-title">
     <div className="printers-intro">
       <div>
@@ -507,21 +585,29 @@ function Printers({ t, lang }) {
       </div>
       <img className="framed" src={p.image[0]} alt={p.image[1]} width="1000" height="540" loading="lazy" decoding="async" />
     </div>
-    <div className="printer-lists">
-      <div>
-        <h3>{p.usbTitle} <span className="count">{canonUsbPrinters.length + captdriverPrinters.length} {p.models}</span></h3>
-        <p className="muted">{p.usbHow}</p>
-        <h4>{p.canonGroup}</h4>
-        <ModelList models={canonUsbPrinters} />
-        <h4>{p.captGroup} <span className="muted">({p.captSince})</span></h4>
-        <ModelList models={captdriverPrinters} note={p.experimental} />
-      </div>
-      <div>
-        <h3>{p.networkTitle} <span className="count">{networkPrinters.length} {p.models}</span></h3>
-        <p className="muted">{p.networkHow}</p>
-        <ModelList models={networkPrinters} />
-      </div>
-    </div>
+    <Tabs id="printers" className="printer-lists printer-tabs" label={p.title} tabs={[
+      {
+        key: 'usb',
+        label: <>{p.usbTitle} <span className="tab-count">{usbCount}</span></>,
+        content: <div>
+          <h3>{p.usbTitle} <span className="count">{usbCount} {p.models}</span></h3>
+          <p className="muted">{p.usbHow}</p>
+          <h4>{p.canonGroup}</h4>
+          <ModelList models={canonUsbPrinters} />
+          <h4>{p.captGroup} <span className="muted">({p.captSince})</span></h4>
+          <ModelList models={captdriverPrinters} note={p.experimental} />
+        </div>,
+      },
+      {
+        key: 'network',
+        label: <>{p.networkTitle} <span className="tab-count">{networkPrinters.length}</span></>,
+        content: <div>
+          <h3>{p.networkTitle} <span className="count">{networkPrinters.length} {p.models}</span></h3>
+          <p className="muted">{p.networkHow}</p>
+          <ModelList models={networkPrinters} />
+        </div>,
+      },
+    ]} />
     <p className="note-box"><strong>{p.otherTitle}</strong> {p.other}</p>
     <p className="footnote">{p.note}</p>
   </section>;
@@ -537,27 +623,44 @@ export function ModelList({ models, note }) {
   </ul>;
 }
 
+// A tab of the features: a panel heading (h3) over the panel, like a feature's title.
+function PanelHead({ title, lead }) {
+  return <div className="panel-head">
+    <h3>{title}</h3>
+    {lead && <p>{lead}</p>}
+  </div>;
+}
+
 function Compare({ t }) {
   const c = t.compare;
-  return <section className="section compare" aria-labelledby="compare-title">
-    <SectionHead id="compare-title" title={c.title} lead={c.lead} />
+  return <div className="compare" id="compare">
+    <PanelHead title={c.title} lead={c.lead} />
     <table className="compare-table">
       <thead><tr>{c.head.map((cell, index) => index === 0 ? <td key="corner" /> : <th key={cell} scope="col">{cell}</th>)}</tr></thead>
       <tbody>{c.rows.map(([label, ours, theirs]) => <tr key={label}><th scope="row">{label}</th><td>{ours}</td><td>{theirs}</td></tr>)}</tbody>
     </table>
-  </section>;
+  </div>;
 }
 
 function Extras({ t }) {
-  return <section className="section extras" aria-labelledby="extras-title">
-    <SectionHead id="extras-title" title={t.extrasTitle} lead={t.extrasLead} />
+  return <div className="extras" id="extras">
+    <PanelHead title={t.extrasTitle} lead={t.extrasLead} />
     <ul className="extras-list">
       {t.extras.map(([, title, text]) => <li key={title}>
-        <h3>{title}</h3>
+        <h4>{title}</h4>
         <p>{text}</p>
       </li>)}
     </ul>
-  </section>;
+    <div className="gallery">
+      <h4>{t.galleryTitle}</h4>
+      <div className="gallery-row">
+        {t.gallery.map(([src, alt, caption]) => <figure key={src}>
+          <img src={src} alt={alt} {...sizeOf(src)} loading="lazy" decoding="async" />
+          <figcaption>{caption}</figcaption>
+        </figure>)}
+      </div>
+    </div>
+  </div>;
 }
 
 function Upgrade({ t, copied, onCopy }) {
@@ -587,21 +690,22 @@ function Upgrade({ t, copied, onCopy }) {
   </section>;
 }
 
+// The notes of every release, the last tab of What's new.
 function ReleaseNotes({ t }) {
   const entries = [...t.releaseNotes, t.initialRelease];
-  return <section className="section release-notes" id="release-notes" aria-labelledby="release-title">
-    <SectionHead id="release-title" title={t.releaseNotesTitle} lead={t.releaseNotesLead(entries[0][0])} />
+  return <div className="release-notes">
+    <PanelHead title={t.releaseNotesTitle} lead={t.releaseNotesLead(entries[0][0])} />
     <div className="release-list" role="region" aria-label={t.releaseListLabel} tabIndex={0}>
       {entries.map(([version, title, items], index) => <article key={version} className={`release${index === 0 ? ' is-latest' : ''}`}>
         <p className="release-version">{version}{index === 0 && <span>{t.releaseCurrent}</span>}</p>
         <div>
-          <h3>{title}</h3>
+          <h4>{title}</h4>
           <ul>{items.map((item) => <li key={item}><Rich text={item} /></li>)}</ul>
         </div>
       </article>)}
     </div>
     <p className="muted release-hint">{t.releaseScrollHint}</p>
-  </section>;
+  </div>;
 }
 
 function Faq({ t }) {
@@ -624,15 +728,19 @@ export function Questions({ id, title, items }) {
   </section>;
 }
 
+// Where to ask and talk (one tab) and the source code with its contributors (the other).
 function Community({ t, repo, contributors, githubError }) {
-  const stats = [
-    [compactNumber(repo.stargazers_count), t.starsLabel],
-    [compactNumber(repo.forks_count), t.forksLabel],
-    [compactNumber(repo.open_issues_count), t.issuesLabel],
-  ];
   return <section className="section community" id="ecosystem" aria-labelledby="community-title">
     <SectionHead id="community-title" title={t.communityTitle} lead={t.communityLead} />
-    <ul className="channel-list">
+    <Tabs id="community" label={t.communityTitle} tabs={[
+      { key: 'channels', label: t.communityTabs[0], content: <Channels t={t} /> },
+      { key: 'code', label: t.communityTabs[1], content: <Project t={t} repo={repo} contributors={contributors} githubError={githubError} /> },
+    ]} />
+  </section>;
+}
+
+function Channels({ t }) {
+  return <ul className="channel-list">
       {t.ecosystem.map(([icon, name, desc, meta, , url]) => <li key={name}>
         <a href={url}>
           <span className="channel-icon"><SvgIcon name={icon} /></span>
@@ -641,8 +749,16 @@ function Community({ t, repo, contributors, githubError }) {
           <span className="channel-desc">{desc}</span>
         </a>
       </li>)}
-    </ul>
-    <div className="project" id="opensource">
+    </ul>;
+}
+
+function Project({ t, repo, contributors, githubError }) {
+  const stats = [
+    [compactNumber(repo.stargazers_count), t.starsLabel],
+    [compactNumber(repo.forks_count), t.forksLabel],
+    [compactNumber(repo.open_issues_count), t.issuesLabel],
+  ];
+  return <div className="project" id="opensource">
       <div className="project-info">
         <h3>{t.projectTitle}</h3>
         <p className="muted">{t.openSourceLead}</p>
@@ -666,8 +782,7 @@ function Community({ t, repo, contributors, githubError }) {
         <p className="muted">{t.buildLead}</p>
         <pre className="code-block" translate="no">{`make build                      # dev ISO, lz4\nmake release VERSION=x.y.z      # release ISO, xz\nmake docker-build               # containerized build\nmake debug-iso                  # boot branding diagnostics`}</pre>
       </div>
-    </div>
-  </section>;
+    </div>;
 }
 
 function Download({ t }) {

@@ -30,7 +30,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const server = await import(pathToFileURL(join(root, 'dist-ssr', 'entry-server.js')).href);
 const {
-  render, copy, VERSION, links, SITE, RELEASE_DATE, shots, heroShot, srcSetOf, routes, pathOf, diagrams, diagramWarnings,
+  render, copy, menuLinks, VERSION, links, SITE, RELEASE_DATE, shots, heroShot, srcSetOf, routes, pathOf, diagrams, diagramWarnings,
   posts, postsIn, postPath, translationOf, newsCopy, newsBase, textOf,
 } = server;
 
@@ -311,7 +311,7 @@ function pageGraph(lang, url, page) {
         '@id': `${url}#breadcrumb`,
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'CaramOS', item: home },
-          { '@type': 'ListItem', position: 2, name: p.navName || t.menu.find(([, href]) => href === pathOf(page, lang))[0], item: url },
+          { '@type': 'ListItem', position: 2, name: p.navName || menuLinks(t.menu).find(([, href]) => href === pathOf(page, lang))[0], item: url },
         ],
       },
     ],
