@@ -3,9 +3,9 @@ title: Quản lý máy ở hai cơ sở bằng CaramOS Doanh nghiệp: nối qua
 seoTitle: CaramOS Doanh nghiệp cho hai cơ sở: nối qua VPN
 description: Công ty có thêm cơ sở thứ hai? Nối hai nơi qua VPN trên router, Tailscale, hoặc chỉ cho máy quản lý nối VPN, rồi ghép máy ở cơ sở mới bằng tệp ghép máy.
 date: 2026-12-08
-image: /assets/news/caramos-doanh-nghiep-vpn-hai-co-so.webp
-imageSize: 1144x764
-imageAlt: Cửa sổ CaramOS Doanh nghiệp trên máy quản lý, hộp thoại Tạo tệp ghép máy cho phòng ban Cơ sở 2, dùng được 1 ngày, thêm được 2 máy
+image: /assets/news/caramos-doanh-nghiep-hai-co-so-banner.webp
+imageSize: 1600x1040
+imageAlt: Sơ đồ hai cơ sở: máy quản lý ở cơ sở chính (192.168.1.0/24) nối với các máy nhân viên ở cơ sở 2 (192.168.2.0/24) qua đường VPN hoặc Tailscale có mã hóa
 category: Hướng dẫn
 tags: CaramOS Doanh nghiệp, VPN, Tailscale, site-to-site, quản lý máy nhiều cơ sở, tệp ghép máy
 ---
@@ -120,6 +120,8 @@ Trên máy quản lý, mở **CaramOS Doanh nghiệp**, vào trang **Phòng ban*
 ## Ghép máy ở cơ sở 2 bằng tệp ghép máy
 
 Mã 6 số chỉ dùng được khi hai máy cùng một mạng LAN. Máy ở cơ sở 2 thì ghép bằng tệp.
+
+![Cửa sổ CaramOS Doanh nghiệp trên máy quản lý, hộp thoại Tạo tệp ghép máy cho phòng ban Cơ sở 2, dùng được 1 ngày, thêm được 2 máy](/assets/news/caramos-doanh-nghiep-vpn-hai-co-so.webp 1144x764)
 
 1. Trên máy quản lý, vào **Máy nhân viên**, bấm **Thêm máy**, rồi bấm **Tạo tệp ghép máy…**. Chọn phòng ban **Cơ sở 2**, số ngày dùng được là **1**, số máy được thêm đúng bằng số máy cần ghép, ví dụ **2**. Bấm **Chọn nơi lưu…**, chọn thư mục (ví dụ Màn hình nền), giữ tên `caramos-business-enroll.json` rồi bấm **Lưu**. Nếu bạn nối theo ví dụ 3, mở tệp bằng Text Editor, sửa dòng `admin_url` như ở trên rồi lưu lại.
 2. Chép tệp sang máy ở cơ sở 2, bằng USB hoặc gửi qua Zalo.
