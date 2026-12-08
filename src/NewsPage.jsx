@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useState } from 'react';
 import { copy } from './content.js';
 import { pathOf } from './routes.js';
 import { Header, Footer, SectionHead } from './App.jsx';
@@ -62,7 +62,7 @@ export function ArticlePage({ lang, slug }) {
             height={post.image.height} loading="eager" decoding="async" fetchPriority="high" />
         </figure>
         <div className="article-body">
-          <Blocks blocks={post.blocks} />
+          <Blocks blocks={post.blocks} n={n} />
         </div>
         <aside className="article-cta" aria-labelledby="article-cta-title">
           <h2 id="article-cta-title">{n.cta.title}</h2>
@@ -124,7 +124,7 @@ function NewsList({ posts, n, lang, heading: Heading, first }) {
 }
 
 // The text of a post (src/news.js, blocksOf).
-function Blocks({ blocks }) {
+function Blocks({ blocks, n }) {
   return blocks.map((block, index) => {
     switch (block.type) {
       case 'h2': return <h2 key={index} id={block.id}><Parts parts={block.parts} /></h2>;
@@ -132,6 +132,7 @@ function Blocks({ blocks }) {
       case 'ul': return <ul key={index}>{block.items.map((item, i) => <li key={i}><Parts parts={item} /></li>)}</ul>;
       case 'ol': return <ol key={index}>{block.items.map((item, i) => <li key={i}><Parts parts={item} /></li>)}</ol>;
       case 'note': return <p key={index} className="article-note"><Parts parts={block.parts} /></p>;
+      case 'code': return <CodeBlock key={index} text={block.text} n={n} />;
       case 'img': return <figure key={index} className="article-inline-figure">
         <img src={block.src} alt={block.alt} width={block.width} height={block.height} loading="lazy" decoding="async" />
       </figure>;
@@ -140,10 +141,40 @@ function Blocks({ blocks }) {
   });
 }
 
+// A command or a file, as written, with a button that copies it. Without clipboard access the text stays selectable.
+function CodeBlock({ text, n }) {
+  const [copied, setCopied] = useState(false);
+  const copyText = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.left = '-9999px';
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      area.remove();
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1800);
+  };
+  return <div className="article-code">
+    <pre><code translate="no">{text}</code></pre>
+    <button type="button" onClick={copyText}>{copied ? n.copied : n.copy}</button>
+    <p className="visually-hidden" role="status" aria-live="polite">{copied ? n.copiedStatus : ''}</p>
+  </div>;
+}
+
 function Parts({ parts }) {
   return parts.map((part, index) => {
     if (part.bold !== undefined) return <strong key={index}>{part.bold}</strong>;
-    if (part.code !== undefined) return <code key={index}>{part.code}</code>;
+    // Each word of inline code stays on one line (news.css, .nobr); the line may break at the spaces between them.
+    if (part.code !== undefined) {
+      return <code key={index}>{part.code.split(' ').map((word, i) => <Fragment key={i}>{i > 0 && ' '}<span className="nobr">{word}</span></Fragment>)}</code>;
+    }
     if (part.link !== undefined) return <a key={index} href={part.href}>{part.link}</a>;
     return <Fragment key={index}>{part.text}</Fragment>;
   });
