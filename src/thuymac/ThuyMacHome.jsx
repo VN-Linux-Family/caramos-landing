@@ -73,11 +73,11 @@ function TmHero({ t, w, lang }) {
       const W = stage.clientWidth; const H = stage.clientHeight; const phone = W < 760;
       const head = document.querySelector('.site-header')?.offsetHeight ?? 0;
       const p = ease(Math.min(1, Math.max(0, (head - el.getBoundingClientRect().top) / H)));
-      // Start: the drum fills the screen, its centre low so the top half shows. End: the whole drum sits at the
-      // right of the page, a little past its edge, beside the headline.
+      // Start: the whole drum, its khế at the centre of the screen. End: the drum sits at the right of the page,
+      // a little past its edge, beside the headline.
       const page = Math.min(1200, W - 48); const right = (W + page) / 2;
-      const D0 = phone ? W * 1.9 : Math.max(W, H * 1.55);
-      const c0 = [W / 2, phone ? H * 0.7 : H * 0.86];
+      const D0 = phone ? W - 28 : Math.min(W - 48, H * 0.78);
+      const c0 = [W / 2, H * (phone ? 0.45 : 0.46)];
       const D1 = phone ? W * 1.3 : Math.min(page * (W < 1200 ? 0.52 : 0.56), H * 0.96);
       const c1 = phone ? [W / 2, H * 0.52] : [right - D1 * 0.4, H * 0.5];
       d.style.width = `${D0}px`; d.style.height = `${D0}px`; d.style.left = '0'; d.style.top = '0';
@@ -103,8 +103,8 @@ function TmHero({ t, w, lang }) {
       <div className="tm-stage">
         <div className="tm-drum-wrap" ref={drum}><Drum id="hero-drum" title={w.drumTitle} /></div>
         <p className="tm-hint" aria-hidden="true">
-          <svg width="52" height="44" viewBox="0 0 52 44" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M50 4C30 2 14 12 10 38" /><path d="M4 30l6 9 7-8" /></svg>
-          <span>{w.hint[0]}<small>{w.hint[1]}</small></span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66" /><path d="M20 4v4.5h-4.5" /></svg>
+          <span><b>{w.hint[0]}</b> · {w.hint[1]}</span>
         </p>
       </div>
       <div className="tm-hero">

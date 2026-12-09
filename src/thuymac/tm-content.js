@@ -3,7 +3,7 @@
 // also on the page or in the release notes; nothing new is claimed.
 export const tm = {
   vi: {
-    hint: ['kéo để xoay trống', 'hoặc cuộn trang'],
+    hint: ['Kéo để xoay trống', 'hoặc cuộn xuống'],
     drumTitle: 'Mặt trống đồng Đông Sơn, quả khế CaramOS ở giữa, chim Lạc bay quanh',
     seal: 'Bước',
     journey: {
@@ -38,7 +38,7 @@ export const tm = {
     help: { card: 'Góp ý & hỗ trợ', ask: 'Bạn cần giúp gì?', sample: 'Máy in Canon báo lỗi khi in nhiều trang.', attach: 'Gửi kèm thông tin phần cứng, đã bỏ tên máy và địa chỉ IP', send: 'Gửi', reply: 'Cộng đồng Vietnam Linux Family trả lời bằng tiếng Việt' },
   },
   en: {
-    hint: ['drag to turn the drum', 'or scroll the page'],
+    hint: ['Drag to turn the drum', 'or scroll down'],
     drumTitle: 'The face of a Đông Sơn bronze drum, with the CaramOS starfruit at the centre and Lạc birds around it',
     seal: 'Step',
     journey: {

@@ -11,8 +11,9 @@ body:has(main.tm) {
   --tm-card-line: #e3dccd;
   --tm-label: #8a7c62;
   background-color: #f6f4ee;
-  /* paper grain */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .3 0 0 0 0 .24 0 0 0 .085 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* paper grain over faint cracks in stone (da-nut.svg: a seamless 1400 px tile, made by scripts/da-nut.mjs) */
+  background-size: 260px 260px, 1400px 1400px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .3 0 0 0 0 .24 0 0 0 .085 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), url("/assets/thuymac/da-nut.svg");
 }
 body:has(main.tm) .site-header { background: rgba(246, 244, 238, .94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 
@@ -38,7 +39,7 @@ body:has(main.tm) .site-header { background: rgba(246, 244, 238, .94); -webkit-b
 
 .tm-intro { position: relative; }
 .tm-stage { position: relative; height: calc(100vh - 65px); height: calc(100svh - 65px); min-height: 520px; overflow: hidden; }
-.tm-drum-wrap { position: absolute; left: 50%; top: 86%; width: max(100%, calc((100svh - 65px) * 1.55)); aspect-ratio: 1; transform: translate(-50%, -50%); transform-origin: 50% 50%; cursor: grab; touch-action: pan-y; will-change: transform; user-select: none; -webkit-user-select: none; }
+.tm-drum-wrap { position: absolute; left: 50%; top: 46%; width: min(calc(100% - 48px), calc((100svh - 65px) * .78)); aspect-ratio: 1; transform: translate(-50%, -50%); transform-origin: 50% 50%; cursor: grab; touch-action: pan-y; will-change: transform; user-select: none; -webkit-user-select: none; }
 .tm-drum-wrap:active, .tm-drum-wrap.is-dragging { cursor: grabbing; }
 .tm-drum { position: relative; width: 100%; height: 100%; }
 .tm-drum > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
@@ -49,9 +50,9 @@ body:has(main.tm) .site-header { background: rgba(246, 244, 238, .94); -webkit-b
 }
 @keyframes tm-turn { to { transform: rotate(-360deg); } }
 
-.tm-hint { position: absolute; left: 50%; top: 16%; display: flex; align-items: flex-start; gap: 10px; padding: 26px 46px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(246, 244, 238, .96) 55%, rgba(246, 244, 238, 0)); color: var(--ink); font-size: clamp(22px, 2.3vw, 32px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; white-space: nowrap; pointer-events: none; opacity: calc(1 - var(--p, 0) * 3.5); }
-.tm-hint svg { flex: none; margin-top: 4px; color: var(--amber-ink); transform: scaleX(-1); }
-.tm-hint small { display: block; margin-top: 4px; color: var(--ink-2); font-size: .62em; font-weight: 400; letter-spacing: 0; }
+.tm-hint { position: absolute; left: 50%; bottom: 3.5%; display: flex; align-items: center; gap: 10px; margin: 0; transform: translateX(-50%); color: var(--ink-2); font-size: 15px; line-height: 1.3; white-space: nowrap; pointer-events: none; opacity: calc(1 - var(--p, 0) * 3.5); }
+.tm-hint svg { flex: none; color: var(--amber-ink); }
+.tm-hint b { color: var(--ink); font-weight: 600; }
 
 .tm-hero { position: relative; z-index: 2; display: grid; align-content: center; width: var(--page); min-height: calc(100vh - 65px); min-height: calc(100svh - 65px); margin: 0 auto; padding: clamp(32px, 6vh, 64px) 0; }
 .tm-hero-copy { width: min(100%, 560px); }
@@ -325,8 +326,8 @@ html[lang="en"] .tm-h1 { font-size: clamp(46px, 5.4vw, 78px); }
 }
 @media (max-width: 759px) {
   .tm-stage { min-height: 460px; }
-  .tm-drum-wrap { top: 70%; width: 190%; }
-  .tm-hint { top: 9%; font-size: 22px; }
+  .tm-drum-wrap { top: 45%; width: calc(100% - 28px); }
+  .tm-hint { bottom: 92px; font-size: 14px; }
   .tm-hero { align-content: start; }
   .tm-hero-copy { width: 100%; }
   .tm-hero-foot { grid-template-columns: minmax(0, 1fr); }
