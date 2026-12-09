@@ -66,6 +66,8 @@ export function Khe({ scale = 0.52 }) {
   </g>;
 }
 
+// Three stacked layers: the bronze face (inked once, never repainted), the birds (turned by the compositor, so the
+// turning costs no repaint) and the khế. The wrapper takes the size it is given.
 export function Drum({ id = 'drum', birds = 10, className = '', title }) {
   const birdList = [];
   for (let i = 0; i < birds; i += 1) {
@@ -73,28 +75,31 @@ export function Drum({ id = 'drum', birds = 10, className = '', title }) {
       <image href="/assets/thuymac/chim-lac.webp" x="-52" y="-27" width="104" height="53" />
     </g>);
   }
-  return <svg className={`tm-drum ${className}`} viewBox="-430 -430 860 860" role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : 'true'} focusable="false">
-    <defs>
-      <filter id={`${id}-ink`} x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" />
-        <feDisplacementMap in="SourceGraphic" scale="2" />
-      </filter>
-    </defs>
-    <g filter={`url(#${id}-ink)`} fill="none" stroke={INK} strokeLinecap="round">
-      {star()}
-      <circle r="78" strokeWidth="1.6" />
-      <circle r="212" strokeWidth="1.6" /><circle r="218" strokeWidth="1" />
-      {tangentCircles(232, 40, 12, 'a')}
-      <circle r="247" strokeWidth="1" /><circle r="252" strokeWidth="1.6" />
-      {ladder(252, 264, 150, 'l1')}
-      <circle r="264" strokeWidth="1.6" /><circle r="304" strokeWidth="1.4" />
-      <circle r="378" strokeWidth="1.6" />
-      {ladder(378, 390, 200, 'l2')}
-      <circle r="390" strokeWidth="1.6" />
-      {tangentCircles(405, 54, 12, 'b')}
-      <circle r="420" strokeWidth="1.6" /><circle r="426" strokeWidth="2.6" />
-    </g>
-    <g className="tm-drum-birds">{birdList}</g>
-    <Khe />
-  </svg>;
+  const box = { viewBox: '-430 -430 860 860', 'aria-hidden': 'true', focusable: 'false' };
+  return <div className={`tm-drum ${className}`} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : 'true'}>
+    <svg className="tm-drum-face" {...box}>
+      <defs>
+        <filter id={`${id}-ink`} x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" />
+          <feDisplacementMap in="SourceGraphic" scale="2" />
+        </filter>
+      </defs>
+      <g filter={`url(#${id}-ink)`} fill="none" stroke={INK} strokeLinecap="round">
+        {star()}
+        <circle r="78" strokeWidth="1.6" />
+        <circle r="212" strokeWidth="1.6" /><circle r="218" strokeWidth="1" />
+        {tangentCircles(232, 40, 12, 'a')}
+        <circle r="247" strokeWidth="1" /><circle r="252" strokeWidth="1.6" />
+        {ladder(252, 264, 150, 'l1')}
+        <circle r="264" strokeWidth="1.6" /><circle r="304" strokeWidth="1.4" />
+        <circle r="378" strokeWidth="1.6" />
+        {ladder(378, 390, 200, 'l2')}
+        <circle r="390" strokeWidth="1.6" />
+        {tangentCircles(405, 54, 12, 'b')}
+        <circle r="420" strokeWidth="1.6" /><circle r="426" strokeWidth="2.6" />
+      </g>
+    </svg>
+    <svg className="tm-drum-birds" {...box}>{birdList}</svg>
+    <svg className="tm-drum-khe" {...box}><Khe /></svg>
+  </div>;
 }

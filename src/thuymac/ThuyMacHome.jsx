@@ -31,7 +31,8 @@ export function ThuyMacHome({ t, lang, repo, contributors, githubError, copied, 
     <TmBacking t={t} lang={lang} />
     <div className="tm-partners"><Partners t={t} /></div>
     <div className="tm-whatsnew">
-      <img className="tm-bird-deco" src="/assets/thuymac/chim-lac.webp" alt="" width="440" height="224" loading="lazy" />
+      <img className="tm-bg tm-bg-bird" src="/assets/thuymac/chim-lac-lon.webp" alt="" width="883" height="450" loading="lazy" />
+      <img className="tm-bg tm-bg-bird is-small" src="/assets/thuymac/chim-lac-lon.webp" alt="" width="883" height="450" loading="lazy" />
       <WhatsNew t={t} />
     </div>
     <TmJourney w={w} />
@@ -46,7 +47,10 @@ export function ThuyMacHome({ t, lang, repo, contributors, githubError, copied, 
     <div className="tm-orgs"><Orgs t={t} lang={lang} /></div>
     <DailyWallpaper t={t} />
     <NewsHome lang={lang} />
-    <Faq t={t} />
+    <div className="tm-faq">
+      <div className="tm-bg tm-bg-drum" aria-hidden="true"><Drum id="faq-drum" birds={8} /></div>
+      <Faq t={t} />
+    </div>
     <TmDownload t={t} w={w} />
   </main>;
 }
@@ -69,18 +73,21 @@ function TmHero({ t, w, lang }) {
       const W = stage.clientWidth; const H = stage.clientHeight; const phone = W < 760;
       const head = document.querySelector('.site-header')?.offsetHeight ?? 0;
       const p = ease(Math.min(1, Math.max(0, (head - el.getBoundingClientRect().top) / H)));
+      // Start: the drum fills the screen, its centre low so the top half shows. End: the whole drum sits at the
+      // right of the page, a little past its edge, beside the headline.
+      const page = Math.min(1200, W - 48); const right = (W + page) / 2;
       const D0 = phone ? W * 1.9 : Math.max(W, H * 1.55);
       const c0 = [W / 2, phone ? H * 0.7 : H * 0.86];
-      const D1 = phone ? W * 1.3 : Math.min(W * 0.62, H * 1.05);
-      const c1 = phone ? [W / 2, H * 0.52] : [Math.max(W * 0.79, W - D1 * 0.3), H * 0.52];
+      const D1 = phone ? W * 1.3 : Math.min(page * (W < 1200 ? 0.52 : 0.56), H * 0.96);
+      const c1 = phone ? [W / 2, H * 0.52] : [right - D1 * 0.4, H * 0.5];
       d.style.width = `${D0}px`; d.style.height = `${D0}px`; d.style.left = '0'; d.style.top = '0';
       d.style.transform = `translate(${lerp(c0[0], c1[0], p) - D0 / 2}px, ${lerp(c0[1], c1[1], p) - D0 / 2}px) scale(${lerp(1, D1 / D0, p)}) rotate(${turn - p * 40}deg)`;
       d.style.opacity = phone ? String(lerp(1, 0.14, p)) : '';
       el.style.setProperty('--p', p.toFixed(3));
     };
     const ask = () => { if (!raf) raf = requestAnimationFrame(layout); };
-    const down = (e) => { x0 = e.clientX; d.setPointerCapture?.(e.pointerId); };
-    const up = () => { x0 = null; };
+    const down = (e) => { x0 = e.clientX; d.setPointerCapture?.(e.pointerId); d.classList.add('is-dragging'); };
+    const up = () => { x0 = null; d.classList.remove('is-dragging'); };
     const move = (e) => { if (x0 === null) return; turn -= (e.clientX - x0) * 0.25; x0 = e.clientX; ask(); };
     layout();
     window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask);
@@ -91,33 +98,37 @@ function TmHero({ t, w, lang }) {
       d.removeEventListener('pointerdown', down); d.removeEventListener('pointerup', up); d.removeEventListener('pointercancel', up); d.removeEventListener('pointermove', move);
     };
   }, []);
-  return <section className="tm-intro" id="overview" aria-labelledby="hero-title" ref={box}>
-    <div className="tm-stage">
-      <div className="tm-drum-wrap" ref={drum}><Drum id="hero-drum" title={w.drumTitle} /></div>
-      <p className="tm-hint" aria-hidden="true">
-        <svg width="52" height="44" viewBox="0 0 52 44" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M50 4C30 2 14 12 10 38" /><path d="M4 30l6 9 7-8" /></svg>
-        <span>{w.hint[0]}<small>{w.hint[1]}</small></span>
-      </p>
-    </div>
-    <div className="tm-hero">
-      <div className="tm-hero-copy">
-        <h1 id="hero-title" className="tm-h1" aria-label={`${t.heroLine} ${t.heroTyped}`}>
-          <span className="tm-h1-line">{t.heroLine}</span>{' '}
-          <span className={`tm-h1-typed${telex.typing ? ' is-typing' : ''}`} data-final={t.heroTyped}><span>{telex.text}</span></span>
-        </h1>
-        <p className="tm-hero-intro">{t.heroIntro}</p>
-        <div className="tm-hero-actions">
-          <a className="btn btn-amber btn-large" href={from(links.download, 'hero')}><span>{t.downloadCinnamon}</span><small>{t.downloadCinnamonNote}</small></a>
-          <a className="btn btn-outline btn-large" href={from(links.downloadXfce, 'hero')}><span>{t.downloadXfce}</span><small>{t.downloadXfceNote}</small></a>
-        </div>
-        <p className="tm-hero-mirror">{t.mirrorLead} <a href={from(links.mirrorCinnamon, 'hero')}>{t.mirrorCinnamon}</a>, <a href={from(links.mirrorXfce, 'hero')}>{t.mirrorXfce}</a>.</p>
-        <p className="tm-hero-links"><a href="#whats-new">{t.heroNew}</a><a href="#ota">{t.heroUpgrade}</a><a href="/support/">{t.heroDonate}</a><a href={links.repo}>{t.heroSource}</a></p>
+  return <>
+    <section className="tm-intro" id="overview" aria-labelledby="hero-title" ref={box}>
+      <div className="tm-stage">
+        <div className="tm-drum-wrap" ref={drum}><Drum id="hero-drum" title={w.drumTitle} /></div>
+        <p className="tm-hint" aria-hidden="true">
+          <svg width="52" height="44" viewBox="0 0 52 44" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M50 4C30 2 14 12 10 38" /><path d="M4 30l6 9 7-8" /></svg>
+          <span>{w.hint[0]}<small>{w.hint[1]}</small></span>
+        </p>
       </div>
-      <div className="tm-hero-card"><DongHanhHero lang={lang} /></div>
+      <div className="tm-hero">
+        <div className="tm-hero-copy">
+          <h1 id="hero-title" className="tm-h1" aria-label={`${t.heroLine} ${t.heroTyped}`}>
+            <span className="tm-h1-line">{t.heroLine}</span>{' '}
+            <span className={`tm-h1-typed${telex.typing ? ' is-typing' : ''}`} data-final={t.heroTyped}><span>{telex.text}</span></span>
+          </h1>
+          <p className="tm-hero-intro">{t.heroIntro}</p>
+          <div className="tm-hero-actions">
+            <a className="btn btn-amber btn-large" href={from(links.download, 'hero')}><span>{t.downloadCinnamon}</span><small>{t.downloadCinnamonNote}</small></a>
+            <a className="btn btn-outline btn-large" href={from(links.downloadXfce, 'hero')}><span>{t.downloadXfce}</span><small>{t.downloadXfceNote}</small></a>
+          </div>
+          <p className="tm-hero-mirror">{t.mirrorLead} <a href={from(links.mirrorCinnamon, 'hero')}>{t.mirrorCinnamon}</a>, <a href={from(links.mirrorXfce, 'hero')}>{t.mirrorXfce}</a>.</p>
+          <p className="tm-hero-links"><a href="#whats-new">{t.heroNew}</a><a href="#ota">{t.heroUpgrade}</a><a href="/support/">{t.heroDonate}</a><a href={links.repo}>{t.heroSource}</a></p>
+        </div>
+      </div>
+      <Mist id="mist-hero" seed={1} className="is-hero" />
+    </section>
+    <div className="tm-wrap tm-hero-foot">
       <dl className="tm-hero-facts">{t.heroFacts.map(([term, detail]) => <div key={term}><dt>{term}</dt><dd>{detail}</dd></div>)}</dl>
+      <div className="tm-hero-card"><DongHanhHero lang={lang} /></div>
     </div>
-    <Mist id="mist-hero" seed={1} className="is-hero" />
-  </section>;
+  </>;
 }
 
 /* ---------- Đồng hành: the donation card, Unikorn and its badges ---------- */
@@ -126,7 +137,7 @@ function TmBacking({ t, lang }) {
   return <section className="tm-backing" id="support" aria-labelledby="backing-title">
     <div className="tm-wrap tm-backing-grid">
       <div className="tm-backing-text">
-        <p className="tm-eyebrow">{lang === 'vi' ? 'Đồng hành' : 'Support'}</p>
+        <p className="tm-eyebrow">Unikorn</p>
         <h2 id="backing-title" className="tm-h2">{t.supportTitle}</h2>
         <p className="tm-lead">{t.supportLead} {t.backing.donateLine}</p>
         <div className="tm-row">
@@ -156,6 +167,8 @@ const ICONS = [
   <g key="ap"><rect x="-13" y="-13" width="10" height="10" rx="2" /><rect x="3" y="-13" width="10" height="10" rx="2" /><rect x="-13" y="3" width="10" height="10" rx="2" /><rect x="3" y="3" width="10" height="10" rx="2" /></g>,
   // update arrows
   <g key="up"><path d="M-12 -2a12 12 0 0 1 21-7M12 2a12 12 0 0 1-21 7" /><path d="M9 -15v7h-7M-9 15v-7h7" /></g>,
+  // question mark in a speech bubble
+  <g key="q"><path d="M-14 -12h28v20h-16l-8 7v-7h-4z" /><path d="M-3.5 -5a3.5 3.5 0 1 1 4.5 3.4c-.8.3-1 .8-1 1.6" /><path d="M0 4.5h0" /></g>,
 ];
 
 // Splits a short line into two lines of about the same length, for the notes under the diagram's steps.
@@ -170,14 +183,65 @@ function twoLines(text) {
   return best;
 }
 
+// The journey: which edition a computer takes, the four things that happen once on the first day, then the cycle
+// that keeps going (the computer updates itself; you ask from the taskbar; what you report comes back as a fix).
+// An amber pearl runs the route and lights each step as it reaches it.
+const Y = 190;
+const XS = [420, 575, 730, 885, 1075, 1240];
+const IN_Y = [120, 250, 290];
+const LANE_Y = [120, 270];
+const ROUTES = [
+  `M 215 ${IN_Y[0]} L 342 ${LANE_Y[0]} C 372 ${LANE_Y[0]}, 352 ${Y}, 380 ${Y} L ${XS[5]} ${Y}`,
+  `M 215 ${IN_Y[1]} C 236 ${IN_Y[1]}, 236 ${LANE_Y[1]}, 258 ${LANE_Y[1]} L 342 ${LANE_Y[1]} C 372 ${LANE_Y[1]}, 352 ${Y}, 380 ${Y} L ${XS[5]} ${Y}`,
+];
+const CYCLE = `M ${XS[5]} ${Y} L ${XS[5]} ${Y - 40} C ${XS[5]} ${Y - 118}, ${XS[4]} ${Y - 118}, ${XS[4]} ${Y - 40} L ${XS[4]} ${Y} L ${XS[5]} ${Y}`;
+
 function TmJourney({ w }) {
   const j = w.journey;
-  const xs = [330, 520, 710, 900, 1120];
-  const y = 170;
-  const main = `M 262 ${y} L ${xs[4] + 40} ${y} C 1212 ${y}, 1230 ${y + 18}, 1230 ${y + 60} L 1230 ${y + 186} C 1230 ${y + 198}, 1222 ${y + 206}, 1206 ${y + 206} L 94 ${y + 206} C 80 ${y + 206}, 70 ${y + 198}, 70 ${y + 184} L 70 ${y + 116}`;
-  const bump = `M ${xs[3] + 40} ${y} C ${xs[3] + 74} ${y}, ${xs[3] + 74} ${y - 70}, ${(xs[3] + xs[4]) / 2} ${y - 70} C ${xs[4] - 74} ${y - 70}, ${xs[4] - 74} ${y}, ${xs[4] - 40} ${y}`;
-  const ins = j.inputs.map((_, i) => y - 66 + i * 44);
+  const map = useRef(null);
+  useEffect(() => {
+    const svg = map.current; if (!svg || reduced()) return undefined;
+    const dot = svg.querySelector('.tm-dot');
+    const routes = [...svg.querySelectorAll('.tm-route')];
+    const cycle = svg.querySelector('.tm-cycle');
+    const nodes = [...svg.querySelectorAll('[data-at]')].map((n) => ({ n, x: +n.dataset.at.split(',')[0], y: +n.dataset.at.split(',')[1], r: +(n.dataset.r || 44) }));
+    const SPEED = 0.24; // svg units per millisecond
+    let raf = 0; let run = 0; let start = 0; let visible = false;
+    const legs = () => {
+      const route = routes[run % 2];
+      return [{ p: route, len: route.getTotalLength() }, { p: cycle, len: cycle.getTotalLength() }, { p: cycle, len: cycle.getTotalLength() }];
+    };
+    let plan = legs();
+    const reset = () => { nodes.forEach(({ n }) => n.classList.remove('is-lit', 'is-done')); };
+    const frame = (now) => {
+      raf = 0;
+      if (!start) start = now;
+      let t = (now - start) * SPEED;
+      let leg = 0;
+      while (leg < plan.length && t > plan[leg].len) { t -= plan[leg].len; leg += 1; }
+      if (leg >= plan.length) {
+        // rest a moment with every step lit, then start again from the other edition
+        dot.style.opacity = '0';
+        if (t > 260) { run += 1; plan = legs(); start = now; reset(); }
+      } else {
+        const pt = plan[leg].p.getPointAtLength(t);
+        dot.setAttribute('cx', pt.x.toFixed(1)); dot.setAttribute('cy', pt.y.toFixed(1)); dot.style.opacity = '1';
+        nodes.forEach((o) => {
+          const near = Math.hypot(o.x - pt.x, o.y - pt.y) < o.r;
+          if (near) o.n.classList.add('is-lit', 'is-done'); else o.n.classList.remove('is-lit');
+        });
+      }
+      if (visible) raf = requestAnimationFrame(frame);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !raf) { start = 0; raf = requestAnimationFrame(frame); }
+    }, { threshold: 0.2 });
+    io.observe(svg);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, []);
   return <section className="tm-journey" id="cach-hoat-dong" aria-labelledby="journey-title">
+    <img className="tm-bg tm-bg-flock" src="/assets/thuymac/chim-lac-lon.webp" alt="" width="883" height="450" loading="lazy" />
     <div className="tm-wrap">
       <header className="tm-journey-head">
         <div>
@@ -187,35 +251,47 @@ function TmJourney({ w }) {
         <p className="tm-lead">{j.lead}</p>
       </header>
       <figure className="tm-map">
-        <svg viewBox="0 0 1300 440" role="img" aria-labelledby="journey-title">
-          <text x="40" y={y - 98} className="tm-map-label">{j.inputsLabel}</text>
-          {j.inputs.map((label, i) => <g key={label}>
-            <text x="40" y={ins[i] + 5} className="tm-map-in">{label}</text>
-            <path d={`M 228 ${ins[i]} C 250 ${ins[i]}, 240 ${y}, 262 ${y}`} className="tm-map-thin" />
+        <svg viewBox="0 0 1320 400" role="img" aria-labelledby="journey-title" ref={map}>
+          <text x="40" y="78" className="tm-map-label">{j.inputsLabel}</text>
+          {j.inputs.map(([label], i) => <text key={label} x="40" y={IN_Y[i] + 5} className="tm-map-in" data-at={`120,${IN_Y[i]}`} data-r="100">{label}</text>)}
+          <path d={`M 215 ${IN_Y[0]} L 258 ${LANE_Y[0]}`} className="tm-map-thin" />
+          <path d={`M 215 ${IN_Y[1]} C 236 ${IN_Y[1]}, 236 ${LANE_Y[1]}, 258 ${LANE_Y[1]} M 215 ${IN_Y[2]} C 236 ${IN_Y[2]}, 236 ${LANE_Y[1]}, 258 ${LANE_Y[1]}`} className="tm-map-thin" />
+          {j.lanes.map((lane, i) => <g key={lane}>
+            <path d={`M 342 ${LANE_Y[i]} C 372 ${LANE_Y[i]}, 352 ${Y}, 380 ${Y}`} className="tm-map-line" />
+            <g className="tm-map-lane" data-at={`300,${LANE_Y[i]}`} data-r="46" transform={`translate(300 ${LANE_Y[i]})`}>
+              <rect x="-42" y="-16" width="84" height="32" rx="8" />
+              <text y="5.5" textAnchor="middle">{lane}</text>
+            </g>
           </g>)}
-          <path d={main} className="tm-map-line" id="tm-map-path" />
-          <path d={bump} className="tm-map-thin is-dashed" />
-          <path d={`M 64 ${y + 124} L 70 ${y + 114} L 76 ${y + 124}`} className="tm-map-arrow" />
-          <path d={`M 656 ${y + 200} L 646 ${y + 206} L 656 ${y + 212}`} className="tm-map-arrow" />
-          <text x={(xs[3] + xs[4]) / 2} y={y - 84} textAnchor="middle" className="tm-map-branch">{j.branch[1]}</text>
-          <text x={(xs[3] + xs[4]) / 2} y={y - 12} textAnchor="middle" className="tm-map-note">{j.branch[0]}</text>
-          {xs.map((x, i) => <g key={x} transform={`translate(${x} ${y})`} className="tm-map-node">
+          <path d={`M 380 ${Y} L ${XS[5]} ${Y}`} className="tm-map-line" />
+          <path d={`M ${XS[5]} ${Y - 40} C ${XS[5]} ${Y - 118}, ${XS[4]} ${Y - 118}, ${XS[4]} ${Y - 40}`} className="tm-map-line is-cycle" />
+          <path d={`M ${XS[4] - 6} ${Y - 52} L ${XS[4]} ${Y - 42} L ${XS[4] + 6} ${Y - 52}`} className="tm-map-arrow" />
+          <text x={(XS[4] + XS[5]) / 2} y={Y - 128} textAnchor="middle" className="tm-map-loop">
+            {twoLines(j.loop).map((line, k) => <tspan key={k} x={(XS[4] + XS[5]) / 2} dy={k ? 17 : 0}>{line}</tspan>)}
+          </text>
+          {XS.map((x, i) => <g key={x} transform={`translate(${x} ${Y})`} className="tm-map-node" data-at={`${x},${Y}`}>
             <rect x="-40" y="-40" width="80" height="80" rx="18" />
             <g className="tm-map-icon">{ICONS[i]}</g>
             <text y="70" textAnchor="middle" className="tm-map-num">{String(i + 1).padStart(2, '0')}</text>
-            <text y="100" textAnchor="middle" className="tm-map-step">{j.steps[i][0]}</text>
-            <text y="124" textAnchor="middle" className="tm-map-note">{twoLines(j.steps[i][1]).map((line, k) => <tspan key={k} x="0" dy={k ? 18 : 0}>{line}</tspan>)}</text>
+            <text y="98" textAnchor="middle" className="tm-map-step">{j.steps[i][0]}</text>
+            <text y="122" textAnchor="middle" className="tm-map-note">{twoLines(j.steps[i][1]).map((line, k) => <tspan key={k} x="0" dy={k ? 18 : 0}>{line}</tspan>)}</text>
           </g>)}
-          <g transform={`translate(${xs[4]} ${y + 206})`} className="tm-map-node is-small">
-            <circle r="22" /><text y="8" textAnchor="middle" className="tm-map-q">?</text>
-          </g>
-          <text x={xs[4]} y={y + 252} textAnchor="middle" className="tm-map-note is-strong">{j.loopNode}</text>
-          <text x="560" y={y + 236} textAnchor="middle" className="tm-map-note">{j.loop}</text>
-          <circle r="7" className="tm-dot"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#tm-map-path" /></animateMotion></circle>
+          <path d={`M 380 342 v 8 H ${XS[3] + 40} v -8`} className="tm-map-bracket" />
+          <text x={(380 + XS[3] + 40) / 2} y="374" textAnchor="middle" className="tm-map-group">{j.groups[0]}</text>
+          <path d={`M ${XS[4] - 40} 342 v 8 H ${XS[5] + 60} v -8`} className="tm-map-bracket" />
+          <text x={(XS[4] - 40 + XS[5] + 60) / 2} y="374" textAnchor="middle" className="tm-map-group">{j.groups[1]}</text>
+          {ROUTES.map((d) => <path key={d} d={d} className="tm-route" />)}
+          <path d={CYCLE} className="tm-route tm-cycle" />
+          <circle r="7" cx="215" cy={IN_Y[0]} className="tm-dot" />
         </svg>
-        <ol className="tm-map-list">
-          {j.steps.map(([title, text], i) => <li key={title}><span>{String(i + 1).padStart(2, '0')}</span><strong>{title}</strong>{text}</li>)}
-        </ol>
+        <div className="tm-map-list">
+          <p className="tm-map-list-in"><b>{j.inputsLabel}</b>{j.inputs.map(([label, lane]) => <span key={label}>{label} → {j.lanes[lane]}</span>)}</p>
+          {[[0, 4], [4, 6]].map(([a, b], g) => <div key={g}>
+            <p className="tm-map-list-group">{j.groups[g]}</p>
+            <ol start={a + 1}>{j.steps.slice(a, b).map(([title, text], i) => <li key={title}><span>{String(a + i + 1).padStart(2, '0')}</span><strong>{title}</strong>{text}</li>)}</ol>
+          </div>)}
+          <p className="tm-map-list-loop">{j.loop}</p>
+        </div>
       </figure>
     </div>
   </section>;
@@ -225,7 +301,7 @@ function TmJourney({ w }) {
 
 function TmChain({ w, children }) {
   const box = useRef(null);
-  const dot = useRef(null);
+  const thread = useRef(null);
   const [step, setStep] = useState(0);
   const [inside, setInside] = useState(false);
   useEffect(() => {
@@ -236,9 +312,10 @@ function TmChain({ w, children }) {
       raf = 0;
       const r = el.getBoundingClientRect(); const H = window.innerHeight;
       setInside(r.top < H * 0.5 && r.bottom > H * 0.5);
-      const y = Math.min(r.height - 8, Math.max(0, H * 0.5 - r.top));
-      if (dot.current) dot.current.style.transform = `translateY(${y}px)`;
+      const y = Math.min(r.height, Math.max(0, H * 0.5 - r.top));
+      if (thread.current) thread.current.style.setProperty('--y', `${y}px`);
       let n = 0; steps.forEach((s, i) => { if (s.getBoundingClientRect().top < H * 0.55) n = i; });
+      steps.forEach((s, i) => { s.classList.toggle('is-on', i === n); s.classList.toggle('is-done', i < n); });
       setStep(n);
     };
     const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
@@ -248,14 +325,15 @@ function TmChain({ w, children }) {
   }, []);
   return <div className={`tm-chain${inside ? ' is-inside' : ''}`} ref={box}>
     <nav className="tm-bar" aria-label={w.journey.eyebrow}>
-      <ol>{w.bar.map((label, i) => <li key={label} className={i === step ? 'is-on' : ''}><span>{String(i + 1).padStart(2, '0')}</span>{label}</li>)}</ol>
+      <div className="tm-bar-in">
+        <p className="tm-token" aria-hidden="true">
+          <span className="tm-token-name">{w.machine}</span>
+          <span className="tm-token-state"><Khe5 />{w.states[step]}</span>
+        </p>
+        <ol>{w.bar.map((label, i) => <li key={label} className={i === step ? 'is-on' : i < step ? 'is-done' : ''}><span>{String(i + 1).padStart(2, '0')}</span>{label}</li>)}</ol>
+      </div>
     </nav>
-    <div className="tm-thread" aria-hidden="true"><i ref={dot} /></div>
-    <aside className="tm-token" aria-hidden="true">
-      <p className="tm-token-name">{w.machine}</p>
-      <p className="tm-token-state"><Khe5 />{w.states[step]}</p>
-      <p className="tm-token-steps">{w.states.map((_, i) => <i key={i} className={i <= step ? 'is-on' : ''} />)}</p>
-    </aside>
+    <div className="tm-thread" aria-hidden="true" ref={thread}><b /><i /></div>
     {children}
   </div>;
 }
@@ -286,7 +364,7 @@ function TmTyping({ t, w, lang }) {
         <a className="btn btn-outline" href={pathOf('typing', lang)}>{g.link}</a>
       </div>
       <div className="tm-visual">
-        <img className="tm-lotus" src="/assets/thuymac/sen.webp" alt="" width="530" height="667" loading="lazy" />
+        <img className="tm-bg tm-lotus" src="/assets/thuymac/sen-lon.webp" alt="" width="663" height="834" loading="lazy" />
         <div className="tm-card tm-typing" role="img" aria-label={`${c.keysLabel}: ${t.telex.map(([k]) => k).join('')} → ${t.heroTyped}`}>
           <p className="tm-card-head"><span>{c.card}</span><span className="tm-chip">{c.mode}</span><span className="tm-tray">V</span></p>
           <p className="tm-card-label">{c.keysLabel}</p>
