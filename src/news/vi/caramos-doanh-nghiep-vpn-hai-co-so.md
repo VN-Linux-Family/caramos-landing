@@ -5,7 +5,7 @@ description: Hướng dẫn nối mạng hai cơ sở qua VPN trên router, Tail
 date: 2026-12-08
 image: /assets/news/caramos-doanh-nghiep-hai-co-so-noi-mang.webp
 imageSize: 1600x1040
-imageAlt: Nhìn từ trên cao: bàn máy quản lý ở cơ sở chính nối bằng máng dây xanh với bàn ba máy nhân viên ở cơ sở 2. Dải dưới: Quản lý máy ở hai cơ sở, nối qua VPN hoặc Tailscale
+imageAlt: Minh họa hai tòa văn phòng, cơ sở chính và cơ sở 2, nối với nhau bằng một đường có ổ khóa. Chữ: Quản lý máy ở hai cơ sở. Nối qua VPN hoặc Tailscale, ghép máy bằng tệp
 category: Hướng dẫn
 tags: CaramOS Doanh nghiệp, VPN, Tailscale, site-to-site, quản lý máy nhiều cơ sở, tệp ghép máy
 ---

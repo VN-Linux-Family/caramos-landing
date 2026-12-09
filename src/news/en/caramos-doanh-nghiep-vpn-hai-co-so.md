@@ -5,7 +5,7 @@ description: Link a second office over a router VPN, Tailscale, or a single-mach
 date: 2026-12-08
 image: /assets/news/caramos-business-two-offices-linked.webp
 imageSize: 1600x1040
-imageAlt: Seen from above: the admin desk at the main office joined by a green cable channel to a desk of three employee machines at office 2. Below: Manage machines at two offices, connect over a VPN or Tailscale
+imageAlt: Illustration of two office buildings, the main office and office 2, joined by a line with a padlock. Text: Manage machines at two offices. Connect over a VPN or Tailscale, add machines with a file
 category: Guide
 tags: CaramOS Business, VPN, Tailscale, site-to-site, managing computers across offices, enrolment file
 ---
