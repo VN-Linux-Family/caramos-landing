@@ -13,11 +13,12 @@ import { TypingPage } from './TypingPage.jsx';
 import { PrintersPage } from './PrintersPage.jsx';
 import { NewsIndexPage, ArticlePage, NewsHome } from './NewsPage.jsx';
 import { DongHanhButton, DongHanhHero, DongHanhSection, HERO_ID } from './DongHanh.jsx';
+import { ThuyMacHome } from './thuymac/ThuyMacHome.jsx';
 
 // Downloads open in a new tab, as before the redesign, so the install steps stay open beside them.
-const newTab = { target: '_blank', rel: 'noopener noreferrer' };
+export const newTab = { target: '_blank', rel: 'noopener noreferrer' };
 // A download link with the place it sits on the page, which the download counter keeps (functions/tai).
-const from = (href, place) => `${href}${href.includes('?') ? '&' : '?'}from=${place}`;
+export const from = (href, place) => `${href}${href.includes('?') ? '&' : '?'}from=${place}`;
 
 // One page per route (src/routes.js), rendered at build time (scripts/prerender.mjs) and hydrated in the browser.
 // Every page but the support page (which has the whole panel) gets the Đồng hành button (src/DongHanh.jsx); on the
@@ -77,23 +78,7 @@ function Landing({ lang }) {
   return <>
     <a className="skip-link" href="#main">{t.skip}</a>
     <Header t={t} page="home" lang={lang} />
-    <main id="main">
-      <Hero t={t} lang={lang} />
-      <Backing t={t} />
-      <Partners t={t} />
-      <WhatsNew t={t} />
-      <Editions t={t} />
-      <Typing t={t} lang={lang} />
-      <Orgs t={t} lang={lang} />
-      <Features t={t} />
-      <DailyWallpaper t={t} />
-      <Printers t={t} lang={lang} />
-      <Upgrade t={t} copied={copied} onCopy={copyCommand} />
-      <NewsHome lang={lang} />
-      <Faq t={t} />
-      <Community t={t} repo={repo} contributors={contributors} githubError={githubError} />
-      <Download t={t} />
-    </main>
+    <ThuyMacHome t={t} lang={lang} repo={repo} contributors={contributors} githubError={githubError} copied={copied} onCopy={copyCommand} />
     <Footer t={t} />
   </>;
 }
@@ -225,7 +210,7 @@ export function Header({ t, page, lang, cta, slug, otherHref: otherPage }) {
 
 // Replays what the Lotus input method does with Telex keystrokes, once, after the page has loaded. The finished
 // words are in the HTML from the start, for search engines, screen readers and visitors who prefer less motion.
-function useTelex(frames, finalText) {
+export function useTelex(frames, finalText) {
   const [state, setState] = useState({ text: finalText, key: -1, typing: false });
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -286,7 +271,7 @@ function Hero({ t, lang }) {
 }
 
 // Right under the hero: the Unikorn badges (the product, and its daily, weekly and monthly ranks), the clap, and Donate.
-const unikornBadges = [
+export const unikornBadges = [
   ['https://unikorn.vn/api/widgets/badge/caramos?theme=light', 256],
   ['https://unikorn.vn/api/widgets/badge/caramos/rank?theme=light&type=daily', 250],
   ['https://unikorn.vn/api/widgets/badge/caramos/rank?theme=light&type=weekly', 250],
@@ -313,7 +298,7 @@ function Backing({ t }) {
 
 // Partners, right under the Unikorn band: a label, each partner's logo in one colour (the ink of the page) linked to
 // its site, and a way to become one. The logos are SVG files in public/assets/partners/.
-function Partners({ t }) {
+export function Partners({ t }) {
   const p = t.partners;
   return <section className="partners" aria-labelledby="partners-title">
     <div className="partners-text">
@@ -332,7 +317,7 @@ function Partners({ t }) {
 // What the latest version brought (content.js whatsNew), right under the Unikorn band, where a first-time visitor
 // still sees it. One tab per big change, then the smaller changes, then the notes of every release (the old
 // #release-notes section, whose links still open that tab).
-function WhatsNew({ t }) {
+export function WhatsNew({ t }) {
   const w = t.whatsNew;
   const tabs = [
     ...w.blocks.map((feature) => ({ key: feature.id, label: feature.tab, content: <Feature feature={feature} /> })),
@@ -359,7 +344,7 @@ function WhatsNew({ t }) {
 
 // A sentence with `command` parts, which show as code (the release notes quote commands that way). A command wraps
 // only between its words, never inside --auto-update.
-function Rich({ text }) {
+export function Rich({ text }) {
   const parts = text.split('`');
   if (parts.length < 3) return text;
   return parts.map((part, index) => (index % 2
@@ -375,7 +360,7 @@ export function SectionHead({ id, title, lead, children }) {
   </header>;
 }
 
-function Editions({ t }) {
+export function Editions({ t }) {
   const e = t.editions;
   const columns = [
     ['cinnamon', e.cinnamon, links.download, links.checksums, 'btn-amber', links.mirrorCinnamon],
@@ -454,7 +439,7 @@ function Screen({ figure, window: isWindow }) {
 
 // Schools and companies on the home page, one tab each, with its real screen and a link to its own page.
 // id="school" keeps the old #school links working; #business opens the company tab.
-function Orgs({ t, lang }) {
+export function Orgs({ t, lang }) {
   const { title, lead, education: e, business: b } = t.orgs;
   const tabs = [
     { key: 'edu', label: e.tab, content: <OrgsEdu e={e} lang={lang} /> },
@@ -493,7 +478,7 @@ function OrgsBiz({ b, lang }) {
 
 // One tab per feature, then how CaramOS differs from stock Linux Mint and the small things it adds (with the boot
 // screens), which used to be two sections of their own.
-function Features({ t }) {
+export function Features({ t }) {
   const tabs = [
     ...t.features.map((feature) => ({ key: feature.id, label: feature.tab, content: <Feature feature={feature} /> })),
     { key: 'compare', label: t.compare.tab, content: <Compare t={t} /> },
@@ -542,7 +527,7 @@ function FeatureMedia({ media }) {
   </div>;
 }
 
-function DailyWallpaper({ t }) {
+export function DailyWallpaper({ t }) {
   const d = t.daily;
   return <section className="daily" aria-labelledby="daily-title">
     <div className="daily-text">
@@ -663,13 +648,14 @@ function Extras({ t }) {
   </div>;
 }
 
-function Upgrade({ t, copied, onCopy }) {
+export function Upgrade({ t, copied, onCopy, children }) {
   const commands = [
     [t.otaInstallLabel, installCommand, t.otaInstallHint, t.otaCopyInstallLabel],
     [t.otaUpgradeLabel, upgradeCommand, t.otaUpgradeHint, t.otaCopyUpgradeLabel],
   ];
   return <section className="section upgrade" id="ota" aria-labelledby="ota-title">
     <SectionHead id="ota-title" title={t.otaTitle} lead={t.otaLead} />
+    {children}
     <ol className="upgrade-flow" aria-label={t.otaFlowLabel}>
       {t.otaFlow.map(([src, alt, caption]) => <li key={src}>
         <img src={src} alt={alt} {...sizeOf(src)} loading="lazy" decoding="async" />
@@ -708,7 +694,7 @@ function ReleaseNotes({ t }) {
   </div>;
 }
 
-function Faq({ t }) {
+export function Faq({ t }) {
   return <Questions id="faq" title={t.faq.title} items={t.faq.items} />;
 }
 
@@ -729,7 +715,7 @@ export function Questions({ id, title, items }) {
 }
 
 // Where to ask and talk (one tab) and the source code with its contributors (the other).
-function Community({ t, repo, contributors, githubError }) {
+export function Community({ t, repo, contributors, githubError }) {
   return <section className="section community" id="ecosystem" aria-labelledby="community-title">
     <SectionHead id="community-title" title={t.communityTitle} lead={t.communityLead} />
     <Tabs id="community" label={t.communityTitle} tabs={[
@@ -785,7 +771,7 @@ function Project({ t, repo, contributors, githubError }) {
     </div>;
 }
 
-function Download({ t }) {
+export function Download({ t }) {
   return <section className="download" id="download" aria-labelledby="download-title">
     <div className="download-inner">
       <div className="download-text">
