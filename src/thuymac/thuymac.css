@@ -66,6 +66,11 @@ html.tm-on-ink body:has(main.tm) .site-header .menu-toggle { border-color: rgb(2
 .tm-sub { margin-top: 24px !important; font-size: 20px; line-height: 1.5; color: var(--ink-2); max-width: 38em; }
 .tm-eyebrow { margin-bottom: 16px !important; font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: rgb(21 41 29 / .7); }
 .is-ink .tm-eyebrow { color: rgb(246 244 238 / .7); }
+/* the old pain, struck through, over a heading (owner, 10/12): quieter than the heading, one ink stroke through it */
+.tm-pain { --strike: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M1 7.6C20 6.2 44 5.4 68 5.7S91 4.8 99 4.2' fill='none' stroke='%2312291b' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); margin: 0 0 14px !important; max-width: 36em; font-size: 24px; font-weight: 500; line-height: 1.4; letter-spacing: -.01em; color: rgb(21 41 29 / .58); text-wrap: balance; }
+.tm-pain s { text-decoration: none; padding: 0 3px; margin: 0 -3px; background: var(--strike) 0 58% / 100% 14px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.is-ink .tm-pain { --strike: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M1 7.6C20 6.2 44 5.4 68 5.7S91 4.8 99 4.2' fill='none' stroke='%23f6f4ee' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); color: rgb(246 244 238 / .62); }
+.tm-hero-copy .tm-pain { margin-bottom: 18px !important; font-size: 28px; }
 .tm-caption { font-size: 13px; line-height: 1.4; color: var(--ink-2); }
 .tm-points { display: grid; gap: 16px; margin: 32px 0 0; padding: 0; list-style: none; }
 .tm-points li { position: relative; padding-left: 20px; }
@@ -655,6 +660,8 @@ html:not(.js) .tm-rail-num { display: none; }
   main.tm { margin-top: -56px; }
   .tm-h1 { font-size: 52px; }
   .tm-h2 { font-size: 32px; }
+  .tm-pain { font-size: 19px; }
+  .tm-hero-copy .tm-pain { font-size: 21px; }
   .tm-lead, .tm-sub, .tm-bridge { font-size: 18px; }
   .tm-q button { font-size: 18px; min-height: 56px; }
   .tm-news-rows b { font-size: 18px; }

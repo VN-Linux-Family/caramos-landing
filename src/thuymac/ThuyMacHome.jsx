@@ -161,6 +161,7 @@ function Intro({ w, lang }) {
     </div>
     <div className="tm-hero">
       <div className="tm-hero-copy">
+        <Pain w={w} text={h.pain} />
         <h1 id="hero-title" className="tm-h1" tabIndex={-1}><span className="tm-h1-line">{h.line}</span> <span className="tm-h1-typed">{h.typed}</span></h1>
         <p className="tm-sub">{h.sub}</p>
         <div className="tm-actions">
@@ -212,6 +213,7 @@ function Journey({ w }) {
         <Motif kind="thuyen" head name="thuyen-dong-son-muc" widths={[1193, 800, 520]} width="1193" height="404" sizes="min(62.5vw, 1000px)" />
         <div>
           <p className="tm-eyebrow">{j.eyebrow}</p>
+          <Pain w={w} text={j.pain} />
           <h2 id="journey-title" className="tm-h2">{j.title[0]}<br />{j.title[1]}</h2>
         </div>
         <p className="tm-lead">{j.lead}</p>
@@ -295,14 +297,21 @@ function StepBar({ w, step }) {
   </nav>;
 }
 
+// The old pain, struck through, over a block's heading (the owner, 10/12). Screen readers hear "Hết cảnh: …".
+function Pain({ w, text }) {
+  if (!text) return null;
+  return <p className="tm-pain"><span className="visually-hidden">{w.painLabel}</span><s>{text}</s></p>;
+}
+
 function Step({ n, w, ink, rail, motif, scene, children }) {
   const id = `buoc-${pad2(n)}`;
-  const title = [w.usb, w.typing, w.printer, w.apps, w.update, w.help][n - 1].title;
+  const { title, pain } = [w.usb, w.typing, w.printer, w.apps, w.update, w.help][n - 1];
   return <section className={`tm-band tm-step ${ink ? 'is-ink' : 'is-paper'}${rail ? ' has-rail' : ''}`} aria-labelledby={id} data-step={n}>
     {motif}
     <span className="tm-branch" aria-hidden="true" />
     <div className="tm-wrap tm-split">
       <div className="tm-text">
+        <Pain w={w} text={pain} />
         <h2 id={id} className="tm-h2">{title}</h2>
         {children}
       </div>
@@ -328,6 +337,7 @@ function Loop({ w }) {
         <p className="tm-card-last">{l.last}</p>
       </div>
       <div className="tm-text">
+        <Pain w={w} text={l.pain} />
         <h2 id="khep-vong" className="tm-h2">{l.title}</h2>
         <p className="tm-lead">{l.example}</p>
         <div className="tm-actions">
@@ -359,6 +369,7 @@ function Orgs({ w }) {
         <Motif kind="kvc" head name="khue-van-cac-muc" widths={[750, 500]} width="750" height="350" sizes="min(61vw, 980px)" />
         <div>
           <p className="tm-eyebrow">{o.eyebrow}</p>
+          <Pain w={w} text={o.pain} />
           <h2 id="orgs-title" className="tm-h2">{o.title}</h2>
         </div>
         <p className="tm-lead">{o.lead}</p>
@@ -388,6 +399,7 @@ function Viet({ w }) {
   return <section className="tm-band is-paper tm-viet" aria-labelledby="viet-title">
     <div className="tm-wrap tm-viet-grid">
       <div>
+        <Pain w={w} text={v.pain} />
         <h2 id="viet-title" className="tm-h2">{v.title}</h2>
         <div className="tm-viet-items">{v.items.map(([title, text, link]) => <div key={title}>
           <h3 className="tm-h3">{title}</h3>
@@ -478,6 +490,7 @@ function Download({ w }) {
     </div></div></div>
     <Logo className="tm-logo-disc" />
     <div className="tm-wrap tm-download-in">
+      <Pain w={w} text={d.pain} />
       <h2 id="download-title" className="tm-h2">{d.title[0]}<br />{d.title[1]}</h2>
       <p className="tm-sub">{d.sub}</p>
       <div className="tm-actions">

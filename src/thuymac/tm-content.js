@@ -1,6 +1,8 @@
 // Every word of the ink-wash (thủy mặc) home page, blocks M1–M16 of the landing audit (Part 6), in Vietnamese and
-// English. The Vietnamese is the audit's copy word for word, except where a fact checked against the CaramOS code
-// differs (marked "checked:"). Links and numbers that other pages share stay in content.js.
+// English. The Vietnamese started as the audit's copy, except where a fact checked against the CaramOS code differs
+// (marked "checked:"). On 10/12 the owner asked for a stronger voice: each block opens with the old pain struck
+// through (`pain`), then a heading that says what CaramOS does, "1 chạm" included. Strong, but only about what is
+// true. Links and numbers that other pages share stay in content.js.
 //
 // The example machine: an office computer with 4 GB of RAM that runs Windows 10. The page follows it through six
 // steps; each step's name is the same in the map (M3), the step bar and the start of the step's heading.
@@ -17,10 +19,13 @@ export const tm = {
       drum: 'Trống đồng cách điệu, logo CaramOS ở tâm. Kéo để xoay.',
       turned: (deg) => `Đã xoay ${deg} độ`,
     },
+    // the owner, 10/12: each block opens with the old pain struck through, then what CaramOS does about it
+    painLabel: 'Hết cảnh: ',
     hero: {
+      pain: 'Linux khó dùng, phải gõ lệnh',
       line: 'Linux cho',
       typed: 'người Việt',
-      sub: 'CaramOS là hệ điều hành miễn phí cho máy ở nhà, văn phòng, phòng máy trường học. Bật máy là gõ tiếng Việt. Zalo, Chrome, bộ văn phòng, driver: cài bằng một nút. Máy tự cập nhật.',
+      sub: 'CaramOS làm sẵn những thứ người Việt cần: bật máy là gõ tiếng Việt, Zalo và bộ văn phòng cài 1 chạm, máy tự cập nhật. Miễn phí cho máy ở nhà, văn phòng, phòng máy trường học.',
       main: ['Tải CaramOS', 'Bản Cinnamon · 3,0 GB · máy từ 4 GB RAM'],
       how: 'Xem cách hoạt động ↓',
       xfce: 'Tải bản Xfce (2,9 GB) cho máy 2 GB RAM, phòng máy',
@@ -31,7 +36,8 @@ export const tm = {
     },
     journey: {
       eyebrow: 'Cách hoạt động',
-      title: ['Từ lúc cắm USB', 'đến máy dùng hằng ngày'],
+      pain: 'Cài Linux xong, tra Google sửa từng lỗi',
+      title: ['6 bước,', 'không gõ một dòng lệnh'],
       lead: 'Ngày đầu, bạn làm bốn việc: cài từ USB, gõ tiếng Việt, cắm máy in, cài ứng dụng. Những ngày sau, máy tự cập nhật; gặp khó thì bạn hỏi cộng đồng bằng tiếng Việt.',
       inputsLabel: 'Máy của bạn',
       // [label, edition lane]: 0 Cinnamon, 1 Xfce
@@ -44,18 +50,19 @@ export const tm = {
     },
     // [name, line under the map node, status when the dot arrives]
     steps: [
-      ['Cài từ USB', 'Chạy thử được trước khi cài', 'Đã cài bản Cinnamon từ USB'],
+      ['Cài từ USB', 'Chạy thử trước, ưng mới cài', 'Đã cài bản Cinnamon từ USB'],
       ['Gõ tiếng Việt', 'Bật máy là gõ được', 'Đã gõ “người Việt” bằng Telex'],
-      ['Cắm máy in', 'Thiếu driver? Bấm một nút', 'Đã cài driver Canon LBP2900'],
-      ['Cài ứng dụng', 'Zalo, Chrome, bộ văn phòng', 'Đã cài Zalo và ONLYOFFICE'],
-      ['Tự cập nhật', 'Bản mới tự cài, bạn cứ làm việc', `Đã tự cập nhật lên ${OTA}`],
-      ['Hỏi cộng đồng', 'Trả lời bằng tiếng Việt', 'Đã có người trả lời'],
+      ['Cắm máy in', 'Thiếu driver? Bấm 1 nút', 'Đã cài driver Canon LBP2900'],
+      ['Cài ứng dụng', 'Zalo, Chrome, văn phòng: 1 chạm', 'Đã cài Zalo và ONLYOFFICE'],
+      ['Tự cập nhật', 'Bản mới tự về, không cài lại máy', `Đã tự cập nhật lên ${OTA}`],
+      ['Hỏi cộng đồng', 'Người Việt trả lời bằng tiếng Việt', 'Đã có người trả lời'],
     ],
     machine: 'Ví dụ · Máy văn phòng 4 GB RAM',
     barLabel: 'Sáu bước của máy ví dụ',
     usb: {
-      title: 'Cài từ USB: chạy thử trước, ưng thì cài',
-      lead: 'Ghi tệp cài (ISO) ra USB, khởi động máy từ USB là chạy thử. Chạy thử không đụng tới ổ cứng.',
+      pain: 'Cài xong mới biết máy thiếu driver',
+      title: 'Cài từ USB: thử trước, ưng mới cài',
+      lead: 'Ghi tệp cài (ISO) ra USB, khởi động từ USB là CaramOS chạy ngay, ổ cứng không bị đụng tới. Máy thiếu driver gì, bạn biết trước khi cài.',
       points: [
         'Kiểm tra driver báo máy còn thiếu gì: Wi-Fi, âm thanh, đồ họa hay máy in.',
         'Hợp thì bấm «Cài đặt CaramOS» trên màn hình nền.',
@@ -69,8 +76,9 @@ export const tm = {
       alt: 'Máy văn phòng chạy thử CaramOS từ USB. Kiểm tra driver báo Wi-Fi, âm thanh đã có driver. Trên màn hình nền có biểu tượng Cài đặt CaramOS.',
     },
     typing: {
-      title: 'Gõ tiếng Việt ngay khi bật máy',
-      lead: 'Hai bản đều cài sẵn bộ gõ Lotus, kiểu Telex, như máy Windows bật sẵn Unikey.',
+      pain: 'Cài Linux xong lại đi tìm bộ gõ tiếng Việt',
+      title: 'Gõ tiếng Việt ngay, khỏi cài Unikey',
+      lead: 'Hai bản đều bật sẵn bộ gõ Lotus kiểu Telex. Đăng nhập lần đầu là gõ có dấu được ngay.',
       points: [
         'Quen VNI? Đổi trong «Cài đặt Lotus».',
         'Cần gõ tiếng Anh? Bấm Ctrl+Shift, chữ V trên thanh tác vụ thành A.',
@@ -85,8 +93,9 @@ export const tm = {
       alt: 'Gõ Telex nguowif Vieetj, bộ gõ Lotus ra chữ người Việt.',
     },
     printer: {
-      title: 'Cắm máy in, thiếu driver thì bấm một nút',
-      lead: 'Canon LBP2900, LBP3300, LBP6300dn vốn khó cài trên Linux. Trên CaramOS, Kiểm tra driver tự nhận máy in và cài đúng driver.',
+      pain: 'Máy in Canon: tra diễn đàn cả buổi',
+      title: 'Cắm máy in: thiếu driver thì bấm 1 nút',
+      lead: 'Canon LBP2900, LBP3300, LBP6300dn nổi tiếng khó cài trên Linux. CaramOS tự nhận máy in, bạn bấm «Cài driver» là xong.',
       // [bold verb, rest]
       actions: [['Cắm máy in:', ' máy báo “Máy in chưa có driver”.'], ['Bấm «Cài driver»,', ' nhập mật khẩu.'], ['In:', ' chọn máy in vừa cài. Rút ra cắm lại vẫn in được.']],
       caption: 'Máy in phun Canon PIXMA, máy hãng khác: driver có sẵn, thêm trong «Máy in».',
@@ -99,8 +108,9 @@ export const tm = {
       alt: 'Cắm máy in Canon LBP2900, Kiểm tra driver báo chưa có driver. Bấm Cài driver, hàng máy in đổi thành Đã có driver.',
     },
     apps: {
-      title: 'Cài ứng dụng: Zalo, Chrome, bộ văn phòng',
-      lead: 'Lần đầu đăng nhập, App Center mở ra các ứng dụng hay dùng, chia theo nhóm. Đánh dấu cái bạn cần, bấm Cài một lần, rồi cứ dùng máy.',
+      pain: 'Quản lý ứng dụng trên Linux là cực hình',
+      title: 'Cài ứng dụng 1 chạm với App Center',
+      lead: 'Quản lý ứng dụng 1 chạm: Zalo, Chrome, bộ văn phòng, phần mềm học tập đều tìm, cài, gỡ, cập nhật ở một chỗ. Lần đầu đăng nhập, đánh dấu cái cần rồi bấm Cài một lần.',
       points: [
         'Bộ văn phòng ONLYOFFICE, CHITUP Office (của người Việt làm), WPS Office, LibreOffice đều mở được tệp Word, Excel.',
         'Phông Carlito rộng từng chữ bằng Calibri, nên tệp Word từ Windows không xô dòng, không tràn trang.',
@@ -115,7 +125,8 @@ export const tm = {
       alt: 'App Center, trang Gợi ý: đánh dấu ONLYOFFICE và Zalo rồi bấm Cài 2 ứng dụng.',
     },
     update: {
-      title: 'Tự cập nhật trong lúc bạn làm việc',
+      pain: 'Đang làm thì máy đòi khởi động lại',
+      title: 'Tự cập nhật: bản mới tự về, bạn cứ làm việc',
       lead: 'Từ bản 1.5.0, Trung tâm cập nhật tự cài bản CaramOS mới. Dữ liệu và ứng dụng vẫn nguyên, không phải cài lại máy.',
       points: [
         // checked: caramos-ota-check.timer runs daily and 10 min after boot plus up to 10 min random delay
@@ -131,9 +142,10 @@ export const tm = {
       alt: `Trung tâm cập nhật CaramOS bật Tự động cập nhật. Bản ${OTA} vừa tự cài, máy báo đã cập nhật.`,
     },
     help: {
-      title: 'Hỏi cộng đồng ngay trên thanh tác vụ',
+      pain: 'Gặp lỗi phải đi hỏi bằng tiếng Anh',
+      title: 'Hỏi cộng đồng: người Việt trả lời',
       // audit P1-12: not "đi thẳng", VNLF reviews public requests first
-      lead: 'Bấm dấu ? ở góc phải để nhờ giúp, báo lỗi hay góp ý. Lời nhắn được gửi tới cộng đồng Vietnam Linux Family (VNLF).',
+      lead: 'Bấm dấu ? ở góc phải thanh tác vụ để nhờ giúp, báo lỗi hay góp ý. Cộng đồng Vietnam Linux Family (VNLF) trả lời bằng tiếng Việt.',
       points: [
         'Kèm ảnh màn hình (làm mờ được) hoặc video tới 1 phút, đã bỏ thông tin vị trí.',
         'Đồng ý thì máy gửi kèm thông tin phần cứng, nên người giúp không phải hỏi lại.',
@@ -148,6 +160,7 @@ export const tm = {
       alt: 'Hộp Góp ý & hỗ trợ mở từ dấu ? trên thanh tác vụ, lời nhắn: Máy in Canon LBP2900 báo lỗi khi in nhiều trang.',
     },
     loop: {
+      pain: 'Báo lỗi xong, chẳng biết bao giờ sửa',
       title: 'Lỗi bạn báo thành bản sửa ở lần cập nhật sau',
       example: 'Ví dụ thật: menu Start và menu chuột phải nay bo tròn góc, theo góp ý của các bạn trong nhóm Vietnam Linux Family.',
       last: '↻ Bản sửa về ở lần cập nhật sau',
@@ -155,8 +168,9 @@ export const tm = {
     },
     orgs: {
       eyebrow: 'Công ty và trường học',
-      title: 'Lo cả văn phòng hay cả phòng máy?',
-      lead: 'Công ty có CaramOS Doanh nghiệp để quản lý máy nhân viên từ một máy. Trường học có ứng dụng Phòng máy. Cả hai đều miễn phí.',
+      pain: 'Cài tay từng máy, năm nào cũng tốn tiền bản quyền',
+      title: 'Cả công ty, cả phòng máy, quản lý từ một máy',
+      lead: 'Công ty dùng CaramOS Doanh nghiệp để quản lý máy nhân viên, trường học dùng ứng dụng Phòng máy. Miễn phí hoàn toàn: không tiền bản quyền, không tính phí theo máy.',
       tabs: [
         {
           key: 'doanh-nghiep', name: 'Doanh nghiệp', sub: 'Máy tính văn phòng ở công ty',
@@ -188,7 +202,8 @@ export const tm = {
       ],
     },
     viet: {
-      title: 'Những thứ rất Việt',
+      pain: 'Máy chẳng biết hôm nay mùng mấy',
+      title: 'Rất Việt, từ hình nền đến lịch âm',
       items: [
         ['Hình nền Việt Nam mỗi ngày', 'Mỗi ngày một ảnh thiên nhiên, cảnh đẹp hay công trình Việt Nam, lấy từ 45 ảnh có ghi tác giả.', ['Xem cả 45 ảnh và tác giả →', '/wallpapers/']],
         ['Lịch âm ngay trên đồng hồ', 'Bấm vào đồng hồ là thấy ngày âm; mùng một và rằm tô đỏ. Không cần mạng, đúng cả tháng nhuận.'],
@@ -227,7 +242,8 @@ export const tm = {
       ],
     },
     download: {
-      title: ['Tải CaramOS,', 'chạy thử trước khi cài'],
+      pain: 'Mua máy mới chỉ vì Windows 10 hết hỗ trợ',
+      title: ['Tải CaramOS,', 'máy cũ dùng tiếp'],
       sub: `CaramOS ${VERSION}, phát hành 3/12/2026. Cần máy 64-bit, RAM từ 2 GB (bản Xfce), ổ đĩa trống từ 20 GB, USB từ 4 GB.`,
       cinnamon: ['Tải bản Cinnamon', '3,0 GB · máy từ 4 GB RAM'],
       xfce: ['Tải bản Xfce', '2,9 GB · máy 2 GB RAM, phòng máy'],
@@ -277,10 +293,12 @@ export const tm = {
       drum: 'A stylised bronze drum with the CaramOS logo at its centre. Drag to turn it.',
       turned: (deg) => `Turned ${deg} degrees`,
     },
+    painLabel: 'No more: ',
     hero: {
+      pain: 'Linux is hard and full of commands',
       line: 'Linux that speaks',
       typed: 'tiếng Việt',
-      sub: 'CaramOS is a free operating system for computers at home, at the office and in school labs. Vietnamese typing works as soon as it starts. Zalo, Chrome, an office suite and drivers install with one click. It updates itself.',
+      sub: 'CaramOS comes ready with what Vietnamese users need: Vietnamese typing from the first start, Zalo and an office suite in one click, and updates that install themselves. Free for home, office and school lab computers.',
       main: ['Download CaramOS', 'Cinnamon · 3.0 GB · 4 GB of RAM or more'],
       how: 'See how it works ↓',
       xfce: 'Download Xfce (2.9 GB) for 2 GB computers and labs',
@@ -291,7 +309,8 @@ export const tm = {
     },
     journey: {
       eyebrow: 'How it works',
-      title: ['From plugging in a USB', 'to the computer you use every day'],
+      pain: 'Install Linux, then search the web for every error',
+      title: ['Six steps,', 'not one command to type'],
       lead: 'On day one you do four things: install from USB, type Vietnamese, plug in the printer, install apps. After that the computer updates itself, and when you get stuck you ask the community, in Vietnamese.',
       inputsLabel: 'Your computer',
       inputs: [['4 GB+ of RAM', 0], ['2 GB of RAM', 1], ['School computer lab', 1]],
@@ -312,8 +331,9 @@ export const tm = {
     machine: 'Example · Office computer, 4 GB RAM',
     barLabel: 'The six steps of the example computer',
     usb: {
-      title: 'Install from USB: try it first, install if you like it',
-      lead: 'Write the install file (ISO) to a USB stick and start the computer from it to try CaramOS. Trying it leaves the hard drive alone.',
+      pain: 'Missing drivers found after the install',
+      title: 'Install from USB: try it first',
+      lead: 'Write the install file (ISO) to a USB stick and start the computer from it: CaramOS runs straight away and the hard drive stays untouched. You know which drivers are missing before you install.',
       points: [
         'Driver Check tells you what the computer still lacks: Wi-Fi, sound, graphics or printer.',
         'If it all works, click «Install CaramOS» on the desktop.',
@@ -327,8 +347,9 @@ export const tm = {
       alt: 'An office computer running CaramOS from USB. Driver Check shows drivers in place for Wi-Fi and sound. The desktop has an Install CaramOS icon.',
     },
     typing: {
-      title: 'Type Vietnamese as soon as it starts',
-      lead: 'Both editions come with the Lotus input method in Telex, like a Windows PC with Unikey on.',
+      pain: 'Hunting for a Vietnamese keyboard',
+      title: 'Type Vietnamese, no Unikey needed',
+      lead: 'Both editions have the Lotus input method on, in Telex. Log in for the first time and type with accents straight away.',
       points: [
         'Used to VNI? Switch it in «Lotus settings».',
         'Need English? Press Ctrl+Shift and the V on the taskbar turns into an A.',
@@ -343,8 +364,9 @@ export const tm = {
       alt: 'Typing nguowif Vieetj in Telex, the Lotus input method writes người Việt.',
     },
     printer: {
-      title: 'Plug in a printer; a missing driver is one click',
-      lead: 'The Canon LBP2900, LBP3300 and LBP6300dn are hard to set up on Linux. On CaramOS, Driver Check spots the printer and installs the right driver.',
+      pain: 'A Canon printer: an afternoon on forums',
+      title: 'Plug in a printer: a missing driver is one click',
+      lead: 'The Canon LBP2900, LBP3300 and LBP6300dn are notorious on Linux. CaramOS spots the printer; click «Install driver» and you are done.',
       actions: [['Plug in the printer:', ' you see “Printer has no driver”.'], ['Click «Install driver»,', ' enter your password.'], ['Print:', ' pick the new printer. It still prints after you unplug it and plug it back.']],
       caption: 'Canon PIXMA inkjets and other brands: the driver is already there; add them in «Printers».',
       link: 'See the 26 supported Canon printers →',
@@ -356,8 +378,9 @@ export const tm = {
       alt: 'A Canon LBP2900 is plugged in and Driver Check says it has no driver. After Install driver, the printer row reads Driver in place.',
     },
     apps: {
-      title: 'Install apps: Zalo, Chrome, office suites',
-      lead: 'At the first login the App Center opens with the apps people use most, in groups. Tick what you need, click Install once, and get on with your work.',
+      pain: 'Managing apps on Linux is torture',
+      title: 'Install apps in one click with App Center',
+      lead: 'One-click app management: find, install, remove and update Zalo, Chrome, office suites and learning software in one place. At the first login, tick what you need and click Install once.',
       points: [
         'ONLYOFFICE, CHITUP Office (made in Vietnam), WPS Office and LibreOffice all open Word and Excel files.',
         'The Carlito font has the same letter widths as Calibri, so Word files from Windows keep their lines and pages.',
@@ -371,7 +394,8 @@ export const tm = {
       alt: 'The App Center’s Suggested page: ONLYOFFICE and Zalo ticked, then Install 2 apps.',
     },
     update: {
-      title: 'It updates itself while you work',
+      pain: 'A forced restart in the middle of work',
+      title: 'Self-updating while you work',
       lead: 'Since 1.5.0, the Update Center installs new CaramOS versions by itself. Your data and apps stay as they are; there is nothing to reinstall.',
       points: [
         'The computer looks for a new version at midnight and 10 to 20 minutes after each start.',
@@ -386,8 +410,9 @@ export const tm = {
       alt: `The CaramOS Update Center with Automatic updates on. Version ${OTA} has just installed itself and the computer says so.`,
     },
     help: {
-      title: 'Ask the community right from the taskbar',
-      lead: 'Click the ? at the right of the taskbar to ask for help, report a bug or make a suggestion. Your message goes to the Vietnam Linux Family (VNLF) community.',
+      pain: 'Asking for help in English on foreign forums',
+      title: 'Ask for help: answers in Vietnamese',
+      lead: 'Click the ? at the right of the taskbar to ask for help, report a bug or make a suggestion. The Vietnam Linux Family (VNLF) community answers in Vietnamese.',
       points: [
         'Attach a screenshot (with parts blurred) or a video of up to 1 minute; location data is removed.',
         'If you agree, hardware details go along, so helpers do not have to ask.',
@@ -402,6 +427,7 @@ export const tm = {
       alt: 'The Feedback & help box, opened from the ? on the taskbar, with the message: My Canon LBP2900 fails when printing many pages.',
     },
     loop: {
+      pain: 'Reporting a bug and never hearing back',
       title: 'What you report becomes a fix in a later update',
       example: 'A real one: the Start menu and the right-click menu now have round corners, as members of the Vietnam Linux Family group suggested.',
       last: '↻ The fix arrives with a later update',
@@ -409,8 +435,9 @@ export const tm = {
     },
     orgs: {
       eyebrow: 'Companies and schools',
-      title: 'Running a whole office or a whole computer lab?',
-      lead: 'Companies have CaramOS Business to manage staff computers from one computer. Schools have the Computer Lab app. Both are free.',
+      pain: 'Every computer set up by hand, licences every year',
+      title: 'A whole office or lab, run from one computer',
+      lead: 'Companies manage staff computers with CaramOS Business; schools run their labs with the Computer Lab app. Completely free: no licences, no per-computer fees.',
       tabs: [
         {
           key: 'doanh-nghiep', name: 'Business', sub: 'Office computers at a company',
@@ -441,7 +468,8 @@ export const tm = {
       ],
     },
     viet: {
-      title: 'Very Vietnamese touches',
+      pain: 'A computer that ignores the lunar calendar',
+      title: 'Vietnamese down to the lunar calendar',
       items: [
         ['A photo of Vietnam every day', 'Each day a new wallpaper of Vietnam’s nature, landscapes or buildings, from 45 credited photos.', ['See all 45 photos and authors →', '/wallpapers/']],
         ['Lunar dates on the clock', 'Click the clock to see lunar dates; the 1st and 15th are in red. No internet needed, leap months included.'],
@@ -479,7 +507,8 @@ export const tm = {
       ],
     },
     download: {
-      title: ['Download CaramOS,', 'try it before you install'],
+      pain: 'Buying a new computer because Windows 10 support ended',
+      title: ['Download CaramOS,', 'keep your computer'],
       sub: `CaramOS ${VERSION}, released on 3 December 2026. Needs a 64-bit computer, 2 GB of RAM or more (Xfce), 20 GB of free disk and a USB stick of 4 GB or more.`,
       cinnamon: ['Download Cinnamon', '3.0 GB · 4 GB of RAM or more'],
       xfce: ['Download Xfce', '2.9 GB · 2 GB computers, school labs'],
