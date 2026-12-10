@@ -24,6 +24,7 @@ export function attachStage(intro) {
   const mist = intro.querySelector('.tm-mist');
   const fading = [...intro.querySelectorAll('.tm-hint, .tm-skip')];
   const tagline = intro.querySelector('.tm-tagline');
+  const boats = intro.querySelector('.tm-river');
   const skip = intro.querySelector('.tm-skip');
   const h1 = intro.querySelector('h1');
   const desk = matchMedia('(min-width: 1024px) and (min-aspect-ratio: 5/4)');
@@ -31,7 +32,7 @@ export function attachStage(intro) {
   const root = document.documentElement;
   let raf = 0;
   let idle = 0;
-  const styled = [wrap, face, copy, card, mist, tagline, ...fading].filter(Boolean);
+  const styled = [wrap, face, copy, card, mist, tagline, boats, ...fading].filter(Boolean);
   const clear = () => styled.forEach((el) => el.removeAttribute('style'));
   // The page gets shorter here (and on short desktop screens the hero can grow past one screen), so keep the
   // headline where the reader sees it: scroll by however far it moved.
@@ -63,10 +64,12 @@ export function attachStage(intro) {
       show(card, e);
       fading.forEach((el) => show(el, 1 - clamp01(y / 150)));
       show(tagline, 1 - clamp01((y - 150) / 100));
+      show(boats, 1 - clamp01((y - 150) / 100));
     } else {
       wrap.style.opacity = String(1 - 0.9 * e);
       fading.forEach((el) => show(el, 1 - clamp01(y / 150)));
       show(tagline, 1 - clamp01((y - 150) / 100));
+      show(boats, 1 - clamp01((y - 150) / 100));
     }
     if (mist) { mist.style.opacity = String(0.08 * e); mist.style.translate = `0 ${32 * (1 - e)}px`; }
   };

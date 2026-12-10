@@ -50,6 +50,20 @@ function DrumSun() {
   </div>;
 }
 
+// The first screen's river (the owner, 10/12: the stage background was bare, "cho thuyền vào"): limestone mountains
+// in mist along the bottom and two Đông Sơn boats from the drum's body rowing toward the drum, which stands over the
+// river like a moon. Phones keep one boat. It all goes with the tagline when the drum moves aside.
+function River() {
+  const boat = (cls) => <img className={`tm-boat ${cls}`} src={`${A}/thuyen-dong-son-muc-520.webp`}
+    srcSet={srcset('thuyen-dong-son-muc', [1193, 800, 520])} sizes="(min-width: 1024px) min(22vw, 400px), 72vw"
+    width="1193" height="404" alt="" draggable="false" decoding="async" fetchpriority="low" />;
+  return <div className="tm-river" aria-hidden="true">
+    <img className="tm-river-land" src={`${A}/nui-da-voi-muc-1344.webp`} srcSet={srcset('nui-da-voi-muc', [1344, 960, 640])}
+      sizes="100vw" width="1344" height="372" alt="" draggable="false" decoding="async" fetchpriority="low" />
+    {boat('is-left')}{boat('is-right')}
+  </div>;
+}
+
 function Logo({ className }) {
   return <svg className={className} viewBox="-72.8 -72.8 145.6 145.6" aria-hidden="true" focusable="false"><Khe /></svg>;
 }
@@ -163,6 +177,7 @@ function Intro({ w, lang }) {
           <DrumSun />
         </div>
       </div>
+      <River />
       <p className="tm-tagline">{w.intro.tagline}</p>
       <p className="tm-hint" aria-hidden="true">{w.intro.hint}</p>
       <a className="tm-skip" href="#hero-title">{w.intro.skip}</a>

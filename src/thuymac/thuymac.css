@@ -163,6 +163,32 @@ main.tm.has-spot .tm-band:not(.is-near) .tm-motif { --near: .35; }
 .tm-mist { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; z-index: 1; opacity: .08; pointer-events: none;
   --mist-mask: linear-gradient(transparent, #000 calc(100% - var(--mist-h)), #000 84%, transparent);
   -webkit-mask-image: var(--mist-mask); mask-image: var(--mist-mask); }
+/* the first screen's river (ThuyMacHome.jsx River): mountains along the bottom, boats rowing toward the drum. The
+   boat art's bow points left, so the left boat is mirrored. The drum gets a paper disc so the river stays behind it. */
+.tm-river { position: absolute; inset: 0; z-index: 0; pointer-events: none; --land-h: min(40svh, 30vw); }
+.tm-river-land { position: absolute; left: 0; bottom: 0; width: 100%; height: var(--land-h); object-fit: cover; object-position: 50% 100%; opacity: .42;
+  -webkit-mask-image: linear-gradient(transparent, #000 40%); mask-image: linear-gradient(transparent, #000 40%); }
+.tm-boat { position: absolute; height: auto; opacity: .62; user-select: none; -webkit-user-drag: none; }
+.tm-boat.is-left { scale: -1 1; }
+.tm-stage .tm-drum { background: var(--tm-paper); }
+/* the stage's words sit on the river: a paper halo keeps them readable over ink */
+.tm .tm-stage :is(.tm-tagline, .tm-hint, .tm-skip) { text-shadow: 0 0 2px var(--tm-paper), 0 0 6px var(--tm-paper), 0 0 12px var(--tm-paper), 0 0 18px var(--tm-paper); }
+@keyframes tm-bob { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -5px; rotate: -.7deg; } }
+@media (prefers-reduced-motion: no-preference) {
+  .tm-boat { animation: tm-bob 6s ease-in-out infinite; }
+  .tm-boat.is-right { animation-duration: 7s; animation-delay: -2.5s; }
+  .tm-intro.is-off .tm-boat { animation-play-state: paused; }
+}
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  .tm-boat { width: clamp(170px, 22vw, 400px); bottom: calc(var(--land-h) * .16); }
+  .tm-boat.is-left { left: max(24px, (100% - var(--D)) / 2 - 22vw - 8px); }
+  .tm-boat.is-right { right: max(24px, (100% - var(--D)) / 2 - 22vw - 8px); }
+}
+@media not all and (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  .tm-river { --land-h: 26svh; }
+  .tm-boat.is-left { display: none; }
+  .tm-boat.is-right { width: min(72vw, 360px); left: 50%; margin-left: calc(min(72vw, 360px) / -2); bottom: 12px; }
+}
 .tm-tagline, .tm-hint, .tm-skip, .tm .tm-stage :is(.tm-tagline, .tm-hint) { position: absolute; z-index: 2; left: 0; right: 0; margin: 0 auto; width: var(--page); text-align: center; }
 .tm-tagline { top: calc(50% + var(--D) / 2 + 32px); font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--ink); }
 .tm-hint { top: calc(50% + var(--D) / 2 + 64px); font-size: 13px; line-height: 1.4; color: var(--ink-2); }
@@ -197,7 +223,7 @@ main.tm.has-spot .tm-band:not(.is-near) .tm-motif { --near: .35; }
   .tm-intro { --dx: calc((var(--W) + 24px) * 7 / 24); --dy: calc(50svh - var(--mist-h) - var(--D) * var(--kB) / 2 + 1px); }
   .tm-drum-wrap { transform: translate(var(--dx), var(--dy)) scale(var(--kB)); }
   .tm-drum-face { opacity: .55; }
-  .tm-tagline, .tm-hint, .tm-skip { opacity: 0; visibility: hidden; }
+  .tm-tagline, .tm-hint, .tm-skip, .tm-river { opacity: 0; visibility: hidden; }
   .tm-hero { height: 100svh; margin-top: -100svh; pointer-events: none; }
   .tm-hero-copy :is(a, button) { pointer-events: auto; }
   /* pinned to the bottom of the first screen, also when the hero grows taller (below) */
@@ -215,7 +241,7 @@ main.tm.has-spot .tm-band:not(.is-near) .tm-motif { --near: .35; }
     .no-sda .tm-intro:not(.is-done) .tm-drum-face { opacity: 1; }
     .no-sda .tm-intro:not(.is-done) :is(.tm-hero-copy, .tm-dh) { opacity: 0; }
     .no-sda .tm-intro:not(.is-done) .tm-dh { visibility: hidden; }
-    .no-sda .tm-intro:not(.is-done) :is(.tm-tagline, .tm-hint, .tm-skip) { opacity: 1; visibility: visible; }
+    .no-sda .tm-intro:not(.is-done) :is(.tm-tagline, .tm-hint, .tm-skip, .tm-river) { opacity: 1; visibility: visible; }
   }
 }
 @media not all and (min-width: 1024px) and (min-aspect-ratio: 5/4) {
@@ -227,23 +253,23 @@ main.tm.has-spot .tm-band:not(.is-near) .tm-motif { --near: .35; }
   .tm-intro.is-done .tm-hero-copy { padding-top: 104px; }
 }
 /* the stage has played: no scroll-linked animation any more, everything rests in its end state */
-.tm-intro.is-done :is(.tm-drum-wrap, .tm-drum-face, .tm-hero-copy, .tm-dh, .tm-mist, .tm-tagline, .tm-hint, .tm-skip) { animation: none !important; }
+.tm-intro.is-done :is(.tm-drum-wrap, .tm-drum-face, .tm-hero-copy, .tm-dh, .tm-mist, .tm-tagline, .tm-hint, .tm-skip, .tm-river) { animation: none !important; }
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .sda :is(.tm-drum-wrap, .tm-drum-face, .tm-hero-copy, .tm-dh, .tm-mist, .tm-tagline, .tm-hint, .tm-skip) { animation-fill-mode: both; animation-timing-function: var(--ease-stage); animation-timeline: scroll(root); animation-range: 150px 350px; }
+    .sda :is(.tm-drum-wrap, .tm-drum-face, .tm-hero-copy, .tm-dh, .tm-mist, .tm-tagline, .tm-hint, .tm-skip, .tm-river) { animation-fill-mode: both; animation-timing-function: var(--ease-stage); animation-timeline: scroll(root); animation-range: 150px 350px; }
     .sda :is(.tm-hint, .tm-skip) { animation-range: 0px 150px; animation-timing-function: linear; }
-    .sda .tm-tagline { animation-range: 150px 250px; animation-timing-function: linear; }
+    .sda :is(.tm-tagline, .tm-river) { animation-range: 150px 250px; animation-timing-function: linear; }
     .sda .tm-mist { animation-name: tm-a-mist; }
     @media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
       .sda .tm-drum-wrap { animation-name: tm-a-wrap; }
       .sda .tm-drum-face { animation-name: tm-a-face; }
       .sda .tm-hero-copy { animation-name: tm-a-copy; }
       .sda .tm-dh { animation-name: tm-a-card; }
-      .sda :is(.tm-tagline, .tm-hint, .tm-skip) { animation-name: tm-a-shown; }
+      .sda :is(.tm-tagline, .tm-hint, .tm-skip, .tm-river) { animation-name: tm-a-shown; }
     }
     @media not all and (min-width: 1024px) and (min-aspect-ratio: 5/4) {
       .sda .tm-drum-wrap { animation-name: tm-m-drum; }
-      .sda :is(.tm-tagline, .tm-hint, .tm-skip) { animation-name: tm-m-hidden; }
+      .sda :is(.tm-tagline, .tm-hint, .tm-skip, .tm-river) { animation-name: tm-m-hidden; }
     }
   }
 }
