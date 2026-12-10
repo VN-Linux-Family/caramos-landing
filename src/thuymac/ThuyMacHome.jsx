@@ -40,26 +40,12 @@ function Birds({ colour = 'muc', className = 'tm-drum-birds', box = 464 }) {
   </svg>;
 }
 
-// The khế at the centre of the drum, painted in ink (agy, 10/12), burning like a campfire: tongues rise from its
-// petals (the owner, 10/12: "cháy từ cánh lên như lửa trại"). Each tongue: x and y of its base, height, all in
-// logo widths; sprite; its own flicker length and phase. "back" ones stand behind the logo.
-const FLAMES = [
-  { x: .37, y: .34, h: .78, s: 'b', t: 1.3, d: -.2, back: true },
-  { x: .63, y: .35, h: .74, s: 'a', t: 1.4, d: -.9, back: true },
-  { x: .49, y: .25, h: .86, s: 'c', t: 1.05, d: -.5 },
-  { x: .2, y: .45, h: .56, s: 'd', t: 1, d: -.6 },
-  { x: .8, y: .46, h: .58, s: 'b', t: 1.15, d: -.1 },
-  { x: .31, y: .79, h: .36, s: 'd', t: .95, d: -.4 },
-  { x: .69, y: .79, h: .36, s: 'a', t: 1.1, d: -.8 },
-];
-const flameStyle = (f) => ({ '--x': f.x, '--y': f.y, '--h': f.h, '--t': `${f.t}s`, '--d': `${f.d}s`, backgroundImage: `url(${A}/lua-${f.s}.webp)` });
+// The khế at the centre of the drum, painted in ink (agy, 10/12). The owner tried a campfire on it the same day and
+// dropped it ("trông siêu kinh, bỏ lửa đi").
 function DrumSun() {
   return <div className="tm-drum-sun" aria-hidden="true">
-    <span className="tm-smoke" /><span className="tm-smoke is-2" />
-    {FLAMES.filter((f) => f.back).map((f, i) => <i key={`b${i}`} className="tm-flame" style={flameStyle(f)} />)}
     <img className="tm-drum-logo" src={`${A}/khe-muc-192.webp`} srcSet={`${A}/khe-muc-192.webp 192w, ${A}/khe-muc-320.webp 320w`}
       sizes="calc(min(68svh, 88vw) * .16)" width="192" height="192" alt="" draggable="false" decoding="async" />
-    {FLAMES.filter((f) => !f.back).map((f, i) => <i key={`f${i}`} className="tm-flame" style={flameStyle(f)} />)}
   </div>;
 }
 

@@ -153,27 +153,9 @@ main.tm.has-spot .tm-band:not(.is-near) .tm-motif { --near: .35; }
 .tm-drum-face { will-change: opacity; }
 .tm-drum-birds { will-change: transform; transition: opacity .3s; }
 .js .tm-drum:not(.is-ready) .tm-drum-birds { opacity: 0; }
-/* the khế in ink at the drum's sun, with a campfire burning up from its petals (ThuyMacHome.jsx DrumSun) */
+/* the khế in ink at the drum's sun (ThuyMacHome.jsx DrumSun) */
 .tm-drum-sun { position: absolute; left: 50%; top: 50%; width: 16%; aspect-ratio: 1; translate: -50% -50%; pointer-events: none; }
 .tm-drum-logo { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
-.tm-flame { position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); width: calc(var(--h) * 50%); aspect-ratio: 1 / 2;
-  translate: -50% -100%; background: center bottom / contain no-repeat; transform-origin: 50% 100%; }
-.tm-smoke { position: absolute; left: 44%; top: -40%; width: 34%; aspect-ratio: 1 / 2; translate: -50% -100%; opacity: 0;
-  background: url(/assets/thuymac/khoi.webp) center bottom / contain no-repeat; transform-origin: 50% 100%; }
-.tm-smoke.is-2 { left: 60%; top: -30%; width: 28%; }
-@keyframes tm-lick {
-  0%, 100% { transform: scale(1, 1) skewX(0deg); opacity: .95; }
-  22% { transform: scale(.9, 1.12) skewX(-5deg); opacity: 1; }
-  47% { transform: scale(1.06, .88) skewX(4deg); opacity: .85; }
-  73% { transform: scale(.93, 1.08) skewX(-2deg); opacity: 1; }
-}
-@keyframes tm-smoke { 0% { transform: translateY(40%) scale(.7); opacity: 0; } 30% { opacity: .55; } 100% { transform: translateY(-25%) scale(1.15) skewX(-8deg); opacity: 0; } }
-@media (prefers-reduced-motion: no-preference) {
-  .tm-flame { animation: tm-lick var(--t) ease-in-out var(--d) infinite; }
-  .tm-smoke { animation: tm-smoke 4.2s ease-out infinite; }
-  .tm-smoke.is-2 { animation-duration: 5s; animation-delay: -2.4s; }
-  .tm-intro.is-off :is(.tm-flame, .tm-smoke) { animation-play-state: paused; }
-}
 .tm-drum-rim, .tm-drum-core { position: absolute; border-radius: 50%; }
 .tm-drum-rim { inset: 0; touch-action: none; }
 .tm-drum-core { inset: 10%; }
