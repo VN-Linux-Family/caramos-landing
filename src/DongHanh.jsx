@@ -247,8 +247,11 @@ export function DongHanhButton({ lang, heroId }) {
       setHeroInView(false);
       return undefined;
     }
-    const observer = new IntersectionObserver(([entry]) => setHeroInView(entry.isIntersecting));
-    observer.observe(hero);
+    // Hidden while the hero holding the card is on screen or still below (owner, 10/12: Đồng hành shows once the
+    // reader is past the hero). The whole hero is watched, not the card, so a jump straight back to the top hides it.
+    const zone = hero.closest('.tm-intro') || hero;
+    const observer = new IntersectionObserver(([entry]) => setHeroInView(entry.isIntersecting || entry.boundingClientRect.top > 0));
+    observer.observe(zone);
     return () => observer.disconnect();
   }, [heroId]);
 

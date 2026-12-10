@@ -4,8 +4,8 @@
 // schools → a few very Vietnamese things and news → the last worries before installing → download → lend a hand.
 // Copy: tm-content.js. Drawn screens: Scenes.jsx. Motion (stage, drum, lamp, the dot): motion.js.
 import React, { useEffect, useRef, useState } from 'react';
-import { links, installCommand, upgradeCommand, dailyPhoto } from '../content.js';
-import { unikornBadges, newTab, from } from '../App.jsx';
+import { links, installCommand, upgradeCommand, dailyPhoto, copy } from '../content.js';
+import { unikornBadges, newTab, from, Partners } from '../App.jsx';
 import { postOf, postPath, dateText } from '../news.js';
 import { useStatus, percentOf, messageOf, qrUrl, DongHanhHero } from '../DongHanh.jsx';
 import { Khe } from './Khe.jsx';
@@ -54,6 +54,8 @@ export function ThuyMacHome({ lang, copied, onCopy }) {
   }, []);
   return <main id="main" className="tm" ref={main}>
     <Intro w={w} lang={lang} />
+    {/* the partners strip right under the hero, as on the old home page (owner, 10/12) */}
+    <div className="tm-partners"><Partners t={copy[lang]} /></div>
     <Journey w={w} />
     <div className="tm-chain">
       <StepBar w={w} step={step} />

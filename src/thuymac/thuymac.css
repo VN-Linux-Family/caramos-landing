@@ -126,10 +126,17 @@ main.tm.has-spot .tm-band:not(.is-near) .tm-motif { --near: .35; }
   -webkit-mask-image: var(--vmask); mask-image: var(--vmask); }
 .tm-intro.tm-band::before { --vmask: radial-gradient(circle at 0 0, #000, transparent 420px), radial-gradient(circle at 100% 0, #000, transparent 420px), radial-gradient(circle at 0 100%, #000, transparent 420px), radial-gradient(circle at 100% 100%, #000, transparent 420px); }
 
+/* ---------- partners, under the hero (src/App.jsx Partners): one ruled line, no box ---------- */
+.tm-partners { position: relative; z-index: 2; padding: 40px 0 8px; }
+.tm .tm-partners .partners { margin: 0 auto; padding: 20px 0; border: 0; border-top: 1px solid rgb(21 41 29 / .14); border-bottom: 1px solid rgb(21 41 29 / .14); border-radius: 0; }
+.tm .tm-partners .partners h2 { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.tm .tm-partners .partners p { margin-top: 6px; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.tm .tm-partners .partners-join { font-size: 16px; color: var(--ink); text-decoration: underline; text-decoration-color: rgb(21 41 29 / .35); text-underline-offset: 4px; }
+
 /* ---------- M1–M2: the stage (art guide 4.1, 5.1) ---------- */
 .tm-intro { --W: min(1240px, 100vw - 128px); --D: min(68svh, 88vw); --kB: .82; --mist-h: 220px; --ease-stage: cubic-bezier(.65, 0, .35, 1); position: relative; overflow: clip; }
 .tm-stage { position: relative; height: 100svh; overflow: clip; }
-.tm-drum-wrap { position: absolute; width: var(--D); aspect-ratio: 1; will-change: transform; left: calc(50% - var(--D) / 2 + var(--ax, 0px)); top: calc(50% - var(--D) / 2); }
+.tm-drum-wrap { position: absolute; width: var(--D); aspect-ratio: 1; will-change: transform; left: calc(50% - var(--D) / 2); top: calc(50% - var(--D) / 2); }
 .tm-drum { position: absolute; inset: 0; border-radius: 50%; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 .tm-drum.is-dragging { cursor: grabbing; }
 .tm-drum:focus-visible { outline: 2px solid #b26a00; outline-offset: 6px; }
@@ -163,8 +170,8 @@ main.tm.has-spot .tm-band:not(.is-near) .tm-motif { --near: .35; }
 .tm-facts b { font-size: 16px; font-weight: 600; line-height: 1.4; }
 .tm-facts span, .tm-badge a:last-child { font-size: 13px; line-height: 1.4; color: var(--ink-2); }
 .tm-badge { justify-items: start; }
-/* the Đồng hành card (src/DongHanh.jsx) on the first screen: under the hero copy on phones and tablets, bottom right of
-   the stage on desktops, where it shows from the first frame (it is outside .tm-hero-copy, which fades in on scroll) */
+/* the Đồng hành card (src/DongHanh.jsx) in the hero (owner, 10/12): under the hero copy on phones and tablets, bottom
+   right of the stage on desktops, where it fades in with the headline once the drum has moved aside */
 .tm-dh { position: relative; z-index: 3; width: var(--page); margin: 32px auto 0; }
 .tm-dh .dh-card { margin: 0; width: min(100%, 360px); }
 .tm-badge img { display: block; height: 40px; width: auto; filter: grayscale(1) contrast(1.05); }
@@ -177,39 +184,40 @@ main.tm.has-spot .tm-band:not(.is-near) .tm-motif { --near: .35; }
   .no-sda .tm-mist { opacity: 0; }
 }
 @media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
-  /* --ax: on narrow desktops the entry drum moves left so the Đồng hành card fits beside it; --dx makes up for it */
-  .tm-intro { --dh-w: clamp(300px, 26vw, 340px); --dx: calc((var(--W) + 24px) * 7 / 24 - var(--ax, 0px)); --dy: calc(50svh - var(--mist-h) - var(--D) * var(--kB) / 2 + 1px); }
+  .tm-intro { --dx: calc((var(--W) + 24px) * 7 / 24); --dy: calc(50svh - var(--mist-h) - var(--D) * var(--kB) / 2 + 1px); }
   .tm-drum-wrap { transform: translate(var(--dx), var(--dy)) scale(var(--kB)); }
   .tm-drum-face { opacity: .55; }
   .tm-tagline, .tm-hint, .tm-skip { opacity: 0; visibility: hidden; }
   .tm-hero { height: 100svh; margin-top: -100svh; pointer-events: none; }
   .tm-hero-copy :is(a, button) { pointer-events: auto; }
-  .tm-dh { position: absolute; right: calc((100% - var(--page)) / 2); bottom: 32px; width: var(--dh-w); margin: 0; pointer-events: auto; }
+  .tm-dh { position: absolute; right: calc((100% - var(--page)) / 2); bottom: 32px; width: clamp(300px, 26vw, 340px); margin: 0; pointer-events: auto; }
   .tm-dh .dh-card { width: 100%; }
   .tm-facts { max-width: calc(8 * var(--step) - var(--gutter)); }
   .tm-skip { text-align: left; }
-  .tm-tagline, .tm-hint { translate: var(--ax, 0px) 0; }
-  .tm-intro:is([data-stage="a"], [data-stage="t"]) .tm-hero-copy :is(a, button) { pointer-events: none; }
+  .tm-intro:is([data-stage="a"], [data-stage="t"]) :is(.tm-hero-copy :is(a, button), .tm-dh) { pointer-events: none; }
   @media (prefers-reduced-motion: no-preference) {
-    .js .tm-intro { height: calc(100svh + 350px); }
+    .js .tm-intro:not(.is-done) { height: calc(100svh + 350px); }
     .js .tm-hero { position: sticky; top: 0; }
-    .no-sda .tm-drum-wrap { transform: none; }
-    .no-sda .tm-drum-face { opacity: 1; }
-    .no-sda .tm-hero-copy { opacity: 0; }
-    .no-sda :is(.tm-tagline, .tm-hint, .tm-skip) { opacity: 1; visibility: visible; }
+    .no-sda .tm-intro:not(.is-done) .tm-drum-wrap { transform: none; }
+    .no-sda .tm-intro:not(.is-done) .tm-drum-face { opacity: 1; }
+    .no-sda .tm-intro:not(.is-done) :is(.tm-hero-copy, .tm-dh) { opacity: 0; }
+    .no-sda .tm-intro:not(.is-done) .tm-dh { visibility: hidden; }
+    .no-sda .tm-intro:not(.is-done) :is(.tm-tagline, .tm-hint, .tm-skip) { opacity: 1; visibility: visible; }
   }
-}
-@media (min-width: 1024px) and (max-width: 1279px) and (min-aspect-ratio: 5/4) {
-  .tm-intro { --ax: min(0px, var(--W) / 2 - var(--dh-w) - 24px - var(--D) / 2); }
 }
 @media not all and (min-width: 1024px) and (min-aspect-ratio: 5/4) {
   .tm-hero { padding-bottom: 64px; }
   .tm-hero-copy { padding-top: 0; }
   .tm-intro:is([data-stage="t"], [data-stage="b"]) .tm-drum { pointer-events: none; }
+  /* past the drum screen once: it goes, and the hero starts the page */
+  .tm-intro.is-done .tm-stage { display: none; }
+  .tm-intro.is-done .tm-hero-copy { padding-top: 104px; }
 }
+/* the stage has played: no scroll-linked animation any more, everything rests in its end state */
+.tm-intro.is-done :is(.tm-drum-wrap, .tm-drum-face, .tm-hero-copy, .tm-dh, .tm-mist, .tm-tagline, .tm-hint, .tm-skip) { animation: none !important; }
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .sda :is(.tm-drum-wrap, .tm-drum-face, .tm-hero-copy, .tm-mist, .tm-tagline, .tm-hint, .tm-skip) { animation-fill-mode: both; animation-timing-function: var(--ease-stage); animation-timeline: scroll(root); animation-range: 150px 350px; }
+    .sda :is(.tm-drum-wrap, .tm-drum-face, .tm-hero-copy, .tm-dh, .tm-mist, .tm-tagline, .tm-hint, .tm-skip) { animation-fill-mode: both; animation-timing-function: var(--ease-stage); animation-timeline: scroll(root); animation-range: 150px 350px; }
     .sda :is(.tm-hint, .tm-skip) { animation-range: 0px 150px; animation-timing-function: linear; }
     .sda .tm-tagline { animation-range: 150px 250px; animation-timing-function: linear; }
     .sda .tm-mist { animation-name: tm-a-mist; }
@@ -217,6 +225,7 @@ main.tm.has-spot .tm-band:not(.is-near) .tm-motif { --near: .35; }
       .sda .tm-drum-wrap { animation-name: tm-a-wrap; }
       .sda .tm-drum-face { animation-name: tm-a-face; }
       .sda .tm-hero-copy { animation-name: tm-a-copy; }
+      .sda .tm-dh { animation-name: tm-a-card; }
       .sda :is(.tm-tagline, .tm-hint, .tm-skip) { animation-name: tm-a-shown; }
     }
     @media not all and (min-width: 1024px) and (min-aspect-ratio: 5/4) {
@@ -228,6 +237,7 @@ main.tm.has-spot .tm-band:not(.is-near) .tm-motif { --near: .35; }
 @keyframes tm-a-wrap { from { transform: none; } }
 @keyframes tm-a-face { from { opacity: 1; } }
 @keyframes tm-a-copy { from { opacity: 0; translate: 0 24px; } }
+@keyframes tm-a-card { from { opacity: 0; translate: 0 24px; visibility: hidden; } }
 @keyframes tm-a-mist { from { opacity: 0; translate: 0 32px; } }
 @keyframes tm-a-shown { from { opacity: 1; visibility: visible; } }
 @keyframes tm-m-drum { to { opacity: .10; } }

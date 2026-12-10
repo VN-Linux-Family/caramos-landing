@@ -9,10 +9,16 @@ const reduceMq = () => matchMedia('(prefers-reduced-motion: reduce)');
 
 // The hero stage. With CSS scroll-driven animations (html.sda) CSS moves everything and this only sets
 // data-stage; without them (html.no-sda) it writes the same values each frame.
+// The stage plays once (owner, 10/12): once the reader is past it (the end of the move on desktops, the bottom of
+// the drum screen on phones) the intro gets .is-done, which drops the scroll room the stage used and keeps the
+// end state, so scrolling back up never brings the centred drum back. The page is scrolled by the height that went
+// away, so nothing on screen moves.
 export function attachStage(intro) {
+  const screen = intro.querySelector('.tm-stage');
   const wrap = intro.querySelector('.tm-drum-wrap');
   const face = intro.querySelector('.tm-drum-face');
   const copy = intro.querySelector('.tm-hero-copy');
+  const card = intro.querySelector('.tm-dh');
   const mist = intro.querySelector('.tm-mist');
   const fading = [...intro.querySelectorAll('.tm-hint, .tm-skip')];
   const tagline = intro.querySelector('.tm-tagline');
@@ -22,12 +28,23 @@ export function attachStage(intro) {
   const reduce = reduceMq();
   const root = document.documentElement;
   let raf = 0;
-  const styled = [wrap, face, copy, mist, tagline, ...fading].filter(Boolean);
+  const styled = [wrap, face, copy, card, mist, tagline, ...fading].filter(Boolean);
   const clear = () => styled.forEach((el) => el.removeAttribute('style'));
+  const finish = () => {
+    const before = intro.offsetHeight;
+    root.style.overflowAnchor = 'none'; // the browser's own scroll anchoring would correct the same shift twice
+    intro.classList.add('is-done');
+    clear();
+    const gone = before - intro.offsetHeight;
+    if (gone > 0) window.scrollTo({ top: Math.max(0, window.scrollY - gone), behavior: 'instant' });
+    requestAnimationFrame(() => root.style.removeProperty('overflow-anchor'));
+  };
   const frame = () => {
     raf = 0;
     const y = window.scrollY;
     if (reduce.matches) { delete intro.dataset.stage; return; }
+    if (!intro.classList.contains('is-done') && y >= (desk.matches ? 350 : screen.offsetHeight)) finish();
+    if (intro.classList.contains('is-done')) { intro.dataset.stage = 'b'; return; }
     const stage = y < 150 ? 'a' : y < 250 ? 't' : 'b';
     if (intro.dataset.stage !== stage) intro.dataset.stage = stage;
     if (root.classList.contains('sda')) return;
@@ -36,7 +53,8 @@ export function attachStage(intro) {
     if (desk.matches) {
       wrap.style.transform = `translate(calc(var(--dx) * ${e}), calc(var(--dy) * ${e})) scale(${1 - 0.18 * e})`;
       if (face) face.style.opacity = String(1 - 0.45 * e);
-      if (copy) { copy.style.opacity = String(e); copy.style.translate = `0 ${24 * (1 - e)}px`; }
+      [copy, card].forEach((el) => { if (el) { el.style.opacity = String(e); el.style.translate = `0 ${24 * (1 - e)}px`; } });
+      show(card, e);
       fading.forEach((el) => show(el, 1 - clamp01(y / 150)));
       show(tagline, 1 - clamp01((y - 150) / 100));
     } else {
@@ -57,7 +75,7 @@ export function attachStage(intro) {
   };
   // Tabbing into a hero button while the stage still shows the drum: jump to the end of the stage.
   const onFocus = (event) => {
-    if (!desk.matches || reduce.matches || window.scrollY >= 350) return;
+    if (!desk.matches || reduce.matches || intro.classList.contains('is-done') || window.scrollY >= 350) return;
     if (event.target.matches?.(':focus-visible')) window.scrollTo({ top: 350 });
   };
   window.addEventListener('scroll', ask, { passive: true });
@@ -65,7 +83,7 @@ export function attachStage(intro) {
   desk.addEventListener('change', change);
   reduce.addEventListener('change', change);
   skip?.addEventListener('click', onSkip);
-  copy?.addEventListener('focusin', onFocus);
+  copy?.addEventListener('focusin', onFocus); card?.addEventListener('focusin', onFocus);
   const seen = new IntersectionObserver(([en]) => intro.classList.toggle('is-off', !en.isIntersecting));
   seen.observe(intro);
   frame();
@@ -73,7 +91,7 @@ export function attachStage(intro) {
     cancelAnimationFrame(raf);
     window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask);
     desk.removeEventListener('change', change); reduce.removeEventListener('change', change);
-    skip?.removeEventListener('click', onSkip); copy?.removeEventListener('focusin', onFocus);
+    skip?.removeEventListener('click', onSkip); copy?.removeEventListener('focusin', onFocus); card?.removeEventListener('focusin', onFocus);
     seen.disconnect(); clear();
   };
 }
