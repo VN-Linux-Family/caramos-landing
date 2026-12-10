@@ -12,8 +12,9 @@ import { ContactPage } from './ContactPage.jsx';
 import { TypingPage } from './TypingPage.jsx';
 import { PrintersPage } from './PrintersPage.jsx';
 import { NewsIndexPage, ArticlePage, NewsHome } from './NewsPage.jsx';
-import { DongHanhButton, DongHanhHero, DongHanhSection, HERO_ID } from './DongHanh.jsx';
+import { DongHanhHero, DongHanhSection } from './DongHanh.jsx';
 import { ThuyMacHome } from './thuymac/ThuyMacHome.jsx';
+import { FaqPage, WhatsNewPage, FeaturesPage, CommunityPage } from './InfoPages.jsx';
 
 // Downloads open in a new tab, as before the redesign, so the install steps stay open beside them.
 export const newTab = { target: '_blank', rel: 'noopener noreferrer' };
@@ -31,11 +32,14 @@ export function App({ page, lang, slug }) {
         : page === 'typing' ? <TypingPage lang={lang} />
           : page === 'printing' ? <PrintersPage lang={lang} />
           : page === 'contact' ? <ContactPage lang={lang} />
+          : page === 'questions' ? <FaqPage lang={lang} />
+          : page === 'changes' ? <WhatsNewPage lang={lang} />
+          : page === 'tour' ? <FeaturesPage lang={lang} />
+          : page === 'together' ? <CommunityPage lang={lang} />
           : page === 'news' ? <NewsIndexPage lang={lang} />
           : page === 'article' ? <ArticlePage lang={lang} slug={slug} />
             : <Landing lang={lang} />;
-  const home = page === 'home';
-  return <>{body}<DongHanhButton lang={lang} heroId={home ? HERO_ID : undefined} /></>;
+  return body;
 }
 
 function Landing({ lang }) {
@@ -92,6 +96,27 @@ function Logo() {
 // search engines follow them all. Menu anchors (#features) are home page sections, so other pages link to them on
 // the home page. Below 1024 px the whole menu folds behind a Menu button, with each group's links listed under its
 // name.
+// The repository's star count for the header (landing audit M0), read once per visit and kept for the session.
+function useStars() {
+  const [stars, setStars] = useState('');
+  useEffect(() => {
+    const kept = window.sessionStorage?.getItem('caramos-stars');
+    if (kept) { setStars(kept); return undefined; }
+    const controller = new AbortController();
+    fetch(githubApi.repo, { signal: controller.signal })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((repo) => {
+        if (!repo || typeof repo.stargazers_count !== 'number') return;
+        const value = String(repo.stargazers_count);
+        try { window.sessionStorage.setItem('caramos-stars', value); } catch { /* private mode */ }
+        setStars(value);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+  return stars;
+}
+
 // cta: [label, href, short label for phones]; the home page's is Tải về. A news post passes its slug and the page in
 // the other language (its translation, or the other news page).
 export function Header({ t, page, lang, cta, slug, otherHref: otherPage }) {
@@ -109,6 +134,7 @@ export function Header({ t, page, lang, cta, slug, otherHref: otherPage }) {
   const groupRefs = useRef([]);
   const closeTimer = useRef(0);
   const pointer = useRef('');
+  const stars = useStars();
 
   useEffect(() => {
     if (!open && group < 0) return undefined;
@@ -191,9 +217,10 @@ export function Header({ t, page, lang, cta, slug, otherHref: otherPage }) {
         <a className="nav-github" href={links.repo}>GitHub</a>
       </nav>
       <div className="site-header-end">
-        <a className="github-link" href={links.repo} aria-label={t.githubLabel} title={t.githubLabel}><GithubMark /></a>
+        <a className="github-link" href={links.repo} aria-label={stars ? `${t.githubLabel}, ${t.githubStars(stars)}` : t.githubLabel} title={t.githubLabel}>
+          <GithubMark />{stars ? <span className="gh-stars" aria-hidden="true">★ {stars}</span> : null}
+        </a>
         <a className="lang-link" href={otherHref} hrefLang={hreflang} lang={hreflang} aria-label={label}><span className="long">{label}</span><span className="short" aria-hidden="true">{short}</span></a>
-        <a className="btn btn-outline btn-small donate-link" href="/support/">{t.supportPage}</a>
         <a className="btn btn-amber btn-small header-cta" href={ctaHref}>
           {ctaShort ? <><span className="long">{ctaLabel}</span><span className="short">{ctaShort}</span></> : ctaLabel}
         </a>
@@ -316,8 +343,9 @@ export function Partners({ t }) {
 
 // What the latest version brought (content.js whatsNew), right under the Unikorn band, where a first-time visitor
 // still sees it. One tab per big change, then the smaller changes, then the notes of every release (the old
-// #release-notes section, whose links still open that tab).
-export function WhatsNew({ t }) {
+// #release-notes section, whose links still open that tab). The What's new page (src/InfoPages.jsx) leaves the notes
+// tab out (notes={false}) and lists every release below the tabs instead.
+export function WhatsNew({ t, notes = true }) {
   const w = t.whatsNew;
   const tabs = [
     ...w.blocks.map((feature) => ({ key: feature.id, label: feature.tab, content: <Feature feature={feature} /> })),
@@ -334,7 +362,7 @@ export function WhatsNew({ t }) {
         </ul>
       </div>,
     },
-    { key: 'notes', anchor: 'release-notes', label: t.releaseNotesTab, content: <ReleaseNotes t={t} /> },
+    ...(notes ? [{ key: 'notes', anchor: 'release-notes', label: t.releaseNotesTab, content: <ReleaseNotes t={t} /> }] : []),
   ];
   return <section className="section whats-new" id="whats-new" aria-labelledby="whats-new-title">
     <SectionHead id="whats-new-title" title={w.title} lead={w.lead} />
@@ -490,11 +518,12 @@ export function Features({ t }) {
   </section>;
 }
 
-function Feature({ feature, flip }) {
+// heading: 'h2' on a page of its own (the Features page), where the feature is a section of the page.
+export function Feature({ feature, flip, heading: Heading = 'h3' }) {
   const { id, title, lead, points, media, link, wide } = feature;
-  return <article className={`feature${wide ? ' is-wide' : flip ? ' is-flipped' : ''}`} id={`feature-${id}`}>
+  return <article className={`feature${wide ? ' is-wide' : flip ? ' is-flipped' : ''}${Heading === 'h2' ? ' page-feature' : ''}`} id={`feature-${id}`}>
     <div className="feature-text">
-      <h3>{title}</h3>
+      <Heading className={Heading === 'h2' ? 'page-h2' : undefined}>{title}</Heading>
       <p className="feature-lead">{lead}</p>
       <ul className="ticks">{points.map((point) => <li key={point}><Rich text={point} /></li>)}</ul>
       {link && <a className="text-link" href={link[1]}>{link[0]}</a>}
@@ -608,18 +637,18 @@ export function ModelList({ models, note }) {
   </ul>;
 }
 
-// A tab of the features: a panel heading (h3) over the panel, like a feature's title.
-function PanelHead({ title, lead }) {
+// A tab of the features: a panel heading (h3) over the panel, like a feature's title; h2 on the Features page.
+function PanelHead({ title, lead, heading: Heading = 'h3' }) {
   return <div className="panel-head">
-    <h3>{title}</h3>
+    <Heading className={Heading === 'h2' ? 'page-h2' : undefined}>{title}</Heading>
     {lead && <p>{lead}</p>}
   </div>;
 }
 
-function Compare({ t }) {
+export function Compare({ t, heading }) {
   const c = t.compare;
   return <div className="compare" id="compare">
-    <PanelHead title={c.title} lead={c.lead} />
+    <PanelHead title={c.title} lead={c.lead} heading={heading} />
     <table className="compare-table">
       <thead><tr>{c.head.map((cell, index) => index === 0 ? <td key="corner" /> : <th key={cell} scope="col">{cell}</th>)}</tr></thead>
       <tbody>{c.rows.map(([label, ours, theirs]) => <tr key={label}><th scope="row">{label}</th><td>{ours}</td><td>{theirs}</td></tr>)}</tbody>
@@ -627,9 +656,9 @@ function Compare({ t }) {
   </div>;
 }
 
-function Extras({ t }) {
+export function Extras({ t, heading }) {
   return <div className="extras" id="extras">
-    <PanelHead title={t.extrasTitle} lead={t.extrasLead} />
+    <PanelHead title={t.extrasTitle} lead={t.extrasLead} heading={heading} />
     <ul className="extras-list">
       {t.extras.map(([, title, text]) => <li key={title}>
         <h4>{title}</h4>
@@ -700,12 +729,12 @@ export function Faq({ t }) {
 
 // Questions and answers as plain HTML. scripts/prerender.mjs describes the same items as FAQPage JSON-LD on the
 // home, Education, Business and Digital signatures pages. An answer can end with a link: [question, answer,
-// [label, href]].
-export function Questions({ id, title, items }) {
+// [label, href]]. ids: an anchor for each question (the FAQ page's); open: the question open at first (-1 for none).
+export function Questions({ id, title, items, ids, open = 0 }) {
   return <section className="section faq" id={id} aria-labelledby={`${id}-title`}>
     <SectionHead id={`${id}-title`} title={title} />
     <div className="faq-list">
-      {items.map(([question, answer, link], index) => <details key={question} open={index === 0}>
+      {items.map(([question, answer, link], index) => <details key={question} id={ids?.[index]} open={index === open}>
         <summary><h3>{question}</h3></summary>
         <p>{answer}</p>
         {link && <p><a href={link[1]}>{link[0]}</a></p>}
@@ -725,9 +754,11 @@ export function Community({ t, repo, contributors, githubError }) {
   </section>;
 }
 
-function Channels({ t }) {
+// order: the icons of the channels in the order to show them (the Community page's); all of them by default.
+export function Channels({ t, order }) {
+  const channels = order ? order.map((name) => t.ecosystem.find(([icon]) => icon === name)) : t.ecosystem;
   return <ul className="channel-list">
-      {t.ecosystem.map(([icon, name, desc, meta, , url]) => <li key={name}>
+      {channels.map(([icon, name, desc, meta, , url]) => <li key={name}>
         <a href={url}>
           <span className="channel-icon"><SvgIcon name={icon} /></span>
           <span className="channel-name">{name}</span>
@@ -738,7 +769,7 @@ function Channels({ t }) {
     </ul>;
 }
 
-function Project({ t, repo, contributors, githubError }) {
+export function Project({ t, repo, contributors, githubError }) {
   const stats = [
     [compactNumber(repo.stargazers_count), t.starsLabel],
     [compactNumber(repo.forks_count), t.forksLabel],
@@ -799,9 +830,15 @@ export function Download({ t }) {
 export function Footer({ t }) {
   return <footer className="site-footer">
     <div className="site-footer-inner">
-      <p className="brand" translate="no"><Logo /><span>CaramOS</span></p>
-      <p>{t.footerNote}</p>
-      <ul>{t.footerLinks.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}<li><a href={links.vnlf}>vietnamlinuxfamily.net</a></li></ul>
+      <div className="site-footer-about">
+        <p className="brand" translate="no"><Logo /><span>CaramOS</span></p>
+        <p className="site-footer-note">{t.footerNote}</p>
+        <p className="site-footer-links">{t.footerLinks.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</p>
+      </div>
+      {t.footerGroups.map(([title, items]) => <nav key={title} className="site-footer-group" aria-label={title}>
+        <p>{title}</p>
+        <ul>{items.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
+      </nav>)}
     </div>
   </footer>;
 }

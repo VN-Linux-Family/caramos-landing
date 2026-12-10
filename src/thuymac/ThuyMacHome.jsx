@@ -1,178 +1,180 @@
-// The home page in the ink-wash (thủy mặc) design. It keeps every section and word of the old home page; what
-// changes is how they are shown:
-//   - the hero opens on a huge Đông Sơn drum face (Drum.jsx); scrolling shrinks it to the right and brings in the
-//     headline (like ratel.sh's intro), dragging turns it;
-//   - a journey diagram shows one computer going through CaramOS, with an amber dot running along the line;
-//   - six steps follow (edition, typing, printers, apps, updates, help), joined by an ink thread on the left with
-//     the same dot, a step bar, and a small card that follows one computer down the page;
-//   - examples are drawn in HTML (typing, Driver Check, updates, help) instead of screenshots, which stay in the tabs
-//     and on the guide pages.
+// The home page in the ink-wash (thủy mặc) style, rebuilt to the landing audit's blueprint (Part 6, blocks M1–M16;
+// the header M0 and footer M17 are App.jsx's Header and Footer). One story: free Linux for Vietnamese users →
+// download it, or watch it work → follow one office computer with 4 GB of RAM through six steps → companies and
+// schools → a few very Vietnamese things and news → the last worries before installing → download → lend a hand.
+// Copy: tm-content.js. Drawn screens: Scenes.jsx. Motion (stage, drum, lamp, the dot): motion.js.
 import React, { useEffect, useRef, useState } from 'react';
-import { links, heroShot, srcSetOf, sizeOf, canonUsbPrinters, captdriverPrinters, networkPrinters } from '../content.js';
-import { pathOf } from '../routes.js';
-import { Tabs } from '../Tabs.jsx';
-import { NewsHome } from '../NewsPage.jsx';
-import { DongHanhHero } from '../DongHanh.jsx';
-import {
-  useTelex, unikornBadges, newTab, from, Partners, WhatsNew, Editions, Orgs, Features, DailyWallpaper, Upgrade, Faq,
-  Community, Download, Rich, ModelList,
-} from '../App.jsx';
-import { Drum } from './Drum.jsx';
-import { Mist } from './Mist.jsx';
+import { links, installCommand, upgradeCommand, dailyPhoto } from '../content.js';
+import { unikornBadges, newTab, from } from '../App.jsx';
+import { postOf, postPath, dateText } from '../news.js';
+import { useStatus, percentOf, messageOf, qrUrl } from '../DongHanh.jsx';
+import { Khe } from './Khe.jsx';
 import { tm } from './tm-content.js';
+import { UsbScene, TypingScene, PrinterScene, AppsScene, UpdateScene, HelpScene, BusinessScene, SchoolScene, VietScene } from './Scenes.jsx';
+import { attachStage, attachDrum, attachLamp, attachDot } from './motion.js';
 import './thuymac.css';
 
-const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const A = '/assets/thuymac';
+const pad2 = (n) => String(n).padStart(2, '0');
+const srcset = (name, widths) => widths.map((x) => `${A}/${name}-${x}.webp ${x}w`).join(', ');
+const BIRDS = Array.from({ length: 18 }, (_, i) => i * 20);
 
-export function ThuyMacHome({ t, lang, repo, contributors, githubError, copied, onCopy }) {
+// One motif: the outer div masks across the page, the inner one down the band (art guide 3.2).
+function Motif({ kind, side, name, widths, width, height, sizes, mobile, head }) {
+  const img = <img src={`${A}/${name}-${widths[0]}.webp`} srcSet={srcset(name, widths)}
+    sizes={`(max-width: 900px) max(420px, 108vw), ${sizes}`} width={width} height={height} alt="" loading="lazy" decoding="async" />;
+  return <div className={`tm-motif${side ? ` is-${side}` : ''}${head ? ' is-head' : ''} tm-motif--${kind}`} aria-hidden="true">
+    <div className="tm-motif__y">
+      {mobile ? <picture><source media="(max-width: 759px)" srcSet={srcset(mobile[0], mobile[1])} width={mobile[2]} height={mobile[3]} />{img}</picture> : img}
+    </div>
+  </div>;
+}
+
+// 18 Lạc birds round a ring, 20° apart, heads leading counter-clockwise (art guide 4.1).
+function Birds({ colour = 'muc', className = 'tm-drum-birds', box = 464 }) {
+  return <svg className={className} viewBox={`${-box} ${-box} ${box * 2} ${box * 2}`} aria-hidden="true" focusable="false">
+    {BIRDS.map((a) => <g key={a} transform={`rotate(${a}) translate(0 -380)`}>
+      <image href={`${A}/chim-lac-${colour}-440.webp`} x="-56" y="-28.5" width="112" height="57" />
+    </g>)}
+  </svg>;
+}
+
+function Logo({ className }) {
+  return <svg className={className} viewBox="-72.8 -72.8 145.6 145.6" aria-hidden="true" focusable="false"><Khe /></svg>;
+}
+
+export function ThuyMacHome({ lang, copied, onCopy }) {
   const w = tm[lang];
-  return <main id="main" className="tm">
-    <TmHero t={t} w={w} lang={lang} />
-    <TmBacking t={t} lang={lang} />
-    <div className="tm-partners"><Partners t={t} /></div>
-    <div className="tm-whatsnew">
-      <img className="tm-bg tm-bg-bird" src="/assets/thuymac/chim-lac-lon.webp" alt="" width="883" height="450" loading="lazy" />
-      <img className="tm-bg tm-bg-bird is-small" src="/assets/thuymac/chim-lac-lon.webp" alt="" width="883" height="450" loading="lazy" />
-      <WhatsNew t={t} />
+  const main = useRef(null);
+  const [step, setStep] = useState(-1);
+  useEffect(() => {
+    const el = main.current; if (!el) return undefined;
+    const offs = [attachLamp(el), attachDot(el, { setStep })];
+    return () => offs.forEach((off) => off());
+  }, []);
+  return <main id="main" className="tm" ref={main}>
+    <Intro w={w} />
+    <Journey w={w} />
+    <div className="tm-chain">
+      <StepBar w={w} step={step} />
+      <span className="tm-rail" aria-hidden="true" />
+      {w.steps.map((s, i) => <span key={s[0]} className={`tm-rail-num${i === 0 || i === 4 ? ' is-ink' : ''}`} aria-hidden="true">{pad2(i + 1)}</span>)}
+      <svg className="tm-link" aria-hidden="true" focusable="false"><path /></svg>
+      <Step n={1} w={w} ink scene={<UsbScene w={w} status={w.steps[0][2]} />}>
+        <p className="tm-lead">{w.usb.lead}</p>
+        <ul className="tm-points">{w.usb.points.map((p) => <li key={p}>{p}</li>)}</ul>
+        <p className="tm-links is-stack">
+          <a href={from(links.download, 'editions')}>{w.usb.links[0]}</a>
+          <a href={from(links.downloadXfce, 'editions')}>{w.usb.links[1]}</a>
+        </p>
+      </Step>
+      <Step n={2} w={w} rail scene={<TypingScene w={w} status={w.steps[1][2]} />}
+        motif={<Motif kind="sen" side="left" name="hoa-sen-muc" widths={[710, 480]} width="710" height="659" sizes="min(57vw, 900px)" />}>
+        <p className="tm-lead">{w.typing.lead}</p>
+        <ul className="tm-points">{w.typing.points.map((p) => <li key={p}>{p}</li>)}</ul>
+        <p className="tm-links tm-safe"><a href={lang === 'vi' ? '/go-tieng-viet/' : '/en/vietnamese-typing/'}>{w.typing.link}</a></p>
+      </Step>
+      <Step n={3} w={w} scene={<PrinterScene w={w} status={w.steps[2][2]} />}>
+        <p className="tm-lead">{w.printer.lead}</p>
+        <ul className="tm-points is-actions">{w.printer.actions.map(([verb, rest]) => <li key={verb}><b>{verb}</b>{rest}</li>)}</ul>
+        <p className="tm-caption">{w.printer.caption}</p>
+        <p className="tm-links"><a href={lang === 'vi' ? '/may-in/' : '/en/printers/'}>{w.printer.link}</a></p>
+      </Step>
+      <Step n={4} w={w} scene={<AppsScene w={w} status={w.steps[3][2]} />}>
+        <p className="tm-lead">{w.apps.lead}</p>
+        <ul className="tm-points">{w.apps.points.map((p) => <li key={p}>{p}</li>)}</ul>
+        <p className="tm-links"><a href={links.apps} {...newTab}>{w.apps.link}</a></p>
+      </Step>
+      <Step n={5} w={w} ink scene={<UpdateScene w={w} status={w.steps[4][2]} />}>
+        <p className="tm-lead">{w.update.lead}</p>
+        <ul className="tm-points">{w.update.points.map((p) => <li key={p}>{p}</li>)}</ul>
+        <p className="tm-links">{w.update.linkLead} <a href="#hoi-5">{w.update.link}</a></p>
+      </Step>
+      <Step n={6} w={w} rail scene={<HelpScene w={w} status={w.steps[5][2]} />}
+        motif={<Motif kind="nguoi" side="left" name="doan-nguoi-muc" widths={[1264, 860, 560]} width="1264" height="383" sizes="min(69vw, 1100px)" mobile={['doan-nguoi-m-muc', [630], 630, 383]} />}>
+        <p className="tm-lead">{w.help.lead}</p>
+        <ul className="tm-points">{w.help.points.map((p) => <li key={p}>{p}</li>)}</ul>
+        <p className="tm-links tm-safe tm-channels">
+          {w.help.channels[0]}<a href={links.facebook} {...newTab}>{w.help.channels[1]}</a>{w.help.channels[2]}
+          <a href={links.telegram} {...newTab}>{w.help.channels[3]}</a>{w.help.channels[4]}
+          <a href={links.discord} {...newTab}>{w.help.channels[5]}</a>{w.help.channels[6]}
+        </p>
+      </Step>
+      <Loop w={w} />
+      <span className="tm-dot" aria-hidden="true" hidden />
     </div>
-    <TmJourney w={w} />
-    <TmChain w={w}>
-      <Step n={1} w={w}><Editions t={t} /></Step>
-      <Step n={2} w={w}><TmTyping t={t} w={w} lang={lang} /></Step>
-      <Step n={3} w={w}><TmPrinters t={t} w={w} lang={lang} /></Step>
-      <Step n={4} w={w}><TmApps t={t} /></Step>
-      <Step n={5} w={w} dark><TmUpdate t={t} w={w} copied={copied} onCopy={onCopy} /></Step>
-      <Step n={6} w={w}><TmHelp t={t} w={w} repo={repo} contributors={contributors} githubError={githubError} /></Step>
-    </TmChain>
-    <div className="tm-orgs"><Orgs t={t} lang={lang} /></div>
-    <DailyWallpaper t={t} />
-    <NewsHome lang={lang} />
-    <div className="tm-faq">
-      <div className="tm-bg tm-bg-drum" aria-hidden="true"><Drum id="faq-drum" birds={8} /></div>
-      <Faq t={t} />
-    </div>
-    <TmDownload t={t} w={w} />
+    <Orgs w={w} />
+    <Viet w={w} />
+    <News w={w} lang={lang} />
+    <Faq w={w} copied={copied} onCopy={onCopy} />
+    <Download w={w} />
+    <Give w={w} lang={lang} />
   </main>;
 }
 
-/* ---------- Hero: the drum first, then the headline ---------- */
+/* ---------- M1–M2: the drum, then the headline ---------- */
 
-function TmHero({ t, w, lang }) {
+function Intro({ w }) {
   const box = useRef(null);
-  const drum = useRef(null);
-  const telex = useTelex(t.telex, t.heroTyped);
   useEffect(() => {
-    const el = box.current; const d = drum.current; if (!el || !d) return undefined;
-    if (reduced()) return undefined;
-    const stage = el.firstElementChild;
-    let turn = 0; let raf = 0; let x0 = null;
-    const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - ((-2 * x + 2) ** 3) / 2);
-    const lerp = (a, b, k) => a + (b - a) * k;
-    const layout = () => {
-      raf = 0;
-      const W = stage.clientWidth; const H = stage.clientHeight; const phone = W < 760;
-      const head = document.querySelector('.site-header')?.offsetHeight ?? 0;
-      const p = ease(Math.min(1, Math.max(0, (head - el.getBoundingClientRect().top) / H)));
-      // Start: the whole drum, its khế at the centre of the screen. End: the drum sits at the right of the page,
-      // a little past its edge, beside the headline.
-      const page = Math.min(1200, W - 48); const right = (W + page) / 2;
-      const D0 = phone ? W - 28 : Math.min(W - 48, H * 0.78);
-      const c0 = [W / 2, H * (phone ? 0.45 : 0.46)];
-      const D1 = phone ? W * 1.3 : Math.min(page * (W < 1200 ? 0.52 : 0.56), H * 0.96);
-      const c1 = phone ? [W / 2, H * 0.52] : [right - D1 * 0.4, H * 0.5];
-      d.style.width = `${D0}px`; d.style.height = `${D0}px`; d.style.left = '0'; d.style.top = '0';
-      d.style.transform = `translate(${lerp(c0[0], c1[0], p) - D0 / 2}px, ${lerp(c0[1], c1[1], p) - D0 / 2}px) scale(${lerp(1, D1 / D0, p)}) rotate(${turn - p * 40}deg)`;
-      d.style.opacity = phone ? String(lerp(1, 0.14, p)) : '';
-      el.style.setProperty('--p', p.toFixed(3));
-    };
-    const ask = () => { if (!raf) raf = requestAnimationFrame(layout); };
-    const down = (e) => { x0 = e.clientX; d.setPointerCapture?.(e.pointerId); d.classList.add('is-dragging'); };
-    const up = () => { x0 = null; d.classList.remove('is-dragging'); };
-    const move = (e) => { if (x0 === null) return; turn -= (e.clientX - x0) * 0.25; x0 = e.clientX; ask(); };
-    layout();
-    window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask);
-    d.addEventListener('pointerdown', down); d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up); d.addEventListener('pointermove', move);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask);
-      d.removeEventListener('pointerdown', down); d.removeEventListener('pointerup', up); d.removeEventListener('pointercancel', up); d.removeEventListener('pointermove', move);
-    };
-  }, []);
-  return <>
-    <section className="tm-intro" id="overview" aria-labelledby="hero-title" ref={box}>
-      <div className="tm-stage">
-        <div className="tm-drum-wrap" ref={drum}><Drum id="hero-drum" title={w.drumTitle} /></div>
-        <p className="tm-hint" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66" /><path d="M20 4v4.5h-4.5" /></svg>
-          <span><b>{w.hint[0]}</b> · {w.hint[1]}</span>
-        </p>
-      </div>
-      <div className="tm-hero">
-        <div className="tm-hero-copy">
-          <h1 id="hero-title" className="tm-h1" aria-label={`${t.heroLine} ${t.heroTyped}`}>
-            <span className="tm-h1-line">{t.heroLine}</span>{' '}
-            <span className={`tm-h1-typed${telex.typing ? ' is-typing' : ''}`} data-final={t.heroTyped}><span>{telex.text}</span></span>
-          </h1>
-          <p className="tm-hero-intro">{t.heroIntro}</p>
-          <div className="tm-hero-actions">
-            <a className="btn btn-amber btn-large" href={from(links.download, 'hero')}><span>{t.downloadCinnamon}</span><small>{t.downloadCinnamonNote}</small></a>
-            <a className="btn btn-outline btn-large" href={from(links.downloadXfce, 'hero')}><span>{t.downloadXfce}</span><small>{t.downloadXfceNote}</small></a>
+    const el = box.current; if (!el) return undefined;
+    const offs = [attachStage(el), attachDrum(el.querySelector('.tm-drum'), w.intro.turned)];
+    return () => offs.forEach((off) => off());
+  }, [w]);
+  const h = w.hero;
+  const monthly = unikornBadges[3][0];
+  return <section className="tm-intro tm-band is-paper" id="overview" aria-labelledby="hero-title" ref={box}>
+    <div className="tm-stage">
+      <div className="tm-drum-wrap">
+        <div className="tm-drum" role="slider" tabIndex={0} aria-label={w.intro.drum}
+          aria-valuemin={0} aria-valuemax={359} aria-valuenow={0} aria-valuetext={w.intro.turned(0)}>
+          <span className="tm-drum-rim" /><span className="tm-drum-core" />
+          <div className="tm-drum-spin">
+            <img className="tm-drum-face" src={`${A}/trong-mat-muc-928.webp`} srcSet={srcset('trong-mat-muc', [928, 640, 420])}
+              sizes="min(68svh, 88vw)" width="928" height="928" alt="" draggable="false" fetchpriority="high" decoding="async" />
+            <Birds />
           </div>
-          <p className="tm-hero-mirror">{t.mirrorLead} <a href={from(links.mirrorCinnamon, 'hero')}>{t.mirrorCinnamon}</a>, <a href={from(links.mirrorXfce, 'hero')}>{t.mirrorXfce}</a>.</p>
-          <p className="tm-hero-links"><a href="#whats-new">{t.heroNew}</a><a href="#ota">{t.heroUpgrade}</a><a href="/support/">{t.heroDonate}</a><a href={links.repo}>{t.heroSource}</a></p>
+          <Logo className="tm-drum-logo" />
         </div>
       </div>
-      <Mist id="mist-hero" seed={1} className="is-hero" />
-    </section>
-    <div className="tm-wrap tm-hero-foot">
-      <dl className="tm-hero-facts">{t.heroFacts.map(([term, detail]) => <div key={term}><dt>{term}</dt><dd>{detail}</dd></div>)}</dl>
-      <div className="tm-hero-card"><DongHanhHero lang={lang} /></div>
+      <p className="tm-tagline">{w.intro.tagline}</p>
+      <p className="tm-hint" aria-hidden="true">{w.intro.hint}</p>
+      <a className="tm-skip" href="#hero-title">{w.intro.skip}</a>
+      <img className="tm-mist" src={`${A}/nui-da-voi-muc-1344.webp`} srcSet={srcset('nui-da-voi-muc', [1344, 960, 640])}
+        sizes="100vw" width="1344" height="372" alt="" loading="lazy" decoding="async" />
     </div>
-  </>;
-}
-
-/* ---------- Đồng hành: the donation card, Unikorn and its badges ---------- */
-
-function TmBacking({ t, lang }) {
-  return <section className="tm-backing" id="support" aria-labelledby="backing-title">
-    <div className="tm-wrap tm-backing-grid">
-      <div className="tm-backing-text">
-        <p className="tm-eyebrow">Unikorn</p>
-        <h2 id="backing-title" className="tm-h2">{t.supportTitle}</h2>
-        <p className="tm-lead">{t.supportLead} {t.backing.donateLine}</p>
-        <div className="tm-row">
-          <a className="btn btn-amber" href={links.unikorn} {...newTab}>{t.supportAction}</a>
-          <a className="btn btn-outline" id="donate" href="/support/">{t.heroDonate}</a>
+    <div className="tm-hero">
+      <div className="tm-hero-copy">
+        <h1 id="hero-title" className="tm-h1" tabIndex={-1}><span className="tm-h1-line">{h.line}</span> <span className="tm-h1-typed">{h.typed}</span></h1>
+        <p className="tm-sub">{h.sub}</p>
+        <div className="tm-actions">
+          <a className="tm-btn is-main" href={from(links.download, 'hero')}><span>{h.main[0]}</span><small>{h.main[1]}</small></a>
+          <a className="tm-btn is-line" href="#cach-hoat-dong">{h.how}</a>
         </div>
+        <p className="tm-xfce tm-safe"><a href={from(links.downloadXfce, 'hero')}>{h.xfce}</a></p>
+        <p className="tm-calm">{h.calm}</p>
+        <ul className="tm-facts">
+          {h.facts.map(([a, b]) => <li key={a}><b>{a}</b><span>{b}</span></li>)}
+          <li className="tm-badge tm-safe">
+            <a href={links.unikorn} {...newTab}><img src={monthly} alt={h.badgeAlt} width="209" height="40" loading="lazy" /></a>
+            <a href={links.unikorn} {...newTab}>{h.badgeLink}</a>
+          </li>
+        </ul>
       </div>
-      <ul className="tm-badges">
-        {unikornBadges.map(([src, width], index) => <li key={src}>
-          <a href={links.unikorn} {...newTab}><img src={src} alt={t.backing.badges[index]} width={width} height="64" loading="lazy" /></a>
-        </li>)}
-      </ul>
     </div>
   </section>;
 }
 
-/* ---------- The journey diagram ---------- */
+/* ---------- M3: how it works ---------- */
 
-const ICONS = [
-  // USB stick
-  <g key="usb"><rect x="-9" y="-4" width="18" height="22" rx="3" /><path d="M-6 -4v-10h12v10M-2 -10h0M2 -10h0" /></g>,
-  // the Vietnamese letter Đ
-  <text key="d" x="0" y="9" textAnchor="middle" fontSize="27" fontWeight="800" stroke="none" fill="currentColor">Đ</text>,
-  // printer
-  <g key="pr"><path d="M-10 -4v-10h20v10" /><rect x="-14" y="-4" width="28" height="14" rx="3" /><path d="M-8 6h16v10h-16z" /></g>,
-  // app grid
-  <g key="ap"><rect x="-13" y="-13" width="10" height="10" rx="2" /><rect x="3" y="-13" width="10" height="10" rx="2" /><rect x="-13" y="3" width="10" height="10" rx="2" /><rect x="3" y="3" width="10" height="10" rx="2" /></g>,
-  // update arrows
-  <g key="up"><path d="M-12 -2a12 12 0 0 1 21-7M12 2a12 12 0 0 1-21 7" /><path d="M9 -15v7h-7M-9 15v-7h7" /></g>,
-  // question mark in a speech bubble
-  <g key="q"><path d="M-14 -12h28v20h-16l-8 7v-7h-4z" /><path d="M-3.5 -5a3.5 3.5 0 1 1 4.5 3.4c-.8.3-1 .8-1 1.6" /><path d="M0 4.5h0" /></g>,
-];
+const NODES = [440, 588, 736, 884, 1060, 1196];
+const LINE_Y = 160;
+const IN_Y = [120, 222, 266];
+const WAY = `M 168 ${IN_Y[0]} L 330 ${IN_Y[0]} C 372 ${IN_Y[0]}, 372 ${LINE_Y}, 404 ${LINE_Y} L ${NODES[0] - 22} ${LINE_Y}`;
+const ARC = `M ${NODES[5]} 262 C ${NODES[5]} 330, ${NODES[4]} 330, ${NODES[4]} 262`;
 
-// Splits a short line into two lines of about the same length, for the notes under the diagram's steps.
 function twoLines(text) {
+  if (text.length <= 18) return [text, ''];
   const words = text.split(' ');
   let best = [text, '']; let worst = Infinity;
   for (let i = 1; i < words.length; i += 1) {
@@ -183,326 +185,357 @@ function twoLines(text) {
   return best;
 }
 
-// The journey: which edition a computer takes, the four things that happen once on the first day, then the cycle
-// that keeps going (the computer updates itself; you ask from the taskbar; what you report comes back as a fix).
-// An amber pearl runs the route and lights each step as it reaches it.
-const Y = 190;
-const XS = [420, 575, 730, 885, 1075, 1240];
-const IN_Y = [120, 250, 290];
-const LANE_Y = [120, 270];
-const ROUTES = [
-  `M 215 ${IN_Y[0]} L 342 ${LANE_Y[0]} C 372 ${LANE_Y[0]}, 352 ${Y}, 380 ${Y} L ${XS[5]} ${Y}`,
-  `M 215 ${IN_Y[1]} C 236 ${IN_Y[1]}, 236 ${LANE_Y[1]}, 258 ${LANE_Y[1]} L 342 ${LANE_Y[1]} C 372 ${LANE_Y[1]}, 352 ${Y}, 380 ${Y} L ${XS[5]} ${Y}`,
-];
-const CYCLE = `M ${XS[5]} ${Y} L ${XS[5]} ${Y - 40} C ${XS[5]} ${Y - 118}, ${XS[4]} ${Y - 118}, ${XS[4]} ${Y - 40} L ${XS[4]} ${Y} L ${XS[5]} ${Y}`;
-
-function TmJourney({ w }) {
+function Journey({ w }) {
   const j = w.journey;
-  const map = useRef(null);
-  useEffect(() => {
-    const svg = map.current; if (!svg || reduced()) return undefined;
-    const dot = svg.querySelector('.tm-dot');
-    const routes = [...svg.querySelectorAll('.tm-route')];
-    const cycle = svg.querySelector('.tm-cycle');
-    const nodes = [...svg.querySelectorAll('[data-at]')].map((n) => ({ n, x: +n.dataset.at.split(',')[0], y: +n.dataset.at.split(',')[1], r: +(n.dataset.r || 44) }));
-    const SPEED = 0.24; // svg units per millisecond
-    let raf = 0; let run = 0; let start = 0; let visible = false;
-    const legs = () => {
-      const route = routes[run % 2];
-      return [{ p: route, len: route.getTotalLength() }, { p: cycle, len: cycle.getTotalLength() }, { p: cycle, len: cycle.getTotalLength() }];
-    };
-    let plan = legs();
-    const reset = () => { nodes.forEach(({ n }) => n.classList.remove('is-lit', 'is-done')); };
-    const frame = (now) => {
-      raf = 0;
-      if (!start) start = now;
-      let t = (now - start) * SPEED;
-      let leg = 0;
-      while (leg < plan.length && t > plan[leg].len) { t -= plan[leg].len; leg += 1; }
-      if (leg >= plan.length) {
-        // rest a moment with every step lit, then start again from the other edition
-        dot.style.opacity = '0';
-        if (t > 260) { run += 1; plan = legs(); start = now; reset(); }
-      } else {
-        const pt = plan[leg].p.getPointAtLength(t);
-        dot.setAttribute('cx', pt.x.toFixed(1)); dot.setAttribute('cy', pt.y.toFixed(1)); dot.style.opacity = '1';
-        nodes.forEach((o) => {
-          const near = Math.hypot(o.x - pt.x, o.y - pt.y) < o.r;
-          if (near) o.n.classList.add('is-lit', 'is-done'); else o.n.classList.remove('is-lit');
-        });
-      }
-      if (visible) raf = requestAnimationFrame(frame);
-    };
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (visible && !raf) { start = 0; raf = requestAnimationFrame(frame); }
-    }, { threshold: 0.2 });
-    io.observe(svg);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
-  }, []);
-  return <section className="tm-journey" id="cach-hoat-dong" aria-labelledby="journey-title">
-    <img className="tm-bg tm-bg-flock" src="/assets/thuymac/chim-lac-lon.webp" alt="" width="883" height="450" loading="lazy" />
+  const chipW = Math.max(56, j.example.length * 8 + 16); // the "Ví dụ" / "Example" chip fits its word
+  return <section className="tm-band is-paper tm-journey" id="cach-hoat-dong" aria-labelledby="journey-title">
     <div className="tm-wrap">
-      <header className="tm-journey-head">
+      <header className="tm-head tm-journey-head">
+        <Motif kind="thuyen" head name="thuyen-dong-son-muc" widths={[1193, 800, 520]} width="1193" height="404" sizes="min(62.5vw, 1000px)" />
         <div>
           <p className="tm-eyebrow">{j.eyebrow}</p>
-          <h2 id="journey-title" className="tm-display">{j.title[0]} <em>{j.title[1]}</em></h2>
+          <h2 id="journey-title" className="tm-h2">{j.title[0]}<br />{j.title[1]}</h2>
         </div>
         <p className="tm-lead">{j.lead}</p>
       </header>
       <figure className="tm-map">
-        <svg viewBox="0 0 1320 400" role="img" aria-labelledby="journey-title" ref={map}>
-          <text x="40" y="78" className="tm-map-label">{j.inputsLabel}</text>
-          {j.inputs.map(([label], i) => <text key={label} x="40" y={IN_Y[i] + 5} className="tm-map-in" data-at={`120,${IN_Y[i]}`} data-r="100">{label}</text>)}
-          <path d={`M 215 ${IN_Y[0]} L 258 ${LANE_Y[0]}`} className="tm-map-thin" />
-          <path d={`M 215 ${IN_Y[1]} C 236 ${IN_Y[1]}, 236 ${LANE_Y[1]}, 258 ${LANE_Y[1]} M 215 ${IN_Y[2]} C 236 ${IN_Y[2]}, 236 ${LANE_Y[1]}, 258 ${LANE_Y[1]}`} className="tm-map-thin" />
-          {j.lanes.map((lane, i) => <g key={lane}>
-            <path d={`M 342 ${LANE_Y[i]} C 372 ${LANE_Y[i]}, 352 ${Y}, 380 ${Y}`} className="tm-map-line" />
-            <g className="tm-map-lane" data-at={`300,${LANE_Y[i]}`} data-r="46" transform={`translate(300 ${LANE_Y[i]})`}>
-              <rect x="-42" y="-16" width="84" height="32" rx="8" />
-              <text y="5.5" textAnchor="middle">{lane}</text>
-            </g>
-          </g>)}
-          <path d={`M 380 ${Y} L ${XS[5]} ${Y}`} className="tm-map-line" />
-          <path d={`M ${XS[5]} ${Y - 40} C ${XS[5]} ${Y - 118}, ${XS[4]} ${Y - 118}, ${XS[4]} ${Y - 40}`} className="tm-map-line is-cycle" />
-          <path d={`M ${XS[4] - 6} ${Y - 52} L ${XS[4]} ${Y - 42} L ${XS[4] + 6} ${Y - 52}`} className="tm-map-arrow" />
-          <text x={(XS[4] + XS[5]) / 2} y={Y - 128} textAnchor="middle" className="tm-map-loop">
-            {twoLines(j.loop).map((line, k) => <tspan key={k} x={(XS[4] + XS[5]) / 2} dy={k ? 17 : 0}>{line}</tspan>)}
+        <svg viewBox="0 0 1240 390" role="img" aria-labelledby="journey-title">
+          <text x="0" y="56" className="tm-map-label">{j.inputsLabel}</text>
+          {j.inputs.map(([label], i) => <text key={label} x="0" y={IN_Y[i] + 5} className="tm-map-in">{label}</text>)}
+          <path d={`M 196 ${IN_Y[0]} L 330 ${IN_Y[0]} C 372 ${IN_Y[0]}, 372 ${LINE_Y}, 404 ${LINE_Y}`} className="tm-map-line" />
+          <text x="214" y={IN_Y[0] - 12} className="tm-map-lane">{j.lanes[0]}</text>
+          <path d={`M 126 ${IN_Y[1]} L 200 ${IN_Y[1]} C 240 ${IN_Y[1]}, 240 244, 262 244 M 190 ${IN_Y[2]} L 200 ${IN_Y[2]} C 240 ${IN_Y[2]}, 240 244, 262 244 L 330 244 C 372 244, 372 ${LINE_Y}, 404 ${LINE_Y}`} className="tm-map-line is-grey" />
+          <text x="268" y="234" className="tm-map-lane is-grey">{j.lanes[1]}</text>
+          <path d={`M 404 ${LINE_Y} L ${NODES[5]} ${LINE_Y}`} className="tm-map-line" />
+          <path d={`M ${NODES[0]} ${LINE_Y} L ${NODES[5]} ${LINE_Y}`} className="tm-map-route" />
+          <path d={ARC} className="tm-map-line is-arc" />
+          <path d={ARC} className="tm-map-route" />
+          <path d={`M ${NODES[4] - 6} 274 L ${NODES[4]} 263 L ${NODES[4] + 6} 274`} className="tm-map-line is-head" />
+          <text x={(NODES[4] + NODES[5]) / 2} y="350" textAnchor="middle" className="tm-map-note">
+            {twoLines(j.loop).map((line, k) => <tspan key={k} x={(NODES[4] + NODES[5]) / 2} dy={k ? 17 : 0}>{line}</tspan>)}
           </text>
-          {XS.map((x, i) => <g key={x} transform={`translate(${x} ${Y})`} className="tm-map-node" data-at={`${x},${Y}`}>
-            <rect x="-40" y="-40" width="80" height="80" rx="18" />
-            <g className="tm-map-icon">{ICONS[i]}</g>
-            <text y="70" textAnchor="middle" className="tm-map-num">{String(i + 1).padStart(2, '0')}</text>
-            <text y="98" textAnchor="middle" className="tm-map-step">{j.steps[i][0]}</text>
-            <text y="122" textAnchor="middle" className="tm-map-note">{twoLines(j.steps[i][1]).map((line, k) => <tspan key={k} x="0" dy={k ? 18 : 0}>{line}</tspan>)}</text>
-          </g>)}
-          <path d={`M 380 342 v 8 H ${XS[3] + 40} v -8`} className="tm-map-bracket" />
-          <text x={(380 + XS[3] + 40) / 2} y="374" textAnchor="middle" className="tm-map-group">{j.groups[0]}</text>
-          <path d={`M ${XS[4] - 40} 342 v 8 H ${XS[5] + 60} v -8`} className="tm-map-bracket" />
-          <text x={(XS[4] - 40 + XS[5] + 60) / 2} y="374" textAnchor="middle" className="tm-map-group">{j.groups[1]}</text>
-          {ROUTES.map((d) => <path key={d} d={d} className="tm-route" />)}
-          <path d={CYCLE} className="tm-route tm-cycle" />
-          <circle r="7" cx="215" cy={IN_Y[0]} className="tm-dot" />
+          <path d={WAY} className="tm-way" />
+          <g className="tm-map-example" transform={`translate(140 ${IN_Y[0]})`}><rect x="0" y="-13" width={chipW} height="26" rx="13" /><text x={chipW / 2} y="4.5" textAnchor="middle">{j.example}</text></g>
+          <path d={`M 418 92 v -10 H ${NODES[3] + 22} v 10`} className="tm-map-bracket" />
+          <text x={(418 + NODES[3] + 22) / 2} y="70" textAnchor="middle" className="tm-map-group">{j.groups[0]}</text>
+          <path d={`M ${NODES[4] - 22} 92 v -10 H ${NODES[5] + 22} v 10`} className="tm-map-bracket" />
+          <text x={(NODES[4] + NODES[5]) / 2} y="70" textAnchor="middle" className="tm-map-group">{j.groups[1]}</text>
+          {NODES.map((x, i) => {
+            const [a, b] = twoLines(w.steps[i][1]);
+            return <a key={x} href={`#buoc-${pad2(i + 1)}`} className="tm-map-node">
+              <circle cx={x} cy={LINE_Y} r="22" />
+              <text x={x} y={LINE_Y + 4.5} textAnchor="middle" className="tm-map-num">{pad2(i + 1)}</text>
+              <text x={x} y={LINE_Y + 48} textAnchor="middle" className="tm-map-step">{w.steps[i][0]}</text>
+              <text x={x} y={LINE_Y + 68} textAnchor="middle" className="tm-map-sub"><tspan x={x}>{a}</tspan>{b && <tspan x={x} dy="17">{b}</tspan>}</text>
+            </a>;
+          })}
         </svg>
         <div className="tm-map-list">
-          <p className="tm-map-list-in"><b>{j.inputsLabel}</b>{j.inputs.map(([label, lane]) => <span key={label}>{label} → {j.lanes[lane]}</span>)}</p>
+          <p className="tm-map-list-label">{j.inputsLabel}</p>
+          <p className="tm-map-list-in">
+            {j.inputs.map(([label], i) => <span key={label} className={i === 0 ? 'is-example' : ''}>{label}{i === 0 && <em data-from="">{j.example}</em>}</span>)}
+          </p>
+          <p className="tm-map-list-lanes">{j.lanes.map((lane, i) => <span key={lane} className={i ? 'is-grey' : ''}>{lane}</span>)}</p>
           {[[0, 4], [4, 6]].map(([a, b], g) => <div key={g}>
             <p className="tm-map-list-group">{j.groups[g]}</p>
-            <ol start={a + 1}>{j.steps.slice(a, b).map(([title, text], i) => <li key={title}><span>{String(a + i + 1).padStart(2, '0')}</span><strong>{title}</strong>{text}</li>)}</ol>
+            <ol start={a + 1} className={g === 0 ? 'tm-way-list' : ''}>{w.steps.slice(a, b).map(([title, text], i) => <li key={title}>
+              <a href={`#buoc-${pad2(a + i + 1)}`}><span className="tm-map-list-num" data-to={a + i === 0 ? '' : undefined}>{pad2(a + i + 1)}</span><strong>{title}</strong><small>{text}</small></a>
+            </li>)}</ol>
           </div>)}
-          <p className="tm-map-list-loop">{j.loop}</p>
+          <p className="tm-map-list-loop">↻ {j.loop}</p>
         </div>
       </figure>
+      <p className="tm-bridge">{j.bridge}</p>
     </div>
   </section>;
 }
 
-/* ---------- The chain of steps, with the thread, the step bar and the computer's card ---------- */
+/* ---------- M4–M10: the step bar, the six steps and the closing card ---------- */
 
-function TmChain({ w, children }) {
-  const box = useRef(null);
-  const thread = useRef(null);
-  const [step, setStep] = useState(0);
-  const [inside, setInside] = useState(false);
+function StepBar({ w, step }) {
+  const cell = useRef([]);
   useEffect(() => {
-    const el = box.current; if (!el) return undefined;
-    const steps = [...el.querySelectorAll('.tm-step')];
-    let raf = 0;
-    const tick = () => {
-      raf = 0;
-      const r = el.getBoundingClientRect(); const H = window.innerHeight;
-      setInside(r.top < H * 0.5 && r.bottom > H * 0.5);
-      const y = Math.min(r.height, Math.max(0, H * 0.5 - r.top));
-      if (thread.current) thread.current.style.setProperty('--y', `${y}px`);
-      let n = 0; steps.forEach((s, i) => { if (s.getBoundingClientRect().top < H * 0.55) n = i; });
-      steps.forEach((s, i) => { s.classList.toggle('is-on', i === n); s.classList.toggle('is-done', i < n); });
-      setStep(n);
-    };
-    const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    tick();
-    window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask); };
-  }, []);
-  return <div className={`tm-chain${inside ? ' is-inside' : ''}`} ref={box}>
-    <nav className="tm-bar" aria-label={w.journey.eyebrow}>
-      <div className="tm-bar-in">
-        <p className="tm-token" aria-hidden="true">
-          <span className="tm-token-name">{w.machine}</span>
-          <span className="tm-token-state"><Khe5 />{w.states[step]}</span>
-        </p>
-        <ol>{w.bar.map((label, i) => <li key={label} className={i === step ? 'is-on' : i < step ? 'is-done' : ''}><span>{String(i + 1).padStart(2, '0')}</span>{label}</li>)}</ol>
-      </div>
-    </nav>
-    <div className="tm-thread" aria-hidden="true" ref={thread}><b /><i /></div>
-    {children}
-  </div>;
+    // phones: keep the open step in the middle of the scrolling bar
+    const el = cell.current[Math.min(step, 5)]; if (!el || window.innerWidth > 759) return;
+    const list = el.parentElement;
+    list.scrollTo({ left: el.offsetLeft - (list.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' });
+  }, [step]);
+  const current = step >= 0 ? w.steps[Math.min(step, 5)][2] : '';
+  return <nav className="tm-bar" aria-label={w.barLabel}>
+    <div className="tm-bar-in">
+      <p className="tm-bar-machine">{w.machine}</p>
+      <ol className="tm-bar-steps">{w.steps.map(([name], i) => {
+        const state = i === step ? 'is-on' : i < step ? 'is-done' : '';
+        return <li key={name} className={state} ref={(n) => { cell.current[i] = n; }}>
+          <a href={`#buoc-${pad2(i + 1)}`} aria-current={i === step ? 'step' : undefined}>
+            <span className="tm-ring" aria-hidden="true">{i < step ? '✓' : i + 1}</span><span>{name}</span>
+          </a>
+        </li>;
+      })}</ol>
+    </div>
+    <p className={`tm-pill${current && step < 6 ? ' is-shown' : ''}`} aria-hidden="true">{current}</p>
+  </nav>;
 }
 
-function Khe5() {
-  return <svg viewBox="-12 -12 24 24" width="14" height="14" aria-hidden="true"><circle r="11" fill="#f9a825" /><g fill="#fff">{[0, 72, 144, 216, 288].map((a) => <path key={a} d="M0 0Q4-3 0-8-4-3 0 0" transform={`rotate(${a})`} />)}</g></svg>;
-}
-
-function Step({ n, w, dark, children }) {
-  return <div className={`tm-step${dark ? ' is-dark' : ''}`} data-step={n}>
-    <p className="tm-seal" aria-hidden="true"><span>{w.seal}</span><b>{String(n).padStart(2, '0')}</b></p>
-    {children}
-  </div>;
-}
-
-/* ---------- Step 2: typing, drawn ---------- */
-
-function TmTyping({ t, w, lang }) {
-  const g = t.typingHome;
-  const c = w.typing;
-  const telex = useTelex(t.telex, t.heroTyped);
-  return <section className="tm-section" id="go-tieng-viet" aria-labelledby="go-tieng-viet-title">
+function Step({ n, w, ink, rail, motif, scene, children }) {
+  const id = `buoc-${pad2(n)}`;
+  const title = [w.usb, w.typing, w.printer, w.apps, w.update, w.help][n - 1].title;
+  return <section className={`tm-band tm-step ${ink ? 'is-ink' : 'is-paper'}${rail ? ' has-rail' : ''}`} aria-labelledby={id} data-step={n}>
+    {motif}
+    <span className="tm-branch" aria-hidden="true" />
     <div className="tm-wrap tm-split">
       <div className="tm-text">
-        <h2 id="go-tieng-viet-title" className="tm-h2">{g.title}</h2>
-        <p className="tm-lead">{g.lead}</p>
-        <ul className="ticks tm-points">{g.points.map((point) => <li key={point}><Rich text={point} /></li>)}</ul>
-        <a className="btn btn-outline" href={pathOf('typing', lang)}>{g.link}</a>
+        <h2 id={id} className="tm-h2">{title}</h2>
+        {children}
       </div>
-      <div className="tm-visual">
-        <img className="tm-bg tm-lotus" src="/assets/thuymac/sen-lon.webp" alt="" width="663" height="834" loading="lazy" />
-        <div className="tm-card tm-typing" role="img" aria-label={`${c.keysLabel}: ${t.telex.map(([k]) => k).join('')} → ${t.heroTyped}`}>
-          <p className="tm-card-head"><span>{c.card}</span><span className="tm-chip">{c.mode}</span><span className="tm-tray">V</span></p>
-          <p className="tm-card-label">{c.keysLabel}</p>
-          <p className="tm-keys" translate="no">{t.telex.map(([key], i) => <kbd key={i} className={`${key === ' ' ? 'is-space' : ''}${i === telex.key ? ' is-down' : ''}`}>{key === ' ' ? '' : key}</kbd>)}</p>
-          <p className="tm-card-label">{c.outLabel}</p>
-          <p className="tm-typed"><span className={telex.typing ? 'is-typing' : ''}>{telex.text}</span></p>
-          <div className="tm-why"><p><b>{c.why}</b>{c.whyText}</p></div>
-          <p className="tm-switch"><kbd>{c.switchLabel}</kbd><span>{c.switchText}</span><span className="tm-tray is-a">A</span></p>
-        </div>
-      </div>
+      <div className="tm-media">{scene}</div>
     </div>
   </section>;
 }
 
-/* ---------- Step 3: printers and drivers ---------- */
-
-function TmPrinters({ t, w, lang }) {
-  const p = t.printers;
-  const d = w.driver;
-  const usbCount = canonUsbPrinters.length + captdriverPrinters.length;
-  return <section className="tm-section" id="printers" aria-labelledby="printers-title">
-    <div className="tm-wrap tm-split is-flipped">
+function Loop({ w }) {
+  const l = w.loop;
+  return <section className="tm-band is-ink tm-loop" aria-labelledby="khep-vong">
+    <div className="tm-motif is-right tm-motif--vong" aria-hidden="true"><div className="tm-motif__y"><div className="tm-ring">
+      <Birds colour="kem" className="tm-ring-birds" box={418} />
+    </div></div></div>
+    <div className="tm-wrap tm-split is-flip">
+      <div className="tm-card" role="img" aria-label={l.alt}>
+        <span className="tm-rail-turn" aria-hidden="true" />
+        <p className="tm-card-head">{w.machine}</p>
+        <ol className="tm-card-rows">{w.steps.map((s, i) => <li key={s[0]} data-row={i + 1}>
+          {i === 4 && <span className="tm-card-arc" aria-hidden="true" />}
+          <span className="tm-card-tick" aria-hidden="true">✓</span><b>{pad2(i + 1)}</b>{s[2]}
+        </li>)}</ol>
+        <p className="tm-card-last">{l.last}</p>
+      </div>
       <div className="tm-text">
-        <h2 id="printers-title" className="tm-h2">{p.title}</h2>
-        <p className="tm-lead">{p.lead}</p>
-        <ol className="steps tm-steps">{p.steps.map(([title, text]) => <li key={title}><strong>{title}</strong><span>{text}</span></li>)}</ol>
-        <a className="btn btn-outline" href={pathOf('printing', lang)}>{t.printing.home.link}</a>
-      </div>
-      <div className="tm-visual">
-        <div className="tm-card tm-driver" role="img" aria-label={`${d.card}: ${d.rows.map((r) => `${r[0]}, ${r[1]}`).join('; ')}`}>
-          <p className="tm-card-head"><span>{d.card}</span></p>
-          <ul>{d.rows.map(([name, state], i) => <li key={name} className={i === 3 ? 'is-hot' : i === 2 ? 'is-offer' : ''}>
-            <span className="tm-driver-mark" />
-            <span className="tm-driver-name">{name}<small>{state}</small></span>
-            {i === 3 && <span className="tm-driver-btn"><b>{d.install}</b><b>{d.installing}</b><b>{d.done}</b></span>}
-          </li>)}</ul>
+        <h2 id="khep-vong" className="tm-h2">{l.title}</h2>
+        <p className="tm-lead">{l.example}</p>
+        <div className="tm-actions">
+          <a className="tm-btn is-main" href={from(links.download, 'khep-vong')}><span>{w.hero.main[0]}</span><small>{w.hero.main[1]}</small></a>
         </div>
       </div>
-    </div>
-    <div className="tm-wrap">
-      <Tabs id="printers" className="printer-lists printer-tabs" label={p.title} tabs={[
-        {
-          key: 'usb',
-          label: <>{p.usbTitle} <span className="tab-count">{usbCount}</span></>,
-          content: <div>
-            <h3>{p.usbTitle} <span className="count">{usbCount} {p.models}</span></h3>
-            <p className="muted">{p.usbHow}</p>
-            <h4>{p.canonGroup}</h4>
-            <ModelList models={canonUsbPrinters} />
-            <h4>{p.captGroup} <span className="muted">({p.captSince})</span></h4>
-            <ModelList models={captdriverPrinters} note={p.experimental} />
-          </div>,
-        },
-        {
-          key: 'network',
-          label: <>{p.networkTitle} <span className="tab-count">{networkPrinters.length}</span></>,
-          content: <div>
-            <h3>{p.networkTitle} <span className="count">{networkPrinters.length} {p.models}</span></h3>
-            <p className="muted">{p.networkHow}</p>
-            <ModelList models={networkPrinters} />
-          </div>,
-        },
-      ]} />
-      <p className="note-box"><strong>{p.otherTitle}</strong> {p.other}</p>
-      <p className="footnote">{p.note}</p>
-      <figure className="tm-shot-small">
-        <img src={p.image[0]} alt={p.image[1]} width="1000" height="540" loading="lazy" decoding="async" />
-      </figure>
     </div>
   </section>;
 }
 
-/* ---------- Step 4: apps (the feature tabs, with the first-login screenshot that used to be the hero's) ---------- */
+/* ---------- M11: companies and schools ---------- */
 
-function TmApps({ t }) {
-  return <div className="tm-apps">
-    <Features t={t} />
+function Orgs({ w }) {
+  const o = w.orgs;
+  const [tab, setTab] = useState(0);
+  const tabs = useRef([]);
+  const key = (e) => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const next = (tab + d + o.tabs.length) % o.tabs.length;
+    setTab(next); tabs.current[next]?.focus();
+  };
+  const t = o.tabs[tab];
+  return <section className="tm-band is-deep tm-orgs" id="cong-ty-truong-hoc" aria-labelledby="orgs-title" data-tab={t.key}>
     <div className="tm-wrap">
-      <figure className="tm-hero-shot">
-        <img src={heroShot} srcSet={srcSetOf(heroShot)} sizes="(max-width: 960px) 100vw, 1100px" alt={t.heroShotAlt} {...sizeOf(heroShot)} loading="lazy" decoding="async" />
-      </figure>
-    </div>
-  </div>;
-}
-
-/* ---------- Step 5: updates, on a dark band ---------- */
-
-function TmUpdate({ t, w, copied, onCopy }) {
-  const u = w.update;
-  const versions = t.releaseNotes.slice(0, 12).map(([v]) => v).reverse();
-  return <div className="tm-update">
-    <Upgrade t={t} copied={copied} onCopy={onCopy}>
-      <div className="tm-card tm-updates" role="img" aria-label={`${u.card}: ${versions.join(', ')}`}>
-        <p className="tm-card-head"><span>{u.card}</span><span className="tm-chip is-on">{u.on}</span></p>
-        <ol className="tm-flow">{t.otaFlow.map(([, , caption], i) => <li key={caption}><span>{String(i + 1).padStart(2, '0')}</span>{caption}</li>)}</ol>
-        <p className="tm-card-label">{u.strip}</p>
-        <ol className="tm-versions">{versions.map((v, i) => <li key={v} className={i === versions.length - 1 ? 'is-now' : ''}><i />{v}{i === versions.length - 1 && <small>{u.current}</small>}</li>)}</ol>
+      <header className="tm-head tm-orgs-head">
+        <Motif kind="rong" head name="rong-ly-muc" widths={[1240, 860, 560]} width="1240" height="495" sizes="min(80vw, 1280px)" mobile={['rong-ly-m-muc', [600], 600, 380]} />
+        <Motif kind="kvc" head name="khue-van-cac-muc" widths={[750, 500]} width="750" height="350" sizes="min(61vw, 980px)" />
+        <div>
+          <p className="tm-eyebrow">{o.eyebrow}</p>
+          <h2 id="orgs-title" className="tm-h2">{o.title}</h2>
+        </div>
+        <p className="tm-lead">{o.lead}</p>
+      </header>
+      <div className="tm-tabs" role="tablist" aria-label={o.eyebrow} onKeyDown={key}>
+        {o.tabs.map((x, i) => <button key={x.key} type="button" role="tab" id={`tab-${x.key}`} aria-controls={`panel-${x.key}`}
+          aria-selected={i === tab} tabIndex={i === tab ? 0 : -1} ref={(n) => { tabs.current[i] = n; }} onClick={() => setTab(i)}>
+          <b>{x.name}</b><span>{x.sub}</span>
+        </button>)}
       </div>
-    </Upgrade>
-  </div>;
-}
-
-/* ---------- Step 6: help and the community ---------- */
-
-function TmHelp({ t, w, repo, contributors, githubError }) {
-  const h = w.help;
-  const help = t.features.find((f) => f.id === 'help');
-  return <div className="tm-help">
-    <section className="tm-section" aria-labelledby="tm-help-title">
-      <div className="tm-wrap tm-split">
+      {o.tabs.map((x, i) => <div key={x.key} className="tm-panel-row" role="tabpanel" id={`panel-${x.key}`} aria-labelledby={`tab-${x.key}`} hidden={i !== tab}>
+        <div className="tm-media">{x.key === 'truong-hoc' ? <SchoolScene tab={x} /> : <BusinessScene tab={x} />}</div>
         <div className="tm-text">
-          <h2 id="tm-help-title" className="tm-h2">{help.title}</h2>
-          <p className="tm-lead">{help.lead}</p>
-          <ul className="ticks tm-points">{help.points.map((point) => <li key={point}>{point}</li>)}</ul>
+          <h3 className="tm-h3">{x.title}</h3>
+          <ul className="tm-points">{x.points.map((p) => <li key={p}>{p}</li>)}</ul>
+          <p className="tm-links"><a href={x.link[1]}>{x.link[0]}</a></p>
         </div>
-        <div className="tm-visual">
-          <div className="tm-card tm-ask" role="img" aria-label={`${h.card}: ${h.ask}`}>
-            <p className="tm-card-head"><span>{h.card}</span></p>
-            <p className="tm-card-label">{h.ask}</p>
-            <p className="tm-field">{h.sample}</p>
-            <p className="tm-check"><i />{h.attach}</p>
-            <p className="tm-send"><span>{h.send}</span></p>
-            <p className="tm-reply"><Khe5 />{h.reply}</p>
-          </div>
-          <div className="tm-taskbar" aria-hidden="true"><span /><span /><span /><span className="tm-taskbar-gap" /><b>V</b><b className="is-q">?</b><em>10:24</em></div>
-        </div>
-      </div>
-    </section>
-    <Community t={t} repo={repo} contributors={contributors} githubError={githubError} />
-  </div>;
+      </div>)}
+    </div>
+  </section>;
 }
 
-/* ---------- Download: the drum again, small, with the download choices ---------- */
+/* ---------- M12, M13: very Vietnamese things, news ---------- */
 
-function TmDownload({ t, w }) {
-  return <div className="tm-download">
-    <Mist id="mist-end" seed={3} className="is-end" />
-    <div className="tm-download-drum" aria-hidden="true"><Drum id="end-drum" birds={8} /></div>
-    <Download t={t} />
-  </div>;
+function Viet({ w }) {
+  const v = w.viet;
+  return <section className="tm-band is-paper tm-viet" aria-labelledby="viet-title">
+    <div className="tm-wrap tm-viet-grid">
+      <div>
+        <h2 id="viet-title" className="tm-h2">{v.title}</h2>
+        <div className="tm-viet-items">{v.items.map(([title, text, link]) => <div key={title}>
+          <h3 className="tm-h3">{title}</h3>
+          <p>{text}</p>
+          {link && <p className="tm-links"><a href={link[1]}>{link[0]}</a></p>}
+        </div>)}</div>
+      </div>
+      <VietScene v={v} photo={dailyPhoto} />
+    </div>
+  </section>;
+}
+
+function News({ w, lang }) {
+  const n = w.news;
+  return <section className="tm-band is-ink tm-news" aria-labelledby="news-title">
+    <div className="tm-wrap tm-news-grid">
+      <div>
+        <h2 id="news-title" className="tm-h2">{n.title}</h2>
+        <p className="tm-news-release">{n.release}</p>
+        <p className="tm-links is-stack"><a href={n.whatsNew[1]}>{n.whatsNew[0]}</a><a href={n.all[1]}>{n.all[0]}</a></p>
+      </div>
+      <ul className="tm-news-rows">{n.rows.map(([slug, label, title]) => {
+        const post = postOf(lang, slug);
+        if (!post) return null;
+        return <li key={slug}><a href={postPath(post)}>
+          <time dateTime={post.date}>{dateText(post.date, lang)}</time><span className="tm-news-label">{label}</span><b>{title}</b><span className="tm-news-go" aria-hidden="true">→</span>
+        </a></li>;
+      })}</ul>
+    </div>
+  </section>;
+}
+
+/* ---------- M14: before you install ---------- */
+
+function Faq({ w, copied, onCopy }) {
+  const f = w.faq;
+  const [open, setOpen] = useState(() => new Set([f.items.length - 1]));
+  useEffect(() => {
+    // "#hoi-5" from the menu or step 05 opens that question and brings it into view
+    const fromHash = () => {
+      const m = /^#hoi-(\d)$/.exec(window.location.hash);
+      if (!m) return;
+      const i = Number(m[1]) - 1;
+      setOpen((s) => new Set(s).add(i));
+      requestAnimationFrame(() => document.getElementById(`hoi-${i + 1}`)?.scrollIntoView({ block: 'start' }));
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
+  }, []);
+  const toggle = (i) => setOpen((s) => { const next = new Set(s); if (next.has(i)) next.delete(i); else next.add(i); return next; });
+  const commands = { install: installCommand, upgrade: upgradeCommand };
+  return <section className="tm-band is-deep tm-faq" id="faq" aria-labelledby="faq-title">
+    <Motif kind="dau-rong" side="left" name="dau-rong-muc" widths={[920, 640, 480]} width="920" height="782" sizes="min(62.5vw, 1000px)" />
+    <div className="tm-wrap tm-faq-grid">
+      <div>
+        <h2 id="faq-title" className="tm-h2">{f.title}</h2>
+        <p className="tm-links tm-safe"><a href={f.all[1]}>{f.all[0]}</a></p>
+      </div>
+      <div className="tm-qs">{f.items.map(([q, answer], i) => {
+        const isOpen = open.has(i);
+        return <div key={q} className={`tm-q${isOpen ? ' is-open' : ''}`} id={`hoi-${i + 1}`}>
+          <h3><button type="button" aria-expanded={isOpen} aria-controls={`dap-${i + 1}`} onClick={() => toggle(i)}>
+            <span>{q}</span><span className="tm-q-sign" aria-hidden="true">{isOpen ? '−' : '+'}</span>
+          </button></h3>
+          <div className="tm-a" id={`dap-${i + 1}`} hidden={!isOpen}>
+            {answer.map((part, k) => (typeof part === 'string'
+              ? <p key={k}>{part}</p>
+              : <div key={k} className="tm-cmd"><code>{commands[part.command]}</code>
+                  <button type="button" className="tm-btn is-small is-line" onClick={() => onCopy(commands[part.command])}>{copied === commands[part.command] ? f.copied : f.copy}</button>
+                </div>))}
+          </div>
+        </div>;
+      })}</div>
+    </div>
+  </section>;
+}
+
+/* ---------- M15: download ---------- */
+
+function Download({ w }) {
+  const d = w.download;
+  return <section className="tm-band is-ink tm-download" id="download" aria-labelledby="download-title">
+    <div className="tm-motif is-right tm-motif--trong" aria-hidden="true"><div className="tm-motif__y"><div className="tm-ring">
+      <img src={`${A}/trong-mat-kem-928.webp`} srcSet={srcset('trong-mat-kem', [928, 640, 420])}
+        sizes="(max-width: 900px) max(420px, 108vw), min(62.5vw, 1000px)" width="928" height="928" alt="" loading="lazy" decoding="async" />
+      <Birds colour="kem" className="tm-ring-birds" />
+    </div></div></div>
+    <Logo className="tm-logo-disc" />
+    <div className="tm-wrap tm-download-in">
+      <h2 id="download-title" className="tm-h2">{d.title[0]}<br />{d.title[1]}</h2>
+      <p className="tm-sub">{d.sub}</p>
+      <div className="tm-actions">
+        <a className="tm-btn is-main" href={from(links.download, 'download')}><span>{d.cinnamon[0]}</span><small>{d.cinnamon[1]}</small></a>
+        <a className="tm-btn is-line" href={from(links.downloadXfce, 'download')}><span>{d.xfce[0]}</span><small>{d.xfce[1]}</small></a>
+      </div>
+      <p className="tm-tech">
+        <span>{d.sha} <a href={links.checksums} {...newTab}>Cinnamon</a> · <a href={links.checksumsXfce} {...newTab}>Xfce</a></span>
+        <span>{d.mirror} <a href={from(links.mirrorCinnamon, 'download')}>Cinnamon</a> · <a href={from(links.mirrorXfce, 'download')}>Xfce</a></span>
+        <span><a href={links.release} {...newTab}>{d.release}</a></span>
+      </p>
+      <p className="tm-eyebrow">{d.afterLabel}</p>
+      <ol className="tm-after">{d.after.map((x) => <li key={x}>{x}</li>)}</ol>
+      <div className="tm-download-foot">
+        <details className="tm-compare">
+          <summary className="tm-btn is-small is-line">{d.compare} <span aria-hidden="true">▾</span></summary>
+          <div className="tm-table-wrap"><table>
+            <thead><tr>{d.table.head.map((x, i) => (i ? <th key={x} scope="col">{x}</th> : <td key="blank" />))}</tr></thead>
+            <tbody>
+              {d.table.rows.map(([k, a, b]) => <tr key={k}><th scope="row">{k}</th><td>{a}</td><td>{b}</td></tr>)}
+              <tr><th scope="row">{d.table.both[0]}</th><td colSpan="2">{d.table.both[1]}</td></tr>
+            </tbody>
+          </table><p className="tm-caption">{d.table.note}</p></div>
+        </details>
+        <p className="tm-installed">{d.installed}</p>
+      </div>
+    </div>
+  </section>;
+}
+
+/* ---------- M16: lend a hand ---------- */
+
+function Give({ w, lang }) {
+  const g = w.give;
+  const { status, failed } = useStatus(false);
+  const percent = percentOf(status);
+  const bank = status && status.bank && status.bank.account ? status.bank : null;
+  const full = Boolean(status && status.full);
+  const qr = status && !full ? qrUrl(status) : '';
+  const money = (n) => `${new Intl.NumberFormat(lang === 'vi' ? 'vi-VN' : 'en-US').format(n)}${lang === 'vi' ? 'đ' : ' VND'}`;
+  const [done, setDone] = useState(false);
+  const copy = async (value) => {
+    try { await navigator.clipboard.writeText(value); setDone(true); window.setTimeout(() => setDone(false), 1600); } catch { /* the text stays selectable */ }
+  };
+  return <section className="tm-band is-deep tm-give" id="ung-ho" aria-labelledby="give-title">
+    <Motif kind="giong" side="left" name="thanh-giong-muc" widths={[1100, 760, 520]} width="1100" height="800" sizes="min(62.5vw, 1000px)" mobile={['thanh-giong-m-muc', [820, 560], 820, 626]} />
+    <div className="tm-wrap tm-split">
+      <div className="tm-text">
+        <h2 id="give-title" className="tm-h2">{g.title}</h2>
+        <p className="tm-lead">{g.lead}</p>
+        <p className="tm-links is-stack tm-safe">
+          <a href={links.unikorn} {...newTab}>{g.clap}</a>
+          <span>{g.partner[0]}<a href={g.partner[2]}>{g.partner[1]}</a></span>
+        </p>
+      </div>
+      <div className={`tm-month${failed && !status ? ' is-off' : ''}`}>
+        <div className="tm-month-a">
+          <p className="tm-eyebrow">{status ? g.month(status.month) : ' '}</p>
+          <p className="tm-month-sum"><b>{status ? money(status.total) : ' '}</b>{status && <span> / {money(status.goal)}</span>}</p>
+          <div className="tm-month-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(percent, 100)} aria-label={g.progress(percent)}>
+            <span style={{ width: `${Math.min(percent, 100)}%` }} />
+          </div>
+          <p className="tm-caption" role="status">{status ? `${percent}% · ${g.count(status.count)}` : (failed ? g.missing : g.loading)}</p>
+          <a className="tm-btn is-small is-line" href="/support/">{g.button}</a>
+        </div>
+        <div className="tm-month-b">
+          {full ? <p className="tm-caption">{g.full}</p> : bank ? <>
+            {qr ? <img className="tm-qr" src={qr} alt={g.qrAlt} width="112" height="112" loading="lazy" /> : null}
+            <dl>
+              <div><dt>{g.account}</dt><dd>{bank.account}</dd></div>
+              <div><dt>{g.content}</dt><dd>{messageOf(status)} <button type="button" className="tm-copy" onClick={() => copy(messageOf(status))}>{done ? (lang === 'vi' ? 'Đã chép' : 'Copied') : (lang === 'vi' ? 'Chép' : 'Copy')}</button></dd></div>
+            </dl>
+            <p className="tm-caption">{g.note}</p>
+          </> : <p className="tm-caption">{status || failed ? g.missing : g.loading}</p>}
+        </div>
+      </div>
+    </div>
+  </section>;
 }

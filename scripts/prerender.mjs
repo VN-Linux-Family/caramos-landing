@@ -16,6 +16,14 @@
 //   /en/printers/     printers (en)        dist/en/printers/index.html
 //   /lien-he/         contact (vi)         dist/lien-he/index.html
 //   /en/contact/      contact (en)         dist/en/contact/index.html
+//   /hoi-dap/         FAQ (vi)             dist/hoi-dap/index.html
+//   /en/faq/          FAQ (en)             dist/en/faq/index.html
+//   /co-gi-moi/       what's new (vi)      dist/co-gi-moi/index.html
+//   /en/whats-new/    what's new (en)      dist/en/whats-new/index.html
+//   /tinh-nang/       features (vi)        dist/tinh-nang/index.html
+//   /en/features/     features (en)        dist/en/features/index.html
+//   /cong-dong/       community (vi)       dist/cong-dong/index.html
+//   /en/community/    community (en)       dist/en/community/index.html
 //   /support/         donation page        dist/support/index.html
 //   /tin-tuc/         news (vi)            dist/tin-tuc/index.html, and one page per post: dist/tin-tuc/<slug>/index.html
 //   /en/news/         news (en)            dist/en/news/index.html, dist/en/news/<slug>/index.html
@@ -110,6 +118,24 @@ const keywordsOf = {
   contact: {
     vi: ['liên hệ CaramOS', 'Vietnam Linux Family', 'cộng đồng Linux Việt Nam'],
     en: ['contact CaramOS', 'Vietnam Linux Family', 'Vietnamese Linux community'],
+  },
+  questions: {
+    vi: ['hỏi đáp CaramOS', 'câu hỏi thường gặp', 'Linux có cài được Zalo không', 'Linux có dùng được Word, Excel không',
+      'máy 2 GB RAM dùng Linux', 'Windows 10 hết hỗ trợ'],
+    en: ['CaramOS FAQ', 'Zalo on Linux', 'Word and Excel on Linux', 'Linux for 2 GB computers', 'Windows 10 end of support'],
+  },
+  changes: {
+    vi: ['CaramOS có gì mới', 'lịch sử cập nhật CaramOS', 'ghi chú phát hành', 'tự động cập nhật'],
+    en: ['what is new in CaramOS', 'CaramOS release notes', 'release history', 'automatic updates'],
+  },
+  tour: {
+    vi: ['tính năng CaramOS', 'Control Center', 'thanh tác vụ giống Windows', 'so sánh với Linux Mint',
+      'mẫu văn bản hành chính Nghị định 30'],
+    en: ['CaramOS features', 'Control Center', 'Windows-like taskbar', 'compared with Linux Mint'],
+  },
+  together: {
+    vi: ['cộng đồng Linux Việt Nam', 'Vietnam Linux Family', 'mã nguồn CaramOS', 'đóng góp mã nguồn mở'],
+    en: ['Vietnamese Linux community', 'Vietnam Linux Family', 'CaramOS source code', 'contribute to open source'],
   },
 };
 const keywords = (page, lang) => keywordsOf[page][lang].join(', ');
@@ -516,11 +542,13 @@ const heroPreload = [
   fontPreload(800, 'vietnamese'),
   fontPreload(400, 'latin'),
   fontPreload(400, 'vietnamese'),
-  `<link rel="preload" as="image" type="image/webp" href="${heroShot}" imagesrcset="${srcSetOf(heroShot)}" imagesizes="(max-width: 960px) 100vw, 60vw" fetchpriority="high" />`,
 ];
+// The home page opens on the drum face (landing audit, art guide 6.2): it is the largest thing on the first screen.
+const drumPreload = `<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesizes="min(68svh, 88vw)" imagesrcset="/assets/thuymac/trong-mat-muc-928.webp 928w, /assets/thuymac/trong-mat-muc-640.webp 640w, /assets/thuymac/trong-mat-muc-420.webp 420w" />`;
 
 // The Education page's first screen is the Computer Lab screenshot; the Business page's is the admin's Overview.
 const fontsPreload = heroPreload.slice(0, 4);
+const homePreload = [...heroPreload, drumPreload];
 const imagePreload = (src) => `<link rel="preload" as="image" type="image/webp" href="${src}" fetchpriority="high" />`;
 const pagePreload = {
   education: [...fontsPreload, imagePreload(`${shots}/lab-veyon-140.webp`)],
@@ -546,7 +574,7 @@ for (const { page, lang, path, slug } of routes) {
       title: t.seo.title,
       description: t.seo.description,
       ogAlt: t.seo.ogAlt,
-      preload: heroPreload,
+      preload: homePreload,
       feeds: [feedOf(lang)],
       graph: landingGraph(lang, url),
       body: render(page, lang),
@@ -650,7 +678,7 @@ const postAlternates = (post) => {
 };
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${['home', 'education', 'business', 'signing', 'typing', 'printing', 'contact'].flatMap((page) => ['vi', 'en'].map((lang) => urlEntry(urlOf(page, lang), alternatesOf(page)))).join('\n')}
+${['home', 'education', 'business', 'signing', 'typing', 'printing', 'contact', 'questions', 'changes', 'tour', 'together'].flatMap((page) => ['vi', 'en'].map((lang) => urlEntry(urlOf(page, lang), alternatesOf(page)))).join('\n')}
 ${['vi', 'en'].map((lang) => urlEntry(urlOf('news', lang), alternatesOf('news'), { lastmod: newsLastmod(lang) })).join('\n')}
 ${posts.map((post) => urlEntry(absolute(postPath(post)), postAlternates(post), { lastmod: post.updated, image: absolute(post.image.src) })).join('\n')}
 ${urlEntry(`${SITE}/wallpapers/`)}
@@ -717,6 +745,7 @@ const llms = `# CaramOS
 - Release notes: ${links.release}
 - Source code (GPL-3.0): ${links.repo}
 - Community: ${links.facebook}, ${links.telegram}, ${links.discord}
+- More pages: questions ${urlOf('questions', 'en')}, what's new and the notes of every release ${urlOf('changes', 'en')}, features ${urlOf('tour', 'en')}, community and source code ${urlOf('together', 'en')}. In Vietnamese: ${urlOf('questions', 'vi')}, ${urlOf('changes', 'vi')}, ${urlOf('tour', 'vi')}, ${urlOf('together', 'vi')}.
 
 ## Linux cho người Việt (Linux for Vietnamese users)
 

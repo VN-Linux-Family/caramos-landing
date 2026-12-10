@@ -28,7 +28,7 @@ function fetchStatus() {
   return promise;
 }
 
-function useStatus(live) {
+export function useStatus(live) {
   const [status, setStatus] = useState(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -55,13 +55,13 @@ function useStatus(live) {
   return { status, failed };
 }
 
-const percentOf = (status) => (status && status.goal ? Math.floor((status.total / status.goal) * 100) : 0);
+export const percentOf = (status) => (status && status.goal ? Math.floor((status.total / status.goal) * 100) : 0);
 // What to write in the transfer ("Caramos Dong Hanh"); the QR fills it in.
-const messageOf = (status) => status.message || status.code;
+export const messageOf = (status) => status.message || status.code;
 // The first letter of a masked name ("N*** V** A*" → "N"), for the little faces of recent supporters.
 const initialOf = (name) => (name ? name.trim().charAt(0).toUpperCase() : '♥');
 
-function qrUrl(status) {
+export function qrUrl(status) {
   const { bank } = status;
   if (!bank || !bank.account || !bank.code) return '';
   const query = new URLSearchParams({ acc: bank.account, bank: bank.code, des: messageOf(status), template: 'qronly' });
@@ -88,7 +88,7 @@ function useCopy(value) {
   return [copied, copy];
 }
 
-function CopyRow({ label, value, t }) {
+export function CopyRow({ label, value, t }) {
   const [copied, copy] = useCopy(value);
   return <div className="dh-row">
     <dt>{label}</dt>

@@ -4,7 +4,9 @@ import { posts, newsBase, postPath } from './news.js';
 // (scripts/prerender.mjs) read, so a page added here is rendered to HTML and found again when it hydrates.
 //
 //   page       what App renders ('home', 'education', 'business', 'signing', 'typing', 'printing', 'contact',
-//              'news', 'article', 'support')
+//              'questions', 'changes', 'tour', 'together', 'news', 'article', 'support'). The four in the middle are the
+//              FAQ, What's new, Features and Community pages (src/InfoPages.jsx), named so as not to clash with the
+//              home page's own copy (copy[lang].faq, .whatsNew, .features, .community).
 //   lang       'vi' or 'en'
 //   path       the URL, always with a trailing slash; dist/<path>/index.html
 //   slug       for 'article', the post (src/news.js): one route per Markdown file in src/news/<lang>/
@@ -23,6 +25,14 @@ export const routes = [
   { page: 'printing', lang: 'en', path: '/en/printers/' },
   { page: 'contact', lang: 'vi', path: '/lien-he/' },
   { page: 'contact', lang: 'en', path: '/en/contact/' },
+  { page: 'questions', lang: 'vi', path: '/hoi-dap/' },
+  { page: 'questions', lang: 'en', path: '/en/faq/' },
+  { page: 'changes', lang: 'vi', path: '/co-gi-moi/' },
+  { page: 'changes', lang: 'en', path: '/en/whats-new/' },
+  { page: 'tour', lang: 'vi', path: '/tinh-nang/' },
+  { page: 'tour', lang: 'en', path: '/en/features/' },
+  { page: 'together', lang: 'vi', path: '/cong-dong/' },
+  { page: 'together', lang: 'en', path: '/en/community/' },
   { page: 'news', lang: 'vi', path: newsBase.vi },
   { page: 'news', lang: 'en', path: newsBase.en },
   ...posts.map((post) => ({ page: 'article', lang: post.lang, path: postPath(post), slug: post.slug })),
