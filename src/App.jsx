@@ -177,7 +177,7 @@ export function Header({ t, page, lang, cta, slug, otherHref: otherPage }) {
 
   return <header className={`site-header${open ? ' is-open' : ''}`} ref={headerRef}>
     <div className="site-header-inner">
-      <a className="brand" href={page === 'home' ? '#main' : home} translate="no"><Logo /><span>CaramOS</span></a>
+      <a className="brand" href={page === 'home' ? '#main' : home} translate="no" aria-label="CaramOS"><Logo /><span>CaramOS</span></a>
       <nav className="site-nav" id="site-menu" aria-label={t.navLabel}>
         {t.menu.map(([text, target], index) => {
           if (!Array.isArray(target)) return link([text, target]);
@@ -1231,7 +1231,7 @@ function SupportPage() {
 
   return <div className="support-page">
     <header className="support-page-nav">
-      <a className="brand" href="/"><Logo /><span>CaramOS</span></a>
+      <a className="brand" href="/" aria-label="CaramOS"><Logo /><span>CaramOS</span></a>
       <a className="btn btn-outline btn-small" href="/">Về trang chủ</a>
     </header>
     <main className="support-page-main">

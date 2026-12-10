@@ -33,13 +33,16 @@ export function attachStage(intro) {
   let idle = 0;
   const styled = [wrap, face, copy, card, mist, tagline, ...fading].filter(Boolean);
   const clear = () => styled.forEach((el) => el.removeAttribute('style'));
+  // The page gets shorter here (and on short desktop screens the hero can grow past one screen), so keep the
+  // headline where the reader sees it: scroll by however far it moved.
   const finish = () => {
-    const before = intro.offsetHeight;
+    const mark = h1 || copy;
+    const before = mark.getBoundingClientRect().top;
     root.style.overflowAnchor = 'none'; // the browser's own scroll anchoring would correct the same shift twice
     intro.classList.add('is-done');
     clear();
-    const gone = before - intro.offsetHeight;
-    if (gone > 0) window.scrollTo({ top: Math.max(0, window.scrollY - gone), behavior: 'instant' });
+    const moved = mark.getBoundingClientRect().top - before;
+    if (moved) window.scrollTo({ top: Math.max(0, window.scrollY + moved), behavior: 'instant' });
     requestAnimationFrame(() => root.style.removeProperty('overflow-anchor'));
   };
   const past = () => !reduce.matches && window.scrollY >= (desk.matches ? 350 : screen.offsetHeight);

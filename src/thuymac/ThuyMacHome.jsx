@@ -40,6 +40,29 @@ function Birds({ colour = 'muc', className = 'tm-drum-birds', box = 464 }) {
   </svg>;
 }
 
+// The khế at the centre of the drum, painted in ink (agy, 10/12), burning like a campfire: tongues rise from its
+// petals (the owner, 10/12: "cháy từ cánh lên như lửa trại"). Each tongue: x and y of its base, height, all in
+// logo widths; sprite; its own flicker length and phase. "back" ones stand behind the logo.
+const FLAMES = [
+  { x: .37, y: .34, h: .78, s: 'b', t: 1.3, d: -.2, back: true },
+  { x: .63, y: .35, h: .74, s: 'a', t: 1.4, d: -.9, back: true },
+  { x: .49, y: .25, h: .86, s: 'c', t: 1.05, d: -.5 },
+  { x: .2, y: .45, h: .56, s: 'd', t: 1, d: -.6 },
+  { x: .8, y: .46, h: .58, s: 'b', t: 1.15, d: -.1 },
+  { x: .31, y: .79, h: .36, s: 'd', t: .95, d: -.4 },
+  { x: .69, y: .79, h: .36, s: 'a', t: 1.1, d: -.8 },
+];
+const flameStyle = (f) => ({ '--x': f.x, '--y': f.y, '--h': f.h, '--t': `${f.t}s`, '--d': `${f.d}s`, backgroundImage: `url(${A}/lua-${f.s}.webp)` });
+function DrumSun() {
+  return <div className="tm-drum-sun" aria-hidden="true">
+    <span className="tm-smoke" /><span className="tm-smoke is-2" />
+    {FLAMES.filter((f) => f.back).map((f, i) => <i key={`b${i}`} className="tm-flame" style={flameStyle(f)} />)}
+    <img className="tm-drum-logo" src={`${A}/khe-muc-192.webp`} srcSet={`${A}/khe-muc-192.webp 192w, ${A}/khe-muc-320.webp 320w`}
+      sizes="calc(min(68svh, 88vw) * .16)" width="192" height="192" alt="" draggable="false" decoding="async" />
+    {FLAMES.filter((f) => !f.back).map((f, i) => <i key={`f${i}`} className="tm-flame" style={flameStyle(f)} />)}
+  </div>;
+}
+
 function Logo({ className }) {
   return <svg className={className} viewBox="-72.8 -72.8 145.6 145.6" aria-hidden="true" focusable="false"><Khe /></svg>;
 }
@@ -150,7 +173,7 @@ function Intro({ w, lang }) {
               sizes="min(68svh, 88vw)" width="928" height="928" alt="" draggable="false" fetchpriority="high" decoding="async" />
             <Birds />
           </div>
-          <Logo className="tm-drum-logo" />
+          <DrumSun />
         </div>
       </div>
       <p className="tm-tagline">{w.intro.tagline}</p>
@@ -161,8 +184,7 @@ function Intro({ w, lang }) {
     </div>
     <div className="tm-hero">
       <div className="tm-hero-copy">
-        <Pain w={w} text={h.pain} />
-        <h1 id="hero-title" className="tm-h1" tabIndex={-1}><span className="tm-h1-line">{h.line}</span> <span className="tm-h1-typed">{h.typed}</span></h1>
+        <Heading w={w} pain={h.pain}><h1 id="hero-title" className="tm-h1" tabIndex={-1}><span className="tm-h1-line">{h.line}</span> <span className="tm-h1-typed">{h.typed}</span></h1></Heading>
         <p className="tm-sub">{h.sub}</p>
         <div className="tm-actions">
           <a className="tm-btn is-main" href={from(links.download, 'hero')}><span>{h.main[0]}</span><small>{h.main[1]}</small></a>
@@ -213,8 +235,7 @@ function Journey({ w }) {
         <Motif kind="thuyen" head name="thuyen-dong-son-muc" widths={[1193, 800, 520]} width="1193" height="404" sizes="min(62.5vw, 1000px)" />
         <div>
           <p className="tm-eyebrow">{j.eyebrow}</p>
-          <Pain w={w} text={j.pain} />
-          <h2 id="journey-title" className="tm-h2">{j.title[0]}<br />{j.title[1]}</h2>
+          <Heading w={w} pain={j.pain}><h2 id="journey-title" className="tm-h2">{j.title[0]}<br />{j.title[1]}</h2></Heading>
         </div>
         <p className="tm-lead">{j.lead}</p>
       </header>
@@ -303,6 +324,12 @@ function Pain({ w, text }) {
   return <p className="tm-pain"><span className="visually-hidden">{w.painLabel}</span><s>{text}</s></p>;
 }
 
+// A heading with its pain line: the heading comes first in the page (so jumping by headings lands on it and the
+// pain is read right after), CSS shows the pain above it.
+function Heading({ w, pain, children }) {
+  return <div className="tm-heading">{children}<Pain w={w} text={pain} /></div>;
+}
+
 function Step({ n, w, ink, rail, motif, scene, children }) {
   const id = `buoc-${pad2(n)}`;
   const { title, pain } = [w.usb, w.typing, w.printer, w.apps, w.update, w.help][n - 1];
@@ -311,8 +338,7 @@ function Step({ n, w, ink, rail, motif, scene, children }) {
     <span className="tm-branch" aria-hidden="true" />
     <div className="tm-wrap tm-split">
       <div className="tm-text">
-        <Pain w={w} text={pain} />
-        <h2 id={id} className="tm-h2">{title}</h2>
+        <Heading w={w} pain={pain}><h2 id={id} className="tm-h2">{title}</h2></Heading>
         {children}
       </div>
       <div className="tm-media">{scene}</div>
@@ -337,8 +363,7 @@ function Loop({ w }) {
         <p className="tm-card-last">{l.last}</p>
       </div>
       <div className="tm-text">
-        <Pain w={w} text={l.pain} />
-        <h2 id="khep-vong" className="tm-h2">{l.title}</h2>
+        <Heading w={w} pain={l.pain}><h2 id="khep-vong" className="tm-h2">{l.title}</h2></Heading>
         <p className="tm-lead">{l.example}</p>
         <div className="tm-actions">
           <a className="tm-btn is-main" href={from(links.download, 'khep-vong')}><span>{w.hero.main[0]}</span><small>{w.hero.main[1]}</small></a>
@@ -369,8 +394,7 @@ function Orgs({ w }) {
         <Motif kind="kvc" head name="khue-van-cac-muc" widths={[750, 500]} width="750" height="350" sizes="min(61vw, 980px)" />
         <div>
           <p className="tm-eyebrow">{o.eyebrow}</p>
-          <Pain w={w} text={o.pain} />
-          <h2 id="orgs-title" className="tm-h2">{o.title}</h2>
+          <Heading w={w} pain={o.pain}><h2 id="orgs-title" className="tm-h2">{o.title}</h2></Heading>
         </div>
         <p className="tm-lead">{o.lead}</p>
       </header>
@@ -399,8 +423,7 @@ function Viet({ w }) {
   return <section className="tm-band is-paper tm-viet" aria-labelledby="viet-title">
     <div className="tm-wrap tm-viet-grid">
       <div>
-        <Pain w={w} text={v.pain} />
-        <h2 id="viet-title" className="tm-h2">{v.title}</h2>
+        <Heading w={w} pain={v.pain}><h2 id="viet-title" className="tm-h2">{v.title}</h2></Heading>
         <div className="tm-viet-items">{v.items.map(([title, text, link]) => <div key={title}>
           <h3 className="tm-h3">{title}</h3>
           <p>{text}</p>
@@ -490,8 +513,7 @@ function Download({ w }) {
     </div></div></div>
     <Logo className="tm-logo-disc" />
     <div className="tm-wrap tm-download-in">
-      <Pain w={w} text={d.pain} />
-      <h2 id="download-title" className="tm-h2">{d.title[0]}<br />{d.title[1]}</h2>
+      <Heading w={w} pain={d.pain}><h2 id="download-title" className="tm-h2">{d.title[0]}<br />{d.title[1]}</h2></Heading>
       <p className="tm-sub">{d.sub}</p>
       <div className="tm-actions">
         <a className="tm-btn is-main" href={from(links.download, 'download')}><span>{d.cinnamon[0]}</span><small>{d.cinnamon[1]}</small></a>

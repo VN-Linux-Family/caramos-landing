@@ -66,7 +66,10 @@ html.tm-on-ink body:has(main.tm) .site-header .menu-toggle { border-color: rgb(2
 .tm-sub { margin-top: 24px !important; font-size: 20px; line-height: 1.5; color: var(--ink-2); max-width: 38em; }
 .tm-eyebrow { margin-bottom: 16px !important; font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: rgb(21 41 29 / .7); }
 .is-ink .tm-eyebrow { color: rgb(246 244 238 / .7); }
-/* the old pain, struck through, over a heading (owner, 10/12): quieter than the heading, one ink stroke through it */
+/* the old pain, struck through, over a heading (owner, 10/12): quieter than the heading, one ink stroke through it.
+   In the page it follows its heading (.tm-heading); the flex order puts it above. */
+.tm-heading { display: flex; flex-direction: column; }
+.tm-heading > .tm-pain { order: -1; }
 .tm-pain { --strike: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M1 7.6C20 6.2 44 5.4 68 5.7S91 4.8 99 4.2' fill='none' stroke='%2312291b' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); margin: 0 0 14px !important; max-width: 36em; font-size: 24px; font-weight: 500; line-height: 1.4; letter-spacing: -.01em; color: rgb(21 41 29 / .58); text-wrap: balance; }
 .tm-pain s { text-decoration: none; padding: 0 3px; margin: 0 -3px; background: var(--strike) 0 58% / 100% 14px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .is-ink .tm-pain { --strike: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M1 7.6C20 6.2 44 5.4 68 5.7S91 4.8 99 4.2' fill='none' stroke='%23f6f4ee' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); color: rgb(246 244 238 / .62); }
@@ -150,7 +153,27 @@ main.tm.has-spot .tm-band:not(.is-near) .tm-motif { --near: .35; }
 .tm-drum-face { will-change: opacity; }
 .tm-drum-birds { will-change: transform; transition: opacity .3s; }
 .js .tm-drum:not(.is-ready) .tm-drum-birds { opacity: 0; }
-.tm-drum-logo { position: absolute; left: 50%; top: 50%; width: 14%; aspect-ratio: 1; translate: -50% -50%; pointer-events: none; }
+/* the khế in ink at the drum's sun, with a campfire burning up from its petals (ThuyMacHome.jsx DrumSun) */
+.tm-drum-sun { position: absolute; left: 50%; top: 50%; width: 16%; aspect-ratio: 1; translate: -50% -50%; pointer-events: none; }
+.tm-drum-logo { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+.tm-flame { position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); width: calc(var(--h) * 50%); aspect-ratio: 1 / 2;
+  translate: -50% -100%; background: center bottom / contain no-repeat; transform-origin: 50% 100%; }
+.tm-smoke { position: absolute; left: 44%; top: -40%; width: 34%; aspect-ratio: 1 / 2; translate: -50% -100%; opacity: 0;
+  background: url(/assets/thuymac/khoi.webp) center bottom / contain no-repeat; transform-origin: 50% 100%; }
+.tm-smoke.is-2 { left: 60%; top: -30%; width: 28%; }
+@keyframes tm-lick {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); opacity: .95; }
+  22% { transform: scale(.9, 1.12) skewX(-5deg); opacity: 1; }
+  47% { transform: scale(1.06, .88) skewX(4deg); opacity: .85; }
+  73% { transform: scale(.93, 1.08) skewX(-2deg); opacity: 1; }
+}
+@keyframes tm-smoke { 0% { transform: translateY(40%) scale(.7); opacity: 0; } 30% { opacity: .55; } 100% { transform: translateY(-25%) scale(1.15) skewX(-8deg); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .tm-flame { animation: tm-lick var(--t) ease-in-out var(--d) infinite; }
+  .tm-smoke { animation: tm-smoke 4.2s ease-out infinite; }
+  .tm-smoke.is-2 { animation-duration: 5s; animation-delay: -2.4s; }
+  .tm-intro.is-off :is(.tm-flame, .tm-smoke) { animation-play-state: paused; }
+}
 .tm-drum-rim, .tm-drum-core { position: absolute; border-radius: 50%; }
 .tm-drum-rim { inset: 0; touch-action: none; }
 .tm-drum-core { inset: 10%; }
@@ -195,7 +218,10 @@ main.tm.has-spot .tm-band:not(.is-near) .tm-motif { --near: .35; }
   .tm-tagline, .tm-hint, .tm-skip { opacity: 0; visibility: hidden; }
   .tm-hero { height: 100svh; margin-top: -100svh; pointer-events: none; }
   .tm-hero-copy :is(a, button) { pointer-events: auto; }
-  .tm-dh { position: absolute; right: calc((100% - var(--page)) / 2); bottom: 32px; width: clamp(300px, 26vw, 340px); margin: 0; pointer-events: auto; }
+  /* pinned to the bottom of the first screen, also when the hero grows taller (below) */
+  .tm-dh { position: absolute; right: calc((100% - var(--page)) / 2); top: calc(100svh - 32px); transform: translateY(-100%); width: clamp(300px, 26vw, 340px); margin: 0; pointer-events: auto; }
+  /* after the stage, a hero taller than the screen (1280x720, 1024x768) grows instead of losing its last lines */
+  .tm-intro.is-done .tm-hero { height: auto; min-height: 100svh; padding-bottom: 40px; }
   .tm-dh .dh-card { width: 100%; }
   .tm-facts { max-width: calc(8 * var(--step) - var(--gutter)); }
   .tm-skip { text-align: left; }
