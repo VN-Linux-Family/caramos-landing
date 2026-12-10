@@ -7,7 +7,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { links, installCommand, upgradeCommand, dailyPhoto } from '../content.js';
 import { unikornBadges, newTab, from } from '../App.jsx';
 import { postOf, postPath, dateText } from '../news.js';
-import { useStatus, percentOf, messageOf, qrUrl } from '../DongHanh.jsx';
+import { useStatus, percentOf, messageOf, qrUrl, DongHanhHero } from '../DongHanh.jsx';
 import { Khe } from './Khe.jsx';
 import { tm } from './tm-content.js';
 import { UsbScene, TypingScene, PrinterScene, AppsScene, UpdateScene, HelpScene, BusinessScene, SchoolScene, VietScene } from './Scenes.jsx';
@@ -53,7 +53,7 @@ export function ThuyMacHome({ lang, copied, onCopy }) {
     return () => offs.forEach((off) => off());
   }, []);
   return <main id="main" className="tm" ref={main}>
-    <Intro w={w} />
+    <Intro w={w} lang={lang} />
     <Journey w={w} />
     <div className="tm-chain">
       <StepBar w={w} step={step} />
@@ -114,7 +114,7 @@ export function ThuyMacHome({ lang, copied, onCopy }) {
 
 /* ---------- M1–M2: the drum, then the headline ---------- */
 
-function Intro({ w }) {
+function Intro({ w, lang }) {
   const box = useRef(null);
   useEffect(() => {
     const el = box.current; if (!el) return undefined;
@@ -161,6 +161,8 @@ function Intro({ w }) {
           </li>
         </ul>
       </div>
+      {/* the owner, 10/12: the Đồng hành card with its QR stays on the first screen, as on the old home page */}
+      <div className="tm-dh"><DongHanhHero lang={lang} /></div>
     </div>
   </section>;
 }

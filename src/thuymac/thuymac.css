@@ -129,7 +129,7 @@ main.tm.has-spot .tm-band:not(.is-near) .tm-motif { --near: .35; }
 /* ---------- M1–M2: the stage (art guide 4.1, 5.1) ---------- */
 .tm-intro { --W: min(1240px, 100vw - 128px); --D: min(68svh, 88vw); --kB: .82; --mist-h: 220px; --ease-stage: cubic-bezier(.65, 0, .35, 1); position: relative; overflow: clip; }
 .tm-stage { position: relative; height: 100svh; overflow: clip; }
-.tm-drum-wrap { position: absolute; width: var(--D); aspect-ratio: 1; will-change: transform; left: calc(50% - var(--D) / 2); top: calc(50% - var(--D) / 2); }
+.tm-drum-wrap { position: absolute; width: var(--D); aspect-ratio: 1; will-change: transform; left: calc(50% - var(--D) / 2 + var(--ax, 0px)); top: calc(50% - var(--D) / 2); }
 .tm-drum { position: absolute; inset: 0; border-radius: 50%; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 .tm-drum.is-dragging { cursor: grabbing; }
 .tm-drum:focus-visible { outline: 2px solid #b26a00; outline-offset: 6px; }
@@ -163,6 +163,10 @@ main.tm.has-spot .tm-band:not(.is-near) .tm-motif { --near: .35; }
 .tm-facts b { font-size: 16px; font-weight: 600; line-height: 1.4; }
 .tm-facts span, .tm-badge a:last-child { font-size: 13px; line-height: 1.4; color: var(--ink-2); }
 .tm-badge { justify-items: start; }
+/* the Đồng hành card (src/DongHanh.jsx) on the first screen: under the hero copy on phones and tablets, bottom right of
+   the stage on desktops, where it shows from the first frame (it is outside .tm-hero-copy, which fades in on scroll) */
+.tm-dh { position: relative; z-index: 3; width: var(--page); margin: 32px auto 0; }
+.tm-dh .dh-card { margin: 0; width: min(100%, 360px); }
 .tm-badge img { display: block; height: 40px; width: auto; filter: grayscale(1) contrast(1.05); }
 .tm-badge a:last-child { font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -173,12 +177,18 @@ main.tm.has-spot .tm-band:not(.is-near) .tm-motif { --near: .35; }
   .no-sda .tm-mist { opacity: 0; }
 }
 @media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
-  .tm-intro { --dx: calc((var(--W) + 24px) * 7 / 24); --dy: calc(50svh - var(--mist-h) - var(--D) * var(--kB) / 2 + 1px); }
+  /* --ax: on narrow desktops the entry drum moves left so the Đồng hành card fits beside it; --dx makes up for it */
+  .tm-intro { --dh-w: clamp(300px, 26vw, 340px); --dx: calc((var(--W) + 24px) * 7 / 24 - var(--ax, 0px)); --dy: calc(50svh - var(--mist-h) - var(--D) * var(--kB) / 2 + 1px); }
   .tm-drum-wrap { transform: translate(var(--dx), var(--dy)) scale(var(--kB)); }
   .tm-drum-face { opacity: .55; }
   .tm-tagline, .tm-hint, .tm-skip { opacity: 0; visibility: hidden; }
   .tm-hero { height: 100svh; margin-top: -100svh; pointer-events: none; }
   .tm-hero-copy :is(a, button) { pointer-events: auto; }
+  .tm-dh { position: absolute; right: calc((100% - var(--page)) / 2); bottom: 32px; width: var(--dh-w); margin: 0; pointer-events: auto; }
+  .tm-dh .dh-card { width: 100%; }
+  .tm-facts { max-width: calc(8 * var(--step) - var(--gutter)); }
+  .tm-skip { text-align: left; }
+  .tm-tagline, .tm-hint { translate: var(--ax, 0px) 0; }
   .tm-intro:is([data-stage="a"], [data-stage="t"]) .tm-hero-copy :is(a, button) { pointer-events: none; }
   @media (prefers-reduced-motion: no-preference) {
     .js .tm-intro { height: calc(100svh + 350px); }
@@ -188,6 +198,9 @@ main.tm.has-spot .tm-band:not(.is-near) .tm-motif { --near: .35; }
     .no-sda .tm-hero-copy { opacity: 0; }
     .no-sda :is(.tm-tagline, .tm-hint, .tm-skip) { opacity: 1; visibility: visible; }
   }
+}
+@media (min-width: 1024px) and (max-width: 1279px) and (min-aspect-ratio: 5/4) {
+  .tm-intro { --ax: min(0px, var(--W) / 2 - var(--dh-w) - 24px - var(--D) / 2); }
 }
 @media not all and (min-width: 1024px) and (min-aspect-ratio: 5/4) {
   .tm-hero { padding-bottom: 64px; }

@@ -12,7 +12,7 @@ import { ContactPage } from './ContactPage.jsx';
 import { TypingPage } from './TypingPage.jsx';
 import { PrintersPage } from './PrintersPage.jsx';
 import { NewsIndexPage, ArticlePage, NewsHome } from './NewsPage.jsx';
-import { DongHanhHero, DongHanhSection } from './DongHanh.jsx';
+import { DongHanhButton, DongHanhHero, DongHanhSection, HERO_ID } from './DongHanh.jsx';
 import { ThuyMacHome } from './thuymac/ThuyMacHome.jsx';
 import { FaqPage, WhatsNewPage, FeaturesPage, CommunityPage } from './InfoPages.jsx';
 
@@ -39,7 +39,7 @@ export function App({ page, lang, slug }) {
           : page === 'news' ? <NewsIndexPage lang={lang} />
           : page === 'article' ? <ArticlePage lang={lang} slug={slug} />
             : <Landing lang={lang} />;
-  return body;
+  return <>{body}<DongHanhButton lang={lang} heroId={page === 'home' ? HERO_ID : undefined} /></>;
 }
 
 function Landing({ lang }) {
