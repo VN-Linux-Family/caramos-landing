@@ -40,12 +40,13 @@ function Birds({ colour = 'muc', className = 'tm-drum-birds', box = 464 }) {
   </svg>;
 }
 
-// The khế at the centre of the drum, painted in ink (agy, 10/12). The owner tried a campfire on it the same day and
+// The khế at the centre of the drum, painted in ink (agy, 10/12), cut to a round disc centred on the star and sized
+// to the drum's inner sun body (13%), so the rays start at its rim (the owner, 10/12: off centre, spilling over). The owner tried a campfire on it the same day and
 // dropped it ("trông siêu kinh, bỏ lửa đi").
 function DrumSun() {
   return <div className="tm-drum-sun" aria-hidden="true">
-    <img className="tm-drum-logo" src={`${A}/khe-muc-192.webp`} srcSet={`${A}/khe-muc-192.webp 192w, ${A}/khe-muc-320.webp 320w`}
-      sizes="calc(min(68svh, 88vw) * .16)" width="192" height="192" alt="" draggable="false" decoding="async" />
+    <img className="tm-drum-logo" src={`${A}/khe-muc-160.webp`} srcSet={`${A}/khe-muc-160.webp 160w, ${A}/khe-muc-320.webp 320w`}
+      sizes="calc(min(68svh, 88vw) * .13)" width="160" height="160" alt="" draggable="false" decoding="async" />
   </div>;
 }
 
