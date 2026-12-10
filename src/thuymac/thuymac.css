@@ -657,6 +657,7 @@ html:not(.js) .tm-rail-num { display: none; }
   .tm-cal-head { white-space: normal; }
   .tm-cal { bottom: 116px; }
   .tm-photo-cap { top: auto; bottom: 46px; right: 10px; max-width: none; }
+  .tm-chain .tm-wrap { width: auto; margin: 0 16px 0 32px; } /* audit: content x 32–374 beside the rail at x 12 */
   .tm-rail-num { left: calc(var(--rail-x) - 10px); width: 20px; height: 20px; font-size: 13px; letter-spacing: -.04em; border-width: 1px; }
   .tm-scene-in .tm-lotus { gap: 8px; padding: 12px; }
   .tm-key { width: 22px; height: 28px; }
