@@ -2281,7 +2281,7 @@ Object.assign(copy.vi, { printing: printing.vi });
 Object.assign(copy.en, { printing: printing.en });
 // The pages that took over sections of the home page: Hỏi đáp, Có gì mới, Tính năng, Cộng đồng (src/InfoPages.jsx). Their
 // words are in info-content.js; the questions, the changes and the features themselves stay here. `questions.faq` is the
-// home page's list, so the FAQPage JSON-LD (scripts/prerender.mjs) describes the same questions.
+// full list Hỏi đáp shows and describes as FAQPage (scripts/prerender.mjs); the home page shows and describes its own few.
 const info = infoCopy(links);
 for (const lang of ['vi', 'en']) {
   Object.assign(copy[lang], info[lang]);

@@ -48,7 +48,8 @@ export function TypingScene({ w, status }) {
     <div className="tm-lotus">
       <div className="tm-lotus-head"><b>{s.card}</b><span>{s.mode}</span><span className="tm-tray"><b className="tm-tray-v">V</b><span>10:24</span></span></div>
       <p className="tm-label">{s.keysLabel}</p>
-      <p className="tm-keys" aria-label={s.keys}>
+      <p className="tm-keys">
+        <span className="visually-hidden">{s.keys}</span>
         {[...s.keys].map((c, i) => (c === ' '
           ? <span key={i} className="tm-key is-space" aria-hidden="true" />
           : <span key={i} className="tm-key" aria-hidden="true" style={{ '--i': k++ }}>{c}</span>))}

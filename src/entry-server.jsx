@@ -2,7 +2,8 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { App } from './App.jsx';
 
-export { copy, VERSION, links, SITE, RELEASE_DATE, shots, heroShot, srcSetOf, dailyPhoto, menuLinks } from './content.js';
+export { copy, VERSION, links, SITE, RELEASE_DATE, shots, heroShot, srcSetOf, dailyPhoto, menuLinks, installCommand, upgradeCommand } from './content.js';
+export { tm } from './thuymac/tm-content.js';
 export { routes, pathOf } from './routes.js';
 export { diagrams, diagramWarnings } from './diagrams.js';
 

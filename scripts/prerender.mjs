@@ -39,6 +39,7 @@ const dist = join(root, 'dist');
 const server = await import(pathToFileURL(join(root, 'dist-ssr', 'entry-server.js')).href);
 const {
   render, copy, menuLinks, VERSION, links, SITE, RELEASE_DATE, shots, heroShot, srcSetOf, routes, pathOf, diagrams, diagramWarnings,
+  tm, installCommand, upgradeCommand,
   posts, postsIn, postPath, translationOf, newsCopy, newsBase, textOf,
 } = server;
 
@@ -159,6 +160,11 @@ const escape = (text) => String(text).replace(/\u2060/g, '').replace(/&/g, '&amp
 // JSON inside <script> must not be able to close the element.
 const jsonLd = (data) => JSON.stringify(data, null, 2).replace(/\u2060/g, '').replace(/</g, '\\u003c');
 
+// The home page's questions as plain text, the commands written out where the page shows them.
+const homeQuestions = (lang) => tm[lang].faq.items.map(([question, parts]) => [question, parts
+  .map((part) => (typeof part === 'string' ? part : { install: installCommand, upgrade: upgradeCommand }[part.command]))
+  .join(' ')]);
+
 function landingGraph(lang, url) {
   const t = copy[lang];
   const inLanguage = lang === 'vi' ? 'vi-VN' : 'en-US';
@@ -227,7 +233,8 @@ function landingGraph(lang, url) {
         license: 'https://www.gnu.org/licenses/gpl-3.0.html',
         targetProduct: { '@id': software },
       },
-      faqNode(url, inLanguage, t.faq.items),
+      // the questions the home page shows (src/thuymac/tm-content.js), not the whole list: that is on /hoi-dap/
+      faqNode(url, inLanguage, homeQuestions(lang)),
     ],
   };
 }

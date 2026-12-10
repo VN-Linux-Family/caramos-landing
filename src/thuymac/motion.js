@@ -12,7 +12,9 @@ const reduceMq = () => matchMedia('(prefers-reduced-motion: reduce)');
 // The stage plays once (owner, 10/12): once the reader is past it (the end of the move on desktops, the bottom of
 // the drum screen on phones) the intro gets .is-done, which drops the scroll room the stage used and keeps the
 // end state, so scrolling back up never brings the centred drum back. The page is scrolled by the height that went
-// away, so nothing on screen moves.
+// away, so nothing on screen moves. That waits until the scrolling has ended (scrollend; where the browser has no
+// such event, 600 ms without a scroll event): an instant scroll in the middle of a smooth one (a menu link, "Tải về",
+// an old #hash) would cut it short, and a slow computer can go 200 ms between two frames of the same smooth scroll.
 export function attachStage(intro) {
   const screen = intro.querySelector('.tm-stage');
   const wrap = intro.querySelector('.tm-drum-wrap');
@@ -28,6 +30,7 @@ export function attachStage(intro) {
   const reduce = reduceMq();
   const root = document.documentElement;
   let raf = 0;
+  let idle = 0;
   const styled = [wrap, face, copy, card, mist, tagline, ...fading].filter(Boolean);
   const clear = () => styled.forEach((el) => el.removeAttribute('style'));
   const finish = () => {
@@ -39,11 +42,11 @@ export function attachStage(intro) {
     if (gone > 0) window.scrollTo({ top: Math.max(0, window.scrollY - gone), behavior: 'instant' });
     requestAnimationFrame(() => root.style.removeProperty('overflow-anchor'));
   };
+  const past = () => !reduce.matches && window.scrollY >= (desk.matches ? 350 : screen.offsetHeight);
   const frame = () => {
     raf = 0;
     const y = window.scrollY;
     if (reduce.matches) { delete intro.dataset.stage; return; }
-    if (!intro.classList.contains('is-done') && y >= (desk.matches ? 350 : screen.offsetHeight)) finish();
     if (intro.classList.contains('is-done')) { intro.dataset.stage = 'b'; return; }
     const stage = y < 150 ? 'a' : y < 250 ? 't' : 'b';
     if (intro.dataset.stage !== stage) intro.dataset.stage = stage;
@@ -65,6 +68,13 @@ export function attachStage(intro) {
     if (mist) { mist.style.opacity = String(0.08 * e); mist.style.translate = `0 ${32 * (1 - e)}px`; }
   };
   const ask = () => { raf ||= requestAnimationFrame(frame); };
+  const hasEnd = 'onscrollend' in window;
+  const tryFinish = () => { if (!intro.classList.contains('is-done') && past()) { finish(); ask(); } };
+  const settle = () => {
+    clearTimeout(idle);
+    if (!hasEnd && !intro.classList.contains('is-done') && past()) idle = setTimeout(tryFinish, 600);
+  };
+  const onScroll = () => { ask(); settle(); };
   const change = () => { clear(); ask(); };
   // "Bỏ qua phần mở đầu": to the end of the stage, then the headline takes focus.
   const onSkip = (event) => {
@@ -78,7 +88,8 @@ export function attachStage(intro) {
     if (!desk.matches || reduce.matches || intro.classList.contains('is-done') || window.scrollY >= 350) return;
     if (event.target.matches?.(':focus-visible')) window.scrollTo({ top: 350 });
   };
-  window.addEventListener('scroll', ask, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('scrollend', tryFinish);
   window.addEventListener('resize', ask);
   desk.addEventListener('change', change);
   reduce.addEventListener('change', change);
@@ -87,9 +98,10 @@ export function attachStage(intro) {
   const seen = new IntersectionObserver(([en]) => intro.classList.toggle('is-off', !en.isIntersecting));
   seen.observe(intro);
   frame();
+  tryFinish(); // a reload that keeps the place on the page
   return () => {
-    cancelAnimationFrame(raf);
-    window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask);
+    cancelAnimationFrame(raf); clearTimeout(idle);
+    window.removeEventListener('scroll', onScroll); window.removeEventListener('scrollend', tryFinish); window.removeEventListener('resize', ask);
     desk.removeEventListener('change', change); reduce.removeEventListener('change', change);
     skip?.removeEventListener('click', onSkip); copy?.removeEventListener('focusin', onFocus); card?.removeEventListener('focusin', onFocus);
     seen.disconnect(); clear();

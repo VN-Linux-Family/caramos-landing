@@ -450,7 +450,7 @@ html:not(.js) .tm-rail-num { display: none; }
 .tm-card-tick { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: rgb(21 41 29 / .12); color: transparent; font-size: 13px; font-weight: 600; transition: background-color .2s, color .2s; }
 .tm-loop.is-in .tm-card-tick { background: var(--amber); color: #15291d; }
 .tm-card-arc { position: absolute; left: -48px; top: 50%; width: 24px; height: 36px; border: 2px solid rgb(249 168 37 / .3); border-right: 0; border-radius: 18px 0 0 18px; }
-.tm-card-last { margin-top: 8px !important; padding: 6px 10px; border: 2px solid transparent; border-radius: 8px; font-size: 16px; font-weight: 600; color: rgb(21 41 29 / .45); transition: color .3s, background-color .3s, border-color .3s; }
+.tm-card-last { margin-top: 8px !important; padding: 6px 10px; border: 2px solid transparent; border-radius: 8px; font-size: 16px; font-weight: 600; color: rgb(21 41 29 / .7); transition: color .3s, background-color .3s, border-color .3s; }
 .tm-loop.is-home .tm-card-last { color: #15291d; background: rgb(249 168 37 / .15); border-color: var(--amber); }
 .tm-rail-turn { position: absolute; right: 100%; top: var(--row6-in, 0px); width: var(--turn, 0px); height: 2px; margin-top: -1px; background: var(--track); }
 .tm-loop.is-in .tm-rail-turn { background: var(--amber); }

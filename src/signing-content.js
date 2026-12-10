@@ -207,7 +207,7 @@ export function signingCopy(links) {
         ],
         button: 'Gửi kết quả qua email',
         mail: mailto(links.contactEmail, 'Kết quả thử Ký số CaramOS', 'Token của nhà cung cấp:\nKý được không, máy báo gì:\nMáy đang chạy CaramOS bản:\nBạn hay ký ở đâu (cổng thuế, BHXH, hóa đơn...):\n'),
-        download: ['Chưa có CaramOS? Tải về', '/#editions'],
+        download: ['Chưa có CaramOS? Tải về', '/#download'],
         notes: [
           'Gõ mã PIN cẩn thận: với token ePass2003, Ký số CaramOS chưa đọc được số lần thử còn lại, nên chưa cảnh báo được trước lần thử cuối.',
           'Đừng gửi file đã ký có thông tin riêng: kể lại kết quả, hoặc gửi ảnh chụp đã che tên, là đủ.',
@@ -404,7 +404,7 @@ export function signingCopy(links) {
         ],
         button: 'Email us the result',
         mail: mailto(links.contactEmail, 'CaramOS Digital Signatures test result', 'Provider of your token:\nDid it sign, what did the computer say:\nCaramOS version on your computer:\nWhere you usually sign (tax, social insurance, invoices...):\n'),
-        download: ['No CaramOS yet? Download it', '/en/#editions'],
+        download: ['No CaramOS yet? Download it', '/en/#download'],
         notes: [
           'Type the PIN carefully: with ePass2003 tokens, CaramOS Digital Signatures cannot read how many tries are left yet, so it cannot warn you before the last one.',
           'Do not send signed files with private details: describing the result, or a screenshot with the names covered, is enough.',

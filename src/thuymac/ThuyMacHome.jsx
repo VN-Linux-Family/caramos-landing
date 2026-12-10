@@ -9,6 +9,7 @@ import { unikornBadges, newTab, from, Partners } from '../App.jsx';
 import { postOf, postPath, dateText } from '../news.js';
 import { useStatus, percentOf, messageOf, qrUrl, DongHanhHero } from '../DongHanh.jsx';
 import { Khe } from './Khe.jsx';
+import { movedHash } from './moved.js';
 import { tm } from './tm-content.js';
 import { UsbScene, TypingScene, PrinterScene, AppsScene, UpdateScene, HelpScene, BusinessScene, SchoolScene, VietScene } from './Scenes.jsx';
 import { attachStage, attachDrum, attachLamp, attachDot } from './motion.js';
@@ -47,6 +48,19 @@ export function ThuyMacHome({ lang, copied, onCopy }) {
   const w = tm[lang];
   const main = useRef(null);
   const [step, setStep] = useState(-1);
+  useEffect(() => {
+    // an old link to a section that moved (src/thuymac/moved.js): go where it lives now
+    const go = () => {
+      const { hash } = window.location;
+      let here = true;
+      try { here = !hash || Boolean(document.getElementById(decodeURIComponent(hash.slice(1)))); } catch { here = true; }
+      const to = here ? null : movedHash(hash, lang);
+      if (to) window.location.replace(to);
+    };
+    go();
+    window.addEventListener('hashchange', go);
+    return () => window.removeEventListener('hashchange', go);
+  }, [lang]);
   useEffect(() => {
     const el = main.current; if (!el) return undefined;
     const offs = [attachLamp(el), attachDot(el, { setStep })];
