@@ -306,6 +306,11 @@ export const copy = {
     releaseScrollHint: 'Cuộn để xem các bản trước ↓',
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
+      // 1.5.4.7: OTA only (tag ota-1.5.4.7); the ISO stays 1.5.4.
+      ['1.5.4.7', 'Hộp thoại Mở tệp, Lưu tệp vừa màn hình trên bản Xfce', [
+        'Bản Xfce: trên màn hình cao 768 hay 800 điểm ảnh (nhiều laptop và máy phòng máy), hộp thoại Mở tệp, Lưu tệp của Firefox, Chrome và nhiều ứng dụng khác mở cao quá màn hình, nên nút Lưu, Hủy, Mở nằm khuất dưới mép. Giờ hộp thoại mở vừa màn hình, từ lần đăng nhập sau. Ai đã tự kéo hộp thoại về một cỡ vừa màn hình thì giữ nguyên cỡ đó.',
+        'Bản Cinnamon không có gì đổi.',
+      ]],
       // 1.5.4.6: OTA only (tag ota-1.5.4.6); the ISO stays 1.5.4.
       ['1.5.4.6', 'Đổi Chế độ tối không còn làm máy đứng, ngày tháng viết kiểu Việt', [
         'Trên bản Cinnamon, bật hay tắt Chế độ tối, đổi chủ đề hay bộ biểu tượng có lúc làm cả màn hình đứng im khoảng 25 giây. Giờ máy đổi xong trong chưa tới một giây, từ lần đăng nhập sau khi cập nhật.',
@@ -809,6 +814,10 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.5.4.7', 'Open and Save dialogs fit the screen on the Xfce edition', [
+        'Xfce edition: on screens 768 or 800 pixels tall (many laptops and lab computers), the Open and Save dialogs of Firefox, Chrome and many other apps opened taller than the screen, with Save, Cancel and Open hidden under its edge. The dialogs now open at a size that fits, from the next login. Anyone who resized a dialog to a size that fits keeps that size.',
+        'The Cinnamon edition is unchanged.',
+      ]],
       ['1.5.4.6', 'Dark mode no longer freezes the desktop, dates read the Vietnamese way', [
         'On the Cinnamon edition, turning Dark mode on or off, or changing the theme or the icons, sometimes froze the whole screen for about 25 seconds. It now takes under a second, from the next login after the update.',
         'On touchscreens, a finger swipe in Firefox scrolls the page instead of selecting text.',
