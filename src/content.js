@@ -1135,8 +1135,11 @@ Object.assign(copy.vi, {
   // The partners band under the Unikorn band: each partner's logo in one colour, linked to its site.
   partners: {
     title: 'Đối tác đồng hành',
-    lead: 'Phần mềm của người Việt, cài ngay từ App Center của CaramOS.',
-    items: [['CHITUP Office', 'https://chitup.com/', '/assets/partners/chitup-office-mono.svg', 6564, 1228]],
+    lead: 'Phần mềm của người Việt chạy trên CaramOS.',
+    items: [
+      ['CHITUP Office', 'https://chitup.com/', '/assets/partners/chitup-office-mono.svg', 6564, 1228],
+      ['skyPC', 'https://theskypc.com/vi', '/assets/partners/skypc-mono.png', 804, 238],
+    ],
     join: ['Trở thành đối tác', '/lien-he/'],
   },
   backing: {
@@ -1280,8 +1283,11 @@ Object.assign(copy.en, {
   projectRepoLink: 'Open CaramOS on GitHub',
   partners: {
     title: 'Partners',
-    lead: 'Software made in Vietnam, one click away in the CaramOS App Center.',
-    items: [['CHITUP Office', 'https://chitup.com/', '/assets/partners/chitup-office-mono.svg', 6564, 1228]],
+    lead: 'Software made in Vietnam that runs on CaramOS.',
+    items: [
+      ['CHITUP Office', 'https://chitup.com/', '/assets/partners/chitup-office-mono.svg', 6564, 1228],
+      ['skyPC', 'https://theskypc.com/en', '/assets/partners/skypc-mono.png', 804, 238],
+    ],
     join: ['Become a partner', '/en/contact/'],
   },
   backing: {
