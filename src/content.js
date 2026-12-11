@@ -306,6 +306,18 @@ export const copy = {
     releaseScrollHint: 'Cuộn để xem các bản trước ↓',
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
+      // 1.5.4.6: OTA only (tag ota-1.5.4.6); the ISO stays 1.5.4.
+      ['1.5.4.6', 'Đổi Chế độ tối không còn làm máy đứng, ngày tháng viết kiểu Việt', [
+        'Trên bản Cinnamon, bật hay tắt Chế độ tối, đổi chủ đề hay bộ biểu tượng có lúc làm cả màn hình đứng im khoảng 25 giây. Giờ máy đổi xong trong chưa tới một giây, từ lần đăng nhập sau khi cập nhật.',
+        'Máy có màn hình cảm ứng: vuốt ngón tay trong Firefox giờ cuộn trang, không còn bôi đen chữ.',
+        'Ngày tháng viết đúng kiểu Việt: màn hình khoá ghi "Thứ năm, 10 tháng 12" thay cho "Thứ năm, Tháng 12 10", đồng hồ và lịch thôi viết hoa chữ "tháng" giữa câu. Bản Xfce để giao diện tiếng Anh mà chọn định dạng ngày tiếng Việt thì đồng hồ cũng ghi ngày kiểu Việt. Biểu tượng Files trên màn hình nền giờ tên là "Tệp tin".',
+        'Hộp thoại Mở tệp, Lưu tệp của Chrome và các ứng dụng Flatpak trước giờ hiện tiếng Anh (Name, Home, Cancel). Giờ cả hộp thoại là tiếng Việt.',
+        'Máy có nhiều tài khoản, như phòng máy hay máy dùng chung trong nhà: tên các tài khoản trên màn hình đăng nhập giờ đọc rõ trên hình nền sáng. Bản Xfce rõ cả lúc khoá máy.',
+        'Menu chuột phải hết dính chữ: "Thay đổi hình nềnmàn hình chính" và "Làm trốngThùng Rác" giờ có dấu cách. Chữ V của bộ gõ Lotus không còn biến khỏi khay khi giao diện đổi ngay sau lúc đăng nhập. Flameshot thôi bật bong bóng chào bằng tiếng Anh mỗi lần khởi động. Bản Xfce: danh sách Yêu thích trong menu Start không còn có lúc trống trơn.',
+        // App Center 1.3.0 (tag v1.3.0, 10/12) reaches every computer at the daily check, whatever its CaramOS version.
+        'Ngày 10/12, App Center có thêm LINE trong mục Liên lạc và họp trực tuyến. Đây là LINE bản cho Windows chạy qua Wine, không phải bản chính thức của LINE (App Center 1.3.0).',
+        'Ngày tháng, hộp thoại Mở/Lưu tệp và tên trên màn hình đăng nhập đổi từ lần đăng nhập sau.',
+      ]],
       // 1.5.4.5: OTA only (tag ota-1.5.4.5); the ISO stays 1.5.4.
       ['1.5.4.5', 'Tạo được VPN OpenConnect từ Control Center', [
         'Cần vào VPN OpenConnect (Cisco AnyConnect) của cơ quan hay trường học: cài OpenConnect trong App Center, rồi mở Control Center > VPN > "Mở cài đặt VPN". Trên bản Cinnamon, nút này giờ mở cửa sổ "Kết nối mạng": bấm dấu +, chọn Cisco AnyConnect or OpenConnect, bấm Create… rồi điền địa chỉ máy chủ. Trước đây nút này mở cửa sổ Mạng, chọn OpenConnect thì báo không tải được trình chỉnh sửa kết nối VPN. Nút mới có tác dụng từ lần đăng nhập sau.',
@@ -797,6 +809,16 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.5.4.6', 'Dark mode no longer freezes the desktop, dates read the Vietnamese way', [
+        'On the Cinnamon edition, turning Dark mode on or off, or changing the theme or the icons, sometimes froze the whole screen for about 25 seconds. It now takes under a second, from the next login after the update.',
+        'On touchscreens, a finger swipe in Firefox scrolls the page instead of selecting text.',
+        'Dates read the Vietnamese way: the lock screen says "Thứ năm, 10 tháng 12" instead of "Thứ năm, Tháng 12 10", and the clock and calendar no longer capitalise "tháng" mid-sentence. On the Xfce edition with an English interface and Vietnamese dates, the clock writes dates the Vietnamese way too. The Files icon on the desktop is called "Tệp tin".',
+        'The Open and Save dialogs of Chrome and of Flatpak apps used to show English (Name, Home, Cancel). The whole dialog is now in Vietnamese.',
+        'On computers with several accounts, such as a computer lab or a family computer, the account names on the login screen now read on the light wallpaper. On the Xfce edition the lock screen too.',
+        'Right-click menus no longer run words together ("hình nềnmàn hình chính", "Làm trốngThùng Rác"). The Lotus V no longer leaves the tray when the look changes right after login. Flameshot no longer shows its English greeting at every start. On the Xfce edition, the Start menu favourites no longer end up empty.',
+        'On 10 December the App Center added LINE to Messaging and meetings. It is the Windows app run through Wine, not an official LINE release (App Center 1.3.0).',
+        'Dates, the Open and Save dialogs and the names on the login screen change from the next login.',
+      ]],
       ['1.5.4.5', 'OpenConnect VPNs from the Control Center', [
         'To join an OpenConnect (Cisco AnyConnect) VPN at work or school: install OpenConnect from the App Center, then open Control Center > VPN > "Open VPN settings". On the Cinnamon edition this button now opens "Network Connections": press +, pick Cisco AnyConnect or OpenConnect, press Create… and fill in the server address. Before, it opened the Network window, where OpenConnect said it could not load the VPN connection editor. The new button works from the next login.',
       ]],
