@@ -1,7 +1,7 @@
 import React, { Fragment } from 'react';
 import { copy, sizeOf, srcSetOf } from './content.js';
 import { pathOf } from './routes.js';
-import { Header, Footer, Facts, Questions, SectionHead, Shot } from './App.jsx';
+import { Header, Footer, Facts, Questions, SectionHead, Shot, PagePain } from './App.jsx';
 import './typing.css';
 
 // Links to other projects (Lotus, Unikey, Bamboo): plain links to their own pages.
@@ -21,6 +21,7 @@ export function TypingPage({ lang }) {
     <main id="main" className="page-main typing">
       <section className="page-hero" aria-labelledby="page-title">
         <div className="page-hero-copy">
+          <PagePain text={g.hero.pain} lang={lang} />
           <h1 id="page-title" className="page-title">{g.hero.title}</h1>
           <p className="page-lead">{g.hero.lead}</p>
           <div className="hero-actions is-single">

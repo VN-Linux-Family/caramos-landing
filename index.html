@@ -9,6 +9,13 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      // Landing audit, art guide 5.1: before the first paint, say whether CSS scroll-driven animations run the hero
+      // stage (sda) or the script does (no-sda, also forced with ?motion=js), and whether to save data.
+      (function (d, c) {
+        var sda = window.CSS && CSS.supports('animation-timeline: scroll()') && !/[?&]motion=js\b/.test(location.search);
+        d.classList.add('js', sda ? 'sda' : 'no-sda');
+        if ((c && c.saveData) || matchMedia('(prefers-reduced-data: reduce)').matches) d.classList.add('save-data');
+      })(document.documentElement, navigator.connection);
     </script>
     <!--head-start-->
     <title>CaramOS: hệ điều hành Linux cho người Việt</title>

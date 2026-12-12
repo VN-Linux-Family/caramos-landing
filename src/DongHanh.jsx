@@ -28,7 +28,7 @@ function fetchStatus() {
   return promise;
 }
 
-function useStatus(live) {
+export function useStatus(live) {
   const [status, setStatus] = useState(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -55,13 +55,13 @@ function useStatus(live) {
   return { status, failed };
 }
 
-const percentOf = (status) => (status && status.goal ? Math.floor((status.total / status.goal) * 100) : 0);
+export const percentOf = (status) => (status && status.goal ? Math.floor((status.total / status.goal) * 100) : 0);
 // What to write in the transfer ("Caramos Dong Hanh"); the QR fills it in.
-const messageOf = (status) => status.message || status.code;
+export const messageOf = (status) => status.message || status.code;
 // The first letter of a masked name ("N*** V** A*" → "N"), for the little faces of recent supporters.
 const initialOf = (name) => (name ? name.trim().charAt(0).toUpperCase() : '♥');
 
-function qrUrl(status) {
+export function qrUrl(status) {
   const { bank } = status;
   if (!bank || !bank.account || !bank.code) return '';
   const query = new URLSearchParams({ acc: bank.account, bank: bank.code, des: messageOf(status), template: 'qronly' });
@@ -88,7 +88,7 @@ function useCopy(value) {
   return [copied, copy];
 }
 
-function CopyRow({ label, value, t }) {
+export function CopyRow({ label, value, t }) {
   const [copied, copy] = useCopy(value);
   return <div className="dh-row">
     <dt>{label}</dt>
@@ -247,8 +247,11 @@ export function DongHanhButton({ lang, heroId }) {
       setHeroInView(false);
       return undefined;
     }
-    const observer = new IntersectionObserver(([entry]) => setHeroInView(entry.isIntersecting));
-    observer.observe(hero);
+    // Hidden while the hero holding the card is on screen or still below (owner, 10/12: Đồng hành shows once the
+    // reader is past the hero). The whole hero is watched, not the card, so a jump straight back to the top hides it.
+    const zone = hero.closest('.tm-intro') || hero;
+    const observer = new IntersectionObserver(([entry]) => setHeroInView(entry.isIntersecting || entry.boundingClientRect.top > 0));
+    observer.observe(zone);
     return () => observer.disconnect();
   }, [heroId]);
 

@@ -4,6 +4,7 @@ import { App } from './App.jsx';
 import { routeOf } from './routes.js';
 import './fonts.css';
 import './styles.css';
+import './paper.css';
 
 // The English page used to be /?lang=en; old links and bookmarks land on /en/.
 const asked = new URLSearchParams(window.location.search).get('lang');

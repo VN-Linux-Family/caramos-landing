@@ -34,6 +34,7 @@ export function typingCopy() {
       anchors,
       // Vietnamese is the source text, written in Vietnamese first; the English below follows it.
       hero: {
+        pain: 'Cài Linux xong lại đi tìm bộ gõ tiếng Việt',
         title: 'Gõ tiếng Việt trên Linux: với CaramOS, bật máy lên là gõ được',
         lead: 'Cài Ubuntu hay Linux Mint xong, muốn gõ tiếng Việt có dấu thì thường phải tự đi tìm bộ gõ, cài vào rồi bật lên. CaramOS cài sẵn bộ gõ Lotus cho bạn: đăng nhập vào là gõ Telex được ngay, y như máy Windows bật sẵn Unikey. Ai quen VNI thì đổi trong Cài đặt Lotus.',
         cta: 'Tải CaramOS',
@@ -158,6 +159,7 @@ export function typingCopy() {
       navName: 'Vietnamese typing',
       anchors,
       hero: {
+        pain: 'Hunting for a Vietnamese keyboard',
         title: 'Vietnamese typing on Linux: ready on CaramOS from the first login',
         lead: 'On Ubuntu or Linux Mint, typing Vietnamese with its marks usually means finding an input method, installing it and turning it on. CaramOS installs and turns on the Lotus input method for you, so Telex works as soon as you log in, like a Windows computer with Unikey already running. Prefer VNI? Switch in the Lotus settings.',
         cta: 'Download CaramOS',

@@ -6,6 +6,7 @@ import { signingCopy } from './signing-content.js';
 import { contactCopy } from './contact-content.js';
 import { typingCopy } from './typing-content.js';
 import { printersCopy } from './printers-content.js';
+import { infoCopy } from './info-content.js';
 
 export { VERSION };
 
@@ -167,6 +168,9 @@ export const copy = {
           'Mỗi ứng dụng ghi rõ ưu, nhược điểm, dung lượng và nguồn cài (Flathub, kho Ubuntu hay gói tải về), để bạn chọn cái hợp với máy.',
           'Không dùng nữa thì bấm Gỡ cạnh tên ứng dụng. App Center mở lại được từ Desktop hoặc menu.',
           'Từ App Center 1.0, mục Đã cài cho bạn xem mọi thứ trên máy bằng tên dễ hiểu, kèm dung lượng, RAM và dịch vụ chạy nền. Gỡ thứ gì App Center cũng hỏi trước, và không cho gỡ phần máy cần để chạy.',
+          // App Center main d4ac559 (after v1.3.1): ship once that App Center is released.
+          'Tìm không ra thì bấm Nhờ tìm app. Cộng đồng Vietnam Linux Family tìm giúp; có câu trả lời là App Center báo, app đã có thì cài luôn.',
+          'Lịch sử cài gỡ, Dọn dẹp lấy lại ổ đĩa, Khởi động cùng máy, Đang chạy, và Sao lưu ứng dụng để cài lại trên máy mới. Gõ việc cần làm, như “quản lý học sinh”, cũng tìm ra app.',
         ],
         media: { type: 'single', main: [`${shots}/app-center-store-150.webp`, 'App Center: các ứng dụng xếp theo mục Văn phòng, Giáo dục…, mỗi ứng dụng có dung lượng và nút Cài đặt; danh sách mục ở bên trái'] },
         link: ['Tìm thêm ứng dụng ở Kho ứng dụng VNLF', links.apps],
@@ -185,7 +189,7 @@ export const copy = {
       },
       // The Update Center block (automatic updates since 1.5.0) is in whatsNew for now.
       {
-        id: 'control-center', tab: 'Cài đặt', tag: 'Desktop',
+        id: 'control-center', tab: 'Control Center', tag: 'Desktop',
         title: 'Wi-Fi, âm lượng, chế độ tối ở cùng một chỗ',
         lead: 'Bấm góc phải thanh tác vụ là mở Control Center. Mạng, âm thanh, Bluetooth, chế độ tối và chế độ nguồn nằm chung một bảng.',
         points: [
@@ -328,7 +332,7 @@ export const copy = {
         'Cần vào VPN OpenConnect (Cisco AnyConnect) của cơ quan hay trường học: cài OpenConnect trong App Center, rồi mở Control Center > VPN > "Mở cài đặt VPN". Trên bản Cinnamon, nút này giờ mở cửa sổ "Kết nối mạng": bấm dấu +, chọn Cisco AnyConnect or OpenConnect, bấm Create… rồi điền địa chỉ máy chủ. Trước đây nút này mở cửa sổ Mạng, chọn OpenConnect thì báo không tải được trình chỉnh sửa kết nối VPN. Nút mới có tác dụng từ lần đăng nhập sau.',
       ]],
       // 1.5.4.4: OTA only (tag ota-1.5.4.4); the ISO stays 1.5.4.
-      ['1.5.4.4', 'Hàng đợi in, chụp màn hình hẹn giờ, Veyon 4.11.6', [
+      ['1.5.4.4', 'App Center 1.0, hàng đợi in, chụp màn hình hẹn giờ', [
         // App Center 1.0 (tag v1.0.0, 7/12) reaches every computer at the daily check, whatever its CaramOS version.
         'Ngày 7/12, App Center lên bản 1.0, máy tự nhận trong vòng một ngày. Bên trái giờ có bốn mục: Gợi ý, Tìm ứng dụng, Đã cài và Cập nhật. Đã cài liệt kê mọi thứ trên máy bằng tên dễ hiểu, chia hai thẻ Ứng dụng của bạn và Hệ thống. Mỗi thứ có trang riêng ghi cài từ đâu, phiên bản, dung lượng, RAM, kèm nút Cập nhật, Cài lại, Gỡ; dịch vụ chạy nền thì bật, tắt và xem nhật ký được. Trước khi gỡ, App Center nói rõ thứ gì đi kèm và dịch vụ nào dừng, không cho gỡ phần máy cần để chạy. Mục Cập nhật cập nhật ngay từng ứng dụng hay tất cả, có lịch sử cập nhật. Muốn máy khác có đủ ứng dụng như máy này thì xuất danh sách ra tệp, mang sang máy kia mở ra rồi bấm cài.',
         // App Center 1.1 (tag v1.1.0, 7/12), also through the daily check.
@@ -581,7 +585,7 @@ export const copy = {
       ['telegram', 'Telegram', 'Thông báo mới và trao đổi nhanh với cộng đồng.', 't.me/vietnamlinuxfamily', 'Community', links.telegram],
       ['discord', 'Discord', 'Hỏi đáp kỹ thuật và bàn việc làm dự án, chia theo từng kênh.', 'discord.gg/gVAJDUMC2n', 'Community', links.discord],
       ['facebook', 'Facebook', 'Nhóm hỏi đáp, chia sẻ kinh nghiệm và tin mới của cộng đồng.', 'facebook.com/groups/vietnamlinuxcommunity', 'Community', links.facebook],
-      ['apps', 'Apps', 'Kho ứng dụng Linux viết bằng tiếng Việt; mục Tìm ứng dụng trong App Center tìm trong kho này.', 'apps.vietnamlinuxfamily.net', 'Apps', links.apps],
+      ['apps', 'Kho ứng dụng VNLF', 'Kho ứng dụng Linux viết bằng tiếng Việt; mục Tìm ứng dụng trong App Center tìm trong kho này.', 'apps.vietnamlinuxfamily.net', 'Apps', links.apps],
       ['mirror', 'Mirror', 'Kho mã của các máy chủ mirror, nơi phân phối tệp của VNLF.', 'GitHub: mirror', 'Infra', links.mirror],
     ],
     openSource: [
@@ -675,6 +679,9 @@ export const copy = {
           'Every app lists its strengths, weaknesses, size and source (Flathub, the Ubuntu archive or a downloaded package), so you can pick what suits your computer.',
           'Remove an app with the Remove button next to its name. The App Center opens again from the Desktop or the menu.',
           'Since App Center 1.0, Installed shows everything on the computer by plain names, with disk space, memory and background services. The App Center asks before removing anything and will not remove what the computer needs to run.',
+          // App Center main d4ac559 (after v1.3.1): ship once that App Center is released.
+          'Can’t find an app? Click Ask for an app. The Vietnam Linux Family community looks for it; when there is an answer the App Center tells you, and if the app is there you install it right away.',
+          'History of installs and removals, Cleanup to win back disk space, Startup apps, Running now, and Back up apps to reinstall them on a new computer. Type the job, like “classroom management”, and search finds the app.',
         ],
         media: { type: 'single', main: [`${shots}/app-center-store-150.webp`, 'The App Center: apps by section, Office, Education and more, each with its size and an Install button; the sections are on the left'] },
         link: ['Find more apps in the VNLF app directory', links.apps],
@@ -693,7 +700,7 @@ export const copy = {
       },
       // The Update Center block (automatic updates since 1.5.0) is in whatsNew for now.
       {
-        id: 'control-center', tab: 'Settings', tag: 'Desktop',
+        id: 'control-center', tab: 'Control Center', tag: 'Desktop',
         title: 'Wi-Fi, volume and dark mode in one place',
         lead: 'Click the right end of the taskbar to open the Control Center. Network, sound, Bluetooth, dark mode and power mode share one panel.',
         points: [
@@ -831,7 +838,7 @@ export const copy = {
       ['1.5.4.5', 'OpenConnect VPNs from the Control Center', [
         'To join an OpenConnect (Cisco AnyConnect) VPN at work or school: install OpenConnect from the App Center, then open Control Center > VPN > "Open VPN settings". On the Cinnamon edition this button now opens "Network Connections": press +, pick Cisco AnyConnect or OpenConnect, press Create… and fill in the server address. Before, it opened the Network window, where OpenConnect said it could not load the VPN connection editor. The new button works from the next login.',
       ]],
-      ['1.5.4.4', 'Print Queue, timed screenshots, Veyon 4.11.6', [
+      ['1.5.4.4', 'App Center 1.0, Print Queue, timed screenshots', [
         'On 7 December the App Center reached version 1.0; computers pick it up within a day. It now has four sections on the left: Suggestions, Find apps, Installed and Updates. Installed lists everything on the computer by plain names, in two tabs, Your apps and System. Each item has a page with where it came from, its version, disk space and memory, and Update, Reinstall and Remove; background services can be started, stopped and their logs read. Before removing, the App Center says what goes along and which services stop, and it will not remove what the computer needs to run. Updates updates one app or all of them right away and keeps a history. To give another computer the same apps, export the list to a file, open it there and click Install.',
         'The same day the App Center reached 1.1. Suggestions no longer selects anything for you: each group is a list of check boxes, folded to keep things short; click a group to open it and tick what you need. Office suites gain CHITUP Office, an office suite made in Vietnam that opens Word, Excel, PowerPoint and PDF files and works offline. CHITUP is free for personal use, activated on 1 computer; it is closed source.',
         'On 8 December the App Center reached 1.2. Find apps now searches on the computer: typing without accents works ("van phong" finds "văn phòng"), apps whose names match come first, and with Lotus it searches the word you are still typing, without waiting for a space. When it finds only a few apps, it also asks the apps site, which reads the long descriptions too: "teamviewer" finds RustDesk. Icons show sooner; an app being installed shows its percent in the sidebar and on its tile. On a Full HD screen the window opens larger and lists apps in up to three columns.',
@@ -1075,7 +1082,7 @@ export const copy = {
       ['telegram', 'Telegram', 'Announcements and quick chat with the community.', 't.me/vietnamlinuxfamily', 'Community', links.telegram],
       ['discord', 'Discord', 'Technical questions and project work, in separate channels.', 'discord.gg/gVAJDUMC2n', 'Community', links.discord],
       ['facebook', 'Facebook', 'A group for questions, tips and community news.', 'facebook.com/groups/vietnamlinuxcommunity', 'Community', links.facebook],
-      ['apps', 'Apps', 'A Vietnamese-language Linux app directory; Find apps in the App Center searches it.', 'apps.vietnamlinuxfamily.net', 'Apps', links.apps],
+      ['apps', 'VNLF app directory', 'A Vietnamese-language Linux app directory; Find apps in the App Center searches it.', 'apps.vietnamlinuxfamily.net', 'Apps', links.apps],
       ['mirror', 'Mirror', 'The repository behind the mirror servers that distribute VNLF’s files.', 'GitHub: mirror', 'Infra', links.mirror],
     ],
     openSource: [
@@ -1129,9 +1136,9 @@ Object.assign(copy.vi, {
   // Anchors (#…) are sections of the home page; paths are pages of their own.
   // The header menu: a group is [label, [[text, target], …]] and opens as a list; a plain item is [text, target].
   menu: [
-    ['Sản phẩm', [['Chọn bản cài', '#editions'], ['Tính năng', '#features'], ['Có gì mới', '#whats-new'], ['Gõ tiếng Việt', '/go-tieng-viet/'], ['Máy in', '/may-in/'], ['Chữ ký số', '/chu-ky-so/']]],
-    ['Giải pháp', [['Giáo dục', '/giao-duc/'], ['Doanh nghiệp', '/doanh-nghiep/']]],
-    ['Hỗ trợ', [['Nâng cấp', '#ota'], ['Hỏi đáp', '#faq'], ['Cộng đồng', '#ecosystem'], ['Liên hệ', '/lien-he/']]],
+    ['Sản phẩm', [['Cách hoạt động ↓', '#cach-hoat-dong'], ['Chọn bản cài ↓', '#download'], ['Tính năng', '/tinh-nang/'], ['Có gì mới', '/co-gi-moi/'], ['Gõ tiếng Việt', '/go-tieng-viet/'], ['Máy in', '/may-in/'], ['Chữ ký số', '/chu-ky-so/']]],
+    ['Trường học, công ty', [['Trường học', '/giao-duc/'], ['Doanh nghiệp', '/doanh-nghiep/']]],
+    ['Hỗ trợ', [['Nâng cấp bản cũ ↓', '#hoi-5'], ['Hỏi đáp', '/hoi-dap/'], ['Cộng đồng', '/cong-dong/'], ['Liên hệ', '/lien-he/'], ['Ủng hộ', '/support/']]],
     ['Tin tức', '/tin-tuc/'],
   ],
   navLabel: 'Mục chính',
@@ -1140,6 +1147,7 @@ Object.assign(copy.vi, {
   heroDonate: 'Donate cho CaramOS',
   heroSource: 'Mã nguồn trên GitHub',
   githubLabel: 'Mã nguồn CaramOS trên GitHub',
+  githubStars: (n) => `${n} sao trên GitHub`,
   projectRepoLink: 'Mở CaramOS trên GitHub',
   // The partners band under the Unikorn band: each partner's logo in one colour, linked to its site.
   partners: {
@@ -1245,7 +1253,7 @@ Object.assign(copy.vi, {
       ['Từ Windows chuyển sang có mang theo dữ liệu được không?', 'Được. Mở menu, tìm Chuyển dữ liệu từ Windows. Ứng dụng này chép tài liệu, ảnh, tệp nhận qua Zalo, dấu trang trình duyệt, thư Outlook và phông chữ từ ổ Windows, ổ cứng của máy cũ hay thư mục chia sẻ trên mạng, và không sửa gì trên máy Windows. Văn bản cũ gõ bằng phông TCVN3 hay VNI thì bấm chuột phải vào tệp, chọn Chuyển mã sang Unicode.'],
       ['Có thử trước khi cài được không?', 'Được. Ghi ISO ra USB rồi khởi động máy từ USB để chạy thử; chạy thử không đụng tới ổ cứng. Kiểm tra driver cho biết máy có hợp với CaramOS không. Muốn cài thì bấm biểu tượng Cài đặt CaramOS trên Desktop.'],
       ['CaramOS có tự cập nhật không?', 'Có, từ bản 1.5.0. Mỗi ngày máy kiểm tra bản CaramOS mới, có thì tự cài trong lúc bạn làm việc rồi báo khi xong. Máy hoãn khi đang dùng mạng tính dung lượng, pin dưới 50% mà chưa cắm sạc, ổ đĩa sắp đầy hoặc đang cài phần mềm khác. Muốn tự bấm cập nhật thì tắt Tự động cập nhật trong Trung tâm cập nhật (cần mật khẩu quản trị). Bản vá của Ubuntu và Linux Mint vẫn cài qua Trình quản lý cập nhật như trước.'],
-      ['Đang dùng CaramOS bản cũ thì nâng cấp thế nào?', 'Máy từ CaramOS 1.0.2 trở lên có Trung tâm cập nhật. Khi có bản mới, bạn bấm Cập nhật; máy không phải cài lại và dữ liệu vẫn nguyên. Từ bản 1.5.0, các bản sau tự cài. Máy còn ở bản 1.0.1 thì chạy lệnh cài Trung tâm cập nhật một lần, lệnh có ở mục Nâng cấp trên trang này.'],
+      ['Đang dùng CaramOS bản cũ thì nâng cấp thế nào?', 'Máy từ CaramOS 1.0.2 trở lên có Trung tâm cập nhật. Khi có bản mới, bạn bấm Cập nhật; máy không phải cài lại và dữ liệu vẫn nguyên. Từ bản 1.5.0, các bản sau tự cài. Máy còn ở bản 1.0.1 thì chạy lệnh cài Trung tâm cập nhật một lần, lệnh có ở câu hỏi nâng cấp trên trang chủ.', ['Xem lệnh nâng cấp', '/#hoi-5']],
       ['Máy in Canon có in được không?', 'Máy in laser Canon dùng CAPT như LBP2900, LBP3300, LBP6300dn cắm vào là Kiểm tra driver nhận ra và cài driver bằng một nút. Máy in phun Canon PIXMA và máy in hãng khác dùng driver có sẵn trong CaramOS, thêm trong mục Máy in.', ['Xem trang Máy in trên Linux', '/may-in/']],
       ['CaramOS thay được Windows không?', 'Được, với việc hằng ngày như dùng Zalo, lướt web, soạn văn bản và bảng tính, họp trực tuyến hay xem phim. Thanh tác vụ, Start Menu và các phím tắt như Super+L, PrtSc dùng như trên Windows. Phần mềm chỉ có bản Windows, như Photoshop, AutoCAD hay game có chống gian lận, thì không chạy trên CaramOS.'],
       ['Windows 10 hết hỗ trợ thì chuyển sang CaramOS được không?', 'Được. Windows 10 hết hỗ trợ từ 14/10/2025. Máy cá nhân muốn nhận tiếp bản vá bảo mật phải đăng ký gói cập nhật mở rộng (ESU) của Microsoft, và gói này cũng chỉ kéo dài tới 12/10/2027. Nhiều máy cũ lại không lên được Windows 11 vì thiếu TPM 2.0 hay CPU đời mới. CaramOS miễn phí, chạy được trên máy 2 GB RAM và có cập nhật bảo mật đến 2029.'],
@@ -1266,7 +1274,13 @@ Object.assign(copy.vi, {
   copyCommand: 'Chép lệnh',
   copiedCommand: 'Đã chép',
   footerNote: 'CaramOS, Linux cho người Việt, là dự án của Vietnam Linux Family. Mã nguồn theo giấy phép GPL-3.0.',
-  footerLinks: [['Tin tức', '/tin-tuc/'], ['Gõ tiếng Việt trên Linux', '/go-tieng-viet/'], ['Linux cho trường học', '/giao-duc/'], ['Linux cho doanh nghiệp', '/doanh-nghiep/'], ['Chữ ký số', '/chu-ky-so/'], ['Máy in trên Linux', '/may-in/'], ['Liên hệ', '/lien-he/'], ['GitHub', links.repo], ['Báo lỗi', links.issues], ['Ảnh hình nền', '/wallpapers/'], ['Ủng hộ', '/support/']],
+  // The footer (landing audit M17): two links under the note, then three groups. "↗" marks the external ones.
+  footerLinks: [['GitHub ↗', links.repo], ['vietnamlinuxfamily.net ↗', links.vnlf]],
+  footerGroups: [
+    ['Sản phẩm', [['Tính năng', '/tinh-nang/'], ['Có gì mới', '/co-gi-moi/'], ['Gõ tiếng Việt', '/go-tieng-viet/'], ['Máy in', '/may-in/'], ['Chữ ký số', '/chu-ky-so/'], ['Hình nền Việt Nam', '/wallpapers/']]],
+    ['Trường học, công ty', [['Trường học', '/giao-duc/'], ['Doanh nghiệp', '/doanh-nghiep/']]],
+    ['Cộng đồng', [['Tin tức', '/tin-tuc/'], ['Hỏi đáp', '/hoi-dap/'], ['Cộng đồng', '/cong-dong/'], ['Báo lỗi ↗', links.issues], ['Ủng hộ', '/support/'], ['Liên hệ', '/lien-he/']]],
+  ],
   releaseScrollHint: 'Cuộn trong khung để xem các bản trước.',
 });
 
@@ -1278,9 +1292,9 @@ Object.assign(copy.en, {
   },
   skip: 'Skip to the main content',
   menu: [
-    ['Product', [['Which edition', '#editions'], ['Features', '#features'], ['What’s new', '#whats-new'], ['Vietnamese typing', '/en/vietnamese-typing/'], ['Printers', '/en/printers/'], ['Digital signatures', '/en/digital-signatures/']]],
-    ['Solutions', [['Education', '/en/education/'], ['Business', '/en/business/']]],
-    ['Support', [['Upgrade', '#ota'], ['FAQ', '#faq'], ['Community', '#ecosystem'], ['Contact', '/en/contact/']]],
+    ['Product', [['How it works ↓', '#cach-hoat-dong'], ['Choose an edition ↓', '#download'], ['Features', '/en/features/'], ['What’s new', '/en/whats-new/'], ['Vietnamese typing', '/en/vietnamese-typing/'], ['Printers', '/en/printers/'], ['Digital signatures', '/en/digital-signatures/']]],
+    ['Schools, companies', [['Schools', '/en/education/'], ['Businesses', '/en/business/']]],
+    ['Help', [['Upgrade an old version ↓', '#hoi-5'], ['FAQ', '/en/faq/'], ['Community', '/en/community/'], ['Contact', '/en/contact/'], ['Support us', '/support/']]],
     ['News', '/en/news/'],
   ],
   navLabel: 'Main',
@@ -1289,6 +1303,7 @@ Object.assign(copy.en, {
   heroDonate: 'Donate to CaramOS',
   heroSource: 'Source code on GitHub',
   githubLabel: 'CaramOS source code on GitHub',
+  githubStars: (n) => `${n} stars on GitHub`,
   projectRepoLink: 'Open CaramOS on GitHub',
   partners: {
     title: 'Partners',
@@ -1392,7 +1407,7 @@ Object.assign(copy.en, {
       ['Can I bring my files over from Windows?', 'Yes. Open the menu and look for Windows Data Transfer. It copies documents, pictures, the files received in Zalo, browser bookmarks, Outlook mail and fonts from the Windows disk, the old computer’s disk or a shared folder on the network, and changes nothing on the Windows side. For old documents typed in TCVN3 or VNI fonts, right-click the file and choose Convert to Unicode.'],
       ['Can I try it before installing?', 'Yes. Write the ISO to a USB stick and start the computer from it; trying CaramOS does not touch the hard disk. Driver Check tells you whether the computer suits CaramOS. To install, click the Install CaramOS icon on the Desktop.'],
       ['Does CaramOS update itself?', 'Yes, since 1.5.0. The computer checks for a new CaramOS version every day, installs it while you work and tells you when it is done. It waits on a metered connection, on battery under 50% without the charger, when the disk is almost full, or while another program installs software. To update by hand, turn off Automatic updates in the Update Center (needs an administrator password). Ubuntu and Linux Mint fixes still install from the Update Manager as before.'],
-      ['How do I upgrade an older CaramOS?', 'Computers on CaramOS 1.0.2 or later have the Update Center. When a new version is out, click Update; nothing is reinstalled and your data stays. From 1.5.0 on, new versions install themselves. Computers still on 1.0.1 run the Update Center installer once; the command is in the Upgrade section of this page.'],
+      ['How do I upgrade an older CaramOS?', 'Computers on CaramOS 1.0.2 or later have the Update Center. When a new version is out, click Update; nothing is reinstalled and your data stays. From 1.5.0 on, new versions install themselves. Computers still on 1.0.1 run the Update Center installer once; the command is in the upgrade question on the home page.', ['See the upgrade commands', '/en/#hoi-5']],
       ['Do Canon printers work?', 'Plug in a Canon CAPT laser printer such as the LBP2900, LBP3300 or LBP6300dn, and Driver Check recognizes it and installs the driver with one click. Canon PIXMA inkjets and other brands use the drivers already in CaramOS, added from Printers.', ['See the Printers on Linux page', '/en/printers/']],
       ['Can CaramOS replace Windows?', 'Yes, for everyday work such as Zalo, the web, documents and spreadsheets, online meetings and films. The taskbar, the Start Menu and shortcuts such as Super+L and PrtSc work as on Windows. Windows-only software, such as Photoshop, AutoCAD or games with anti-cheat, does not run on CaramOS.'],
       ['Windows 10 support has ended. Can I move to CaramOS?', 'Yes. Windows 10 support ended on 14 October 2025. Home computers keep getting security fixes only through Microsoft’s Extended Security Updates (ESU), which you have to enrol in and which end on 12 October 2027. Many older computers cannot move to Windows 11, which needs TPM 2.0 and a recent CPU. CaramOS is free, runs on 2 GB of RAM and gets security updates until 2029.'],
@@ -1413,7 +1428,12 @@ Object.assign(copy.en, {
   copyCommand: 'Copy',
   copiedCommand: 'Copied',
   footerNote: 'CaramOS, Linux for Vietnamese users, is a Vietnam Linux Family project, licensed under the GPL-3.0.',
-  footerLinks: [['News', '/en/news/'], ['Vietnamese typing on Linux', '/en/vietnamese-typing/'], ['Linux for schools', '/en/education/'], ['Linux for businesses', '/en/business/'], ['Digital signatures', '/en/digital-signatures/'], ['Printers on Linux', '/en/printers/'], ['Contact', '/en/contact/'], ['GitHub', links.repo], ['Report a bug', links.issues], ['Wallpaper photos', '/wallpapers/'], ['Support us', '/support/']],
+  footerLinks: [['GitHub ↗', links.repo], ['vietnamlinuxfamily.net ↗', links.vnlf]],
+  footerGroups: [
+    ['Product', [['Features', '/en/features/'], ['What’s new', '/en/whats-new/'], ['Vietnamese typing', '/en/vietnamese-typing/'], ['Printers', '/en/printers/'], ['Digital signatures', '/en/digital-signatures/'], ['Vietnam wallpapers', '/wallpapers/']]],
+    ['Schools, companies', [['Schools', '/en/education/'], ['Businesses', '/en/business/']]],
+    ['Community', [['News', '/en/news/'], ['FAQ', '/en/faq/'], ['Community', '/en/community/'], ['Report a bug ↗', links.issues], ['Support us', '/support/'], ['Contact', '/en/contact/']]],
+  ],
   releaseScrollHint: 'Scroll inside the list for earlier releases.',
 });
 
@@ -1440,7 +1460,7 @@ Object.assign(copy.vi, {
           'Muốn tự bấm cập nhật như trước thì mở Trung tâm cập nhật và tắt Tự động cập nhật (cần mật khẩu quản trị).',
         ],
         media: { type: 'single', main: [`${shots}/update-center-auto-150.webp`, 'Trung tâm cập nhật liệt kê các thay đổi của bản mới; bên dưới là nút gạt Tự động cập nhật đang bật'] },
-        link: ['Cách nâng cấp máy đang chạy bản cũ', '#ota'],
+        link: ['Cách nâng cấp máy đang chạy bản cũ', '#hoi-5'],
       },
       {
         id: 'windows-transfer', tab: 'Chuyển từ Windows',
@@ -1493,7 +1513,7 @@ Object.assign(copy.vi, {
       ['Phím tắt như trên Windows', 'Super+L khóa máy, Ctrl+Alt+Delete mở hộp đăng xuất, bấm Super rồi gõ ngay là tìm được ứng dụng, tệp hay cài đặt.'],
       ['Độ sáng màn hình rời', 'Control Center có thanh độ sáng cho mỗi màn hình rời hỗ trợ DDC/CI, khỏi phải bấm nút trên màn hình.'],
       ['Không làm phiền, chỉnh âm lượng bằng con lăn', 'Ô Không làm phiền ẩn thông báo. Lăn chuột trên biểu tượng Control Center để chỉnh âm lượng, mỗi nấc 2, 5 hay 10% tùy bạn chọn.'],
-      ['Menu bo tròn góc', 'Menu Start và menu chuột phải bo tròn góc, theo góp ý của các bạn trong nhóm Việt Nam Linux Family.'],
+      ['Menu bo tròn góc', 'Menu Start và menu chuột phải bo tròn góc, theo góp ý của các bạn trong nhóm Vietnam Linux Family.'],
       ['Trung tâm cập nhật và App Center có giao diện mới', 'Hai ứng dụng này giờ cùng kiểu với các ứng dụng khác trong máy. App Center tìm ra ứng dụng cả khi gõ không dấu.'],
       ['Ứng dụng nhẹ hơn trên máy yếu', 'Máy từ 4 GB RAM trở xuống hoặc chưa có driver card đồ họa: App Center, Kiểm tra driver, Góp ý & hỗ trợ và Phòng máy mỗi cái dùng ít hơn 52–79 MB RAM.'],
       ['App Center có bước Dùng cho công ty', 'Bước này có CaramOS Doanh nghiệp, miễn phí, để quản lý máy nhân viên trong mạng công ty, và Remmina để dùng máy Windows từ xa.', '/doanh-nghiep/'],
@@ -1523,7 +1543,7 @@ Object.assign(copy.en, {
           'To update by hand as before, open the Update Center and turn off Automatic updates (needs an administrator password).',
         ],
         media: { type: 'single', main: [`${shots}/update-center-auto-150.webp`, 'The Update Center listing the changes of a new version, with the Automatic updates switch turned on below'] },
-        link: ['How to upgrade an older CaramOS', '#ota'],
+        link: ['How to upgrade an older CaramOS', '#hoi-5'],
       },
       {
         id: 'windows-transfer', tab: 'Moving from Windows',
@@ -1576,7 +1596,7 @@ Object.assign(copy.en, {
       ['Shortcuts as on Windows', 'Super+L locks the screen, Ctrl+Alt+Delete opens the log out dialog, and pressing Super then typing finds apps, files or settings.'],
       ['Brightness for external monitors', 'The Control Center has a brightness slider for each external monitor with DDC/CI, so you can skip the monitor’s buttons.'],
       ['Do not disturb, volume on the mouse wheel', 'The Do not disturb tile hides notifications. Scroll over the Control Center icon to change the volume, by 2, 5 or 10% a step, as you choose.'],
-      ['Round menus', 'The Start menu and right-click menus have round corners, as members of the Việt Nam Linux Family group suggested.'],
+      ['Round menus', 'The Start menu and right-click menus have round corners, as members of the Vietnam Linux Family group suggested.'],
       ['A new look for the Update Center and the App Center', 'Both apps now match the look of the rest of the system. The App Center finds apps even when you type without accents.'],
       ['Lighter apps on modest computers', 'With 4 GB of RAM or less, or without a graphics driver, the App Center, Driver Check, Feedback & Help and Computer Lab each use 52–79 MB less RAM.'],
       ['A “For your company” step in the App Center', 'It has CaramOS Business, free, to manage staff computers on the office network, and Remmina to use a Windows computer remotely.', '/en/business/'],
@@ -1602,6 +1622,7 @@ Object.assign(copy.vi, {
       ogAlt: 'Phòng máy CaramOS: máy giáo viên thấy màn hình học sinh và mã ghép nối 6 số',
     },
     hero: {
+      pain: 'Phòng máy 2 GB chạy Windows thì ì ạch',
       title: 'Linux cho trường học, chạy tốt cả trên máy 2 GB',
       lead: 'CaramOS miễn phí cho mọi máy trong phòng máy Tin học, kể cả phần mềm quản lý phòng máy. Giáo viên xem và điều khiển máy học sinh ngay trên máy của mình, qua mạng LAN của trường. Phần mềm học tập cài bằng một nút, và giao diện dùng đúng chữ trong sách Tin học.',
       download: 'Tải bản Xfce cho phòng máy',
@@ -1733,6 +1754,7 @@ Object.assign(copy.vi, {
     },
     cta: 'Góp ý',
     hero: {
+      pain: 'Cài tay từng máy, năm nào cũng tốn tiền bản quyền',
       title: 'Linux cho doanh nghiệp, quản lý từ một\u00a0máy',
       lead: 'CaramOS và CaramOS Doanh nghiệp miễn phí cho mọi máy trong công ty. Từ một máy quản lý, bạn đặt hình nền, trình duyệt, máy in, Wi-Fi và USB cho từng phòng ban, kiểm kê tài sản và giúp nhân viên từ xa khi họ đồng ý. Mọi thứ chạy trong mạng LAN của công ty, không qua đám mây.',
       status: ['Miễn phí.', 'Cài từ App Center, bước Dùng cho công ty, trên máy quản lý và từng máy nhân viên.'],
@@ -1905,6 +1927,7 @@ Object.assign(copy.en, {
       ogAlt: 'CaramOS Computer Lab: the teacher’s computer shows a pupil’s screen and the 6-digit pairing code',
     },
     hero: {
+      pain: 'A 2 GB computer lab crawling on Windows',
       title: 'Linux for schools, even on 2 GB computers',
       lead: 'CaramOS is free on every computer in a school computer lab, lab management software included. The teacher watches and controls the pupils’ computers from their own, over the school network. Learning apps install with one click, and the interface uses the words of the Tin học textbooks.',
       download: 'Download Xfce for your lab',
@@ -2036,6 +2059,7 @@ Object.assign(copy.en, {
     },
     cta: 'Feedback',
     hero: {
+      pain: 'Every computer set up by hand, licences every year',
       title: 'Linux for business, managed from one\u00a0PC',
       lead: 'CaramOS and CaramOS Business are free on every computer in the company. From one admin computer, you set the wallpaper, browsers, printers, Wi-Fi and USB rules of each department, take the asset inventory and help staff remotely once they accept. It all runs on the company’s own network, with no cloud.',
       status: ['Free.', 'Install it from the App Center’s “For your company” step, on the admin computer and on each staff computer.'],
@@ -2302,6 +2326,14 @@ const printing = printersCopy(links, {
 });
 Object.assign(copy.vi, { printing: printing.vi });
 Object.assign(copy.en, { printing: printing.en });
+// The pages that took over sections of the home page: Hỏi đáp, Có gì mới, Tính năng, Cộng đồng (src/InfoPages.jsx). Their
+// words are in info-content.js; the questions, the changes and the features themselves stay here. `questions.faq` is the
+// full list Hỏi đáp shows and describes as FAQPage (scripts/prerender.mjs); the home page shows and describes its own few.
+const info = infoCopy(links);
+for (const lang of ['vi', 'en']) {
+  Object.assign(copy[lang], info[lang]);
+  copy[lang].questions.faq = copy[lang].faq;
+}
 
 typeset(copy.vi);
 typeset(copy.en);
