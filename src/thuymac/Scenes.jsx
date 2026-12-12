@@ -86,7 +86,7 @@ export function AppsScene({ w, status }) {
   const s = w.apps;
   return <Scene kind="apps" n={4} alt={s.alt} status={status}>
     <div className="tm-appc">
-      <ul className="tm-appc-side">{s.side.map((name, i) => <li key={name} className={i === 0 ? 'is-on' : ''}>{name}</li>)}</ul>
+      <ul className="tm-appc-side">{s.side.map((name, i) => <li key={name} className={[i === 0 && 'is-on', i === s.sideBreak && 'is-break'].filter(Boolean).join(' ') || undefined}>{name}</li>)}</ul>
       <div className="tm-appc-main">
         {s.groups.map(([group, apps]) => <div key={group} className={`tm-appc-group${apps.length ? ' is-open' : ''}`}>
           <p className="tm-appc-head"><span>{group}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d={apps.length ? 'M3 4.5 6 7.5 9 4.5' : 'M4.5 3 7.5 6 4.5 9'} /></svg></p>

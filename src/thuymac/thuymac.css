@@ -745,3 +745,7 @@ html:not(.js) .tm-rail-num { display: none; }
   .tm-table-wrap td:nth-of-type(2)::before { content: 'Xfce: '; font-weight: 600; }
   .tm-table-wrap td[colspan]::before { content: none; }
 }
+
+/* App Center sidebar: a thin line above "Đã cài", as in the App Center (no group title). */
+.tm-appc-side li.is-break { position: relative; margin-top: 9px; }
+.tm-appc-side li.is-break::before { content: ''; position: absolute; left: 10px; right: 10px; top: -5px; border-top: 1px solid rgb(21 41 29 / .14); }
