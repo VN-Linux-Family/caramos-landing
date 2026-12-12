@@ -325,6 +325,12 @@ function Backing({ t }) {
 
 // Partners, right under the Unikorn band: a label, each partner's logo in one colour (the ink of the page) linked to
 // its site, and a way to become one. The logos are SVG files in public/assets/partners/.
+// The pain line above a page title, struck through as on the home page (owner 12/12/2026: every page like the home).
+export function PagePain({ text, lang }) {
+  if (!text) return null;
+  return <p className="page-pain"><span className="visually-hidden">{lang === 'en' ? 'No more: ' : 'Hết cảnh: '}</span><s>{text}</s></p>;
+}
+
 export function Partners({ t }) {
   const p = t.partners;
   return <section className="partners" aria-labelledby="partners-title">
@@ -519,10 +525,11 @@ export function Features({ t }) {
 }
 
 // heading: 'h2' on a page of its own (the Features page), where the feature is a section of the page.
-export function Feature({ feature, flip, heading: Heading = 'h3' }) {
+export function Feature({ feature, flip, heading: Heading = 'h3', pain, lang }) {
   const { id, title, lead, points, media, link, wide } = feature;
   return <article className={`feature${wide ? ' is-wide' : flip ? ' is-flipped' : ''}${Heading === 'h2' ? ' page-feature' : ''}`} id={`feature-${id}`}>
     <div className="feature-text">
+      <PagePain text={pain} lang={lang} />
       <Heading className={Heading === 'h2' ? 'page-h2' : undefined}>{title}</Heading>
       <p className="feature-lead">{lead}</p>
       <ul className="ticks">{points.map((point) => <li key={point}><Rich text={point} /></li>)}</ul>
@@ -876,6 +883,7 @@ function EducationPage({ lang }) {
     <main id="main" className="page-main">
       <section className="page-hero" aria-labelledby="page-title">
         <div className="page-hero-copy">
+          <PagePain text={e.hero.pain} lang={lang} />
           <h1 id="page-title" className="page-title">{e.hero.title}</h1>
           <p className="page-lead">{e.hero.lead}</p>
           <div className="hero-actions">
@@ -958,6 +966,7 @@ function BusinessPage({ lang }) {
     <main id="main" className="page-main">
       <section className="page-hero is-business" aria-labelledby="page-title">
         <div className="page-hero-copy">
+          <PagePain text={b.hero.pain} lang={lang} />
           <h1 id="page-title" className="page-title">{b.hero.title}</h1>
           <p className="page-lead">{b.hero.lead}</p>
           <p className="status-note"><strong>{b.hero.status[0]}</strong> {b.hero.status[1]}</p>

@@ -6,9 +6,13 @@
 //
 // The example machine: an office computer with 4 GB of RAM that runs Windows 10. The page follows it through six
 // steps; each step's name is the same in the map (M3), the step bar and the start of the step's heading.
-import { VERSION } from '../content.js';
+import { VERSION, copy } from '../content.js';
 
-const OTA = '1.5.4.5';
+// The newest update and the four before it come from the release notes (content.js), so a release only adds its
+// note there. [version, title] of the newest: the news band's "latest update" line.
+const NOTES = { vi: copy.vi.releaseNotes, en: copy.en.releaseNotes };
+const OTA = NOTES.vi[0][0];
+const RECENT = NOTES.vi.slice(0, 5).map(([version]) => version).reverse();
 
 export const tm = {
   vi: {
@@ -141,7 +145,7 @@ export const tm = {
       linkLead: 'Máy đang chạy bản cũ?', link: 'Xem cách nâng cấp ↓',
       window: 'Trung tâm cập nhật CaramOS',
       switchLabel: 'Tự động cập nhật', switchNote: 'Tắt để tự bấm cập nhật, cần mật khẩu quản trị',
-      strip: 'Các bản đã về máy', versions: ['1.5.4.1', '1.5.4.2', '1.5.4.3', '1.5.4.4', OTA], current: 'đang dùng',
+      strip: 'Các bản đã về máy', versions: RECENT, current: 'đang dùng',
       notice: `CaramOS đã cập nhật lên ${OTA}`,
       alt: `Trung tâm cập nhật CaramOS bật Tự động cập nhật. Bản ${OTA} vừa tự cài, máy báo đã cập nhật.`,
     },
@@ -219,11 +223,11 @@ export const tm = {
     },
     news: {
       title: 'Tin mới',
-      release: `Bản cập nhật mới nhất ${OTA}: tạo được VPN OpenConnect từ Control Center.`,
+      release: `Bản cập nhật mới nhất ${OTA}: ${NOTES.vi[0][1]}.`,
       whatsNew: ['Xem có gì mới →', '/co-gi-moi/'],
       all: ['Xem tất cả tin tức →', '/tin-tuc/'],
       // [slug, label, short title]: the articles keep their full titles
-      rows: [['caramos-chitup-office', 'Đối tác', 'CHITUP Office, bộ văn phòng của người Việt, đã có trong App Center'], ['caramos-doanh-nghiep-vpn-hai-co-so', 'Hướng dẫn', 'Quản lý máy ở hai cơ sở bằng CaramOS Doanh nghiệp']],
+      rows: [['caramos-skypc', 'Đối tác', 'CaramOS x skyPC: máy nhẹ ở đây, máy mạnh ở xa'], ['caramos-chitup-office', 'Đối tác', 'CHITUP Office, bộ văn phòng của người Việt, đã có trong App Center']],
     },
     faq: {
       title: 'Trước khi cài',
@@ -411,7 +415,7 @@ export const tm = {
       linkLead: 'Still on an old version?', link: 'See how to upgrade ↓',
       window: 'CaramOS Update Center',
       switchLabel: 'Automatic updates', switchNote: 'Turn off to update by hand, with the admin password',
-      strip: 'Versions received', versions: ['1.5.4.1', '1.5.4.2', '1.5.4.3', '1.5.4.4', OTA], current: 'in use',
+      strip: 'Versions received', versions: RECENT, current: 'in use',
       notice: `CaramOS updated to ${OTA}`,
       alt: `The CaramOS Update Center with Automatic updates on. Version ${OTA} has just installed itself and the computer says so.`,
     },
@@ -487,10 +491,10 @@ export const tm = {
     },
     news: {
       title: 'News',
-      release: `The newest update, ${OTA}: set up an OpenConnect VPN from the Control Center.`,
+      release: `The newest update, ${OTA}: ${NOTES.en[0][1]}.`,
       whatsNew: ['See what’s new →', '/en/whats-new/'],
       all: ['See all news →', '/en/news/'],
-      rows: [['caramos-chitup-office', 'Partner', 'CHITUP Office, a Vietnamese office suite, is in the App Center'], ['caramos-doanh-nghiep-vpn-hai-co-so', 'Guide', 'Managing computers at two sites with CaramOS Business']],
+      rows: [['caramos-skypc', 'Partner', 'CaramOS x skyPC: a light computer here, a powerful one far away'], ['caramos-chitup-office', 'Partner', 'CHITUP Office, a Vietnamese office suite, is in the App Center']],
     },
     faq: {
       title: 'Before you install',

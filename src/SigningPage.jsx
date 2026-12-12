@@ -1,6 +1,6 @@
 import React from 'react';
 import { copy } from './content.js';
-import { Header, Footer, Facts, Questions, SectionHead, Shot, MapSection } from './App.jsx';
+import { Header, Footer, Facts, Questions, SectionHead, Shot, MapSection, PagePain } from './App.jsx';
 import { diagrams } from './diagrams.js';
 import './signing.css';
 
@@ -22,6 +22,7 @@ export function SigningPage({ lang }) {
     <main id="main" className="page-main signing">
       <section className="page-hero is-business" aria-labelledby="page-title">
         <div className="page-hero-copy">
+          <PagePain text={s.hero.pain} lang={lang} />
           <h1 id="page-title" className="page-title">{s.hero.title}</h1>
           <p className="page-lead">{s.hero.lead}</p>
           <p className="status-note"><strong>{s.hero.status[0]}</strong> {s.hero.status[1]}</p>

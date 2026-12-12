@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { copy, githubApi, fallbackRepo } from './content.js';
 import { pathOf } from './routes.js';
 import {
-  Header, Footer, SectionHead, Questions, WhatsNew, Feature, Compare, Extras, Channels, Project, Rich,
+  Header, Footer, PagePain, SectionHead, Questions, WhatsNew, Feature, Compare, Extras, Channels, Project, Rich,
 } from './App.jsx';
 import './info-pages.css';
 
@@ -25,9 +25,10 @@ function InfoShell({ t, page, lang, children }) {
   </>;
 }
 
-function PageHead({ title, lead, children }) {
+function PageHead({ title, lead, pain, lang, children }) {
   return <section className="page-hero is-text" aria-labelledby="page-title">
     <div className="page-hero-copy">
+      <PagePain text={pain} lang={lang} />
       <h1 id="page-title" className="page-title">{title}</h1>
       <p className="page-lead">{lead}</p>
       {children}
@@ -57,7 +58,7 @@ export function FaqPage({ lang }) {
   const items = t.faq.items;
   useOpenFromHash();
   return <InfoShell t={t} page="questions" lang={lang}>
-    <PageHead title={q.title} lead={q.lead} />
+    <PageHead title={q.title} lead={q.lead} pain={q.pain} lang={lang} />
     {q.groups.map(([title, indexes], group) => <Questions
       key={title}
       id={`group-${group + 1}`}
@@ -79,7 +80,7 @@ export function WhatsNewPage({ lang }) {
   // The 1.0.x releases show as one entry (c.early): their notes were written for developers.
   const entries = [...t.releaseNotes.filter(([version]) => !version.startsWith('1.0.')), c.early];
   return <InfoShell t={t} page="changes" lang={lang}>
-    <PageHead title={c.title} lead={c.lead} />
+    <PageHead title={c.title} lead={c.lead} pain={c.pain} lang={lang} />
     <WhatsNew t={{ ...t, whatsNew: { ...t.whatsNew, blocks } }} notes={false} />
     <section className="section" id="release-notes" aria-labelledby="release-notes-title">
       <SectionHead id="release-notes-title" title={c.historyTitle} lead={c.historyLead} />
@@ -104,31 +105,41 @@ export function FeaturesPage({ lang }) {
   const block = (id) => t.whatsNew.blocks.find((item) => item.id === id);
   const transfer = block('windows-transfer');
   const documents = block('windows-documents');
-  // From the What's new tabs: where the files come from, which folders, bookmarks, Outlook mail and fonts; and the
-  // official document templates (Nghị định 30), with the picture of their menu.
-  const windows = { ...transfer, points: transfer.points.slice(0, 3) };
-  const templates = { ...f.templates, points: documents.points.slice(2, 4), media: { type: 'single', main: documents.media.overlay } };
+  // From the What's new tabs: moving from Windows (all its points), and the official document templates (Nghị định 30)
+  // with every point of the old-documents block and the picture of the templates menu.
+  const windows = transfer;
+  const templates = { ...f.templates, points: documents.points, media: { type: 'single', main: documents.media.overlay } };
+  const autoUpdate = block('auto-update');
+  // On this page the auto-update block's link goes to the home page's question about upgrading.
+  const update = { ...autoUpdate, link: [autoUpdate.link[0], `${lang === 'en' ? '/en/' : '/'}${autoUpdate.link[1]}`] };
+  // Every feature of the page, in the order of the index: first day, every day, keeping it running.
   const sections = [
-    [feature('control-center'), feature('control-center').tab],
-    [feature('island-dock'), feature('island-dock').tab],
-    [feature('look'), feature('look').tab, true],
-    [windows, f.windowsTab],
-    [templates, f.templates.tab, true],
+    feature('driver-check'), feature('app-center'), windows,
+    feature('control-center'), feature('island-dock'), feature('look'), block('lunar'), templates,
+    update, feature('help'),
   ];
   return <InfoShell t={t} page="tour" lang={lang}>
-    <PageHead title={f.title} lead={f.lead}>
-      <nav className="info-toc" aria-label={f.navLabel}>
-        <ul>
-          {sections.map(([item, label]) => <li key={item.id}><a href={`#feature-${item.id}`}>{label}</a></li>)}
-          <li><a href="#compare">{t.compare.tab}</a></li>
-          <li><a href="#extras">{t.extrasTab}</a></li>
-        </ul>
-      </nav>
-    </PageHead>
-    {sections.map(([item, , flip]) => <div className="section" key={item.id}><Feature feature={item} flip={flip} heading="h2" /></div>)}
+    <PageHead title={f.title} lead={f.lead} pain={f.pain} lang={lang} />
+    <FeatureIndex groups={f.index} label={f.navLabel} />
+    {sections.map((item, i) => <div className="section" key={item.id}>
+      <Feature feature={item} flip={i % 2 === 1} heading="h2" pain={f.pains[item.id]} lang={lang} />
+    </div>)}
     <div className="section"><Compare t={t} heading="h2" /></div>
     <div className="section"><Extras t={t} heading="h2" /></div>
   </InfoShell>;
+}
+
+// The index at the top of the features page: every feature in four groups, each a name, one line and a link to its
+// section below or to its own page.
+function FeatureIndex({ groups, label }) {
+  return <nav className="feature-index" aria-label={label}>
+    {groups.map(([title, items]) => <div key={title} className="feature-index-group">
+      <p className="feature-index-title">{title}</p>
+      <ul>{items.map(([name, text, href]) => <li key={name}><a href={href}>
+        <span className="feature-index-name">{name}</span><span className="feature-index-text">{text}</span>
+      </a></li>)}</ul>
+    </div>)}
+  </nav>;
 }
 
 // The repository's numbers and contributors come from GitHub's API in the browser, as on the home page. The
@@ -156,7 +167,7 @@ export function CommunityPage({ lang }) {
   const g = t.together;
   const github = useGithub();
   return <InfoShell t={t} page="together" lang={lang}>
-    <PageHead title={g.title} lead={g.lead} />
+    <PageHead title={g.title} lead={g.lead} pain={g.pain} lang={lang} />
     <section className="section" id="channels" aria-labelledby="channels-title">
       <SectionHead id="channels-title" title={g.channelsTitle} lead={g.channelsLead} />
       <Channels t={t} order={['facebook', 'telegram', 'discord', 'website', 'apps', 'mirror']} />

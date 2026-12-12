@@ -37,6 +37,7 @@ export function printersCopy(links, counts) {
       anchors,
       // Vietnamese is the source text, written in Vietnamese first; the English below follows it.
       hero: {
+        pain: 'Máy in Canon: tra diễn đàn cả buổi',
         title: 'Máy in Canon trên Linux: cắm vào là có nút cài driver',
         lead: 'Máy in laser Canon như LBP2900 hay LBP6300dn dùng ngôn ngữ in riêng của Canon, nên cài trên Linux thường phải tự đi tìm driver rồi gõ lệnh. Trên CaramOS, bạn cắm máy in vào là Kiểm tra driver báo ngay, bấm một nút là cài xong. Máy in HP, Brother, Epson thì nhiều mẫu đã có sẵn driver.',
         status: ['Nói trước:', 'bọn mình mới thử với máy in giả lập. Cài driver và tạo máy in đều chạy, máy LBP2900 giả lập in được trang thử. Chưa thử với máy in Canon thật.'],
@@ -148,6 +149,7 @@ export function printersCopy(links, counts) {
       navName: 'Printers',
       anchors,
       hero: {
+        pain: 'A Canon printer: an afternoon on forums',
         title: 'Canon printers on Linux: plug in, click install',
         lead: 'Canon laser printers such as the LBP2900 or LBP6300dn speak Canon’s own printer language, so on Linux you usually hunt for a driver and type commands. On CaramOS, plug the printer in and Driver Check speaks up at once; one click installs the driver. Many HP, Brother and Epson printers already have their drivers.',
         status: ['Said up front:', 'we have tried this with emulated printers only. The drivers install and the printers get set up, and the emulated LBP2900 prints a test page. Not yet with a real Canon printer.'],

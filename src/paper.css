@@ -1,0 +1,60 @@
+/* Every other page wears the home page's thủy mặc paper (owner 12/12/2026: "tất cả các trang đang rất thiếu đồng
+   nhất"): the same paper and grain, ink lines instead of grey-green ones, deep paper bands with the ink wash at the
+   top, night-green dark bands, the thin dash for list marks, frames of one hairline. The home page has its own
+   tokens (thuymac.css, body:has(main.tm)), so everything here leaves it alone. */
+body:not(:has(main.tm)) {
+  --paper: rgb(246 244 238);
+  --mist: rgb(236 230 215);
+  --line: rgb(21 41 29 / .14);
+  --line-strong: rgb(21 41 29 / .3);
+  --green-deep: #12291b;
+  --on-deep: rgb(246 244 238 / .8);
+  --shadow: 0 18px 40px -28px rgb(21 41 29 / .42), 0 1px 3px rgb(21 41 29 / .05);
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .3 0 0 0 0 .24 0 0 0 .085 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body:not(:has(main.tm)) .site-header { background: rgb(246 244 238 / .94); border-bottom-color: rgb(21 41 29 / .08); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+
+/* Headings: the home page's weights and sizes (tm-h1 800, tm-h2 600). */
+body:not(:has(main.tm)) .page-title { font-size: clamp(40px, 5.4vw, 72px); font-weight: 800; line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
+body:not(:has(main.tm)) .page-lead, body:not(:has(main.tm)) .section-head p, body:not(:has(main.tm)) .section-lead { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; text-wrap: pretty; }
+body:not(:has(main.tm)) :is(.page-main .section-head h2, .page-h2, .section-head h2) { font-size: clamp(30px, 3.6vw, 48px); font-weight: 600; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+body:not(:has(main.tm)) :is(.feature h3, .orgs h3) { font-weight: 600; }
+
+/* The pain line above a page title: the old way, struck through with an ink brush (same as the home page). */
+.page-pain { --strike: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M1 7.6C20 6.2 44 5.4 68 5.7S91 4.8 99 4.2' fill='none' stroke='%2312291b' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); margin: 0 0 16px; max-width: 34em; font-size: clamp(19px, 2vw, 26px); font-weight: 500; line-height: 1.4; letter-spacing: -.01em; color: rgb(21 41 29 / .58); text-wrap: balance; }
+.page-pain s { text-decoration: none; padding: 0 3px; margin: 0 -3px; background: var(--strike) 0 58% / 100% 14px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* List marks: the thin dash of the home page instead of amber squares. */
+body:not(:has(main.tm)) :is(.ticks, .requirements) li::before { top: .8em; left: 2px; width: 7px; height: 1.5px; border-radius: 0; background: currentColor; opacity: .55; }
+
+/* Bands: deep paper, full width (the old band's box-shadow trick). */
+body:not(:has(main.tm)) .band { background: var(--mist); box-shadow: 0 0 0 100vmax var(--mist); }
+
+/* Frames: one hairline, a small radius, a soft shadow (the home page's screens). */
+body:not(:has(main.tm)) :is(.shot img, .framed, .feature-media img, .upgrade-flow img, .screen img) { border-color: var(--line); border-radius: 10px; }
+body:not(:has(main.tm)) :is(.btn-light, .dh-copy) { background: rgb(255 255 255 / .55); }
+body:not(:has(main.tm)) .btn-outline { border-color: rgb(21 41 29 / .45); }
+body:not(:has(main.tm)) .btn-outline:hover { background: rgb(21 41 29 / .06); }
+
+/* The features page index: four groups, each item a name, one line and a link (hairlines, no cards). */
+.feature-index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; width: var(--page); margin: clamp(8px, 2vw, 24px) auto 0; border-top: 1px solid var(--line); }
+.feature-index-group { padding-top: 22px; }
+.feature-index-title { margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.feature-index ul { margin: 0; padding: 0; list-style: none; }
+.feature-index a { display: grid; gap: 3px; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.feature-index a:hover .feature-index-name { text-decoration: underline; text-underline-offset: 3px; }
+.feature-index-name { font-size: 16px; font-weight: 600; line-height: 1.3; }
+.feature-index-text { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+@media (max-width: 1000px) { .feature-index { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .feature-index { grid-template-columns: minmax(0, 1fr); } }
+
+/* A pain line above a section heading: a size smaller than the page's, and in the wide (taskbar) layout it gets its
+   own row above the title. */
+.feature .page-pain { margin-bottom: 12px; font-size: clamp(17px, 1.55vw, 22px); }
+body:not(:has(main.tm)) .feature.is-wide .feature-text { grid-template-areas: "pain points" "title points" "lead points"; }
+.feature.is-wide .page-pain { grid-area: pain; }
+@media (max-width: 960px) { body:not(:has(main.tm)) .feature.is-wide .feature-text { grid-template-areas: "pain" "title" "lead" "points"; } }
+
+/* The donation page has no site header of its own kind: give it the same paper as every page. */
+body:not(:has(main.tm)) .support-page { background: transparent; }

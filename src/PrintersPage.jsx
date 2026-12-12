@@ -1,7 +1,7 @@
 import React from 'react';
 import { copy, canonUsbPrinters, captdriverPrinters, networkPrinters } from './content.js';
 import { pathOf } from './routes.js';
-import { Header, Footer, Facts, Questions, SectionHead, Shot, MapSection, ModelList } from './App.jsx';
+import { Header, Footer, Facts, Questions, SectionHead, Shot, MapSection, ModelList, PagePain } from './App.jsx';
 import { diagrams } from './diagrams.js';
 import './printers.css';
 
@@ -20,6 +20,7 @@ export function PrintersPage({ lang }) {
     <main id="main" className="page-main printing">
       <section className="page-hero" aria-labelledby="page-title">
         <div className="page-hero-copy">
+          <PagePain text={p.hero.pain} lang={lang} />
           <h1 id="page-title" className="page-title">{p.hero.title}</h1>
           <p className="page-lead">{p.hero.lead}</p>
           <p className="status-note"><strong>{p.hero.status[0]}</strong> {p.hero.status[1]}</p>

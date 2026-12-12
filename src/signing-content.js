@@ -34,6 +34,7 @@ export function signingCopy(links) {
       navName: 'Chữ ký số',
       anchors: { map: 'so-do', what: 'la-gi', today: 'hom-nay', apps: 'phan-mem', help: 'giup-thu', faq: 'hoi-dap', ...appAnchors },
       hero: {
+        pain: 'Tưởng chữ ký số chỉ chạy trên Windows',
         title: 'Chữ ký số trên Linux: làm được gì, chưa được\u00a0gì',
         lead: 'Chữ ký số là chữ ký và con dấu trên giấy tờ điện tử. CaramOS dựa trên Linux Mint và Ubuntu, nên phần lớn những gì ở đây cũng đúng với hai hệ đó. App Center của CaramOS có bước Chữ ký số với ba phần mềm, một của CaramOS và hai của bên ngoài.',
         status: ['Bọn mình chưa thử với token thật.', 'Chỗ nào đã kiểm chứng, chỗ nào mới là lời của bên làm phần mềm, trang này ghi rõ.'],
@@ -236,6 +237,7 @@ export function signingCopy(links) {
       navName: 'Digital signatures',
       anchors: { map: 'map', what: 'what', today: 'today', apps: 'apps', help: 'help-us-test', faq: 'questions', ...appAnchors },
       hero: {
+        pain: 'Thinking digital signatures need Windows',
         title: 'Digital signatures on Linux: what works, what does\u00a0not',
         lead: 'A digital signature is the signature and stamp on an electronic document. CaramOS is based on Linux Mint and Ubuntu, so most of this page applies to them too. The CaramOS App Center has a Digital signatures step with three apps, one by CaramOS and two by others.',
         status: ['We have not tried any of this with a real token yet.', 'The page marks what we checked and what is only the maker’s word.'],

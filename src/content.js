@@ -168,6 +168,9 @@ export const copy = {
           'Mỗi ứng dụng ghi rõ ưu, nhược điểm, dung lượng và nguồn cài (Flathub, kho Ubuntu hay gói tải về), để bạn chọn cái hợp với máy.',
           'Không dùng nữa thì bấm Gỡ cạnh tên ứng dụng. App Center mở lại được từ Desktop hoặc menu.',
           'Từ App Center 1.0, mục Đã cài cho bạn xem mọi thứ trên máy bằng tên dễ hiểu, kèm dung lượng, RAM và dịch vụ chạy nền. Gỡ thứ gì App Center cũng hỏi trước, và không cho gỡ phần máy cần để chạy.',
+          // App Center main d4ac559 (after v1.3.1): ship once that App Center is released.
+          'Tìm không ra thì bấm Nhờ tìm app. Cộng đồng Vietnam Linux Family tìm giúp; có câu trả lời là App Center báo, app đã có thì cài luôn.',
+          'Lịch sử cài gỡ, Dọn dẹp lấy lại ổ đĩa, Khởi động cùng máy, Đang chạy, và Sao lưu ứng dụng để cài lại trên máy mới. Gõ việc cần làm, như “quản lý học sinh”, cũng tìm ra app.',
         ],
         media: { type: 'single', main: [`${shots}/app-center-store-150.webp`, 'App Center: các ứng dụng xếp theo mục Văn phòng, Giáo dục…, mỗi ứng dụng có dung lượng và nút Cài đặt; danh sách mục ở bên trái'] },
         link: ['Tìm thêm ứng dụng ở Kho ứng dụng VNLF', links.apps],
@@ -676,6 +679,9 @@ export const copy = {
           'Every app lists its strengths, weaknesses, size and source (Flathub, the Ubuntu archive or a downloaded package), so you can pick what suits your computer.',
           'Remove an app with the Remove button next to its name. The App Center opens again from the Desktop or the menu.',
           'Since App Center 1.0, Installed shows everything on the computer by plain names, with disk space, memory and background services. The App Center asks before removing anything and will not remove what the computer needs to run.',
+          // App Center main d4ac559 (after v1.3.1): ship once that App Center is released.
+          'Can’t find an app? Click Ask for an app. The Vietnam Linux Family community looks for it; when there is an answer the App Center tells you, and if the app is there you install it right away.',
+          'History of installs and removals, Cleanup to win back disk space, Startup apps, Running now, and Back up apps to reinstall them on a new computer. Type the job, like “classroom management”, and search finds the app.',
         ],
         media: { type: 'single', main: [`${shots}/app-center-store-150.webp`, 'The App Center: apps by section, Office, Education and more, each with its size and an Install button; the sections are on the left'] },
         link: ['Find more apps in the VNLF app directory', links.apps],
@@ -1616,6 +1622,7 @@ Object.assign(copy.vi, {
       ogAlt: 'Phòng máy CaramOS: máy giáo viên thấy màn hình học sinh và mã ghép nối 6 số',
     },
     hero: {
+      pain: 'Phòng máy 2 GB chạy Windows thì ì ạch',
       title: 'Linux cho trường học, chạy tốt cả trên máy 2 GB',
       lead: 'CaramOS miễn phí cho mọi máy trong phòng máy Tin học, kể cả phần mềm quản lý phòng máy. Giáo viên xem và điều khiển máy học sinh ngay trên máy của mình, qua mạng LAN của trường. Phần mềm học tập cài bằng một nút, và giao diện dùng đúng chữ trong sách Tin học.',
       download: 'Tải bản Xfce cho phòng máy',
@@ -1747,6 +1754,7 @@ Object.assign(copy.vi, {
     },
     cta: 'Góp ý',
     hero: {
+      pain: 'Cài tay từng máy, năm nào cũng tốn tiền bản quyền',
       title: 'Linux cho doanh nghiệp, quản lý từ một\u00a0máy',
       lead: 'CaramOS và CaramOS Doanh nghiệp miễn phí cho mọi máy trong công ty. Từ một máy quản lý, bạn đặt hình nền, trình duyệt, máy in, Wi-Fi và USB cho từng phòng ban, kiểm kê tài sản và giúp nhân viên từ xa khi họ đồng ý. Mọi thứ chạy trong mạng LAN của công ty, không qua đám mây.',
       status: ['Miễn phí.', 'Cài từ App Center, bước Dùng cho công ty, trên máy quản lý và từng máy nhân viên.'],
@@ -1919,6 +1927,7 @@ Object.assign(copy.en, {
       ogAlt: 'CaramOS Computer Lab: the teacher’s computer shows a pupil’s screen and the 6-digit pairing code',
     },
     hero: {
+      pain: 'A 2 GB computer lab crawling on Windows',
       title: 'Linux for schools, even on 2 GB computers',
       lead: 'CaramOS is free on every computer in a school computer lab, lab management software included. The teacher watches and controls the pupils’ computers from their own, over the school network. Learning apps install with one click, and the interface uses the words of the Tin học textbooks.',
       download: 'Download Xfce for your lab',
@@ -2050,6 +2059,7 @@ Object.assign(copy.en, {
     },
     cta: 'Feedback',
     hero: {
+      pain: 'Every computer set up by hand, licences every year',
       title: 'Linux for business, managed from one\u00a0PC',
       lead: 'CaramOS and CaramOS Business are free on every computer in the company. From one admin computer, you set the wallpaper, browsers, printers, Wi-Fi and USB rules of each department, take the asset inventory and help staff remotely once they accept. It all runs on the company’s own network, with no cloud.',
       status: ['Free.', 'Install it from the App Center’s “For your company” step, on the admin computer and on each staff computer.'],
