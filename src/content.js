@@ -310,6 +310,13 @@ export const copy = {
     releaseScrollHint: 'Cuộn để xem các bản trước ↓',
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
+      // 1.5.4.9: OTA only (tag ota-1.5.4.9); the ISO stays 1.5.4.
+      ['1.5.4.9', 'Máy tự cài bản vá của Ubuntu, Firefox và kernel', [
+        'Trước đây Trình quản lý cập nhật của Linux Mint giữ lại các bản vá của Ubuntu, nên nhiều máy chưa nhận được bản vá bảo mật, Firefox mới hay kernel mới. Từ bản này, mỗi ngày một lần CaramOS tự cài các bản vá đó khi máy đang cắm sạc và mạng không tính dung lượng. Lần đầu máy cài bản vá bảo mật trước, phần còn lại cài dần trong vài ngày sau. Máy không gỡ ứng dụng nào và giữ nguyên cài đặt của bạn.',
+        'Trung tâm cập nhật có thêm công tắc Tự cài bản vá hệ thống, bật sẵn. Tắt đi thì máy không tự cài nữa. Công tắc Tự động cập nhật vẫn chỉ lo bản CaramOS như trước.',
+        'Cài kernel mới xong, máy báo khởi động lại khi tiện và có nút Khởi động lại. Máy không bao giờ tự khởi động lại. Máy dùng driver NVIDIA cũ chưa có bản cho kernel mới thì giữ kernel cũ.',
+        'Trình quản lý cập nhật của Linux Mint không còn chạy nền và không còn trong menu, máy đỡ được khoảng 50 MB RAM.',
+      ]],
       // 1.5.4.8: OTA only (tag ota-1.5.4.8); the ISO stays 1.5.4. App Center 1.4.0 (tag v1.4.0) ships the same day and
       // reaches every computer at the daily check, whatever its CaramOS version.
       ['1.5.4.8', 'App Center 1.4 thêm 64 ứng dụng, menu Start có thư mục CaramOS', [
@@ -835,6 +842,12 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.5.4.9', 'The computer installs Ubuntu, Firefox and kernel fixes by itself', [
+        'Linux Mint\'s Update Manager used to hold back Ubuntu\'s fixes, so many computers had not received security fixes, a new Firefox or a new kernel. From this version CaramOS installs them once a day, while the computer is plugged in and the connection is not metered. The first time it installs the security fixes first, the rest over the next few days. It removes no apps and keeps your settings.',
+        'The Update Center gets an Install system fixes automatically switch, on by default. Turned off, the computer stops installing them by itself. The Automatic updates switch still covers CaramOS versions only, as before.',
+        'After a new kernel, the computer says to restart when convenient and shows a Restart button. It never restarts by itself. A computer with an older NVIDIA driver that has no build for the new kernel keeps the old kernel.',
+        'Linux Mint\'s Update Manager no longer runs in the background or shows in the menu, which saves about 50 MB of memory.',
+      ]],
       ['1.5.4.8', 'App Center 1.4 adds 64 apps, a CaramOS folder in the Start menu', [
         'The App Center goes to 1.4; computers get it within a day. It adds 64 apps, most installed straight from their developers: AI assistants such as ChatGPT, Claude, Ollama and LM Studio; coding tools such as VS Code, Zed and Android Studio; work chat such as Slack, Signal and Mattermost; and Docker, Postman, DBeaver, Dropbox, TeamViewer and Ventoy. Every app says where it installs from. For a community build, the App Center says who packages it and asks before installing.',
         'When search finds nothing, press Ask for an app: the Vietnam Linux Family community looks for it, the App Center tells you when there is an answer, and an app that is now available installs at once. When an app will not install, will not open or shows wrong details, press Report this app. The App Center sends its install log with personal details removed, and shows you what it sends first.',
