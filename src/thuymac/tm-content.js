@@ -124,6 +124,7 @@ export const tm = {
         'Lịch sử cài gỡ, Dọn dẹp lấy lại ổ đĩa, Khởi động cùng máy, Sao lưu ứng dụng để cài lại trên máy mới.',
         'MISA SME, HTKK chỉ có bản Windows? Remmina mở máy Windows của công ty từ xa, ngay trên CaramOS.',
       ],
+      pageLink: 'Xem App Center làm được gì, so với các bên khác →',
       link: 'Tìm thêm ứng dụng ở Kho ứng dụng VNLF ↗',
       // checked: the App Center main d4ac559 sidebar (ui/shell.py SECTIONS, vi.po), a thin line above Đã cài
       side: ['Gợi ý', 'Tìm ứng dụng', 'Nhờ tìm app', 'Đã cài', 'Cập nhật', 'Lịch sử', 'Khởi động cùng máy', 'Đang chạy', 'Thành phần hệ thống', 'Dọn dẹp', 'Sao lưu ứng dụng'],
@@ -396,6 +397,7 @@ export const tm = {
         'History of installs and removals, Cleanup to win back disk space, Startup apps, and Back up apps to reinstall them on a new computer.',
         'MISA SME or HTKK only run on Windows? Remmina opens the company’s Windows computer remotely, right from CaramOS.',
       ],
+      pageLink: 'See what the App Center does, next to the others →',
       link: 'Find more apps in the VNLF app store ↗',
       side: ['Suggestions', 'Find apps', 'Ask for an app', 'Installed', 'Updates', 'History', 'Startup apps', 'Running now', 'System parts', 'Cleanup', 'Back up apps'],
       sideBreak: 3,

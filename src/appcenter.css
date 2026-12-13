@@ -1,0 +1,71 @@
+/* The App Center page (AppCenterPage.jsx). Everything else comes from styles.css, which loads after this file, so
+   a rule that overrides one of its classes needs two classes. */
+
+.appcenter .hero-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* Two screenshots side by side under a split section. */
+.ac-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); align-items: start; margin-top: clamp(40px, 5vw, 56px); }
+.ac-shots img, .appcenter .feature .screen img { width: 100%; height: auto; }
+
+/* The developers' apps, one line per group. */
+.ac-list-title { margin: clamp(44px, 5vw, 60px) 0 14px; font-size: 20px; font-weight: 600; line-height: 1.3; }
+.ac-groups { display: grid; margin: 0; border-top: 1px solid var(--line); }
+.ac-groups > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ac-groups dt { font-weight: 600; }
+.ac-groups dd { color: var(--ink-2); }
+
+/* Startup, Cleanup, History, Back up: text above its screenshot, two by two. */
+.ac-manage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) clamp(24px, 4vw, 48px); align-items: start; }
+.ac-manage article { padding-top: 18px; border-top: 2px solid var(--ink); }
+.ac-manage h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
+.ac-manage p { margin-top: 8px; color: var(--ink-2); font-size: 16px; }
+.ac-manage .screen { margin-top: 20px; }
+.ac-manage img { width: 100%; height: auto; }
+.ac-exe { max-width: 46em; margin-top: clamp(40px, 5vw, 56px); padding-left: 16px; border-left: 3px solid var(--green); }
+.ac-exe h3 { font-size: 18px; font-weight: 600; }
+.ac-exe p { margin-top: 6px; color: var(--ink-2); font-size: 16px; }
+
+/* The comparison: the App Center's column on a light green ground, words instead of ticks. */
+.ac-table-wrap { margin-top: 8px; }
+.settings-table.ac-compare { font-size: 14.5px; line-height: 1.5; }
+.settings-table.ac-compare th, .settings-table.ac-compare td { padding: 14px 14px 14px 0; }
+.settings-table.ac-compare thead th { color: var(--ink); font-size: 14.5px; line-height: 1.35; vertical-align: bottom; }
+.settings-table.ac-compare tbody th { width: 16%; color: var(--ink); }
+.settings-table.ac-compare td { width: 16.8%; }
+.settings-table.ac-compare thead th:first-of-type,
+.settings-table.ac-compare tbody td:first-of-type { padding-left: 14px; background: #eef4ef; color: var(--ink); }
+.settings-table.ac-compare thead th:first-of-type { border-radius: 10px 10px 0 0; color: var(--green); }
+.ac-note { max-width: 62em; margin-top: 18px; color: var(--ink-2); font-size: 14.5px; }
+.ac-weaker { margin-top: clamp(40px, 5vw, 56px); }
+.ac-weaker .ac-list-title { margin: 0; }
+.ac-plain { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ac-plain li { position: relative; padding-left: 22px; }
+.ac-plain li::before { content: ''; position: absolute; top: .78em; left: 1px; width: 10px; height: 2px; background: var(--ink-2); }
+.ac-sources { max-width: 62em; margin-top: clamp(32px, 4vw, 44px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.ac-sources summary { padding: 14px 0; font-weight: 600; cursor: pointer; }
+.ac-sources ul { display: grid; gap: 8px; margin: 0; padding: 0 0 16px 18px; color: var(--ink-2); }
+.ac-sources strong { color: var(--ink); font-weight: 600; }
+.ac-sources a { overflow-wrap: anywhere; }
+
+/* Below 1024 px the table turns into one block per row: the row's name, then each store's answer under its name. */
+@media (max-width: 1023.98px) {
+  .appcenter .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .settings-table.ac-compare thead { display: none; }
+  .settings-table.ac-compare, .settings-table.ac-compare tbody, .settings-table.ac-compare tr,
+  .settings-table.ac-compare th, .settings-table.ac-compare td { display: block; width: auto; }
+  .settings-table.ac-compare tr { padding: 18px 0; border-top: 1px solid var(--line); }
+  .settings-table.ac-compare th, .settings-table.ac-compare td { padding: 0; border: 0; }
+  .settings-table.ac-compare tbody th { width: auto; margin-bottom: 8px; font-size: 17px; }
+  .settings-table.ac-compare td { margin-top: 6px; }
+  .settings-table.ac-compare td::before { content: attr(data-label) ': '; color: var(--ink); font-weight: 600; }
+  .settings-table.ac-compare tbody td:first-of-type { padding: 8px 12px; border-radius: 8px; }
+}
+
+@media (max-width: 760px) {
+  .ac-shots, .ac-manage { grid-template-columns: minmax(0, 1fr); }
+  .ac-groups > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+
+@media (max-width: 560px) {
+  .appcenter .hero-facts { grid-template-columns: minmax(0, 1fr); }
+}

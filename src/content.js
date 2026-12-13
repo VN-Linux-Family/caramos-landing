@@ -6,6 +6,7 @@ import { signingCopy } from './signing-content.js';
 import { contactCopy } from './contact-content.js';
 import { typingCopy } from './typing-content.js';
 import { printersCopy } from './printers-content.js';
+import { appCenterCopy } from './appcenter-content.js';
 import { infoCopy } from './info-content.js';
 
 export { VERSION };
@@ -1162,7 +1163,7 @@ Object.assign(copy.vi, {
   // Anchors (#…) are sections of the home page; paths are pages of their own.
   // The header menu: a group is [label, [[text, target], …]] and opens as a list; a plain item is [text, target].
   menu: [
-    ['Sản phẩm', [['Cách hoạt động ↓', '#cach-hoat-dong'], ['Chọn bản cài ↓', '#download'], ['Tính năng', '/tinh-nang/'], ['Có gì mới', '/co-gi-moi/'], ['Gõ tiếng Việt', '/go-tieng-viet/'], ['Máy in', '/may-in/'], ['Chữ ký số', '/chu-ky-so/']]],
+    ['Sản phẩm', [['Cách hoạt động ↓', '#cach-hoat-dong'], ['Chọn bản cài ↓', '#download'], ['Tính năng', '/tinh-nang/'], ['Có gì mới', '/co-gi-moi/'], ['App Center', '/app-center/'], ['Gõ tiếng Việt', '/go-tieng-viet/'], ['Máy in', '/may-in/'], ['Chữ ký số', '/chu-ky-so/']]],
     ['Trường học, công ty', [['Trường học', '/giao-duc/'], ['Doanh nghiệp', '/doanh-nghiep/']]],
     ['Hỗ trợ', [['Nâng cấp bản cũ ↓', '#hoi-5'], ['Hỏi đáp', '/hoi-dap/'], ['Cộng đồng', '/cong-dong/'], ['Liên hệ', '/lien-he/'], ['Ủng hộ', '/support/']]],
     ['Tin tức', '/tin-tuc/'],
@@ -1303,7 +1304,7 @@ Object.assign(copy.vi, {
   // The footer (landing audit M17): two links under the note, then three groups. "↗" marks the external ones.
   footerLinks: [['GitHub ↗', links.repo], ['vietnamlinuxfamily.net ↗', links.vnlf]],
   footerGroups: [
-    ['Sản phẩm', [['Tính năng', '/tinh-nang/'], ['Có gì mới', '/co-gi-moi/'], ['Gõ tiếng Việt', '/go-tieng-viet/'], ['Máy in', '/may-in/'], ['Chữ ký số', '/chu-ky-so/'], ['Hình nền Việt Nam', '/wallpapers/']]],
+    ['Sản phẩm', [['Tính năng', '/tinh-nang/'], ['Có gì mới', '/co-gi-moi/'], ['App Center', '/app-center/'], ['Gõ tiếng Việt', '/go-tieng-viet/'], ['Máy in', '/may-in/'], ['Chữ ký số', '/chu-ky-so/'], ['Hình nền Việt Nam', '/wallpapers/']]],
     ['Trường học, công ty', [['Trường học', '/giao-duc/'], ['Doanh nghiệp', '/doanh-nghiep/']]],
     ['Cộng đồng', [['Tin tức', '/tin-tuc/'], ['Hỏi đáp', '/hoi-dap/'], ['Cộng đồng', '/cong-dong/'], ['Báo lỗi ↗', links.issues], ['Ủng hộ', '/support/'], ['Liên hệ', '/lien-he/']]],
   ],
@@ -1318,7 +1319,7 @@ Object.assign(copy.en, {
   },
   skip: 'Skip to the main content',
   menu: [
-    ['Product', [['How it works ↓', '#cach-hoat-dong'], ['Choose an edition ↓', '#download'], ['Features', '/en/features/'], ['What’s new', '/en/whats-new/'], ['Vietnamese typing', '/en/vietnamese-typing/'], ['Printers', '/en/printers/'], ['Digital signatures', '/en/digital-signatures/']]],
+    ['Product', [['How it works ↓', '#cach-hoat-dong'], ['Choose an edition ↓', '#download'], ['Features', '/en/features/'], ['What’s new', '/en/whats-new/'], ['App Center', '/en/app-center/'], ['Vietnamese typing', '/en/vietnamese-typing/'], ['Printers', '/en/printers/'], ['Digital signatures', '/en/digital-signatures/']]],
     ['Schools, companies', [['Schools', '/en/education/'], ['Businesses', '/en/business/']]],
     ['Help', [['Upgrade an old version ↓', '#hoi-5'], ['FAQ', '/en/faq/'], ['Community', '/en/community/'], ['Contact', '/en/contact/'], ['Support us', '/support/']]],
     ['News', '/en/news/'],
@@ -1456,7 +1457,7 @@ Object.assign(copy.en, {
   footerNote: 'CaramOS, Linux for Vietnamese users, is a Vietnam Linux Family project, licensed under the GPL-3.0.',
   footerLinks: [['GitHub ↗', links.repo], ['vietnamlinuxfamily.net ↗', links.vnlf]],
   footerGroups: [
-    ['Product', [['Features', '/en/features/'], ['What’s new', '/en/whats-new/'], ['Vietnamese typing', '/en/vietnamese-typing/'], ['Printers', '/en/printers/'], ['Digital signatures', '/en/digital-signatures/'], ['Vietnam wallpapers', '/wallpapers/']]],
+    ['Product', [['Features', '/en/features/'], ['What’s new', '/en/whats-new/'], ['App Center', '/en/app-center/'], ['Vietnamese typing', '/en/vietnamese-typing/'], ['Printers', '/en/printers/'], ['Digital signatures', '/en/digital-signatures/'], ['Vietnam wallpapers', '/wallpapers/']]],
     ['Schools, companies', [['Schools', '/en/education/'], ['Businesses', '/en/business/']]],
     ['Community', [['News', '/en/news/'], ['FAQ', '/en/faq/'], ['Community', '/en/community/'], ['Report a bug ↗', links.issues], ['Support us', '/support/'], ['Contact', '/en/contact/']]],
   ],
@@ -2352,6 +2353,10 @@ const printing = printersCopy(links, {
 });
 Object.assign(copy.vi, { printing: printing.vi });
 Object.assign(copy.en, { printing: printing.en });
+// The App Center page (/app-center/, /en/app-center/; page 'appcenter'); its words are in appcenter-content.js.
+const appcenter = appCenterCopy(links);
+Object.assign(copy.vi, { appcenter: appcenter.vi });
+Object.assign(copy.en, { appcenter: appcenter.en });
 // The pages that took over sections of the home page: Hỏi đáp, Có gì mới, Tính năng, Cộng đồng (src/InfoPages.jsx). Their
 // words are in info-content.js; the questions, the changes and the features themselves stay here. `questions.faq` is the
 // full list Hỏi đáp shows and describes as FAQPage (scripts/prerender.mjs); the home page shows and describes its own few.

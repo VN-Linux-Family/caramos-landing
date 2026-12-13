@@ -123,7 +123,7 @@ export function ThuyMacHome({ lang, copied, onCopy }) {
       <Step n={4} w={w} scene={<AppsScene w={w} status={w.steps[3][2]} />}>
         <p className="tm-lead">{w.apps.lead}</p>
         <ul className="tm-points">{w.apps.points.map((p) => <li key={p}>{p}</li>)}</ul>
-        <p className="tm-links"><a href={links.apps} {...newTab}>{w.apps.link}</a></p>
+        <p className="tm-links is-stack"><a href={lang === 'vi' ? '/app-center/' : '/en/app-center/'}>{w.apps.pageLink}</a><a href={links.apps} {...newTab}>{w.apps.link}</a></p>
       </Step>
       <Step n={5} w={w} ink scene={<UpdateScene w={w} status={w.steps[4][2]} />}>
         <p className="tm-lead">{w.update.lead}</p>
