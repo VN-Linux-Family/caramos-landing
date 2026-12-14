@@ -317,6 +317,8 @@ export const copy = {
         'Trung tâm cập nhật có thêm công tắc Tự cài bản vá hệ thống, bật sẵn. Tắt đi thì máy không tự cài nữa. Công tắc Tự động cập nhật vẫn chỉ lo bản CaramOS như trước.',
         'Cài kernel mới xong, máy báo khởi động lại khi tiện và có nút Khởi động lại. Máy không bao giờ tự khởi động lại. Máy dùng driver NVIDIA cũ chưa có bản cho kernel mới thì giữ kernel cũ.',
         'Trình quản lý cập nhật của Linux Mint không còn chạy nền và không còn trong menu, máy đỡ được khoảng 50 MB RAM.',
+        // App Center 1.4.1 (tag v1.4.1, 14/12) reaches every computer at the daily check, whatever its CaramOS version.
+        'Ngày 14/12, App Center lên bản 1.4.1, máy tự nhận trong vòng một ngày. App Center hết tự tắt khi mở trang Khởi động cùng máy hay Thành phần hệ thống. Ứng dụng cần gói của Ubuntu, như HeidiSQL, giờ cài được cả trên máy lâu chưa cập nhật danh sách gói. Mở bộ cài LineInst.exe thì LINE trong App Center hiện đầu tiên. Các máy nhân bản trong phòng máy không còn ghi đè bản sao lưu ứng dụng của nhau. Hàng Ứng dụng nổi bật thôi hiện game. Khi máy đang tự cài bản vá hệ thống, App Center chờ xong rồi mới cài ứng dụng.',
       ]],
       // 1.5.4.8: OTA only (tag ota-1.5.4.8); the ISO stays 1.5.4. App Center 1.4.0 (tag v1.4.0) ships the same day and
       // reaches every computer at the daily check, whatever its CaramOS version.
@@ -848,6 +850,7 @@ export const copy = {
         'The Update Center gets an Install system fixes automatically switch, on by default. Turned off, the computer stops installing them by itself. The Automatic updates switch still covers CaramOS versions only, as before.',
         'After a new kernel, the computer says to restart when convenient and shows a Restart button. It never restarts by itself. A computer with an older NVIDIA driver that has no build for the new kernel keeps the old kernel.',
         'Linux Mint\'s Update Manager no longer runs in the background or shows in the menu, which saves about 50 MB of memory.',
+        'On 14 December the App Center moved to 1.4.1, which reaches every computer within a day. It no longer closes by itself when Startup apps or System parts opens. Apps that need Ubuntu packages, such as HeidiSQL, now install on computers whose package lists are old. Opening the LineInst.exe installer shows the App Center\'s LINE first. Cloned computers in a school lab no longer overwrite one another\'s app backups. The featured apps row leaves games out. While the computer installs system fixes by itself, the App Center waits for them to finish before it installs an app.',
       ]],
       ['1.5.4.8', 'App Center 1.4 adds 64 apps, a CaramOS folder in the Start menu', [
         'The App Center goes to 1.4; computers get it within a day. It adds 64 apps, most installed straight from their developers: AI assistants such as ChatGPT, Claude, Ollama and LM Studio; coding tools such as VS Code, Zed and Android Studio; work chat such as Slack, Signal and Mattermost; and Docker, Postman, DBeaver, Dropbox, TeamViewer and Ventoy. Every app says where it installs from. For a community build, the App Center says who packages it and asks before installing.',
