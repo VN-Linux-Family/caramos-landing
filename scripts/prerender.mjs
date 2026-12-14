@@ -14,6 +14,8 @@
 //   /en/vietnamese-typing/   (en)          dist/en/vietnamese-typing/index.html
 //   /may-in/          printers (vi)        dist/may-in/index.html
 //   /en/printers/     printers (en)        dist/en/printers/index.html
+//   /app-center/      App Center (vi)      dist/app-center/index.html
+//   /en/app-center/   App Center (en)      dist/en/app-center/index.html
 //   /lien-he/         contact (vi)         dist/lien-he/index.html
 //   /en/contact/      contact (en)         dist/en/contact/index.html
 //   /hoi-dap/         FAQ (vi)             dist/hoi-dap/index.html
@@ -115,6 +117,12 @@ const keywordsOf = {
       'captdriver', 'LBP6300dn Linux', 'hủy lệnh in', 'hàng đợi in'],
     en: ['printers on Linux', 'Canon LBP2900 on Linux', 'Canon printer driver for Linux', 'Canon CAPT printer', 'captdriver',
       'cancel a print job'],
+  },
+  appcenter: {
+    vi: ['App Center CaramOS', 'kho ứng dụng Linux', 'cài ứng dụng trên Linux', 'cài Zalo trên Linux', 'cài VS Code trên Linux',
+      'cài Claude Code trên Linux', 'so sánh GNOME Software', 'Ubuntu App Center', 'Linux Mint Software Manager', 'KDE Discover'],
+    en: ['CaramOS App Center', 'Linux app store', 'install apps on Linux', 'Zalo on Linux', 'VS Code on Linux',
+      'GNOME Software comparison', 'Ubuntu App Center', 'Linux Mint Software Manager', 'KDE Discover'],
   },
   contact: {
     vi: ['liên hệ CaramOS', 'Vietnam Linux Family', 'cộng đồng Linux Việt Nam'],
@@ -323,6 +331,14 @@ function pageGraph(lang, url, page) {
             { '@type': 'SoftwareApplication', name: 'captdriver', url: 'https://github.com/mounaiban/captdriver', operatingSystem: 'Linux', license: 'https://www.gnu.org/licenses/gpl-3.0.html' },
           ],
         } : {}),
+        ...(page === 'appcenter' ? {
+          mentions: [
+            { '@type': 'SoftwareApplication', name: 'GNOME Software', url: 'https://apps.gnome.org/Software/', operatingSystem: 'Linux' },
+            { '@type': 'SoftwareApplication', name: 'Ubuntu App Center', url: 'https://github.com/ubuntu/app-center', operatingSystem: 'Linux' },
+            { '@type': 'SoftwareApplication', name: 'Linux Mint Software Manager (mintinstall)', url: 'https://github.com/linuxmint/mintinstall', operatingSystem: 'Linux' },
+            { '@type': 'SoftwareApplication', name: 'KDE Discover', url: 'https://apps.kde.org/discover/', operatingSystem: 'Linux' },
+          ],
+        } : {}),
         ...(page === 'typing' ? {
           mentions: [
             { '@type': 'SoftwareApplication', name: 'Lotus (fcitx5-lotus)', url: 'https://github.com/LotusInputMethod/fcitx5-lotus', operatingSystem: 'Linux', license: 'https://www.gnu.org/licenses/gpl-3.0.html' },
@@ -333,7 +349,7 @@ function pageGraph(lang, url, page) {
         } : {}),
         keywords: keywords(page, lang),
         breadcrumb: { '@id': `${url}#breadcrumb` },
-        primaryImageOfPage: ogImage,
+        primaryImageOfPage: p.seo.image ? `${SITE}${p.seo.image}` : ogImage,
         dateModified: today,
       },
       ...extra,
@@ -563,6 +579,7 @@ const pagePreload = {
   signing: [...fontsPreload, imagePreload(copy.vi.signing.hero.image[0])],
   typing: [...fontsPreload, imagePreload(copy.vi.typing.hero.image[0])],
   printing: [...fontsPreload],
+  appcenter: [...fontsPreload, imagePreload(copy.vi.appcenter.hero.image[0])],
   contact: fontsPreload,
 };
 
@@ -633,8 +650,10 @@ for (const { page, lang, path, slug } of routes) {
       alternates: alternatesOf(page),
       title: seo.title,
       description: seo.description,
-      // Every page shows the same link preview (ogImage), so its description is the home page's.
-      ogAlt: t.seo.ogAlt,
+      // Every page shows the same link preview (ogImage), so its description is the home page's; a page with its own
+      // picture (seo.image, 1200 × 630, the App Center page) has its own description too.
+      ogAlt: seo.image ? seo.imageAlt : t.seo.ogAlt,
+      image: seo.image ? { url: `${SITE}${seo.image}`, width: 1200, height: 630 } : undefined,
       preload: pagePreload[page],
       graph: pageGraph(lang, url, page),
       body: render(page, lang),
@@ -685,7 +704,7 @@ const postAlternates = (post) => {
 };
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${['home', 'education', 'business', 'signing', 'typing', 'printing', 'contact', 'questions', 'changes', 'tour', 'together'].flatMap((page) => ['vi', 'en'].map((lang) => urlEntry(urlOf(page, lang), alternatesOf(page)))).join('\n')}
+${['home', 'education', 'business', 'signing', 'typing', 'printing', 'appcenter', 'contact', 'questions', 'changes', 'tour', 'together'].flatMap((page) => ['vi', 'en'].map((lang) => urlEntry(urlOf(page, lang), alternatesOf(page)))).join('\n')}
 ${['vi', 'en'].map((lang) => urlEntry(urlOf('news', lang), alternatesOf('news'), { lastmod: newsLastmod(lang) })).join('\n')}
 ${posts.map((post) => urlEntry(absolute(postPath(post)), postAlternates(post), { lastmod: post.updated, image: absolute(post.image.src) })).join('\n')}
 ${urlEntry(`${SITE}/wallpapers/`)}
@@ -867,6 +886,40 @@ ${en.printing.faq.items.map(([question, answer]) => `- **${question}** ${answer}
 ### ${vi.printing.faq.title}
 
 ${vi.printing.faq.items.map(([question, answer]) => `- **${question}** ${answer}`).join('\n')}
+
+## App Center (CaramOS's app store)
+
+${urlOf('appcenter', 'en')} (English), ${urlOf('appcenter', 'vi')} (Vietnamese). ${en.appcenter.seo.description}
+
+${en.appcenter.hero.lead}
+
+${en.appcenter.vendor.lead} ${en.appcenter.vendor.points.join(' ')} ${en.appcenter.vendor.groups.map(([group, apps]) => `${group}: ${apps}.`).join(' ')} ${en.appcenter.vendor.listNote}
+
+Search: ${en.appcenter.search.lead} ${en.appcenter.search.points.join(' ')}
+
+Ask for an app, Report this app: ${en.appcenter.ask.lead} ${en.appcenter.ask.points.join(' ')}
+
+${en.appcenter.manage.items.map(([title, text]) => `${title}: ${text}`).join(' ')} ${en.appcenter.manage.exe.join(': ')}
+
+Memory: ${en.appcenter.light.lead} ${en.appcenter.light.points.join(' ')}
+
+### ${en.appcenter.compare.title}
+
+${en.appcenter.compare.lead}
+
+${en.appcenter.compare.rows.map(([label, ...cells]) => `- **${label}**: ${cells.map((cell, index) => `${en.appcenter.compare.head[index + 1]}: ${cell}`).join(' ')}`).join('\n')}
+
+${en.appcenter.compare.weakerTitle}: ${en.appcenter.compare.weaker.join(' ')}
+
+Sources: ${en.appcenter.compare.sources.map(([store, version, files]) => `${store} ${version}: ${files.map(([, href]) => href).join(', ')}`).join('; ')}.
+
+### ${en.appcenter.faq.title}
+
+${en.appcenter.faq.items.map(([question, answer]) => `- **${question}** ${answer}`).join('\n')}
+
+### ${vi.appcenter.faq.title}
+
+${vi.appcenter.faq.items.map(([question, answer]) => `- **${question}** ${answer}`).join('\n')}
 
 ## News (Tin tức)
 

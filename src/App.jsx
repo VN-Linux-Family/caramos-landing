@@ -11,6 +11,7 @@ import { SigningPage } from './SigningPage.jsx';
 import { ContactPage } from './ContactPage.jsx';
 import { TypingPage } from './TypingPage.jsx';
 import { PrintersPage } from './PrintersPage.jsx';
+import { AppCenterPage } from './AppCenterPage.jsx';
 import { NewsIndexPage, ArticlePage, NewsHome } from './NewsPage.jsx';
 import { DongHanhButton, DongHanhHero, DongHanhSection, HERO_ID } from './DongHanh.jsx';
 import { ThuyMacHome } from './thuymac/ThuyMacHome.jsx';
@@ -31,6 +32,7 @@ export function App({ page, lang, slug }) {
       : page === 'signing' ? <SigningPage lang={lang} />
         : page === 'typing' ? <TypingPage lang={lang} />
           : page === 'printing' ? <PrintersPage lang={lang} />
+          : page === 'appcenter' ? <AppCenterPage lang={lang} />
           : page === 'contact' ? <ContactPage lang={lang} />
           : page === 'questions' ? <FaqPage lang={lang} />
           : page === 'changes' ? <WhatsNewPage lang={lang} />
