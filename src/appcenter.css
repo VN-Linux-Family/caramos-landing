@@ -21,9 +21,6 @@
 .ac-manage p { margin-top: 8px; color: var(--ink-2); font-size: 16px; }
 .ac-manage .screen { margin-top: 20px; }
 .ac-manage img { width: 100%; height: auto; }
-.ac-exe { max-width: 46em; margin-top: clamp(40px, 5vw, 56px); padding-left: 16px; border-left: 3px solid var(--green); }
-.ac-exe h3 { font-size: 18px; font-weight: 600; }
-.ac-exe p { margin-top: 6px; color: var(--ink-2); font-size: 16px; }
 
 /* The comparison: the App Center's column on a light green ground, words instead of ticks. */
 .ac-table-wrap { margin-top: 8px; }

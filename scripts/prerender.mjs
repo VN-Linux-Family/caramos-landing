@@ -899,7 +899,7 @@ Search: ${en.appcenter.search.lead} ${en.appcenter.search.points.join(' ')}
 
 Ask for an app, Report this app: ${en.appcenter.ask.lead} ${en.appcenter.ask.points.join(' ')}
 
-${en.appcenter.manage.items.map(([title, text]) => `${title}: ${text}`).join(' ')} ${en.appcenter.manage.exe.join(': ')}
+${en.appcenter.manage.items.map(([title, text]) => `${title}: ${text}`).join(' ')}
 
 Memory: ${en.appcenter.light.lead} ${en.appcenter.light.points.join(' ')}
 
