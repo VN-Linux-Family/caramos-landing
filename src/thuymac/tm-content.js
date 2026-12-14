@@ -116,7 +116,7 @@ export const tm = {
       title: 'Cài ứng dụng 1 chạm với App Center',
       // checked: App Center main d4ac559 (#24 keywords + Ubuntu archive, #44/#50 Nhờ tìm app, #45 Nguồn cài, #30 Lịch sử,
       // #31 Dọn dẹp, #28 Khởi động cùng máy, #41 Sao lưu ứng dụng). Ship this block only once that App Center is released.
-      lead: 'Quản lý ứng dụng 1 chạm: Zalo, Chrome, bộ văn phòng, phần mềm học tập, cả kho phần mềm Ubuntu đều tìm, cài, gỡ, cập nhật ở một chỗ. Gõ không dấu, hay gõ việc cần làm như “quản lý học sinh”, cũng ra.',
+      lead: 'Quản lý ứng dụng 1 chạm: Zalo, Chrome, bộ văn phòng, phần mềm học tập, cả kho phần mềm Ubuntu đều tìm, cài, gỡ, cập nhật ở một chỗ. Không nhớ tên app thì gõ việc cần làm, như “quản lý học sinh”, cũng ra.',
       points: [
         'Bộ văn phòng ONLYOFFICE, CHITUP Office (của người Việt làm), WPS Office, LibreOffice đều mở được tệp Word, Excel. Phông Carlito rộng từng chữ bằng Calibri, nên tệp không xô dòng.',
         'Ứng dụng nào cũng ghi Nguồn cài: Flathub, kho Ubuntu hay bản của hãng. Bản cộng đồng như Zalo ghi rõ không phải của hãng, và App Center hỏi trước khi cài.',
