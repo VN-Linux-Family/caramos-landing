@@ -166,7 +166,7 @@ export function appCenterCopy(links) {
       },
       compare: {
         title: 'So với GNOME Software, Ubuntu App Center, Linux Mint và KDE Discover',
-        lead: 'So sánh ngày 13/12/2026, đọc từ mã nguồn và tài liệu chính thức của từng bên, ở phiên bản ghi trên đầu cột. Ô nào chưa chắc, bọn mình ghi “chưa rõ”.',
+        lead: 'So sánh ngày 13 và 14/12/2026, đọc từ mã nguồn và tài liệu chính thức của từng bên, ở phiên bản ghi trên đầu cột. Ô nào chưa chắc, bọn mình ghi “chưa rõ”.',
         head: ['', 'App Center CaramOS 1.4.1', 'GNOME Software 51.1', 'Ubuntu App Center (snap, 12/2026)', 'Software Manager, Linux Mint 22.3', 'KDE Discover 6.8.4'],
         rows: [
           ['Nguồn trong một lần tìm', 'Kho Ubuntu, Flathub, 73 app lấy thẳng từ hãng. Không có Snap.', 'Gói của bản phân phối, Flatpak, firmware. Snap tắt sẵn, tùy bản phân phối bật.', 'Snap và gói deb, tìm từng loại một, mặc định là Snap. Không có Flatpak.', 'Gói apt và Flatpak.', 'Gói của bản phân phối, Flatpak, Snap, firmware, tiện ích KDE Store, tùy bản phân phối bật.'],
@@ -192,7 +192,7 @@ export function appCenterCopy(links) {
           'Các bên kia đều cho bạn chọn giữa gói của bản phân phối và Flatpak hay Snap. App Center chọn sẵn bản của hãng.',
           'Các cửa hàng kia chạy được trên nhiều bản Linux. App Center làm cho CaramOS (nền Linux Mint 22.3, Ubuntu 24.04) và không cài Snap.',
         ],
-        sourcesTitle: 'Nguồn so sánh (mã nguồn, xem ngày 13/12/2026)',
+        sourcesTitle: 'Nguồn so sánh (mã nguồn, xem ngày 13 và 14/12/2026)',
         sources,
         notChecked: 'Ô “Không” nghĩa là mã nguồn của bên đó, ở phiên bản ghi trên, không có tính năng này. Bên nào thấy sai, bạn báo bọn mình sửa ngay.',
         report: ['Báo sai sót trên GitHub', issues],
@@ -308,7 +308,7 @@ export function appCenterCopy(links) {
       },
       compare: {
         title: 'Compared with GNOME Software, Ubuntu App Center, Linux Mint and KDE Discover',
-        lead: 'Compared on 13 December 2026, from each project’s source code and official documents, at the version in the column heading. Where we are not sure, the cell says “not clear”.',
+        lead: 'Compared on 13 and 14 December 2026, from each project’s source code and official documents, at the version in the column heading. Where we are not sure, the cell says “not clear”.',
         head: ['', 'CaramOS App Center 1.4.1', 'GNOME Software 51.1', 'Ubuntu App Center (snap, 12/2026)', 'Software Manager, Linux Mint 22.3', 'KDE Discover 6.8.4'],
         rows: [
           ['Sources in one search', 'Ubuntu archive, Flathub, 73 apps straight from their developers. No Snap.', 'Distribution packages, Flatpak, firmware. Snap off by default; distributions may turn it on.', 'Snap and deb packages, one kind at a time, Snap first. No Flatpak.', 'Apt packages and Flatpak.', 'Distribution packages, Flatpak, Snap, firmware, KDE Store add-ons, as the distribution enables them.'],
@@ -334,7 +334,7 @@ export function appCenterCopy(links) {
           'The others all let you choose between the distribution’s package and Flatpak or Snap. The App Center picks the developer’s build for you.',
           'The other stores run on many Linux distributions. The App Center is made for CaramOS (based on Linux Mint 22.3 and Ubuntu 24.04) and does not install snaps.',
         ],
-        sourcesTitle: 'Sources (source code, read on 13 December 2026)',
+        sourcesTitle: 'Sources (source code, read on 13 and 14 December 2026)',
         sources,
         notChecked: 'A “No” means that project’s source code, at the version named, has no such feature. If something here is wrong, tell us and we will fix it.',
         report: ['Report a mistake on GitHub', issues],
