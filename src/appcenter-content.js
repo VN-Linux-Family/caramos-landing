@@ -12,7 +12,7 @@
 //   (release notes); the Ubuntu archive list has 1979 apps (CaramOS-app-center#89).
 // - Ask for an app, Report this app (log with home, user, host, addresses, e-mails and tokens removed, shown before
 //   sending), Startup apps, History (90 days), Cleanup, Back up apps (file or VNLF account, automatic backup),
-//   Windows .exe/.msi files: README and the 1.4.0 release notes; vi.po 750/750 strings translated.
+//   Windows .exe/.msi files: README and the 1.4.0 release notes; vi.po 760/760 strings translated.
 // - Memory: CaramOS-app-center#89, VM 4 GB / 2 CPU, Cinnamon, cairo, PSS: idle after opening from the menu
 //   150–154 → 62–63 MB; after every section and 40 searches 366–419 → 180 MB. CaramOS-app-center#99: cairo and no
 //   OpenGL up to 8.5 GiB or without a graphics driver. The other stores were not measured, so no memory comparison.
@@ -21,7 +21,7 @@
 //   sources are listed under the table (`compare.sources`). Unsure cells say "chưa rõ" / "not clear".
 const shots = '/assets/screenshots';
 const anchors = { vendor: 'ban-chinh-hang', search: 'tim-kiem', ask: 'nho-tim', manage: 'quan-ly', light: 'nhe', compare: 'so-sanh', faq: 'hoi-dap' };
-const release = 'https://github.com/VN-Linux-Family/CaramOS-app-center/releases/tag/v1.4.0';
+const release = 'https://github.com/VN-Linux-Family/CaramOS-app-center/releases/tag/v1.4.1';
 const repo = 'https://github.com/VN-Linux-Family/CaramOS-app-center';
 const ram = 'https://github.com/VN-Linux-Family/CaramOS-app-center/pull/89';
 
@@ -32,17 +32,22 @@ const sources = [
     ['gs-details-page.ui', 'https://gitlab.gnome.org/GNOME/gnome-software/-/blob/51.1/src/gs-details-page.ui'],
     ['gs-plugin-flatpak.c', 'https://gitlab.gnome.org/GNOME/gnome-software/-/blob/51.1/plugins/flatpak/gs-plugin-flatpak.c'],
     ['gs-installed-updates-dialog.ui', 'https://gitlab.gnome.org/GNOME/gnome-software/-/blob/51.1/src/gs-installed-updates-dialog.ui'],
+    ['gs-installed-page.ui', 'https://gitlab.gnome.org/GNOME/gnome-software/-/blob/51.1/src/gs-installed-page.ui'],
+    ['gs-installed-page.c', 'https://gitlab.gnome.org/GNOME/gnome-software/-/blob/51.1/src/gs-installed-page.c'],
     ['po/vi.po', 'https://gitlab.gnome.org/GNOME/gnome-software/-/blob/51.1/po/vi.po'],
   ]],
   ['Ubuntu App Center', 'snap snap-store 2/stable, build 02/12/2026 (commit bbc2ed78)', [
     ['search_provider.dart', 'https://github.com/ubuntu/app-center/blob/bbc2ed78/packages/app_center/lib/search/search_provider.dart'],
     ['app_en.arb', 'https://github.com/ubuntu/app-center/blob/bbc2ed78/packages/app_center/lib/src/l10n/app_en.arb'],
     ['app_vi.arb', 'https://github.com/ubuntu/app-center/blob/bbc2ed78/packages/app_center/lib/src/l10n/app_vi.arb'],
+    ['manage_page.dart', 'https://github.com/ubuntu/app-center/blob/bbc2ed78/packages/app_center/lib/manage/manage_page.dart'],
+    ['local_deb_providers.dart', 'https://github.com/ubuntu/app-center/blob/bbc2ed78/packages/app_center/lib/manage/local_deb_providers.dart'],
     ['addons_page.dart', 'https://github.com/ubuntu/app-center/blob/bbc2ed78/packages/app_center/lib/addons/addons_page.dart'],
   ]],
   ['Linux Mint Software Manager (mintinstall)', '8.4.0, Linux Mint 22.3', [
     ['mintinstall.py', 'https://github.com/linuxmint/mintinstall/blob/445fde2/usr/lib/linuxmint/mintinstall/mintinstall.py'],
     ['prefs.py', 'https://github.com/linuxmint/mintinstall/blob/445fde2/usr/lib/linuxmint/mintinstall/prefs.py'],
+    ['mintcommon installer/cache.py', 'https://github.com/linuxmint/mint-common/blob/e12b768/usr/lib/python3/dist-packages/mintcommon/installer/cache.py'],
     ['mintupdate', 'https://github.com/linuxmint/mintupdate'],
     ['mintbackup', 'https://github.com/linuxmint/mintbackup'],
     ['Launchpad vi', 'https://translations.launchpad.net/linuxmint/latest/+pots/mintinstall'],
@@ -51,6 +56,8 @@ const sources = [
     ['backends/CMakeLists.txt', 'https://invent.kde.org/plasma/discover/-/blob/v6.8.4/libdiscover/backends/CMakeLists.txt'],
     ['OdrsReviewsBackend.cpp', 'https://invent.kde.org/plasma/discover/-/blob/v6.8.4/libdiscover/appstream/OdrsReviewsBackend.cpp'],
     ['ApplicationPage.qml', 'https://invent.kde.org/plasma/discover/-/blob/v6.8.4/discover/qml/ApplicationPage.qml'],
+    ['PackageKitBackend.cpp', 'https://invent.kde.org/plasma/discover/-/blob/v6.8.4/libdiscover/backends/PackageKitBackend/PackageKitBackend.cpp'],
+    ['FlatpakResource.cpp', 'https://invent.kde.org/plasma/discover/-/blob/v6.8.4/libdiscover/backends/FlatpakBackend/FlatpakResource.cpp'],
     ['l10n.kde.org vi', 'https://l10n.kde.org/stats/gui/trunk-kf6/team/vi/discover/'],
   ]],
 ];
@@ -72,7 +79,7 @@ export function appCenterCopy(links) {
       hero: {
         pain: 'Mỗi app một kiểu cài, tra mạng cả buổi',
         title: 'App Center: tìm một chỗ, cài bản của hãng',
-        lead: 'Một ô tìm cho kho Ubuntu, Flathub và app lấy thẳng từ hãng. Gõ “chat cong ty”, không cần dấu, là ra Zalo, Slack, Mattermost. Bấm Cài đặt, nhập mật khẩu là xong, kể cả VS Code từ kho của Microsoft hay Claude Code từ kho của Anthropic. Bản 1.4.0 ra ngày 13/12/2026.',
+        lead: 'Một ô tìm cho kho Ubuntu, Flathub và app lấy thẳng từ hãng. Gõ “chat cong ty”, không cần dấu, là ra Zalo, Slack, Mattermost. Bấm Cài đặt, nhập mật khẩu là xong, kể cả VS Code từ kho của Microsoft hay Claude Code từ kho của Anthropic. Bản mới nhất 1.4.1 ra ngày 14/12/2026.',
         cta: 'Tải CaramOS',
         link: 'Xem bảng so sánh ↓',
         image: [`${shots}/app-center-1-4-tim-khong-dau.webp`, 'App Center, mục Tìm ứng dụng: gõ chat cong ty không dấu, ra Zalo, Teams for Linux, Slack, Element, Mattermost, Rocket.Chat và Webex, mỗi app ghi nguồn cài.', 1280, 752],
@@ -81,7 +88,7 @@ export function appCenterCopy(links) {
           ['73 app', 'lấy thẳng từ kho, tệp hay trang phát hành của hãng'],
           ['Gần 2.000 app', 'của kho phần mềm Ubuntu, tìm chung một ô'],
           ['62 MB', 'RAM khi mở rồi để yên, đo trên máy 4 GB'],
-          ['Tiếng Việt', 'trọn giao diện, 750/750 câu chữ'],
+          ['Tiếng Việt', 'trọn giao diện, 760/760 câu chữ'],
         ],
       },
       vendor: {
@@ -143,8 +150,9 @@ export function appCenterCopy(links) {
           ['Dọn dẹp', 'Thùng rác, ảnh thu nhỏ, dữ liệu của app Flatpak đã gỡ, nhân Linux cũ, thư viện của app đã gỡ, tệp cài đã tải, và runtime Flathub không app nào cần. Gỡ app Flathub cuối cùng thì runtime của app đó đi theo.', [`${shots}/app-center-1-4-don-dep.webp`, 'Mục Dọn dẹp: Thùng rác, Ảnh thu nhỏ, Thành phần không còn dùng, Tệp cài đặt đã tải về 14 MB với nút Xóa.', 1280, 440]],
           ['Lịch sử', 'Những gì đã cài, gỡ và cập nhật trong 90 ngày, theo từng ngày. App đã gỡ có nút Cài lại ngay tại đó.', [`${shots}/app-center-1-4-lich-su.webp`, 'Mục Lịch sử, hôm nay: Klavaro đã gỡ với nút Cài lại, Klavaro đã cài, Sublime Text đã cài, 8 thành phần hệ thống được cập nhật.', 1280, 370]],
           ['Sao lưu ứng dụng', 'Lưu danh sách app vào một tệp nhỏ, hoặc vào tài khoản VNLF. Sang máy mới, mở bản sao lưu là thấy app nào sẽ cài, app nào không cài được và vì sao; chọn xong thì cài một lượt, nhập mật khẩu một lần. Bật tự động sao lưu thì tài khoản luôn giữ danh sách mới nhất của máy.', [`${shots}/app-center-1-4-sao-luu.webp`, 'Mục Sao lưu ứng dụng: Lưu, Mở tệp, Sao lưu vào tài khoản với nút Đăng nhập, bản sao lưu có gì và không có gì.', 1280, 752]],
+          ['Đang chạy', 'Những gì đang chạy trên máy, xếp theo RAM, kể cả phần chạy nền như bộ gõ hay dịch vụ. Bấm vào một mục để xem nó là gì; dịch vụ chạy nền dừng hay chạy lại được ngay tại đó.', [`${shots}/app-center-1-4-1-dang-chay.webp`, 'Mục Đang chạy, dùng nhiều bộ nhớ nhất ở trên: Màn hình nền Cinnamon 217 MB, App Center 86 MB, Trình quản lý Cập nhật, Tệp, Flameshot, Bộ gõ tiếng Việt, Kết nối SSH, Cập nhật CaramOS.', 1080, 736]],
+          ['Bấm đúp tệp cài của Windows', 'Mở tệp .exe hay .msi, App Center đọc tên phần mềm ghi trong tệp, không chạy gì cả, rồi gợi ý app chạy được trên Linux. App có sẵn trong App Center đứng đầu: mở LineInst.exe là thấy LINE (từ bản 1.4.1), sau đó tới các app cộng đồng bình chọn trên trang ứng dụng VNLF.', [`${shots}/app-center-1-4-1-exe-line.webp`, 'App Center mở tệp LineInst.exe: Đây là file cài cho Windows, CaramOS không cài được; Dùng trên CaramOS: LINE chạy qua Wine, Telegram, Signal; Bình chọn hoặc gợi ý ứng dụng khác.', 1080, 736]],
         ],
-        exe: ['Bấm đúp tệp cài của Windows', 'Mở tệp .exe hay .msi, App Center đọc tên phần mềm ghi trong tệp, không chạy gì cả, rồi gợi ý app chạy được trên Linux do cộng đồng bình chọn trên trang ứng dụng VNLF. Phần mềm chưa ai biết thì bạn nhờ cộng đồng tìm giúp, ngay trên trang đó.'],
       },
       light: {
         title: 'Nhẹ, cả trên máy 4 GB',
@@ -158,32 +166,33 @@ export function appCenterCopy(links) {
       },
       compare: {
         title: 'So với GNOME Software, Ubuntu App Center, Linux Mint và KDE Discover',
-        lead: 'So sánh ngày 13/12/2026, đọc từ mã nguồn và tài liệu chính thức của từng bên, ở phiên bản ghi trên đầu cột. Ô nào chưa chắc, bọn mình ghi “chưa rõ”.',
-        head: ['', 'App Center CaramOS 1.4.0', 'GNOME Software 51.1', 'Ubuntu App Center (snap, 12/2026)', 'Software Manager, Linux Mint 22.3', 'KDE Discover 6.8.4'],
+        lead: 'So sánh ngày 13 và 14/12/2026, đọc từ mã nguồn và tài liệu chính thức của từng bên, ở phiên bản ghi trên đầu cột. Ô nào chưa chắc, bọn mình ghi “chưa rõ”.',
+        head: ['', 'App Center CaramOS 1.4.1', 'GNOME Software 51.1', 'Ubuntu App Center (snap, 12/2026)', 'Software Manager, Linux Mint 22.3', 'KDE Discover 6.8.4'],
         rows: [
           ['Nguồn trong một lần tìm', 'Kho Ubuntu, Flathub, 73 app lấy thẳng từ hãng. Không có Snap.', 'Gói của bản phân phối, Flatpak, firmware. Snap tắt sẵn, tùy bản phân phối bật.', 'Snap và gói deb, tìm từng loại một, mặc định là Snap. Không có Flatpak.', 'Gói apt và Flatpak.', 'Gói của bản phân phối, Flatpak, Snap, firmware, tiện ích KDE Store, tùy bản phân phối bật.'],
           ['Cài app của chính hãng (kho apt, .deb, AppImage)', 'Có, ngay trong ô tìm, App Center tự thêm kho của hãng và ghi nguồn cài.', 'Mở được tệp .deb, .rpm tải sẵn. Fedora có công tắc bật kho bên thứ ba.', 'Mở được tệp .deb tải sẵn, có cảnh báo.', 'Hiện app từ các kho bạn tự thêm trong Nguồn phần mềm.', 'Mở được tệp .deb, .rpm tải sẵn. Kho apt phải thêm bằng công cụ của bản phân phối.'],
           ['Một app có nhiều bản', 'Chọn sẵn bản của hãng, ẩn bản Flathub. Không cho chọn bản khác.', 'Một mục, chọn nguồn ngay trên trang app.', 'Hỏi bạn chọn Snap hay deb.', 'Chọn loại gói trên trang app, có thiết lập cách liệt kê.', 'Một mục, có nút đổi nguồn.'],
           ['Gõ không dấu (“tro choi”)', 'Có, cả chữ đ (gõ d).', 'Có với app có dữ liệu AppStream, trừ chữ đ.', 'Gói deb: không. Snap: chưa rõ.', 'Không.', 'Chưa rõ: thư viện AppStream có bỏ dấu, chưa thử trong Discover.'],
-          ['Đánh giá sao, nhận xét', 'Chưa có.', 'Có, đọc và viết (ODRS).', 'Bình chọn thích, không thích cho Snap.', 'Có sao và nhận xét; viết nhận xét trên trang của Linux Mint.', 'Có, đọc và viết (ODRS).'],
+          ['Đánh giá, nhận xét', 'Hiện điểm trung bình từ trang ứng dụng VNLF, với app lấy từ trang đó.', 'Có, đọc và viết (ODRS).', 'Bình chọn thích, không thích cho Snap.', 'Có sao và nhận xét; viết nhận xét trên trang của Linux Mint.', 'Có, đọc và viết (ODRS).'],
           ['Cập nhật firmware', 'Không.', 'Có (fwupd).', 'Mở ứng dụng Firmware Updater riêng.', 'Không.', 'Có (fwupd).'],
           ['Nhờ nhóm phát hành tìm app còn thiếu', 'Có: Nhờ tìm app, có câu trả lời và nút Cài đặt.', 'Không.', 'Không.', 'Không.', 'Không.'],
           ['Báo lỗi app', 'Báo cáo app gửi nhóm CaramOS, kèm nhật ký cài đã xóa thông tin riêng.', 'Liên kết tới trang báo lỗi của app.', 'Báo cáo Snap vi phạm bản quyền hay điều khoản, gửi Snap Store.', 'Không.', 'Liên kết tới trang báo lỗi của app.'],
+          ['Danh sách đã cài', 'Mọi thứ trên máy, gom thành từng mục, chia hai thẻ: Ứng dụng của bạn và Hệ thống (cả gói Ubuntu không có trong menu, runtime, dịch vụ chạy nền). Mỗi mục ghi nguồn cài, dung lượng, RAM.', 'App có mô tả AppStream, chia App, Web App, App hệ thống, Tiện ích bổ sung. Không hiện font, codec.', 'Snap đã cài (có ô hiện snap hệ thống) và gói deb có dữ liệu AppStream.', 'App bạn cài thêm sau khi cài máy (gói apt, Flatpak). Phần có sẵn từ lúc cài máy không liệt kê.', 'App, tiện ích bổ sung có dữ liệu AppStream và runtime Flatpak. Gói không có dữ liệu AppStream không hiện.'],
+          ['Đang chạy', 'Có: những gì đang chạy kèm RAM; dịch vụ chạy nền dừng, chạy lại được ngay trong App Center.', 'Không.', 'Không.', 'Không.', 'Không.'],
           ['Lịch sử cài, gỡ, cập nhật', '90 ngày, có nút Cài lại.', 'Danh sách bản cập nhật đã cài.', 'Không.', 'Không.', 'Không.'],
           ['Dọn dẹp', 'Mục Dọn dẹp: thùng rác, ảnh thu nhỏ, nhân Linux và gói thừa, tệp cài, runtime Flathub thừa.', 'Tự gỡ runtime Flatpak thừa, tối đa mỗi ngày một lần.', 'Không có Flatpak nên không áp dụng.', 'Trình quản lý cập nhật gỡ runtime Flatpak thừa khi bật cập nhật tự động, cửa hàng thì không.', 'Không.'],
-          ['App khởi động cùng máy', 'Có, bật tắt ngay trong App Center.', 'Không.', 'Không.', 'Không.', 'Không.'],
+          ['App khởi động cùng máy', 'Có: bật tắt app tự mở khi đăng nhập, chia theo vai trò. Phần hệ thống cần thì không tắt được, bấm vào xem nó làm gì.', 'Không.', 'Không.', 'Không.', 'Không.'],
           ['Sao lưu danh sách app, cài lại trên máy khác', 'Có, vào tệp hoặc tài khoản VNLF, có tự động sao lưu.', 'Không.', 'Không.', 'Không có trong cửa hàng; Công cụ sao lưu riêng của Mint lưu danh sách gói apt.', 'Không.'],
-          ['Mở tệp cài Windows (.exe, .msi)', 'Gợi ý app thay thế trên Linux.', 'Không.', 'Không.', 'Không.', 'Không.'],
-          ['Giao diện tiếng Việt', '750/750 câu chữ (100%).', '1132/1177 (96%).', '47/306 (khoảng 15%).', '129/129 (100%).', 'Dưới 10%.'],
+          ['Mở tệp cài Windows (.exe, .msi)', 'Gợi ý app chạy trên Linux; app có trong App Center đứng đầu.', 'Không.', 'Không.', 'Không.', 'Không.'],
+          ['Giao diện tiếng Việt', '760/760 câu chữ (100%).', '1132/1177 (96%).', '47/306 (khoảng 15%).', '129/129 (100%).', 'Dưới 10%.'],
         ],
         weakerTitle: 'Chỗ các bên khác đang hơn App Center',
         weaker: [
-          'GNOME Software, KDE Discover và Software Manager của Linux Mint cho xem đánh giá sao và nhận xét của người dùng. App Center chưa có.',
           'GNOME Software và KDE Discover cập nhật firmware ngay trong cửa hàng.',
           'Các bên kia đều cho bạn chọn giữa gói của bản phân phối và Flatpak hay Snap. App Center chọn sẵn bản của hãng.',
           'Các cửa hàng kia chạy được trên nhiều bản Linux. App Center làm cho CaramOS (nền Linux Mint 22.3, Ubuntu 24.04) và không cài Snap.',
         ],
-        sourcesTitle: 'Nguồn so sánh (mã nguồn, xem ngày 13/12/2026)',
+        sourcesTitle: 'Nguồn so sánh (mã nguồn, xem ngày 13 và 14/12/2026)',
         sources,
         notChecked: 'Ô “Không” nghĩa là mã nguồn của bên đó, ở phiên bản ghi trên, không có tính năng này. Bên nào thấy sai, bạn báo bọn mình sửa ngay.',
         report: ['Báo sai sót trên GitHub', issues],
@@ -192,10 +201,10 @@ export function appCenterCopy(links) {
         title: 'Hỏi đáp về App Center',
         items: [
           ['App Center có mất tiền không?', 'Không. App Center là phần mềm mã nguồn mở theo giấy phép GPL-3.0, đi kèm CaramOS. Một số app có gói miễn phí giới hạn và gói trả phí của hãng, như Slack, Webex, Dropbox; trang của các app đó ghi rõ giới hạn.'],
-          ['Máy CaramOS đang dùng có App Center 1.4.0 không?', 'Có. Máy tự nhận bản mới trong lần kiểm tra cập nhật hằng ngày, không phải cài lại CaramOS.'],
+          ['Máy CaramOS đang dùng có App Center mới nhất không?', 'Có. Máy tự nhận bản mới trong lần kiểm tra cập nhật hằng ngày, không phải cài lại CaramOS.'],
           ['App Center có gửi gì về máy chủ không?', 'Tìm ứng dụng hỏi trang ứng dụng VNLF để lấy danh sách app; cài app thì tải từ Flathub, kho Ubuntu hay kho của hãng. Nhờ tìm app chỉ gửi tên app và ghi chú bạn gõ. Báo cáo app gửi đúng những gì bạn thấy trong hộp thoại, kèm một mã rút ra từ mã máy, chỉ dùng cho báo cáo (không phải tên máy), để câu trả lời về đúng máy. Đăng nhập tài khoản VNLF thì App Center chỉ giữ mã đăng nhập, không giữ mật khẩu.'],
           ['Có cài được app trên Flathub không có trong danh sách không?', 'Được. Nút “Cài trên CaramOS” trên trang apps.vietnamlinuxfamily.net mở thẳng App Center ở đúng app đó. Máy chưa có Flatpak thì App Center cài Flatpak và kho Flathub trước.'],
-          ['Sao App Center chưa có đánh giá sao?', 'Bọn mình chưa làm. Trong lúc chờ, bạn bấm Báo cáo app khi app lỗi, hay nhờ tìm app còn thiếu; nhóm CaramOS đọc từng yêu cầu.'],
+          ['Viết đánh giá ngay trong App Center được không?', 'Chưa được. App Center hiện điểm trung bình từ trang ứng dụng VNLF, với app lấy từ trang đó; muốn chấm điểm thì bạn đăng nhập và viết đánh giá trên trang apps.vietnamlinuxfamily.net. App lỗi thì bấm Báo cáo app, nhóm CaramOS đọc từng báo cáo.'],
         ],
       },
       home: { link: 'Xem App Center làm được gì →' },
@@ -212,7 +221,7 @@ export function appCenterCopy(links) {
       hero: {
         pain: 'Every app installs a different way',
         title: 'App Center: one search, the developer’s own build',
-        lead: 'One search box for the Ubuntu archive, Flathub and apps straight from their developers. Type “chat cong ty” (“company chat”, without the Vietnamese accents) and get Zalo, Slack and Mattermost. Click Install, type your password and you are done, even for VS Code from Microsoft’s repository or Claude Code from Anthropic’s. Version 1.4.0 came out on 13 December 2026.',
+        lead: 'One search box for the Ubuntu archive, Flathub and apps straight from their developers. Type “chat cong ty” (“company chat”, without the Vietnamese accents) and get Zalo, Slack and Mattermost. Click Install, type your password and you are done, even for VS Code from Microsoft’s repository or Claude Code from Anthropic’s. The latest version, 1.4.1, came out on 14 December 2026.',
         cta: 'Download CaramOS',
         link: 'See the comparison ↓',
         image: [`${shots}/app-center-1-4-tim-khong-dau.webp`, 'App Center, Find apps: chat cong ty typed without accents finds Zalo, Teams for Linux, Slack, Element, Mattermost, Rocket.Chat and Webex, each with its source.', 1280, 752],
@@ -221,7 +230,7 @@ export function appCenterCopy(links) {
           ['73 apps', 'straight from the developer’s repository, files or releases'],
           ['Nearly 2,000 apps', 'from the Ubuntu archive, in the same search'],
           ['62 MB', 'of RAM when open and idle, on a 4 GB computer'],
-          ['Vietnamese', 'throughout, 750 of 750 strings'],
+          ['Vietnamese', 'throughout, 760 of 760 strings'],
         ],
       },
       vendor: {
@@ -283,8 +292,9 @@ export function appCenterCopy(links) {
           ['Cleanup', 'Trash, thumbnails, data of removed Flatpak apps, old Linux kernels, libraries of removed apps, downloaded installers, and Flathub runtimes no app needs. Removing the last Flathub app takes its runtimes with it.', [`${shots}/app-center-1-4-don-dep.webp`, 'Cleanup (Vietnamese): Trash, Thumbnails, Unused parts, Downloaded installers 14 MB with a Delete button.', 1280, 440]],
           ['History', 'What was installed, removed and updated in the last 90 days, day by day. A removed app has Install again right there.', [`${shots}/app-center-1-4-lich-su.webp`, 'History, today (Vietnamese): Klavaro removed with Install again, Klavaro installed, Sublime Text installed, 8 system parts updated.', 1280, 370]],
           ['Back up apps', 'Save the list of apps to a small file, or to your VNLF account. On a new computer, open the backup to see which apps will install, which cannot and why; then install them in one go, with one password. With automatic backup on, the account always has this computer’s latest list.', [`${shots}/app-center-1-4-sao-luu.webp`, 'Back up apps (Vietnamese): Save, Open file, back up to the account with Sign in, what a backup holds and what it does not.', 1280, 752]],
+          ['Running now', 'What is running on the computer, by RAM, including background parts such as the input method and services. Click one to see what it is; background services can be stopped or restarted right there.', [`${shots}/app-center-1-4-1-dang-chay.webp`, 'Running now (Vietnamese), biggest memory first: the Cinnamon desktop 217 MB, App Center 86 MB, Update Manager, Files, Flameshot, the Vietnamese input method, SSH, CaramOS updates.', 1080, 736]],
+          ['Double-click a Windows installer', 'Open an .exe or .msi file and the App Center reads the program name written in it, without running anything, then suggests apps that run on Linux. Apps the App Center has come first: LineInst.exe shows LINE (since 1.4.1), then the apps the community voted for on the VNLF apps site.', [`${shots}/app-center-1-4-1-exe-line.webp`, 'The App Center opening LineInst.exe (Vietnamese): a Windows installer CaramOS cannot install; use on CaramOS: LINE through Wine, Telegram, Signal; vote or suggest another app.', 1080, 736]],
         ],
-        exe: ['Double-click a Windows installer', 'Open an .exe or .msi file and the App Center reads the program name written in it, without running anything, then suggests Linux apps the community voted for on the VNLF apps site. For a program nobody knows yet, you can ask the community from the same page.'],
       },
       light: {
         title: 'Light, even on a 4 GB computer',
@@ -298,32 +308,33 @@ export function appCenterCopy(links) {
       },
       compare: {
         title: 'Compared with GNOME Software, Ubuntu App Center, Linux Mint and KDE Discover',
-        lead: 'Compared on 13 December 2026, from each project’s source code and official documents, at the version in the column heading. Where we are not sure, the cell says “not clear”.',
-        head: ['', 'CaramOS App Center 1.4.0', 'GNOME Software 51.1', 'Ubuntu App Center (snap, 12/2026)', 'Software Manager, Linux Mint 22.3', 'KDE Discover 6.8.4'],
+        lead: 'Compared on 13 and 14 December 2026, from each project’s source code and official documents, at the version in the column heading. Where we are not sure, the cell says “not clear”.',
+        head: ['', 'CaramOS App Center 1.4.1', 'GNOME Software 51.1', 'Ubuntu App Center (snap, 12/2026)', 'Software Manager, Linux Mint 22.3', 'KDE Discover 6.8.4'],
         rows: [
           ['Sources in one search', 'Ubuntu archive, Flathub, 73 apps straight from their developers. No Snap.', 'Distribution packages, Flatpak, firmware. Snap off by default; distributions may turn it on.', 'Snap and deb packages, one kind at a time, Snap first. No Flatpak.', 'Apt packages and Flatpak.', 'Distribution packages, Flatpak, Snap, firmware, KDE Store add-ons, as the distribution enables them.'],
           ['Install the developer’s own build (apt repository, .deb, AppImage)', 'Yes, from search: the App Center adds the developer’s repository and shows the source.', 'Opens downloaded .deb and .rpm files. Fedora has a switch for third-party repositories.', 'Opens a downloaded .deb file, with a warning.', 'Shows apps from repositories you added in Software Sources.', 'Opens downloaded .deb and .rpm files. Apt repositories are added with the distribution’s own tool.'],
           ['An app with several builds', 'Picks the developer’s build and hides the Flathub copy. No choice of another build.', 'One entry; pick the source on the app page.', 'Asks you to choose Snap or deb.', 'Pick the package type on the app page, with a setting for lists.', 'One entry, with a source switcher.'],
           ['Search without accents (“tro choi”)', 'Yes, đ included (type d).', 'Yes for apps with AppStream data, except đ.', 'Deb: no. Snap: not clear.', 'No.', 'Not clear: the AppStream library folds accents; not tried in Discover.'],
-          ['Star ratings and reviews', 'Not yet.', 'Yes, read and write (ODRS).', 'Thumbs up or down for snaps.', 'Stars and reviews; reviews are written on Linux Mint’s site.', 'Yes, read and write (ODRS).'],
+          ['Ratings and reviews', 'Shows the average rating from the VNLF apps site, for apps from that site.', 'Yes, read and write (ODRS).', 'Thumbs up or down for snaps.', 'Stars and reviews; reviews are written on Linux Mint’s site.', 'Yes, read and write (ODRS).'],
           ['Firmware updates', 'No.', 'Yes (fwupd).', 'Opens the separate Firmware Updater app.', 'No.', 'Yes (fwupd).'],
           ['Ask the distribution team for a missing app', 'Yes: Ask for an app, with answers and an Install button.', 'No.', 'No.', 'No.', 'No.'],
           ['Report a broken app', 'Report this app goes to the CaramOS team, with an install log stripped of personal details.', 'Link to the app’s own bug tracker.', 'Report a snap for copyright or terms violations, to the Snap Store.', 'No.', 'Link to the app’s own bug tracker.'],
+          ['Installed list', 'Everything on the computer, grouped into items, in two tabs: Your apps and System (including Ubuntu packages with no menu entry, runtimes, background services). Each item shows its source, size and RAM.', 'Apps with an AppStream description, in Apps, Web Apps, System Apps and Add-ons. Fonts and codecs are left out.', 'Installed snaps (with a Show system snaps box) and deb packages that have AppStream data.', 'Apps you installed after setting up the computer (apt packages, Flatpak). What came with the system is not listed.', 'Apps and add-ons with AppStream data, and Flatpak runtimes. Packages without AppStream data are not shown.'],
+          ['Running now', 'Yes: what is running, with its RAM; background services can be stopped and restarted in the App Center.', 'No.', 'No.', 'No.', 'No.'],
           ['History of installs, removals, updates', '90 days, with Install again.', 'List of installed updates.', 'No.', 'No.', 'No.'],
           ['Cleanup', 'Cleanup: trash, thumbnails, unused kernels and packages, installers, unused Flathub runtimes.', 'Removes unused Flatpak runtimes by itself, at most once a day.', 'No Flatpak, so not applicable.', 'Update Manager removes unused Flatpak runtimes with automatic updates on; the store does not.', 'No.'],
-          ['Startup apps', 'Yes, with switches in the App Center.', 'No.', 'No.', 'No.', 'No.'],
+          ['Startup apps', 'Yes: switch login-startup apps on and off, grouped by role. Parts the system needs have no switch; click one to see what it does.', 'No.', 'No.', 'No.', 'No.'],
           ['Back up the app list, reinstall it elsewhere', 'Yes, to a file or the VNLF account, with automatic backup.', 'No.', 'No.', 'Not in the store; Mint’s separate Backup Tool saves the list of apt packages.', 'No.'],
-          ['Open a Windows installer (.exe, .msi)', 'Suggests Linux alternatives.', 'No.', 'No.', 'No.', 'No.'],
-          ['Vietnamese interface', '750 of 750 strings (100%).', '1132 of 1177 (96%).', '47 of 306 (about 15%).', '129 of 129 (100%).', 'Under 10%.'],
+          ['Open a Windows installer (.exe, .msi)', 'Suggests apps that run on Linux; the App Center’s own apps first.', 'No.', 'No.', 'No.', 'No.'],
+          ['Vietnamese interface', '760 of 760 strings (100%).', '1132 of 1177 (96%).', '47 of 306 (about 15%).', '129 of 129 (100%).', 'Under 10%.'],
         ],
         weakerTitle: 'Where the others are ahead of the App Center',
         weaker: [
-          'GNOME Software, KDE Discover and Linux Mint’s Software Manager show users’ star ratings and reviews. The App Center has none yet.',
           'GNOME Software and KDE Discover update firmware inside the store.',
           'The others all let you choose between the distribution’s package and Flatpak or Snap. The App Center picks the developer’s build for you.',
           'The other stores run on many Linux distributions. The App Center is made for CaramOS (based on Linux Mint 22.3 and Ubuntu 24.04) and does not install snaps.',
         ],
-        sourcesTitle: 'Sources (source code, read on 13 December 2026)',
+        sourcesTitle: 'Sources (source code, read on 13 and 14 December 2026)',
         sources,
         notChecked: 'A “No” means that project’s source code, at the version named, has no such feature. If something here is wrong, tell us and we will fix it.',
         report: ['Report a mistake on GitHub', issues],
@@ -332,10 +343,10 @@ export function appCenterCopy(links) {
         title: 'App Center questions',
         items: [
           ['Does the App Center cost anything?', 'No. The App Center is open source under the GPL-3.0 and comes with CaramOS. Some apps have a limited free plan and paid plans from their developers, such as Slack, Webex and Dropbox; their pages say what the limits are.'],
-          ['Do CaramOS computers already in use get App Center 1.4.0?', 'Yes. They get new versions at the daily update check, with no need to reinstall CaramOS.'],
+          ['Do CaramOS computers already in use get the latest App Center?', 'Yes. They get new versions at the daily update check, with no need to reinstall CaramOS.'],
           ['Does the App Center send anything to a server?', 'Find apps asks the VNLF apps site for its list of apps; installing downloads from Flathub, the Ubuntu archive or the developer. Ask for an app sends only the app’s name and your note. Report this app sends exactly what the dialog shows, with an ID derived from the machine ID for reports only (not the computer’s name), so the answer reaches it. Signed in to a VNLF account, the App Center keeps only a sign-in token, never the password.'],
           ['Can I install a Flathub app that is not in the list?', 'Yes. The “Install on CaramOS” button on apps.vietnamlinuxfamily.net opens the App Center on that app. Without Flatpak on the computer, the App Center sets up Flatpak and Flathub first.'],
-          ['Why are there no star ratings?', 'We have not built them yet. Meanwhile, use Report this app when an app breaks, or ask for a missing app; the CaramOS team reads every request.'],
+          ['Can I write a review inside the App Center?', 'Not yet. The App Center shows the average rating from the VNLF apps site, for apps from that site; to rate an app, sign in and write a review on apps.vietnamlinuxfamily.net. When an app breaks, use Report this app; the CaramOS team reads every report.'],
         ],
       },
       home: { link: 'See what the App Center can do →' },

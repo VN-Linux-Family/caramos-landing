@@ -80,10 +80,6 @@ export function AppCenterPage({ lang }) {
           <p>{text}</p>
           <figure className="screen"><img src={image[0]} alt={image[1]} width={image[2]} height={image[3]} loading="lazy" decoding="async" /></figure>
         </article>)}</div>
-        <div className="ac-exe">
-          <h3>{p.manage.exe[0]}</h3>
-          <p>{p.manage.exe[1]}</p>
-        </div>
       </section>
 
       <section className="section band page-split" id={a.light} aria-labelledby={`${a.light}-title`}>
