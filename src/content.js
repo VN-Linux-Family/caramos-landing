@@ -311,6 +311,14 @@ export const copy = {
     releaseScrollHint: 'Cuộn để xem các bản trước ↓',
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
+      // 1.5.4.11: OTA only (tag ota-1.5.4.11); the ISO stays 1.5.4. Tickets H-1268, H-1269, H-1272.
+      ['1.5.4.11', 'Âm lịch trở lại trên bản Cinnamon, Trung tâm cập nhật hết báo lỗi oan', [
+        'Trên bản Cinnamon, máy nào cập nhật Cinnamon cùng một lượt với CaramOS (ví dụ bằng Trình quản lý cập nhật của Mint) thì lịch ở thanh tác vụ mất ngày âm lịch, cùng vài chỉnh sửa khác của CaramOS như dấu chấm dưới ứng dụng đang mở. Bản này đưa chúng trở lại sau khi bạn đăng nhập lại.',
+        'Lúc có chương trình khác đang cài phần mềm, Trung tâm cập nhật chờ chương trình đó xong rồi kiểm tra tiếp, không báo lỗi và mời nhờ giúp đỡ như trước. Chờ quá 2 phút thì Trung tâm cập nhật nói rõ lý do và có nút Thử lại.',
+        'Bản Cinnamon: mở nhiều ứng dụng thì nhóm ứng dụng ở giữa thanh tác vụ không bị ép nhỏ, các nút không chồng lên nhau nữa, từ lần đăng nhập sau.',
+        'Ở màn hình đăng nhập, nút quay lại cạnh danh sách môi trường làm việc có nền tối, dễ thấy hơn.',
+        'Khung nhập của Góp ý & hỗ trợ giữ góc bo tròn. Báo cáo gửi kèm có thêm thông tin về bộ gõ tiếng Việt, để bọn mình tìm ra lỗi gõ nhanh hơn.',
+      ]],
       // 1.5.4.10: OTA only (tag ota-1.5.4.10); the ISO stays 1.5.4. Only the Xfce edition changes.
       ['1.5.4.10', 'Bản Xfce nhẹ hơn khoảng 25 MB RAM', [
         'Trên bản Xfce, menu Start, thanh ứng dụng, khay hệ thống và Trung tâm điều khiển giờ chạy chung trong thanh tác vụ, không còn mỗi thứ một tiến trình riêng. Máy 2 GB đỡ được khoảng 25 MB RAM lúc đăng nhập, mọi thứ dùng như cũ.',
@@ -853,6 +861,13 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.5.4.11', 'The lunar calendar is back on Cinnamon, no more false errors in the Update Center', [
+        'On the Cinnamon edition, a computer that updated Cinnamon in the same run as CaramOS (for example with Linux Mint\'s Update Manager) lost the lunar dates in the taskbar calendar, along with a few other CaramOS changes such as the dot under open apps. This version brings them back after you log in again.',
+        'While another program is installing software, the Update Center waits for it to finish and then goes on checking, instead of reporting an error and offering to ask for help. After 2 minutes it says why and shows a Try again button.',
+        'Cinnamon edition: with many apps open, the app group in the middle of the taskbar is no longer squeezed and its buttons no longer overlap, from the next login.',
+        'On the login screen, the back button beside the session list has a dark background and is easier to see.',
+        'The Feedback & Help message box keeps its rounded corners. Its report adds how Vietnamese typing is set up, so we can find typing problems faster.',
+      ]],
       ['1.5.4.10', 'The Xfce edition uses about 25 MB less memory', [
         'On the Xfce edition, the Start menu, the dock, the tray and the Control Center now run inside the panel instead of a process each. A 2 GB computer uses about 25 MB less memory at login, and everything works as before.',
         'If the panel hits an error and closes, it comes back by itself within seconds, with everything on it.',
