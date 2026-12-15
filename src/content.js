@@ -318,6 +318,8 @@ export const copy = {
         'Bản Cinnamon: mở nhiều ứng dụng thì nhóm ứng dụng ở giữa thanh tác vụ không bị ép nhỏ, các nút không chồng lên nhau nữa, từ lần đăng nhập sau.',
         'Ở màn hình đăng nhập, nút quay lại cạnh danh sách môi trường làm việc có nền tối, dễ thấy hơn.',
         'Khung nhập của Góp ý & hỗ trợ giữ góc bo tròn. Báo cáo gửi kèm có thêm thông tin về bộ gõ tiếng Việt, để bọn mình tìm ra lỗi gõ nhanh hơn.',
+        // App Center 1.4.3 (tag v1.4.3, 15/12) reaches every computer at the daily check, whatever its CaramOS version.
+        'Ngày 15/12, App Center lên bản 1.4.3, máy tự nhận trong vòng một ngày. App Center có thêm Waydroid để chạy app và game Android trong một cửa sổ: tìm "giả lập android" trong App Center, bấm Cài đặt, rồi bấm Waydroid trong menu. Bấm đúp tệp APK là cài app vào Android. Waydroid không có Google Play, nên game cần tài khoản Google, game có chống gian lận và game chỉ làm cho chip điện thoại thường không chạy. Máy cần RAM từ 4 GB.',
       ]],
       // 1.5.4.10: OTA only (tag ota-1.5.4.10); the ISO stays 1.5.4. Only the Xfce edition changes.
       ['1.5.4.10', 'Bản Xfce nhẹ hơn khoảng 25 MB RAM', [
@@ -867,6 +869,7 @@ export const copy = {
         'Cinnamon edition: with many apps open, the app group in the middle of the taskbar is no longer squeezed and its buttons no longer overlap, from the next login.',
         'On the login screen, the back button beside the session list has a dark background and is easier to see.',
         'The Feedback & Help message box keeps its rounded corners. Its report adds how Vietnamese typing is set up, so we can find typing problems faster.',
+        'On 15/12 the App Center moved to 1.4.3, and computers get it within a day. It adds Waydroid, for Android apps and games in a window: search for "android" in the App Center, click Install, then click Waydroid in the menu. Double-click an APK file to install the app in Android. Waydroid has no Google Play, so games that need a Google account, games with anti-cheat and games made only for phone chips usually do not run. The computer needs 4 GB of RAM or more.',
       ]],
       ['1.5.4.10', 'The Xfce edition uses about 25 MB less memory', [
         'On the Xfce edition, the Start menu, the dock, the tray and the Control Center now run inside the panel instead of a process each. A 2 GB computer uses about 25 MB less memory at login, and everything works as before.',
