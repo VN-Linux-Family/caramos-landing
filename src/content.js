@@ -311,6 +311,12 @@ export const copy = {
     releaseScrollHint: 'Cuộn để xem các bản trước ↓',
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
+      // 1.5.4.10: OTA only (tag ota-1.5.4.10); the ISO stays 1.5.4. Only the Xfce edition changes.
+      ['1.5.4.10', 'Bản Xfce nhẹ hơn khoảng 25 MB RAM', [
+        'Trên bản Xfce, menu Start, thanh ứng dụng, khay hệ thống và Trung tâm điều khiển giờ chạy chung trong thanh tác vụ, không còn mỗi thứ một tiến trình riêng. Máy 2 GB đỡ được khoảng 25 MB RAM lúc đăng nhập, mọi thứ dùng như cũ.',
+        'Nếu thanh tác vụ gặp lỗi và tắt, máy tự mở lại nó cùng các mục trên đó trong vài giây.',
+        'Thay đổi có hiệu lực từ lần đăng nhập sau. Bản Cinnamon không đổi gì.',
+      ]],
       // 1.5.4.9: OTA only (tag ota-1.5.4.9); the ISO stays 1.5.4.
       ['1.5.4.9', 'Máy tự cài bản vá của Ubuntu, Firefox và kernel', [
         'Trước đây Trình quản lý cập nhật của Linux Mint giữ lại các bản vá của Ubuntu, nên nhiều máy chưa nhận được bản vá bảo mật, Firefox mới hay kernel mới. Từ bản này, mỗi ngày một lần CaramOS tự cài các bản vá đó khi máy đang cắm sạc và mạng không tính dung lượng. Lần đầu máy cài bản vá bảo mật trước, phần còn lại cài dần trong vài ngày sau. Máy không gỡ ứng dụng nào và giữ nguyên cài đặt của bạn.',
@@ -847,6 +853,11 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.5.4.10', 'The Xfce edition uses about 25 MB less memory', [
+        'On the Xfce edition, the Start menu, the dock, the tray and the Control Center now run inside the panel instead of a process each. A 2 GB computer uses about 25 MB less memory at login, and everything works as before.',
+        'If the panel hits an error and closes, it comes back by itself within seconds, with everything on it.',
+        'Takes effect from the next login. The Cinnamon edition does not change.',
+      ]],
       ['1.5.4.9', 'The computer installs Ubuntu, Firefox and kernel fixes by itself', [
         'Linux Mint\'s Update Manager used to hold back Ubuntu\'s fixes, so many computers had not received security fixes, a new Firefox or a new kernel. From this version CaramOS installs them once a day, while the computer is plugged in and the connection is not metered. The first time it installs the security fixes first, the rest over the next few days. It removes no apps and keeps your settings.',
         'The Update Center gets an Install system fixes automatically switch, on by default. Turned off, the computer stops installing them by itself. The Automatic updates switch still covers CaramOS versions only, as before.',
