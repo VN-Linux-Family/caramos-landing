@@ -311,6 +311,15 @@ export const copy = {
     releaseScrollHint: 'Cuộn để xem các bản trước ↓',
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
+      // 1.5.4.12: OTA only (tag ota-1.5.4.12); the ISO stays 1.5.4. Tickets H-1269, H-1273.
+      ['1.5.4.12', 'Bản Xfce nhẹ thêm 31 MB, chuột phải có New ▸ Folder như sách', [
+        'Bản Xfce: Trung tâm điều khiển (âm lượng, mạng, pin, lịch ở đồng hồ) được viết lại và chạy ngay trong thanh tác vụ. Máy 2 GB bớt khoảng 31 MB RAM, giao diện và cách dùng giữ nguyên. Có hiệu lực từ lần đăng nhập sau.',
+        'Bản Xfce: chuột phải ra màn hình nền có mục New, trong đó Folder đứng đầu, rồi đến các mẫu Word, Excel, PowerPoint, đúng như sách Tin học. Máy dùng tiếng Việt thấy "Mới ▸ Thư mục".',
+        'Gỡ "Fcitx 5" trong menu Start không còn xoá luôn bộ gõ tiếng Việt.',
+        'Menu chỉ còn App Center để cài ứng dụng: Trình quản lý phần mềm của Linux Mint được ẩn khỏi menu.',
+        'Con trỏ chờ quay đều, không còn vừa quay vừa giật.',
+        'Bản Cinnamon: bấm Trung tâm điều khiển là bảng hiện ra ngay, không còn khựng.',
+      ]],
       // 1.5.4.11: OTA only (tag ota-1.5.4.11); the ISO stays 1.5.4. Tickets H-1268, H-1269, H-1272.
       ['1.5.4.11', 'Âm lịch trở lại trên bản Cinnamon, Trung tâm cập nhật hết báo lỗi oan', [
         'Trên bản Cinnamon, máy nào cập nhật Cinnamon cùng một lượt với CaramOS (ví dụ bằng Trình quản lý cập nhật của Mint) thì lịch ở thanh tác vụ mất ngày âm lịch, cùng vài chỉnh sửa khác của CaramOS như dấu chấm dưới ứng dụng đang mở. Bản này đưa chúng trở lại sau khi bạn đăng nhập lại.',
@@ -863,6 +872,14 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.5.4.12', 'The Xfce edition uses 31 MB less memory, right-click has New ▸ Folder as in the textbooks', [
+        'Xfce edition: the Control Center (volume, network, battery, the clock\'s calendar) was rewritten and now runs inside the panel. A 2 GB computer uses about 31 MB less memory, and it looks and works as before. Takes effect from the next login.',
+        'Xfce edition: right-clicking the desktop shows New, with Folder first and then the Word, Excel and PowerPoint templates, as the Tin học textbooks teach. Vietnamese sessions read "Mới ▸ Thư mục".',
+        'Removing "Fcitx 5" from the Start menu no longer uninstalls the Vietnamese input method.',
+        'The menu has one place to install apps, the App Center: Linux Mint\'s Software Manager is hidden from it.',
+        'The busy cursor turns smoothly instead of stuttering.',
+        'Cinnamon edition: the Control Center opens at once, without a stutter.',
+      ]],
       ['1.5.4.11', 'The lunar calendar is back on Cinnamon, no more false errors in the Update Center', [
         'On the Cinnamon edition, a computer that updated Cinnamon in the same run as CaramOS (for example with Linux Mint\'s Update Manager) lost the lunar dates in the taskbar calendar, along with a few other CaramOS changes such as the dot under open apps. This version brings them back after you log in again.',
         'While another program is installing software, the Update Center waits for it to finish and then goes on checking, instead of reporting an error and offering to ask for help. After 2 minutes it says why and shows a Try again button.',
