@@ -1236,15 +1236,14 @@ function SupportDownload() {
     setEdition(asked);
     setHref(url);
     window.history.replaceState(null, '', '/support/');
+    document.documentElement.classList.add('is-downloading');
     const timer = window.setTimeout(() => window.location.assign(url), 600);
     return () => window.clearTimeout(timer);
   }, []);
   if (!edition) return null;
-  return <section className="support-download" role="status">
-    <h2>CaramOS {edition === 'xfce' ? 'Xfce' : 'Cinnamon'} đang được tải về máy bạn</h2>
-    <p>Tệp ISO khoảng 3 GB nên tải mất một lúc. Trong lúc chờ, nếu thấy CaramOS có ích, bạn ủng hộ bọn mình một ít nhé: quét mã QR bên dưới, bao nhiêu cũng quý.</p>
-    <p className="support-download-retry">Chưa thấy tải? <a href={href}>Bấm vào đây để tải lại</a>.</p>
-  </section>;
+  return <p className="support-download" role="status">
+    <strong>CaramOS {edition === 'xfce' ? 'Xfce' : 'Cinnamon'} đang tải về.</strong> Ủng hộ bọn mình nhé! <a href={href}>Chưa thấy tải?</a>
+  </p>;
 }
 
 function SupportPage() {
