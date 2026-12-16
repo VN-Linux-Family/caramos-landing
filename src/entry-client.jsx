@@ -18,15 +18,19 @@ if (window.location.pathname === '/' && asked === 'en') {
   if (root.firstElementChild) hydrateRoot(root, app);
   else createRoot(root).render(app);
 
-  // After a download click (/tai/<edition>, counted and sent to the ISO on R2) the tab moves on to the support page
-  // (owner 16/12), once the download has had time to start: leaving earlier would cancel it. The SourceForge mirror
-  // opens its own page in this tab, and the support page is Vietnamese only, so both stay as they are.
+  // A download click (/tai/<edition>) opens the support page, which starts the same download itself (SupportDownload in
+  // App.jsx) and says so (owner 16/12). Leaving the page after the click cancelled the download while /tai was still
+  // answering. The SourceForge mirror opens its own page, and the support page is Vietnamese only: both stay as they are.
   if (lang === 'vi') {
     document.addEventListener('click', (event) => {
       const link = event.target.closest?.('a[href^="/tai/"]');
       if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (link.target === '_blank' || link.getAttribute('href').includes('mirror=')) return;
-      window.setTimeout(() => window.location.assign('/support/'), 2000);
+      const url = new URL(link.href);
+      const edition = url.pathname.split('/')[2];
+      if (link.target === '_blank' || url.searchParams.has('mirror') || !['cinnamon', 'xfce'].includes(edition)) return;
+      event.preventDefault();
+      const query = new URLSearchParams({ tai: edition, from: url.searchParams.get('from') || '' });
+      window.location.assign(`/support/?${query}`);
     });
   }
 }
