@@ -1221,6 +1221,32 @@ function ContactSection({ t, kind, id, lang }) {
   </section>;
 }
 
+// /support/?tai=cinnamon|xfce&from=…: the visitor clicked a download button (src/entry-client.jsx). Start that download
+// here (a file response keeps this page open), say so above the ways to support, and drop the query so a reload does
+// not download again.
+function SupportDownload() {
+  const [edition, setEdition] = useState('');
+  const [href, setHref] = useState('');
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const asked = params.get('tai');
+    if (!['cinnamon', 'xfce'].includes(asked)) return undefined;
+    const from = (params.get('from') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 40) || 'support';
+    const url = `/tai/${asked}?from=${from}`;
+    setEdition(asked);
+    setHref(url);
+    window.history.replaceState(null, '', '/support/');
+    const timer = window.setTimeout(() => window.location.assign(url), 600);
+    return () => window.clearTimeout(timer);
+  }, []);
+  if (!edition) return null;
+  return <section className="support-download" role="status">
+    <h2>CaramOS {edition === 'xfce' ? 'Xfce' : 'Cinnamon'} đang được tải về máy bạn</h2>
+    <p>Tệp ISO khoảng 3 GB nên tải mất một lúc. Trong lúc chờ, nếu thấy CaramOS có ích, bạn ủng hộ bọn mình một ít nhé: quét mã QR bên dưới, bao nhiêu cũng quý.</p>
+    <p className="support-download-retry">Chưa thấy tải? <a href={href}>Bấm vào đây để tải lại</a>.</p>
+  </section>;
+}
+
 function SupportPage() {
   const usdtWallet = 'TCUujuiz26P26oAbuECvqpHUnd2sWudv2G';
   const [copiedWallet, setCopiedWallet] = useState(false);
@@ -1250,6 +1276,8 @@ function SupportPage() {
         <h1>Ủng hộ CaramOS</h1>
         <p>CaramOS miễn phí cho mọi người. Tiền ủng hộ giúp bọn mình duy trì hạ tầng, thử từng bản ISO, làm tiếp tính năng và viết tài liệu. Bao nhiêu cũng quý.</p>
       </section>
+
+      <SupportDownload />
 
       <DongHanhSection lang="vi" />
 
