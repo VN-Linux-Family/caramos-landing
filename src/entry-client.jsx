@@ -17,4 +17,16 @@ if (window.location.pathname === '/' && asked === 'en') {
   const app = <App page={page} lang={lang} slug={slug} />;
   if (root.firstElementChild) hydrateRoot(root, app);
   else createRoot(root).render(app);
+
+  // After a download click (/tai/<edition>, counted and sent to the ISO on R2) the tab moves on to the support page
+  // (owner 16/12), once the download has had time to start: leaving earlier would cancel it. The SourceForge mirror
+  // opens its own page in this tab, and the support page is Vietnamese only, so both stay as they are.
+  if (lang === 'vi') {
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest?.('a[href^="/tai/"]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (link.target === '_blank' || link.getAttribute('href').includes('mirror=')) return;
+      window.setTimeout(() => window.location.assign('/support/'), 2000);
+    });
+  }
 }
