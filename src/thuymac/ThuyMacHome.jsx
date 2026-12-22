@@ -91,7 +91,7 @@ export function ThuyMacHome({ lang, copied, onCopy }) {
     {/* the partners strip right under the hero, as on the old home page (owner, 10/12) */}
     <div className="tm-partners"><Partners t={copy[lang]} /></div>
     <Looks w={w} items={copy[lang].lookGallery} />
-    {PARTS.map((part) => <Part key={part.key} part={part} w={w} />)}
+    {(lang === 'en' ? PARTS_EN : PARTS).map((part) => <Part key={part.key} part={part} w={w} />)}
     <Viet w={w} />
     <News w={w} lang={lang} />
     <Faq w={w} copied={copied} onCopy={onCopy} />
@@ -151,7 +151,8 @@ function Intro({ w, lang }) {
         </ul>
       </div>
       {/* the owner, 10/12: the Đồng hành card with its QR stays on the first screen, as on the old home page */}
-      <div className="tm-dh"><DongHanhHero lang={lang} /></div>
+      {/* not in English: its QR is a Vietnamese bank transfer (owner, 22/12/2026: that page is for Linux users anywhere) */}
+      {lang === 'vi' && <div className="tm-dh"><DongHanhHero lang={lang} /></div>}
     </div>
   </section>;
 }
@@ -217,6 +218,14 @@ const PARTS = [
   { key: 'school', id: 'truong-hoc', tone: 'paper', motif: 'kvc' },
   { key: 'signing', id: 'chu-ky-so', tone: 'ink', flip: true },
 ];
+const PARTS_EN = [
+  { key: 'apps', id: 'app-center', tone: 'ink', flip: true },
+  { key: 'light', id: 'xfce', tone: 'paper', motif: 'nguoi' },
+  { key: 'drivers', id: 'driver', tone: 'deep', flip: true },
+  { key: 'update', id: 'cap-nhat', tone: 'ink', motif: 'vong' },
+  { key: 'school', id: 'truong-hoc', tone: 'paper', flip: true, motif: 'kvc' },
+  { key: 'help', id: 'ho-tro', tone: 'deep' },
+];
 const MOTIFS = {
   sen: <Motif kind="sen" side="left" name="hoa-sen-muc" widths={[710, 480]} width="710" height="659" sizes="min(57vw, 900px)" />,
   nguoi: <Motif kind="nguoi" side="left" name="doan-nguoi-muc" widths={[1264, 860, 560]} width="1264" height="383" sizes="min(69vw, 1100px)" mobile={['doan-nguoi-m-muc', [630], 630, 383]} />,
@@ -228,7 +237,7 @@ const MOTIFS = {
 const SHOT = { width: 1600, height: 1000 };
 
 function More({ w, part }) {
-  return <p className="tm-links"><a href={part.link}>{w.more}<span className="visually-hidden">: {part.name}</span> <span aria-hidden="true">→</span></a></p>;
+  return <p className="tm-links"><a href={part.link}>{part.linkText || w.more}{!part.linkText && <span className="visually-hidden">: {part.name}</span>} <span aria-hidden="true">→</span></a></p>;
 }
 
 function Part({ part, w }) {
@@ -398,7 +407,10 @@ function Give({ w, lang }) {
         <h2 id="give-title" className="tm-h2">{g.title}</h2>
         <p className="tm-lead">{g.lead}</p>
         <p className="tm-links is-stack tm-safe">
-          <a href={links.unikorn} {...newTab}>{g.clap}</a>
+          {g.ways ? <>
+            <a href={links.repo} {...newTab}>{g.star[0]}</a>
+            <a href={links.issues} {...newTab}>{g.report[0]}</a>
+          </> : <a href={links.unikorn} {...newTab}>{g.clap}</a>}
           <span>{g.partner[0]}<a href={g.partner[2]}>{g.partner[1]}</a></span>
         </p>
       </div>
@@ -410,9 +422,9 @@ function Give({ w, lang }) {
             <span style={{ width: `${Math.min(percent, 100)}%` }} />
           </div>
           <p className="tm-caption" role="status">{status ? `${percent}% · ${g.count(status.count)}` : (failed ? g.missing : g.loading)}</p>
-          <a className="tm-btn is-small is-line" href="/support/">{g.button}</a>
+          <a className="tm-btn is-small is-line" href="/support/">{g.ways ? g.ways[0] : g.button}</a>
         </div>
-        <div className="tm-month-b">
+        {!g.ways && <div className="tm-month-b">
           {full ? <p className="tm-caption">{g.full}</p> : bank ? <>
             {qr ? <img className="tm-qr" src={qr} alt={g.qrAlt} width="112" height="112" loading="lazy" /> : null}
             <dl>
@@ -421,7 +433,7 @@ function Give({ w, lang }) {
             </dl>
             <p className="tm-caption">{g.note}</p>
           </> : <p className="tm-caption">{status || failed ? g.missing : g.loading}</p>}
-        </div>
+        </div>}
       </div>
     </div>
   </section>;

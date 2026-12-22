@@ -26,7 +26,7 @@ export const lookGallery = {
     ['hyprland', 'Kiểu Hyprland', 'Ba thanh nhỏ, dành cho người dùng bàn phím.', look('hypr-dark', 'Kiểu Hyprland bản tối: menu khung vuông ở giữa, ba thanh nhỏ ở dưới'), look('hypr-light', 'Kiểu Hyprland bản sáng: menu khung vuông ở giữa, ba thanh nhỏ ở dưới')],
   ],
   en: [
-    ['caramos', 'CaramOS', 'A floating taskbar with lunar dates.', look('caramos-dark', 'CaramOS in dark: the Start menu open on the left, a rounded taskbar, solar and lunar dates on the right'), look('caramos-light', 'CaramOS in light, with a wallpaper of mountains and a star fruit')],
+    ['caramos', 'CaramOS', 'A floating taskbar, one accent colour.', look('caramos-dark', 'CaramOS in dark: the Start menu open on the left, a rounded taskbar, solar and lunar dates on the right'), look('caramos-light', 'CaramOS in light, with a wallpaper of mountains and a star fruit')],
     ['classic', 'CaramOS classic', 'The desktop CaramOS has had until now.', look('caramos-classic-dark', 'CaramOS classic in dark: the Start menu open, the taskbar in three groups'), look('caramos-classic-light', 'CaramOS classic in light: the Start menu open, the taskbar in three groups')],
     ['windows', 'Windows style', 'A solid taskbar with Start in the middle.', look('win-dark', 'Windows style in dark: the Start menu open in the middle above a solid taskbar'), look('win-light', 'Windows style in light: the Start menu open in the middle above a solid taskbar')],
     ['macos', 'macOS style', 'A top bar, a Dock and a Control Center.', look('mac-dark', 'macOS style in dark: the Dock below, the Control Center open at the top right'), look('mac-light', 'macOS style in light: the Dock below, the Control Center open at the top right')],
@@ -77,10 +77,10 @@ const looks = page({
     cta: 'Download CaramOS',
   },
   sections: [
-    { id: 'quick-pick', title: 'Quick pick', lead: 'Click a look to use it. Undo brings the last one back.', image: shot('looks-chon-nhanh', 'CaramOS Looks, in Vietnamese, listing CaramOS, CaramOS classic and the Hyprland, macOS, Unity and Windows styles') },
-    { id: 'taskbar', title: 'Taskbar and Start menu', lead: 'Change position, colour, transparency and corners, or split the bar into blocks.', image: shot('looks-thanh-tac-vu', 'The Taskbar page of CaramOS Looks, in Vietnamese') },
-    { id: 'icons', title: 'Icons, fonts and pointers', lead: 'Seven icon sets and several pointers, each set on its own.', image: shot('looks-bieu-tuong', 'The Icons page of CaramOS Looks, in Vietnamese') },
-    { id: 'wallpaper', title: 'Wallpapers', lead: 'Drawn for CaramOS, in light and dark.', image: shot('looks-hinh-nen', 'The Wallpaper page of CaramOS Looks, in Vietnamese') },
+    { id: 'quick-pick', title: 'Quick pick', lead: 'Click a look to use it. Undo brings the last one back.', image: shot('en/looks-quick-pick', 'CaramOS Looks listing CaramOS, CaramOS classic and the Hyprland, macOS, Unity and Windows styles') },
+    { id: 'taskbar', title: 'Taskbar and Start menu', lead: 'Change position, colour, transparency and corners, or split the bar into blocks.', image: shot('en/looks-taskbar', 'The Taskbar page of CaramOS Looks') },
+    { id: 'icons', title: 'Icons, fonts and pointers', lead: 'Seven icon sets and several pointers, each set on its own.', image: shot('en/looks-icons', 'The Icons page of CaramOS Looks') },
+    { id: 'wallpaper', title: 'Wallpapers', lead: 'Drawn for CaramOS, in light and dark.', image: shot('en/looks-wallpaper', 'The Wallpaper page of CaramOS Looks') },
   ],
   faq: {
     title: 'Questions',
@@ -131,11 +131,11 @@ const drivers = page({
     title: 'Driver Check',
     lead: 'See which hardware works and install missing drivers with a button.',
     cta: 'Download CaramOS',
-    image: shot('kiem-tra-driver', 'Driver Check, in Vietnamese, offers the NVIDIA 580 driver for a GeForce GTX 1650 (sample hardware)'),
+    image: shot('en/driver-check', 'Driver Check: one computer missing its NVIDIA driver, with an install button, and one with every driver in place (sample hardware)'),
   },
   sections: [
-    { id: 'try-first', title: 'Try before installing', lead: 'Start CaramOS from USB and open Driver Check to see whether your computer works with it.', image: shot('du-driver', 'Driver Check, in Vietnamese, says every driver is in place (sample hardware)') },
-    { id: 'printers', title: 'Canon printer drivers', lead: 'Plug in a Canon LBP2900, LBP6300dn and others, then click Install the printer driver.', image: shot('may-in', 'Driver Check, in Vietnamese, found a Canon LBP2900 (sample hardware)'), link: ['See supported printers →', '/en/printers/'] },
+    { id: 'try-first', title: 'Try before installing', lead: 'Start CaramOS from USB and open Driver Check to see whether your computer works with it.', image: shot('en/drivers-ok', 'Driver Check says every driver is in place (sample hardware)') },
+    { id: 'printers', title: 'Canon printer drivers', lead: 'Plug in a Canon LBP2900, LBP6300dn and others, then click Install the printer driver.', image: shot('en/printers', 'Driver Check found a Canon LBP2900 (sample hardware)'), link: ['See supported printers →', '/en/printers/'] },
   ],
   faq: {
     title: 'Questions',
@@ -175,21 +175,21 @@ const helpdesk = page({
 }, {
   seo: {
     title: 'Feedback & Help: CaramOS support on your desktop',
-    description: 'Click the ? on the CaramOS taskbar to ask for help, report a bug or suggest something. The Vietnam Linux Family community answers in Vietnamese, free of charge.',
+    description: 'Click the ? on the CaramOS taskbar to ask for help, report a bug or suggest something. Your message goes to the people who make CaramOS, free of charge.',
   },
   navName: 'Feedback & Help',
   hero: {
     title: 'Feedback & Help',
     lead: 'Click the ? on the taskbar to ask for help, report a bug or share an idea. Free.',
     cta: 'Download CaramOS',
-    image: shot('ho-tro', 'The Feedback & Help window, in Vietnamese, with Ask for help, Report a bug and Suggest'),
+    image: shot('en/feedback-help', 'The Feedback & Help window next to a list of answered requests'),
   },
   sections: [
   ],
   faq: {
     title: 'Questions',
     items: [
-      ['Who answers?', 'The CaramOS team and members of the Vietnam Linux Family community, in Vietnamese.'],
+      ['Who answers?', 'The CaramOS team and members of the Vietnam Linux Family community. Most of them speak Vietnamese; write in English if you like.'],
       ['Where do I see the answers?', 'You get a notification. Your requests are listed in the ? menu.'],
       ['Can I attach pictures or video?', 'Yes. Blur private parts of a picture; videos can be up to 1 minute.'],
       ['What does my computer send?', 'Hardware details, only if you agree, without your user name, computer name or IP address.'],
@@ -232,7 +232,7 @@ const updates = page({
     title: 'Automatic updates',
     lead: 'New versions download and install themselves. Files, apps and settings stay put.',
     cta: 'Download CaramOS',
-    image: shot('cap-nhat', 'The Update Center, in Vietnamese: CaramOS is up to date, with automatic updates and system fixes switched on'),
+    image: shot('en/updates', 'The Update Center: CaramOS is up to date, with automatic updates and system fixes switched on'),
   },
   sections: [
   ],

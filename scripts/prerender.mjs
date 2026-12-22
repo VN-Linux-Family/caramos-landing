@@ -88,8 +88,8 @@ const keywordsOf = {
   home: {
     vi: ['Linux cho người Việt', 'hệ điều hành Linux tiếng Việt', 'Linux tiếng Việt', 'hệ điều hành miễn phí',
       'thay thế Windows', 'Linux Mint tiếng Việt', 'Zalo trên Linux', 'máy tính cũ'],
-    en: ['Linux for Vietnamese users', 'Vietnamese Linux distribution', 'free operating system', 'Windows alternative',
-      'Linux Mint', 'Zalo on Linux'],
+    en: ['free Linux desktop', 'Linux for beginners', 'Windows alternative', 'Linux that looks like Windows',
+      'Linux Mint based distribution', 'Linux for old computers', 'Hyprland style desktop'],
   },
   education: {
     vi: ['Linux cho trường học', 'Linux cho giáo dục', 'phòng máy Tin học', 'quản lý phòng máy',

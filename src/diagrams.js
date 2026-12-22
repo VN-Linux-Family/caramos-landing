@@ -77,7 +77,7 @@ export const diagrams = {
         title: { vi: 'Bản Xfce', en: 'Xfce edition' },
         lines: {
           vi: ['chạy trên máy 2 GB RAM:', 'khoảng 610 MB sau khi bật,', 'giao diện tiếng Anh như sách'],
-          en: ['runs on 2 GB of RAM:', 'about 610 MB after boot,', 'English, like the textbooks'],
+          en: ['runs on 2 GB of RAM:', 'about 610 MB after boot,', 'light on old computers'],
         },
       },
     ],
