@@ -750,7 +750,7 @@ export const copy = {
           'Can’t find an app? Click Ask for an app. The Vietnam Linux Family community looks for it; when there is an answer the App Center tells you, and if the app is there you install it right away.',
           'History of installs and removals, Cleanup to win back disk space, Startup apps, Running now, and Back up apps to reinstall them on a new computer. Type the job, like “classroom management”, and search finds the app.',
         ],
-        media: { type: 'single', main: [`${shots}/app-center-store-150.webp`, 'The App Center: apps by section, Office, Education and more, each with its size and an Install button; the sections are on the left'] },
+        media: { type: 'single', main: ['/assets/shots/en/app-center.webp', 'The App Center: a search for music apps, each with an Install button, and the installed apps with a Remove item'] },
         link: ['Find more apps in the VNLF app directory', links.apps],
       },
       {
@@ -763,7 +763,7 @@ export const copy = {
           'Not online yet? Driver Check explains how to use a network cable, share a phone’s connection over USB, or install the driver straight from the CaramOS USB stick.',
           'Still stuck? Click Ask for help, and the VNLF community gets your message with the computer’s hardware details.',
         ],
-        media: { type: 'single', main: [`${shots}/driver-check.webp`, 'Driver Check in a live USB session, in Vietnamese, reporting that this computer works well with CaramOS, with the state of Wi-Fi, wired network, graphics, sound, Bluetooth and webcam'] },
+        media: { type: 'single', main: ['/assets/shots/en/driver-check.webp', 'Driver Check: one computer missing its NVIDIA driver, with an install button, and one with every driver in place (sample hardware)'] },
       },
       // The Update Center block (automatic updates since 1.5.0) is in whatsNew for now.
       {
@@ -788,7 +788,7 @@ export const copy = {
           'Follow your requests and get notified when someone answers.',
           'VNLF reviews requests before publishing; your contact details stay private.',
         ],
-        media: { type: 'stack', main: [`${shots}/help-form.webp`, 'The Feedback & Help window'], overlay: [`${shots}/help-menu.webp`, 'The Feedback & Help menu with the state of each request'] },
+        media: { type: 'single', main: ['/assets/shots/en/feedback-help.webp', 'Feedback & Help: a question being written, next to a list of answered requests'] },
       },
       {
         id: 'island-dock', tab: 'Taskbar', tag: 'Desktop', wide: true,
@@ -1661,7 +1661,7 @@ Object.assign(copy.en, {
           'Your wallpaper, your icon colour and the applets you removed stay as you set them.',
           'To update by hand as before, open the Update Center and turn off Automatic updates (needs an administrator password).',
         ],
-        media: { type: 'single', main: [`${shots}/update-center-auto-150.webp`, 'The Update Center listing the changes of a new version, with the Automatic updates switch turned on below'] },
+        media: { type: 'single', main: ['/assets/shots/en/updates.webp', 'The Update Center: CaramOS is up to date, with automatic updates and system fixes switched on'] },
         link: ['How to upgrade an older CaramOS', '#hoi-5'],
       },
       {

@@ -228,7 +228,7 @@ export const tm = {
         title: 'Install and remove apps in one click',
         lead: 'Chrome, VS Code, Telegram, ONLYOFFICE and hundreds more, in one place.',
         link: '/en/app-center/',
-        image: ['en/app-center', 'The App Center: office suites with install buttons, and the installed apps with a Remove item'],
+        image: ['en/app-center', 'The App Center: a search for music apps, each with an Install button, and the installed apps with a Remove item'],
       },
       light: {
         name: 'Xfce edition',
