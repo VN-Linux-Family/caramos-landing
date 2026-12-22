@@ -1250,7 +1250,7 @@ Object.assign(copy.vi, {
     title: `Linux cho người Việt: CaramOS ${VERSION}, hệ điều hành miễn phí`,
     description: 'CaramOS là Linux cho người Việt, miễn phí và dựa trên Linux Mint. Cài xong là gõ tiếng Việt được, Zalo cài bằng một nút. Bản Xfce chạy cả trên máy cũ 2 GB RAM.',
     // The link preview (scripts/prerender.mjs ogImage) of every page.
-    ogAlt: 'Ảnh giới thiệu CaramOS 1.5.4, Linux cho người Việt: máy tự cập nhật, có âm lịch, chuyển từ Windows sang dễ hơn. Bên cạnh là cửa sổ Chọn ứng dụng cho máy ở lần đăng nhập đầu tiên.',
+    ogAlt: 'Ảnh giới thiệu CaramOS 1.6.0, Linux cho người Việt: màn hình CaramOS mới, bên dưới là kiểu Windows, macOS và Hyprland trong CaramOS Looks.',
   },
   skip: 'Bỏ qua, tới nội dung chính',
   // Anchors (#…) are sections of the home page; paths are pages of their own.
@@ -1408,7 +1408,7 @@ Object.assign(copy.en, {
   seo: {
     title: `Linux for Vietnamese users: CaramOS ${VERSION}, a free OS`,
     description: 'CaramOS is Linux for Vietnamese users: free, based on Linux Mint, with Vietnamese typing ready after install and Zalo one click away. Xfce runs on old 2 GB PCs.',
-    ogAlt: 'Banner for CaramOS 1.5.4, Linux for Vietnamese users: it updates itself, shows lunar dates and makes moving from Windows easier. Beside it, the App Center’s app picker at the first login, in Vietnamese.',
+    ogAlt: 'Banner for CaramOS 1.6.0: the new CaramOS desktop, with the Windows, macOS and Hyprland styles of CaramOS Looks below it, in Vietnamese.',
   },
   skip: 'Skip to the main content',
   menu: [
