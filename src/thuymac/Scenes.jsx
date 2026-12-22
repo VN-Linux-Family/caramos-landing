@@ -22,15 +22,15 @@ export function VietScene({ v, photo }) {
       <div className="tm-screen">
         <img className="tm-wall" src={photo.srcSmall} srcSet={`${photo.srcSmall} 760w, ${photo.src} 1440w`} sizes="440px" width="760" height="317" alt="" loading="lazy" decoding="async" />
         <p className="tm-photo-cap">{v.caption}</p>
-        <div className="tm-cal" aria-hidden="true">
+        {v.calendar && <div className="tm-cal" aria-hidden="true">
           <p className="tm-cal-head">{v.calendar}</p>
           <div className="tm-cal-grid">
             {v.week.map((d) => <b key={d}>{d}</b>)}
             <span className="is-pad" />
             {DEC_2026.map(([d, l, red]) => <span key={d} className={`${d === 10 ? 'is-today' : ''}${red ? ' is-red' : ''}`}>{d}<small>{l}</small></span>)}
           </div>
-        </div>
-        <Taskbar right={<><b>V</b><span>10:24</span></>} />
+        </div>}
+        <Taskbar right={<>{v.calendar && <b>V</b>}<span>10:24</span></>} />
       </div>
     </div>
     <figcaption className="visually-hidden">{v.alt}</figcaption>

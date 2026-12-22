@@ -43,7 +43,7 @@ export function App({ page, lang, slug }) {
           : page === 'news' ? <NewsIndexPage lang={lang} />
           : page === 'article' ? <ArticlePage lang={lang} slug={slug} />
             : <Landing lang={lang} />;
-  return <>{body}<DongHanhButton lang={lang} heroId={page === 'home' ? HERO_ID : undefined} /></>;
+  return <>{body}<DongHanhButton lang={lang} heroId={lang === 'vi' ? (page === 'home' ? HERO_ID : undefined) : undefined} /></>;
 }
 
 function Landing({ lang }) {

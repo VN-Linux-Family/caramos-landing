@@ -1406,13 +1406,13 @@ Object.assign(copy.vi, {
 
 Object.assign(copy.en, {
   seo: {
-    title: `Linux for Vietnamese users: CaramOS ${VERSION}, a free OS`,
-    description: 'CaramOS is Linux for Vietnamese users: free, based on Linux Mint, with Vietnamese typing ready after install and Zalo one click away. Xfce runs on old 2 GB PCs.',
-    ogAlt: 'Banner for CaramOS 1.5.4, Linux for Vietnamese users: it updates itself, shows lunar dates and makes moving from Windows easier. Beside it, the App Center’s app picker at the first login, in Vietnamese.',
+    title: `CaramOS ${VERSION}: a free Linux desktop that feels familiar`,
+    description: 'A free Linux desktop based on Linux Mint. Windows, macOS and Hyprland looks, one-click apps, a driver check and background updates. Runs on 2 GB of RAM.',
+    ogAlt: 'Banner for CaramOS 1.5.4: it updates itself, shows lunar dates and makes moving from Windows easier. Beside it, the App Center’s app picker at the first login, in Vietnamese.',
   },
   skip: 'Skip to the main content',
   menu: [
-    ['What’s inside', [['CaramOS Looks', '/en/caramos-looks/'], ['App Center', '/en/app-center/'], ['Feedback & Help', '/en/feedback-help/'], ['Driver Check', '/en/driver-check/'], ['Vietnamese typing', '/en/vietnamese-typing/'], ['Printers', '/en/printers/'], ['Automatic updates', '/en/updates/'], ['Digital signatures', '/en/digital-signatures/'], ['All features', '/en/features/'], ['What’s new', '/en/whats-new/']]],
+    ['What’s inside', [['CaramOS Looks', '/en/caramos-looks/'], ['App Center', '/en/app-center/'], ['Feedback & Help', '/en/feedback-help/'], ['Driver Check', '/en/driver-check/'], ['Printers', '/en/printers/'], ['Automatic updates', '/en/updates/'], ['Vietnamese typing', '/en/vietnamese-typing/'], ['All features', '/en/features/'], ['What’s new', '/en/whats-new/']]],
     ['Education, business', [['Education', '/en/education/'], ['Business', '/en/business/']]],
     ['Help', [['Upgrade an old version ↓', '#hoi-5'], ['FAQ', '/en/faq/'], ['Community', '/en/community/'], ['Contact', '/en/contact/'], ['Support us', '/support/']]],
     ['News', '/en/news/'],
@@ -1427,7 +1427,7 @@ Object.assign(copy.en, {
   projectRepoLink: 'Open CaramOS on GitHub',
   partners: {
     title: 'Partners',
-    lead: 'Software made in Vietnam that runs on CaramOS.',
+    lead: 'Companies that bring their software to CaramOS.',
     items: [
       ['CHITUP Office', 'https://chitup.com/', '/assets/partners/chitup-office-mono.svg', 6564, 1228],
       ['skyPC', 'https://theskypc.com/en', '/assets/partners/skypc-mono.png', 804, 238],
@@ -1547,7 +1547,7 @@ Object.assign(copy.en, {
   downloadAll: 'All files of this release',
   copyCommand: 'Copy',
   copiedCommand: 'Copied',
-  footerNote: 'CaramOS, Linux for Vietnamese users, is a Vietnam Linux Family project, licensed under the GPL-3.0.',
+  footerNote: 'CaramOS is a free Linux desktop made in Vietnam by Vietnam Linux Family, under the GPL-3.0 licence.',
   footerLinks: [['GitHub ↗', links.repo], ['vietnamlinuxfamily.net ↗', links.vnlf]],
   footerGroups: [
     ['Product', [['Features', '/en/features/'], ['What’s new', '/en/whats-new/'], ['App Center', '/en/app-center/'], ['Vietnamese typing', '/en/vietnamese-typing/'], ['Printers', '/en/printers/'], ['Digital signatures', '/en/digital-signatures/'], ['Vietnam wallpapers', '/wallpapers/']]],
