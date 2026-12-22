@@ -1219,7 +1219,7 @@ export const copy = {
 
 export const SITE = 'https://caramos.vietnamlinuxfamily.net';
 // The day VERSION is released: the JSON-LD's datePublished, llms.txt and the hero's last fact.
-export const RELEASE_DATE = '2026-12-03';
+export const RELEASE_DATE = '2026-12-23';
 const [releaseYear, releaseMonth, releaseDay] = RELEASE_DATE.split('-').map(Number);
 const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
   'November', 'December'];
