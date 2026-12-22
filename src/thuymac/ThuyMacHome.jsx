@@ -1,8 +1,7 @@
-// The home page in the ink-wash (thủy mặc) style, rebuilt to the landing audit's blueprint (Part 6, blocks M1–M16;
-// the header M0 and footer M17 are App.jsx's Header and Footer). One story: free Linux for Vietnamese users →
-// download it, or watch it work → follow one office computer with 4 GB of RAM through six steps → companies and
-// schools → a few very Vietnamese things and news → the last worries before installing → download → lend a hand.
-// Copy: tm-content.js. Drawn screens: Scenes.jsx. Motion (stage, drum, lamp, the dot): motion.js.
+// The home page in the ink-wash (thủy mặc) style; the header and footer are App.jsx's Header and Footer. After the hero
+// and the partners, one band per part of CaramOS, each with a real screenshot and a link to its own page (owner,
+// 21/12/2026), then Vietnam on the desktop, news, the last worries before installing, download, lend a hand.
+// Copy: tm-content.js. Motion (stage, drum, lamp): motion.js.
 import React, { useEffect, useRef, useState } from 'react';
 import { links, installCommand, upgradeCommand, dailyPhoto, copy } from '../content.js';
 import { unikornBadges, newTab, from, Partners } from '../App.jsx';
@@ -11,12 +10,11 @@ import { useStatus, percentOf, messageOf, qrUrl, DongHanhHero } from '../DongHan
 import { Khe } from './Khe.jsx';
 import { movedHash } from './moved.js';
 import { tm } from './tm-content.js';
-import { UsbScene, TypingScene, PrinterScene, AppsScene, UpdateScene, HelpScene, BusinessScene, SchoolScene, VietScene } from './Scenes.jsx';
-import { attachStage, attachDrum, attachLamp, attachDot } from './motion.js';
+import { VietScene } from './Scenes.jsx';
+import { attachStage, attachDrum, attachLamp } from './motion.js';
 import './thuymac.css';
 
 const A = '/assets/thuymac';
-const pad2 = (n) => String(n).padStart(2, '0');
 const srcset = (name, widths) => widths.map((x) => `${A}/${name}-${x}.webp ${x}w`).join(', ');
 const BIRDS = Array.from({ length: 18 }, (_, i) => i * 20);
 
@@ -71,7 +69,6 @@ function Logo({ className }) {
 export function ThuyMacHome({ lang, copied, onCopy }) {
   const w = tm[lang];
   const main = useRef(null);
-  const [step, setStep] = useState(-1);
   useEffect(() => {
     // an old link to a section that moved (src/thuymac/moved.js): go where it lives now
     const go = () => {
@@ -87,63 +84,14 @@ export function ThuyMacHome({ lang, copied, onCopy }) {
   }, [lang]);
   useEffect(() => {
     const el = main.current; if (!el) return undefined;
-    const offs = [attachLamp(el), attachDot(el, { setStep })];
-    return () => offs.forEach((off) => off());
+    return attachLamp(el);
   }, []);
   return <main id="main" className="tm" ref={main}>
     <Intro w={w} lang={lang} />
     {/* the partners strip right under the hero, as on the old home page (owner, 10/12) */}
     <div className="tm-partners"><Partners t={copy[lang]} /></div>
-    <Journey w={w} />
-    <div className="tm-chain">
-      <StepBar w={w} step={step} />
-      <span className="tm-rail" aria-hidden="true" />
-      {w.steps.map((s, i) => <span key={s[0]} className={`tm-rail-num${i === 0 || i === 4 ? ' is-ink' : ''}`} aria-hidden="true">{pad2(i + 1)}</span>)}
-      <svg className="tm-link" aria-hidden="true" focusable="false"><path /></svg>
-      <Step n={1} w={w} ink scene={<UsbScene w={w} status={w.steps[0][2]} />}>
-        <p className="tm-lead">{w.usb.lead}</p>
-        <ul className="tm-points">{w.usb.points.map((p) => <li key={p}>{p}</li>)}</ul>
-        <p className="tm-links is-stack">
-          <a href={from(links.download, 'editions')}>{w.usb.links[0]}</a>
-          <a href={from(links.downloadXfce, 'editions')}>{w.usb.links[1]}</a>
-        </p>
-      </Step>
-      <Step n={2} w={w} rail scene={<TypingScene w={w} status={w.steps[1][2]} />}
-        motif={<Motif kind="sen" side="left" name="hoa-sen-muc" widths={[710, 480]} width="710" height="659" sizes="min(57vw, 900px)" />}>
-        <p className="tm-lead">{w.typing.lead}</p>
-        <ul className="tm-points">{w.typing.points.map((p) => <li key={p}>{p}</li>)}</ul>
-        <p className="tm-links tm-safe"><a href={lang === 'vi' ? '/go-tieng-viet/' : '/en/vietnamese-typing/'}>{w.typing.link}</a></p>
-      </Step>
-      <Step n={3} w={w} scene={<PrinterScene w={w} status={w.steps[2][2]} />}>
-        <p className="tm-lead">{w.printer.lead}</p>
-        <ul className="tm-points is-actions">{w.printer.actions.map(([verb, rest]) => <li key={verb}><b>{verb}</b>{rest}</li>)}</ul>
-        <p className="tm-caption">{w.printer.caption}</p>
-        <p className="tm-links"><a href={lang === 'vi' ? '/may-in/' : '/en/printers/'}>{w.printer.link}</a></p>
-      </Step>
-      <Step n={4} w={w} scene={<AppsScene w={w} status={w.steps[3][2]} />}>
-        <p className="tm-lead">{w.apps.lead}</p>
-        <ul className="tm-points">{w.apps.points.map((p) => <li key={p}>{p}</li>)}</ul>
-        <p className="tm-links is-stack"><a href={lang === 'vi' ? '/app-center/' : '/en/app-center/'}>{w.apps.pageLink}</a><a href={links.apps} {...newTab}>{w.apps.link}</a></p>
-      </Step>
-      <Step n={5} w={w} ink scene={<UpdateScene w={w} status={w.steps[4][2]} />}>
-        <p className="tm-lead">{w.update.lead}</p>
-        <ul className="tm-points">{w.update.points.map((p) => <li key={p}>{p}</li>)}</ul>
-        <p className="tm-links">{w.update.linkLead} <a href="#hoi-5">{w.update.link}</a></p>
-      </Step>
-      <Step n={6} w={w} rail scene={<HelpScene w={w} status={w.steps[5][2]} />}
-        motif={<Motif kind="nguoi" side="left" name="doan-nguoi-muc" widths={[1264, 860, 560]} width="1264" height="383" sizes="min(69vw, 1100px)" mobile={['doan-nguoi-m-muc', [630], 630, 383]} />}>
-        <p className="tm-lead">{w.help.lead}</p>
-        <ul className="tm-points">{w.help.points.map((p) => <li key={p}>{p}</li>)}</ul>
-        <p className="tm-links tm-safe tm-channels">
-          {w.help.channels[0]}<a href={links.facebook} {...newTab}>{w.help.channels[1]}</a>{w.help.channels[2]}
-          <a href={links.telegram} {...newTab}>{w.help.channels[3]}</a>{w.help.channels[4]}
-          <a href={links.discord} {...newTab}>{w.help.channels[5]}</a>{w.help.channels[6]}
-        </p>
-      </Step>
-      <Loop w={w} />
-      <span className="tm-dot" aria-hidden="true" hidden />
-    </div>
-    <Orgs w={w} />
+    <Looks w={w} items={copy[lang].lookGallery} />
+    {PARTS.map((part) => <Part key={part.key} part={part} w={w} />)}
     <Viet w={w} />
     <News w={w} lang={lang} />
     <Faq w={w} copied={copied} onCopy={onCopy} />
@@ -190,7 +138,7 @@ function Intro({ w, lang }) {
         <p className="tm-sub">{h.sub}</p>
         <div className="tm-actions">
           <a className="tm-btn is-main" href={from(links.download, 'hero')}><span>{h.main[0]}</span><small>{h.main[1]}</small></a>
-          <a className="tm-btn is-line" href="#cach-hoat-dong">{h.how}</a>
+          <a className="tm-btn is-line" href="#giao-dien">{h.how}</a>
         </div>
         <p className="tm-xfce tm-safe"><a href={from(links.downloadXfce, 'hero')}>{h.xfce}</a></p>
         <p className="tm-calm">{h.calm}</p>
@@ -216,204 +164,88 @@ const IN_Y = [120, 222, 266];
 const WAY = `M 168 ${IN_Y[0]} L 330 ${IN_Y[0]} C 372 ${IN_Y[0]}, 372 ${LINE_Y}, 404 ${LINE_Y} L ${NODES[0] - 22} ${LINE_Y}`;
 const ARC = `M ${NODES[5]} 262 C ${NODES[5]} 330, ${NODES[4]} 330, ${NODES[4]} 262`;
 
-function twoLines(text) {
-  if (text.length <= 18) return [text, ''];
-  const words = text.split(' ');
-  let best = [text, '']; let worst = Infinity;
-  for (let i = 1; i < words.length; i += 1) {
-    const a = words.slice(0, i).join(' '); const b = words.slice(i).join(' ');
-    const m = Math.max(a.length, b.length);
-    if (m < worst) { worst = m; best = [a, b]; }
-  }
-  return best;
-}
-
-function Journey({ w }) {
-  const j = w.journey;
-  const chipW = Math.max(56, j.example.length * 8 + 16); // the "Ví dụ" / "Example" chip fits its word
-  return <section className="tm-band is-paper tm-journey" id="cach-hoat-dong" aria-labelledby="journey-title">
-    <div className="tm-wrap">
-      <header className="tm-head tm-journey-head">
-        <Motif kind="thuyen" head name="thuyen-dong-son-muc" widths={[1193, 800, 520]} width="1193" height="404" sizes="min(62.5vw, 1000px)" />
-        <div>
-          <p className="tm-eyebrow">{j.eyebrow}</p>
-          <Heading w={w} pain={j.pain}><h2 id="journey-title" className="tm-h2">{j.title[0]}<br />{j.title[1]}</h2></Heading>
-        </div>
-        <p className="tm-lead">{j.lead}</p>
-      </header>
-      <figure className="tm-map">
-        <svg viewBox="0 0 1240 390" role="img" aria-labelledby="journey-title">
-          <text x="0" y="56" className="tm-map-label">{j.inputsLabel}</text>
-          {j.inputs.map(([label], i) => <text key={label} x="0" y={IN_Y[i] + 5} className="tm-map-in">{label}</text>)}
-          <path d={`M 196 ${IN_Y[0]} L 330 ${IN_Y[0]} C 372 ${IN_Y[0]}, 372 ${LINE_Y}, 404 ${LINE_Y}`} className="tm-map-line" />
-          <text x="214" y={IN_Y[0] - 12} className="tm-map-lane">{j.lanes[0]}</text>
-          <path d={`M 126 ${IN_Y[1]} L 200 ${IN_Y[1]} C 240 ${IN_Y[1]}, 240 244, 262 244 M 190 ${IN_Y[2]} L 200 ${IN_Y[2]} C 240 ${IN_Y[2]}, 240 244, 262 244 L 330 244 C 372 244, 372 ${LINE_Y}, 404 ${LINE_Y}`} className="tm-map-line is-grey" />
-          <text x="268" y="234" className="tm-map-lane is-grey">{j.lanes[1]}</text>
-          <path d={`M 404 ${LINE_Y} L ${NODES[5]} ${LINE_Y}`} className="tm-map-line" />
-          <path d={`M ${NODES[0]} ${LINE_Y} L ${NODES[5]} ${LINE_Y}`} className="tm-map-route" />
-          <path d={ARC} className="tm-map-line is-arc" />
-          <path d={ARC} className="tm-map-route" />
-          <path d={`M ${NODES[4] - 6} 274 L ${NODES[4]} 263 L ${NODES[4] + 6} 274`} className="tm-map-line is-head" />
-          <text x={(NODES[4] + NODES[5]) / 2} y="350" textAnchor="middle" className="tm-map-note">
-            {twoLines(j.loop).map((line, k) => <tspan key={k} x={(NODES[4] + NODES[5]) / 2} dy={k ? 17 : 0}>{line}</tspan>)}
-          </text>
-          <path d={WAY} className="tm-way" />
-          <g className="tm-map-example" transform={`translate(140 ${IN_Y[0]})`}><rect x="0" y="-13" width={chipW} height="26" rx="13" /><text x={chipW / 2} y="4.5" textAnchor="middle">{j.example}</text></g>
-          <path d={`M 418 92 v -10 H ${NODES[3] + 22} v 10`} className="tm-map-bracket" />
-          <text x={(418 + NODES[3] + 22) / 2} y="70" textAnchor="middle" className="tm-map-group">{j.groups[0]}</text>
-          <path d={`M ${NODES[4] - 22} 92 v -10 H ${NODES[5] + 22} v 10`} className="tm-map-bracket" />
-          <text x={(NODES[4] + NODES[5]) / 2} y="70" textAnchor="middle" className="tm-map-group">{j.groups[1]}</text>
-          {NODES.map((x, i) => {
-            const [a, b] = twoLines(w.steps[i][1]);
-            return <a key={x} href={`#buoc-${pad2(i + 1)}`} className="tm-map-node">
-              <circle cx={x} cy={LINE_Y} r="22" />
-              <text x={x} y={LINE_Y + 4.5} textAnchor="middle" className="tm-map-num">{pad2(i + 1)}</text>
-              <text x={x} y={LINE_Y + 48} textAnchor="middle" className="tm-map-step">{w.steps[i][0]}</text>
-              <text x={x} y={LINE_Y + 68} textAnchor="middle" className="tm-map-sub"><tspan x={x}>{a}</tspan>{b && <tspan x={x} dy="17">{b}</tspan>}</text>
-            </a>;
-          })}
-        </svg>
-        <div className="tm-map-list">
-          <p className="tm-map-list-label">{j.inputsLabel}</p>
-          <p className="tm-map-list-in">
-            {j.inputs.map(([label], i) => <span key={label} className={i === 0 ? 'is-example' : ''}>{label}{i === 0 && <em data-from="">{j.example}</em>}</span>)}
-          </p>
-          <p className="tm-map-list-lanes">{j.lanes.map((lane, i) => <span key={lane} className={i ? 'is-grey' : ''}>{lane}</span>)}</p>
-          {[[0, 4], [4, 6]].map(([a, b], g) => <div key={g}>
-            <p className="tm-map-list-group">{j.groups[g]}</p>
-            <ol start={a + 1} className={g === 0 ? 'tm-way-list' : ''}>{w.steps.slice(a, b).map(([title, text], i) => <li key={title}>
-              <a href={`#buoc-${pad2(a + i + 1)}`}><span className="tm-map-list-num" data-to={a + i === 0 ? '' : undefined}>{pad2(a + i + 1)}</span><strong>{title}</strong><small>{text}</small></a>
-            </li>)}</ol>
-          </div>)}
-          <p className="tm-map-list-loop">↻ {j.loop}</p>
-        </div>
-      </figure>
-      <p className="tm-bridge">{j.bridge}</p>
-    </div>
-  </section>;
-}
-
-/* ---------- M4–M10: the step bar, the six steps and the closing card ---------- */
-
-function StepBar({ w, step }) {
-  const cell = useRef([]);
-  useEffect(() => {
-    // phones: keep the open step in the middle of the scrolling bar
-    const el = cell.current[Math.min(step, 5)]; if (!el || window.innerWidth > 759) return;
-    const list = el.parentElement;
-    list.scrollTo({ left: el.offsetLeft - (list.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' });
-  }, [step]);
-  const current = step >= 0 ? w.steps[Math.min(step, 5)][2] : '';
-  return <nav className="tm-bar" aria-label={w.barLabel}>
-    <div className="tm-bar-in">
-      <p className="tm-bar-machine">{w.machine}</p>
-      <ol className="tm-bar-steps">{w.steps.map(([name], i) => {
-        const state = i === step ? 'is-on' : i < step ? 'is-done' : '';
-        return <li key={name} className={state} ref={(n) => { cell.current[i] = n; }}>
-          <a href={`#buoc-${pad2(i + 1)}`} aria-current={i === step ? 'step' : undefined}>
-            <span className="tm-ring" aria-hidden="true">{i < step ? '✓' : i + 1}</span><span>{name}</span>
-          </a>
-        </li>;
-      })}</ol>
-    </div>
-    <p className={`tm-pill${current && step < 6 ? ' is-shown' : ''}`} aria-hidden="true">{current}</p>
-  </nav>;
-}
-
-// The old pain, struck through, over a block's heading (the owner, 10/12). Screen readers hear "Hết cảnh: …".
+// Heading and Pain: the hero keeps its struck-through line.
 function Pain({ w, text }) {
-  if (!text) return null;
   return <p className="tm-pain"><span className="visually-hidden">{w.painLabel}</span><s>{text}</s></p>;
 }
-
-// A heading with its pain line: the heading comes first in the page (so jumping by headings lands on it and the
-// pain is read right after), CSS shows the pain above it.
 function Heading({ w, pain, children }) {
   return <div className="tm-heading">{children}<Pain w={w} text={pain} /></div>;
 }
 
-function Step({ n, w, ink, rail, motif, scene, children }) {
-  const id = `buoc-${pad2(n)}`;
-  const { title, pain } = [w.usb, w.typing, w.printer, w.apps, w.update, w.help][n - 1];
-  return <section className={`tm-band tm-step ${ink ? 'is-ink' : 'is-paper'}${rail ? ' has-rail' : ''}`} aria-labelledby={id} data-step={n}>
-    {motif}
-    <span className="tm-branch" aria-hidden="true" />
-    <div className="tm-wrap tm-split">
-      <div className="tm-text">
-        <Heading w={w} pain={pain}><h2 id={id} className="tm-h2">{title}</h2></Heading>
-        {children}
-      </div>
-      <div className="tm-media">{scene}</div>
-    </div>
-  </section>;
-}
+/* ---------- the parts of CaramOS ---------- */
 
-function Loop({ w }) {
-  const l = w.loop;
-  return <section className="tm-band is-ink tm-loop" aria-labelledby="khep-vong">
-    <div className="tm-motif is-right tm-motif--vong" aria-hidden="true"><div className="tm-motif__y"><div className="tm-ring">
-      <Birds colour="kem" className="tm-ring-birds" box={418} />
-    </div></div></div>
-    <div className="tm-wrap tm-split is-flip">
-      <div className="tm-card" role="img" aria-label={l.alt}>
-        <span className="tm-rail-turn" aria-hidden="true" />
-        <p className="tm-card-head">{w.machine}</p>
-        <ol className="tm-card-rows">{w.steps.map((s, i) => <li key={s[0]} data-row={i + 1}>
-          {i === 4 && <span className="tm-card-arc" aria-hidden="true" />}
-          <span className="tm-card-tick" aria-hidden="true">✓</span><b>{pad2(i + 1)}</b>{s[2]}
-        </li>)}</ol>
-        <p className="tm-card-last">{l.last}</p>
-      </div>
-      <div className="tm-text">
-        <Heading w={w} pain={l.pain}><h2 id="khep-vong" className="tm-h2">{l.title}</h2></Heading>
-        <p className="tm-lead">{l.example}</p>
-        <div className="tm-actions">
-          <a className="tm-btn is-main" href={from(links.download, 'khep-vong')}><span>{w.hero.main[0]}</span><small>{w.hero.main[1]}</small></a>
-        </div>
-      </div>
-    </div>
-  </section>;
-}
-
-/* ---------- M11: companies and schools ---------- */
-
-function Orgs({ w }) {
-  const o = w.orgs;
-  const [tab, setTab] = useState(0);
-  const tabs = useRef([]);
-  const key = (e) => {
-    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-    if (!d) return;
-    e.preventDefault();
-    const next = (tab + d + o.tabs.length) % o.tabs.length;
-    setTab(next); tabs.current[next]?.focus();
-  };
-  const t = o.tabs[tab];
-  return <section className="tm-band is-deep tm-orgs" id="cong-ty-truong-hoc" aria-labelledby="orgs-title" data-tab={t.key}>
+// Under the partners: three looks at once, CaramOS's own large (owner, 22/12/2026); the rest are on /caramos-looks/.
+// #giao-dien is where the hero's second button goes. [id in copy.lookGallery, dark]
+const LOOKS = [['caramos', true], ['windows', false], ['macos', false]];
+function Looks({ w, items }) {
+  const p = w.parts.looks;
+  return <section className="tm-band is-paper tm-looks" id="giao-dien" aria-labelledby="looks-title">
     <div className="tm-wrap">
-      <header className="tm-head tm-orgs-head">
-        <Motif kind="rong" head name="rong-ly-muc" widths={[1240, 860, 560]} width="1240" height="495" sizes="min(80vw, 1280px)" mobile={['rong-ly-m-muc', [600], 600, 380]} />
-        <Motif kind="kvc" head name="khue-van-cac-muc" widths={[750, 500]} width="750" height="350" sizes="min(61vw, 980px)" />
+      <header className="tm-head tm-looks-head">
+        <Motif kind="thuyen" head name="thuyen-dong-son-muc" widths={[1193, 800, 520]} width="1193" height="404" sizes="min(62.5vw, 1000px)" />
         <div>
-          <p className="tm-eyebrow">{o.eyebrow}</p>
-          <Heading w={w} pain={o.pain}><h2 id="orgs-title" className="tm-h2">{o.title}</h2></Heading>
+          <p className="tm-eyebrow">{p.name}</p>
+          <h2 id="looks-title" className="tm-h2">{p.title}</h2>
         </div>
-        <p className="tm-lead">{o.lead}</p>
+        <div>
+          <p className="tm-lead">{p.lead}</p>
+          <More w={w} part={p} />
+        </div>
       </header>
-      <div className="tm-tabs" role="tablist" aria-label={o.eyebrow} onKeyDown={key}>
-        {o.tabs.map((x, i) => <button key={x.key} type="button" role="tab" id={`tab-${x.key}`} aria-controls={`panel-${x.key}`}
-          aria-selected={i === tab} tabIndex={i === tab ? 0 : -1} ref={(n) => { tabs.current[i] = n; }} onClick={() => setTab(i)}>
-          <b>{x.name}</b><span>{x.sub}</span>
-        </button>)}
+      <div className="tm-look-trio">{LOOKS.map(([id, dark]) => {
+        const [, name, , darkShot, lightShot] = items.find((item) => item[0] === id);
+        const [src, alt, width, height, small] = dark ? darkShot : lightShot;
+        return <figure key={id}>
+          <img src={src} srcSet={`${small} 800w, ${src} 1600w`} sizes={id === LOOKS[0][0] ? '(max-width: 900px) 100vw, 820px' : '(max-width: 900px) 50vw, 410px'}
+            alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+          <figcaption>{name}</figcaption>
+        </figure>;
+      })}</div>
+    </div>
+  </section>;
+}
+
+// key: the words in tm-content.js parts; id: the anchor; tone: the band's ground; flip: the picture on the left.
+const PARTS = [
+  { key: 'apps', id: 'app-center', tone: 'ink', flip: true },
+  { key: 'help', id: 'ho-tro', tone: 'paper', motif: 'nguoi' },
+  { key: 'drivers', id: 'driver', tone: 'deep', flip: true },
+  { key: 'typing', id: 'go-tieng-viet', tone: 'paper', motif: 'sen' },
+  { key: 'printer', id: 'may-in', tone: 'deep', flip: true },
+  { key: 'update', id: 'cap-nhat', tone: 'ink', motif: 'vong' },
+  { key: 'business', id: 'doanh-nghiep', tone: 'deep', flip: true, motif: 'rong' },
+  { key: 'school', id: 'truong-hoc', tone: 'paper', motif: 'kvc' },
+  { key: 'signing', id: 'chu-ky-so', tone: 'ink', flip: true },
+];
+const MOTIFS = {
+  sen: <Motif kind="sen" side="left" name="hoa-sen-muc" widths={[710, 480]} width="710" height="659" sizes="min(57vw, 900px)" />,
+  nguoi: <Motif kind="nguoi" side="left" name="doan-nguoi-muc" widths={[1264, 860, 560]} width="1264" height="383" sizes="min(69vw, 1100px)" mobile={['doan-nguoi-m-muc', [630], 630, 383]} />,
+  vong: <div className="tm-motif is-right tm-motif--vong" aria-hidden="true"><div className="tm-motif__y"><div className="tm-ring"><Birds colour="kem" className="tm-ring-birds" box={418} /></div></div></div>,
+  rong: <Motif kind="rong" head name="rong-ly-muc" widths={[1240, 860, 560]} width="1240" height="495" sizes="min(80vw, 1280px)" mobile={['rong-ly-m-muc', [600], 600, 380]} />,
+  kvc: <Motif kind="kvc" head name="khue-van-cac-muc" widths={[750, 500]} width="750" height="350" sizes="min(61vw, 980px)" />,
+};
+
+const SHOT = { width: 1600, height: 1000 };
+
+function More({ w, part }) {
+  return <p className="tm-links"><a href={part.link}>{w.more}<span className="visually-hidden">: {part.name}</span> <span aria-hidden="true">→</span></a></p>;
+}
+
+function Part({ part, w }) {
+  const p = w.parts[part.key];
+  const [file, alt] = p.image;
+  const title = `${part.id}-title`;
+  return <section className={`tm-band is-${part.tone} tm-part`} id={part.id} aria-labelledby={title}>
+    {part.motif && MOTIFS[part.motif]}
+    <div className={`tm-wrap tm-split${part.flip ? ' is-flip' : ''}`}>
+      <div className="tm-text">
+        <p className="tm-eyebrow">{p.name}</p>
+        <h2 id={title} className="tm-h2">{p.title}</h2>
+        <p className="tm-lead">{p.lead}</p>
+        <More w={w} part={p} />
       </div>
-      {o.tabs.map((x, i) => <div key={x.key} className="tm-panel-row" role="tabpanel" id={`panel-${x.key}`} aria-labelledby={`tab-${x.key}`} hidden={i !== tab}>
-        <div className="tm-media">{x.key === 'truong-hoc' ? <SchoolScene tab={x} /> : <BusinessScene tab={x} />}</div>
-        <div className="tm-text">
-          <h3 className="tm-h3">{x.title}</h3>
-          <ul className="tm-points">{x.points.map((p) => <li key={p}>{p}</li>)}</ul>
-          <p className="tm-links"><a href={x.link[1]}>{x.link[0]}</a></p>
-        </div>
-      </div>)}
+      <figure className="tm-media tm-shot"><img src={`/assets/shots/${file}.webp`} srcSet={`/assets/shots/${file}-800w.webp 800w, /assets/shots/${file}.webp 1600w`}
+        sizes="(max-width: 900px) 100vw, 800px" alt={alt} {...SHOT} loading="lazy" decoding="async" /></figure>
     </div>
   </section>;
 }
@@ -425,7 +257,7 @@ function Viet({ w }) {
   return <section className="tm-band is-paper tm-viet" aria-labelledby="viet-title">
     <div className="tm-wrap tm-viet-grid">
       <div>
-        <Heading w={w} pain={v.pain}><h2 id="viet-title" className="tm-h2">{v.title}</h2></Heading>
+        <h2 id="viet-title" className="tm-h2">{v.title}</h2>
         <div className="tm-viet-items">{v.items.map(([title, text, link]) => <div key={title}>
           <h3 className="tm-h3">{title}</h3>
           <p>{text}</p>
@@ -515,7 +347,7 @@ function Download({ w }) {
     </div></div></div>
     <Logo className="tm-logo-disc" />
     <div className="tm-wrap tm-download-in">
-      <Heading w={w} pain={d.pain}><h2 id="download-title" className="tm-h2">{d.title[0]}<br />{d.title[1]}</h2></Heading>
+      <h2 id="download-title" className="tm-h2">{d.title[0]}<br />{d.title[1]}</h2>
       <p className="tm-sub">{d.sub}</p>
       <div className="tm-actions">
         <a className="tm-btn is-main" href={from(links.download, 'download')}><span>{d.cinnamon[0]}</span><small>{d.cinnamon[1]}</small></a>

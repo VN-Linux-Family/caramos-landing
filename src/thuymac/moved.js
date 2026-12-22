@@ -9,6 +9,11 @@ const PAGES = {
 // The ids the Tính năng page keeps from the old home page.
 const ON_TOUR = new Set(['compare', 'extras', 'feature-control-center', 'feature-island-dock', 'feature-look', 'feature-windows-transfer']);
 const RULES = [
+  // the numbered steps the home page had until 1.6.0
+  [/^(cach-hoat-dong|journey-title)$/, () => '#giao-dien'],
+  [/^buoc-01$/, () => '#download'], [/^buoc-02$/, () => '#go-tieng-viet'], [/^buoc-03$/, () => '#may-in'],
+  [/^buoc-04$/, () => '#app-center'], [/^buoc-05$/, () => '#cap-nhat'], [/^(buoc-06|khep-vong)$/, () => '#ho-tro'],
+  [/^cong-ty-truong-hoc$/, () => '#doanh-nghiep'],
   [/^(release-notes|whats-new(-.+)?|v\d+(\.\d+)+|feature-(auto-update|lunar|windows-documents))$/, (p, id) => `${p.changes}#${id}`],
   [/^features-(compare|extras)$/, (p, id) => `${p.tour}#${id.slice('features-'.length)}`],
   [/^(compare|extras|features(-.+)?|feature-.+)$/, (p, id) => (ON_TOUR.has(id) ? `${p.tour}#${id}` : p.tour)],

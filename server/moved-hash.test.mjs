@@ -24,6 +24,15 @@ test('old home hashes that README, release notes and unikorn posts use land on t
   assert.equal(movedHash('#community-code', 'en'), '/en/community/');
 });
 
+test('the numbered steps the home page had land on the part that took their place', () => {
+  const home = readFileSync(new URL('../src/thuymac/ThuyMacHome.jsx', import.meta.url), 'utf8');
+  for (const id of ['cach-hoat-dong', 'buoc-01', 'buoc-02', 'buoc-03', 'buoc-04', 'buoc-05', 'buoc-06', 'khep-vong', 'cong-ty-truong-hoc']) {
+    const to = movedHash(`#${id}`, 'vi');
+    assert.match(to, /^#/, id);
+    assert.ok(home.includes(`id="${to.slice(1)}"`) || home.includes(`id: '${to.slice(1)}'`), `${id} -> ${to}`);
+  }
+});
+
 test('hashes the home page still has, or never had, stay put', () => {
   for (const h of ['#download', '#faq', '#dong-hanh', '#hoi-5', '#nothing-here', '#%E0%A4%A', '']) assert.equal(movedHash(h, 'vi'), null);
 });

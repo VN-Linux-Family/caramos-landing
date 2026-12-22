@@ -8,6 +8,7 @@ import { typingCopy } from './typing-content.js';
 import { printersCopy } from './printers-content.js';
 import { appCenterCopy } from './appcenter-content.js';
 import { infoCopy } from './info-content.js';
+import { partPages, lookGallery } from './parts-content.js';
 
 export { VERSION };
 
@@ -311,6 +312,19 @@ export const copy = {
     releaseScrollHint: 'Cuộn để xem các bản trước ↓',
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
+      // 1.6.0: OTA (tag v1.6.0) and new ISOs. CaramOS Looks ships as a beta (owner, 22/12/2026). At the release also change
+      // server/release.js VERSION, RELEASE_DATE, the ISO sizes and the link preview.
+      ['1.6.0', 'CaramOS Looks (beta): đổi giao diện theo ý thích', [
+        'CaramOS Looks có sáu giao diện, sáng và tối: CaramOS mới, CaramOS cổ điển, kiểu Windows, macOS, Hyprland và Unity. Mở CaramOS Looks trong menu Start để chọn, rồi chỉnh thêm thanh tác vụ, biểu tượng, hình nền.',
+        'Máy đang chạy CaramOS giữ nguyên giao diện. Lần đăng nhập sau có một lời mời dùng thử, không thích thì bỏ qua. Máy cài mới mở lên bằng giao diện CaramOS mới.',
+        'CaramOS Looks đang là bản beta. Thấy lỗi hay chỗ chưa ưng, bấm dấu hỏi ở góc phải thanh tác vụ rồi chọn Góp ý.',
+        'Máy cài mới có một cửa sổ Chào mừng: xem driver, chọn giao diện, rồi mở App Center để chọn ứng dụng.',
+        'Control Center: danh sách Wi-Fi và Bluetooth mở mượt hơn.',
+        'Bảng Super+V (những gì đã sao chép) tối hoặc sáng theo giao diện của máy.',
+        'Lịch âm: mùng một và ngày rằm có màu cam ở mọi chỗ.',
+        'Các ứng dụng của CaramOS có biểu tượng mới.',
+        'Kiểm tra driver: các nút không còn tràn ra ngoài khung khi thu nhỏ cửa sổ.',
+      ]],
       // 1.5.4.12: OTA only (tag ota-1.5.4.12); the ISO stays 1.5.4. Tickets H-1269, H-1273.
       ['1.5.4.12', 'Bản Xfce nhẹ thêm 31 MB, chuột phải có New ▸ Folder như sách', [
         'Bản Xfce: Trung tâm điều khiển (âm lượng, mạng, pin, lịch ở đồng hồ) được viết lại và chạy ngay trong thanh tác vụ. Máy 2 GB bớt khoảng 31 MB RAM, giao diện và cách dùng giữ nguyên. Có hiệu lực từ lần đăng nhập sau.',
@@ -872,6 +886,17 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.6.0', 'CaramOS Looks (beta): choose how your desktop looks', [
+        'CaramOS Looks comes with six desktops in light and dark: the new CaramOS, CaramOS classic, and Windows, macOS, Hyprland and Unity styles. Open it from the Start menu, pick one, then adjust the taskbar, icons or wallpaper.',
+        'Computers already on CaramOS keep the look they have. The next login offers the new one once; skip it if you like. New installs start on the new CaramOS look.',
+        'CaramOS Looks is in beta. If something is broken or feels wrong, click the question mark at the right end of the taskbar, then Send feedback.',
+        'New installs get one Welcome window: check drivers, pick a look, then choose apps in the App Center.',
+        'Control Center: the Wi-Fi and Bluetooth lists open smoothly.',
+        'The Super+V clipboard menu follows the desktop’s light or dark.',
+        'Lunar calendar: the first and the fifteenth of the month are orange everywhere.',
+        'New icons for CaramOS’s own apps.',
+        'Driver Check: buttons stay inside their card in a small window.',
+      ]],
       ['1.5.4.12', 'The Xfce edition uses 31 MB less memory, right-click has New ▸ Folder as in the textbooks', [
         'Xfce edition: the Control Center (volume, network, battery, the clock\'s calendar) was rewritten and now runs inside the panel. A 2 GB computer uses about 31 MB less memory, and it looks and works as before. Takes effect from the next login.',
         'Xfce edition: right-clicking the desktop shows New, with Folder first and then the Word, Excel and PowerPoint templates, as the Tin học textbooks teach. Vietnamese sessions read "Mới ▸ Thư mục".',
@@ -1228,8 +1253,8 @@ Object.assign(copy.vi, {
   // Anchors (#…) are sections of the home page; paths are pages of their own.
   // The header menu: a group is [label, [[text, target], …]] and opens as a list; a plain item is [text, target].
   menu: [
-    ['Sản phẩm', [['Cách hoạt động ↓', '#cach-hoat-dong'], ['Chọn bản cài ↓', '#download'], ['Tính năng', '/tinh-nang/'], ['Có gì mới', '/co-gi-moi/'], ['App Center', '/app-center/'], ['Gõ tiếng Việt', '/go-tieng-viet/'], ['Máy in', '/may-in/'], ['Chữ ký số', '/chu-ky-so/']]],
-    ['Trường học, công ty', [['Trường học', '/giao-duc/'], ['Doanh nghiệp', '/doanh-nghiep/']]],
+    ['CaramOS có gì', [['CaramOS Looks', '/caramos-looks/'], ['App Center', '/app-center/'], ['Góp ý & hỗ trợ', '/gop-y-ho-tro/'], ['Kiểm tra driver', '/kiem-tra-driver/'], ['Gõ tiếng Việt', '/go-tieng-viet/'], ['Máy in', '/may-in/'], ['Cập nhật tự động', '/cap-nhat/'], ['Chữ ký số', '/chu-ky-so/'], ['Tất cả tính năng', '/tinh-nang/'], ['Có gì mới', '/co-gi-moi/']]],
+    ['Giáo dục, doanh nghiệp', [['Giáo dục', '/giao-duc/'], ['Doanh nghiệp', '/doanh-nghiep/']]],
     ['Hỗ trợ', [['Nâng cấp bản cũ ↓', '#hoi-5'], ['Hỏi đáp', '/hoi-dap/'], ['Cộng đồng', '/cong-dong/'], ['Liên hệ', '/lien-he/'], ['Ủng hộ', '/support/']]],
     ['Tin tức', '/tin-tuc/'],
   ],
@@ -1370,7 +1395,7 @@ Object.assign(copy.vi, {
   footerLinks: [['GitHub ↗', links.repo], ['vietnamlinuxfamily.net ↗', links.vnlf]],
   footerGroups: [
     ['Sản phẩm', [['Tính năng', '/tinh-nang/'], ['Có gì mới', '/co-gi-moi/'], ['App Center', '/app-center/'], ['Gõ tiếng Việt', '/go-tieng-viet/'], ['Máy in', '/may-in/'], ['Chữ ký số', '/chu-ky-so/'], ['Hình nền Việt Nam', '/wallpapers/']]],
-    ['Trường học, công ty', [['Trường học', '/giao-duc/'], ['Doanh nghiệp', '/doanh-nghiep/']]],
+    ['Giáo dục, doanh nghiệp', [['Giáo dục', '/giao-duc/'], ['Doanh nghiệp', '/doanh-nghiep/']]],
     ['Cộng đồng', [['Tin tức', '/tin-tuc/'], ['Hỏi đáp', '/hoi-dap/'], ['Cộng đồng', '/cong-dong/'], ['Báo lỗi ↗', links.issues], ['Ủng hộ', '/support/'], ['Liên hệ', '/lien-he/']]],
   ],
   releaseScrollHint: 'Cuộn trong khung để xem các bản trước.',
@@ -1384,8 +1409,8 @@ Object.assign(copy.en, {
   },
   skip: 'Skip to the main content',
   menu: [
-    ['Product', [['How it works ↓', '#cach-hoat-dong'], ['Choose an edition ↓', '#download'], ['Features', '/en/features/'], ['What’s new', '/en/whats-new/'], ['App Center', '/en/app-center/'], ['Vietnamese typing', '/en/vietnamese-typing/'], ['Printers', '/en/printers/'], ['Digital signatures', '/en/digital-signatures/']]],
-    ['Schools, companies', [['Schools', '/en/education/'], ['Businesses', '/en/business/']]],
+    ['What’s inside', [['CaramOS Looks', '/en/caramos-looks/'], ['App Center', '/en/app-center/'], ['Feedback & Help', '/en/feedback-help/'], ['Driver Check', '/en/driver-check/'], ['Vietnamese typing', '/en/vietnamese-typing/'], ['Printers', '/en/printers/'], ['Automatic updates', '/en/updates/'], ['Digital signatures', '/en/digital-signatures/'], ['All features', '/en/features/'], ['What’s new', '/en/whats-new/']]],
+    ['Education, business', [['Education', '/en/education/'], ['Business', '/en/business/']]],
     ['Help', [['Upgrade an old version ↓', '#hoi-5'], ['FAQ', '/en/faq/'], ['Community', '/en/community/'], ['Contact', '/en/contact/'], ['Support us', '/support/']]],
     ['News', '/en/news/'],
   ],
@@ -1523,7 +1548,7 @@ Object.assign(copy.en, {
   footerLinks: [['GitHub ↗', links.repo], ['vietnamlinuxfamily.net ↗', links.vnlf]],
   footerGroups: [
     ['Product', [['Features', '/en/features/'], ['What’s new', '/en/whats-new/'], ['App Center', '/en/app-center/'], ['Vietnamese typing', '/en/vietnamese-typing/'], ['Printers', '/en/printers/'], ['Digital signatures', '/en/digital-signatures/'], ['Vietnam wallpapers', '/wallpapers/']]],
-    ['Schools, companies', [['Schools', '/en/education/'], ['Businesses', '/en/business/']]],
+    ['Education, business', [['Education', '/en/education/'], ['Business', '/en/business/']]],
     ['Community', [['News', '/en/news/'], ['FAQ', '/en/faq/'], ['Community', '/en/community/'], ['Report a bug ↗', links.issues], ['Support us', '/support/'], ['Contact', '/en/contact/']]],
   ],
   releaseScrollHint: 'Scroll inside the list for earlier releases.',
@@ -2429,6 +2454,9 @@ const info = infoCopy(links);
 for (const lang of ['vi', 'en']) {
   Object.assign(copy[lang], info[lang]);
   copy[lang].questions.faq = copy[lang].faq;
+  // CaramOS Looks, Driver Check, Feedback & Help, automatic updates (src/PartPage.jsx); the gallery is on the home page too
+  for (const [name, part] of Object.entries(partPages)) copy[lang][name] = part[lang];
+  copy[lang].lookGallery = lookGallery[lang];
 }
 
 typeset(copy.vi);
