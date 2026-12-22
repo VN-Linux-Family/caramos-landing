@@ -1223,8 +1223,8 @@ export const RELEASE_DATE = '2026-12-23';
 const [releaseYear, releaseMonth, releaseDay] = RELEASE_DATE.split('-').map(Number);
 const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
   'November', 'December'];
-const releasedVi = `${releaseDay}/${releaseMonth}/${releaseYear}`;
-const releasedEn = `${releaseDay} ${monthsEn[releaseMonth - 1]} ${releaseYear}`;
+export const releasedVi = `${releaseDay}/${releaseMonth}/${releaseYear}`;
+export const releasedEn = `${releaseDay} ${monthsEn[releaseMonth - 1]} ${releaseYear}`;
 export const photos = '/assets/photos';
 
 // The photo shown for "Việt Nam mỗi ngày": one of the 45 daily wallpapers (public/wallpapers/photos.json).

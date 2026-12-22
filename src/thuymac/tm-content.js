@@ -2,7 +2,7 @@
 // CaramOS (parts), each with a link to its own page, then Vietnam on the desktop, news, questions, download, lend a hand
 // (owner, 21/12/2026: show what CaramOS has; no numbered steps). Vietnamese is written first; English is written on its
 // own, never translated. Only what is true and checked. Links and numbers that other pages share stay in content.js.
-import { VERSION, copy } from '../content.js';
+import { VERSION, copy, releasedEn, releasedVi } from '../content.js';
 
 // The newest update comes from the release notes (content.js), so a release only adds its note there: [version, title],
 // the news band's "latest update" line.
@@ -149,7 +149,7 @@ export const tm = {
     },
     download: {
       title: ['Tải CaramOS', 'miễn phí'],
-      sub: `CaramOS ${VERSION}, phát hành 3/12/2026. Hai bản có tính năng như nhau. Máy yếu và phòng máy trường học nên chọn Xfce.`,
+      sub: `CaramOS ${VERSION}, phát hành ${releasedVi}. Hai bản có tính năng như nhau. Máy yếu và phòng máy trường học nên chọn Xfce.`,
       cinnamon: ['Tải bản Cinnamon', '3,0 GB · máy từ 4 GB RAM'],
       xfce: ['Tải bản Xfce', '2,9 GB · máy 2 GB RAM, phòng máy'],
       sha: 'Kiểm mã SHA256:',
@@ -305,7 +305,7 @@ export const tm = {
     },
     download: {
       title: ['Download CaramOS', 'for free'],
-      sub: `CaramOS ${VERSION}, released on 3 December 2026. Both editions have the same features. Choose Xfce for older computers.`,
+      sub: `CaramOS ${VERSION}, released on ${releasedEn}. Both editions have the same features. Choose Xfce for older computers.`,
       cinnamon: ['Download Cinnamon', '3.0 GB · 4 GB of RAM or more'],
       xfce: ['Download Xfce', '2.9 GB · 2 GB of RAM or more'],
       sha: 'Check SHA256:',
