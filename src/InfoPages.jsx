@@ -117,7 +117,7 @@ export function FeaturesPage({ lang }) {
     feature('driver-check'), feature('app-center'), windows,
     feature('control-center'), feature('island-dock'), feature('look'), block('lunar'), templates,
     update, feature('help'),
-  ];
+  ].filter((item) => f.pains[item.id]);
   return <InfoShell t={t} page="tour" lang={lang}>
     <PageHead title={f.title} lead={f.lead} pain={f.pain} lang={lang} />
     <FeatureIndex groups={f.index} label={f.navLabel} />
@@ -170,7 +170,7 @@ export function CommunityPage({ lang }) {
     <PageHead title={g.title} lead={g.lead} pain={g.pain} lang={lang} />
     <section className="section" id="channels" aria-labelledby="channels-title">
       <SectionHead id="channels-title" title={g.channelsTitle} lead={g.channelsLead} />
-      <Channels t={t} order={['facebook', 'telegram', 'discord', 'website', 'apps', 'mirror']} />
+      <Channels t={t} order={lang === 'en' ? ['discord', 'telegram', 'facebook', 'website', 'apps'] : ['facebook', 'telegram', 'discord', 'website', 'apps', 'mirror']} />
     </section>
     <section className="section" id="source-code" aria-labelledby="source-code-title">
       <SectionHead id="source-code-title" title={g.codeTitle}>

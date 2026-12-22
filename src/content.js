@@ -8,6 +8,7 @@ import { typingCopy } from './typing-content.js';
 import { printersCopy } from './printers-content.js';
 import { appCenterCopy } from './appcenter-content.js';
 import { infoCopy } from './info-content.js';
+import { partPages, lookGallery } from './parts-content.js';
 
 export { VERSION };
 
@@ -311,6 +312,19 @@ export const copy = {
     releaseScrollHint: 'Cuộn để xem các bản trước ↓',
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
+      // 1.6.0: OTA (tag v1.6.0) and new ISOs. CaramOS Looks ships as a beta (owner, 22/12/2026). At the release also change
+      // server/release.js VERSION, RELEASE_DATE, the ISO sizes and the link preview.
+      ['1.6.0', 'CaramOS Looks (beta): đổi giao diện theo ý thích', [
+        'CaramOS Looks có sáu giao diện, sáng và tối: CaramOS mới, CaramOS cổ điển, kiểu Windows, macOS, Hyprland và Unity. Mở CaramOS Looks trong menu Start để chọn, rồi chỉnh thêm thanh tác vụ, biểu tượng, hình nền.',
+        'Máy đang chạy CaramOS giữ nguyên giao diện. Lần đăng nhập sau có một lời mời dùng thử, không thích thì bỏ qua. Máy cài mới mở lên bằng giao diện CaramOS mới.',
+        'CaramOS Looks đang là bản beta. Thấy lỗi hay chỗ chưa ưng, bấm dấu hỏi ở góc phải thanh tác vụ rồi chọn Góp ý.',
+        'Máy cài mới có một cửa sổ Chào mừng: xem driver, chọn giao diện, rồi mở App Center để chọn ứng dụng.',
+        'Control Center: danh sách Wi-Fi và Bluetooth mở mượt hơn.',
+        'Bảng Super+V (những gì đã sao chép) tối hoặc sáng theo giao diện của máy.',
+        'Lịch âm: mùng một và ngày rằm có màu cam ở mọi chỗ.',
+        'Các ứng dụng của CaramOS có biểu tượng mới.',
+        'Kiểm tra driver: các nút không còn tràn ra ngoài khung khi thu nhỏ cửa sổ.',
+      ]],
       // 1.5.4.12: OTA only (tag ota-1.5.4.12); the ISO stays 1.5.4. Tickets H-1269, H-1273.
       ['1.5.4.12', 'Bản Xfce nhẹ thêm 31 MB, chuột phải có New ▸ Folder như sách', [
         'Bản Xfce: Trung tâm điều khiển (âm lượng, mạng, pin, lịch ở đồng hồ) được viết lại và chạy ngay trong thanh tác vụ. Máy 2 GB bớt khoảng 31 MB RAM, giao diện và cách dùng giữ nguyên. Có hiệu lực từ lần đăng nhập sau.',
@@ -724,11 +738,11 @@ export const copy = {
     features: [
       {
         id: 'app-center', tab: 'Apps', tag: 'New in 1.3.0',
-        title: 'Zalo, Chrome and an office suite, one click away',
+        title: 'Chrome, VS Code, an office suite: one click away',
         lead: 'At the first login, the App Center opens with the usual apps, in groups. Tick the ones you want, click Install once, then keep using the computer while CaramOS downloads and installs them.',
         points: [
-          'Office suites: ONLYOFFICE, CHITUP Office (made in Vietnam), WPS Office or LibreOffice, each of which opens Word and Excel files. Browsers: Chrome, Cốc Cốc, Edge, Brave, Firefox.',
-          'Chat: Zalo, Telegram, Zoom, Teams for Linux and Discord. The first time Zalo opens, scan its QR code with Zalo on your phone to sign in.',
+          'Office suites: ONLYOFFICE, WPS Office or LibreOffice, each of which opens Word and Excel files. Browsers: Chrome, Edge, Brave, Firefox.',
+          'Chat and meetings: Telegram, Discord, Signal, Slack, Zoom and Teams for Linux.',
           'Every app lists its strengths, weaknesses, size and source (Flathub, the Ubuntu archive or a downloaded package), so you can pick what suits your computer.',
           'Remove an app with the Remove button next to its name. The App Center opens again from the Desktop or the menu.',
           'Since App Center 1.0, Installed shows everything on the computer by plain names, with disk space, memory and background services. The App Center asks before removing anything and will not remove what the computer needs to run.',
@@ -736,7 +750,7 @@ export const copy = {
           'Can’t find an app? Click Ask for an app. The Vietnam Linux Family community looks for it; when there is an answer the App Center tells you, and if the app is there you install it right away.',
           'History of installs and removals, Cleanup to win back disk space, Startup apps, Running now, and Back up apps to reinstall them on a new computer. Type the job, like “classroom management”, and search finds the app.',
         ],
-        media: { type: 'single', main: [`${shots}/app-center-store-150.webp`, 'The App Center: apps by section, Office, Education and more, each with its size and an Install button; the sections are on the left'] },
+        media: { type: 'single', main: ['/assets/shots/en/app-center.webp', 'The App Center: a search for music apps, each with an Install button, and the installed apps with a Remove item'] },
         link: ['Find more apps in the VNLF app directory', links.apps],
       },
       {
@@ -749,7 +763,7 @@ export const copy = {
           'Not online yet? Driver Check explains how to use a network cable, share a phone’s connection over USB, or install the driver straight from the CaramOS USB stick.',
           'Still stuck? Click Ask for help, and the VNLF community gets your message with the computer’s hardware details.',
         ],
-        media: { type: 'single', main: [`${shots}/driver-check.webp`, 'Driver Check in a live USB session, in Vietnamese, reporting that this computer works well with CaramOS, with the state of Wi-Fi, wired network, graphics, sound, Bluetooth and webcam'] },
+        media: { type: 'single', main: ['/assets/shots/en/driver-check.webp', 'Driver Check: one computer missing its NVIDIA driver, with an install button, and one with every driver in place (sample hardware)'] },
       },
       // The Update Center block (automatic updates since 1.5.0) is in whatsNew for now.
       {
@@ -767,21 +781,21 @@ export const copy = {
       {
         id: 'help', tab: 'Help', tag: 'New in 1.3.0',
         title: 'Stuck? Ask from the taskbar',
-        lead: 'Click the Feedback & Help question mark at the right end of the taskbar to ask for help, report a bug or send feedback. Your message goes straight to the Vietnam Linux Family community, and people there answer in Vietnamese.',
+        lead: 'Click the Feedback & Help question mark at the right end of the taskbar to ask for help, report a bug or send feedback. Your message goes straight to the people who make CaramOS.',
         points: [
           'Attach screenshots (private parts can be blurred) or videos of up to a minute, made smaller and without location data.',
           'With your consent, the message carries the hardware details and the Driver Check results, without user names, the computer’s name or IP addresses.',
           'Follow your requests and get notified when someone answers.',
           'VNLF reviews requests before publishing; your contact details stay private.',
         ],
-        media: { type: 'stack', main: [`${shots}/help-form.webp`, 'The Feedback & Help window'], overlay: [`${shots}/help-menu.webp`, 'The Feedback & Help menu with the state of each request'] },
+        media: { type: 'single', main: ['/assets/shots/en/feedback-help.webp', 'Feedback & Help: a question being written, next to a list of answered requests'] },
       },
       {
         id: 'island-dock', tab: 'Taskbar', tag: 'Desktop', wide: true,
         title: 'A taskbar that feels like Windows',
         lead: 'The taskbar is split into three rounded islands: the Start Menu on the left, your apps in the middle, the clock and quick settings on the right. Anyone used to Windows knows where to click.',
         points: [
-          'Left island: the Start Menu finds apps in Vietnamese, even typed without accents; hold Ctrl and roll the mouse wheel to resize its icons.',
+          'Left island: the Start menu finds apps, files and settings as you type; hold Ctrl and roll the mouse wheel to resize its icons.',
           'Middle island: pinned and running apps, with a small dot under the open ones; in the middle or on the left, as you choose in the Control Center’s Taskbar tile.',
           'Right island: system tray, input method, clock, Control Center and Feedback & Help.',
         ],
@@ -836,9 +850,8 @@ export const copy = {
     extrasTab: 'Little extras',
     extras: [
       ['palette', 'CaramOS wallpapers', 'Five wallpapers drawn for CaramOS, following light and dark mode.', 'Look'],
-      ['camera', 'Quick screenshots', 'PrtSc copies the whole screen to the clipboard, ready for Ctrl+V in Zalo or Word. Super+Shift+S opens Flameshot to pick an area, draw, blur and save.', 'Tools'],
+      ['camera', 'Quick screenshots', 'PrtSc copies the whole screen to the clipboard, ready for Ctrl+V. Super+Shift+S opens Flameshot to pick an area, draw, blur and save.', 'Tools'],
       ['shield', 'CaramOS boot menu', 'The boot menu, the splash screen and the GRUB menu of dual-boot computers all carry the CaramOS look.', 'Boot'],
-      ['locale', 'Vietnamese language, time and dates', 'The Vietnamese language, the Asia/Ho_Chi_Minh time zone, Vietnamese date formats and fonts, set from the start.', 'Vietnamese'],
     ],
     ecosystemTitle: 'VNLF ecosystem',
     ecosystemLead:
@@ -874,6 +887,17 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.6.0', 'CaramOS Looks (beta): choose how your desktop looks', [
+        'CaramOS Looks comes with six desktops in light and dark: the new CaramOS, CaramOS classic, and Windows, macOS, Hyprland and Unity styles. Open it from the Start menu, pick one, then adjust the taskbar, icons or wallpaper.',
+        'Computers already on CaramOS keep the look they have. The next login offers the new one once; skip it if you like. New installs start on the new CaramOS look.',
+        'CaramOS Looks is in beta. If something is broken or feels wrong, click the question mark at the right end of the taskbar, then Send feedback.',
+        'New installs get one Welcome window: check drivers, pick a look, then choose apps in the App Center.',
+        'Control Center: the Wi-Fi and Bluetooth lists open smoothly.',
+        'The Super+V clipboard menu follows the desktop’s light or dark.',
+        'Lunar calendar: the first and the fifteenth of the month are orange everywhere.',
+        'New icons for CaramOS’s own apps.',
+        'Driver Check: buttons stay inside their card in a small window.',
+      ]],
       ['1.5.4.12', 'The Xfce edition uses 31 MB less memory, right-click has New ▸ Folder as in the textbooks', [
         'Xfce edition: the Control Center (volume, network, battery, the clock\'s calendar) was rewritten and now runs inside the panel. A 2 GB computer uses about 31 MB less memory, and it looks and works as before. Takes effect from the next login.',
         'Xfce edition: right-clicking the desktop shows New, with Folder first and then the Word, Excel and PowerPoint templates, as the Tin học textbooks teach. Vietnamese sessions read "Mới ▸ Thư mục".',
@@ -1157,7 +1181,7 @@ export const copy = {
     galleryTitle: 'From the boot menu to the desktop',
     gallery: [
       [`${shots}/boot-menu-131.webp`, 'The CaramOS boot menu', 'The boot menu lets you try CaramOS or install it.'],
-      [`${shots}/start-menu-131.webp`, 'The CaramOS Start Menu', 'The Start Menu finds apps in Vietnamese, even typed without accents.'],
+      [`${shots}/start-menu-131.webp`, 'The CaramOS Start Menu', 'The Start menu finds apps, files and settings as you type.'],
     ],
     downloadTitle: `Download CaramOS ${VERSION}`,
     downloadLead:
@@ -1177,7 +1201,7 @@ export const copy = {
       ['telegram', 'Telegram', 'Announcements and quick chat with the community.', 't.me/vietnamlinuxfamily', 'Community', links.telegram],
       ['discord', 'Discord', 'Technical questions and project work, in separate channels.', 'discord.gg/gVAJDUMC2n', 'Community', links.discord],
       ['facebook', 'Facebook', 'A group for questions, tips and community news.', 'facebook.com/groups/vietnamlinuxcommunity', 'Community', links.facebook],
-      ['apps', 'VNLF app directory', 'A Vietnamese-language Linux app directory; Find apps in the App Center searches it.', 'apps.vietnamlinuxfamily.net', 'Apps', links.apps],
+      ['apps', 'VNLF app directory', 'A Linux app directory with reviews; Find apps in the App Center searches it.', 'apps.vietnamlinuxfamily.net', 'Apps', links.apps],
       ['mirror', 'Mirror', 'The repository behind the mirror servers that distribute VNLF’s files.', 'GitHub: mirror', 'Infra', links.mirror],
     ],
     openSource: [
@@ -1195,12 +1219,12 @@ export const copy = {
 
 export const SITE = 'https://caramos.vietnamlinuxfamily.net';
 // The day VERSION is released: the JSON-LD's datePublished, llms.txt and the hero's last fact.
-export const RELEASE_DATE = '2026-12-03';
+export const RELEASE_DATE = '2026-12-23';
 const [releaseYear, releaseMonth, releaseDay] = RELEASE_DATE.split('-').map(Number);
 const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
   'November', 'December'];
-const releasedVi = `${releaseDay}/${releaseMonth}/${releaseYear}`;
-const releasedEn = `${releaseDay} ${monthsEn[releaseMonth - 1]} ${releaseYear}`;
+export const releasedVi = `${releaseDay}/${releaseMonth}/${releaseYear}`;
+export const releasedEn = `${releaseDay} ${monthsEn[releaseMonth - 1]} ${releaseYear}`;
 export const photos = '/assets/photos';
 
 // The photo shown for "Việt Nam mỗi ngày": one of the 45 daily wallpapers (public/wallpapers/photos.json).
@@ -1225,14 +1249,14 @@ Object.assign(copy.vi, {
     title: `Linux cho người Việt: CaramOS ${VERSION}, hệ điều hành miễn phí`,
     description: 'CaramOS là Linux cho người Việt, miễn phí và dựa trên Linux Mint. Cài xong là gõ tiếng Việt được, Zalo cài bằng một nút. Bản Xfce chạy cả trên máy cũ 2 GB RAM.',
     // The link preview (scripts/prerender.mjs ogImage) of every page.
-    ogAlt: 'Ảnh giới thiệu CaramOS 1.5.4, Linux cho người Việt: máy tự cập nhật, có âm lịch, chuyển từ Windows sang dễ hơn. Bên cạnh là cửa sổ Chọn ứng dụng cho máy ở lần đăng nhập đầu tiên.',
+    ogAlt: 'Ảnh giới thiệu CaramOS 1.6.0, Linux cho người Việt: màn hình CaramOS mới, bên dưới là kiểu Windows, macOS và Hyprland trong CaramOS Looks.',
   },
   skip: 'Bỏ qua, tới nội dung chính',
   // Anchors (#…) are sections of the home page; paths are pages of their own.
   // The header menu: a group is [label, [[text, target], …]] and opens as a list; a plain item is [text, target].
   menu: [
-    ['Sản phẩm', [['Cách hoạt động ↓', '#cach-hoat-dong'], ['Chọn bản cài ↓', '#download'], ['Tính năng', '/tinh-nang/'], ['Có gì mới', '/co-gi-moi/'], ['App Center', '/app-center/'], ['Gõ tiếng Việt', '/go-tieng-viet/'], ['Máy in', '/may-in/'], ['Chữ ký số', '/chu-ky-so/']]],
-    ['Trường học, công ty', [['Trường học', '/giao-duc/'], ['Doanh nghiệp', '/doanh-nghiep/']]],
+    ['CaramOS có gì', [['CaramOS Looks', '/caramos-looks/'], ['App Center', '/app-center/'], ['Góp ý & hỗ trợ', '/gop-y-ho-tro/'], ['Kiểm tra driver', '/kiem-tra-driver/'], ['Gõ tiếng Việt', '/go-tieng-viet/'], ['Máy in', '/may-in/'], ['Cập nhật tự động', '/cap-nhat/'], ['Chữ ký số', '/chu-ky-so/'], ['Tất cả tính năng', '/tinh-nang/'], ['Có gì mới', '/co-gi-moi/']]],
+    ['Giáo dục, doanh nghiệp', [['Giáo dục', '/giao-duc/'], ['Doanh nghiệp', '/doanh-nghiep/']]],
     ['Hỗ trợ', [['Nâng cấp bản cũ ↓', '#hoi-5'], ['Hỏi đáp', '/hoi-dap/'], ['Cộng đồng', '/cong-dong/'], ['Liên hệ', '/lien-he/'], ['Ủng hộ', '/support/']]],
     ['Tin tức', '/tin-tuc/'],
   ],
@@ -1373,7 +1397,7 @@ Object.assign(copy.vi, {
   footerLinks: [['GitHub ↗', links.repo], ['vietnamlinuxfamily.net ↗', links.vnlf]],
   footerGroups: [
     ['Sản phẩm', [['Tính năng', '/tinh-nang/'], ['Có gì mới', '/co-gi-moi/'], ['App Center', '/app-center/'], ['Gõ tiếng Việt', '/go-tieng-viet/'], ['Máy in', '/may-in/'], ['Chữ ký số', '/chu-ky-so/'], ['Hình nền Việt Nam', '/wallpapers/']]],
-    ['Trường học, công ty', [['Trường học', '/giao-duc/'], ['Doanh nghiệp', '/doanh-nghiep/']]],
+    ['Giáo dục, doanh nghiệp', [['Giáo dục', '/giao-duc/'], ['Doanh nghiệp', '/doanh-nghiep/']]],
     ['Cộng đồng', [['Tin tức', '/tin-tuc/'], ['Hỏi đáp', '/hoi-dap/'], ['Cộng đồng', '/cong-dong/'], ['Báo lỗi ↗', links.issues], ['Ủng hộ', '/support/'], ['Liên hệ', '/lien-he/']]],
   ],
   releaseScrollHint: 'Cuộn trong khung để xem các bản trước.',
@@ -1381,14 +1405,14 @@ Object.assign(copy.vi, {
 
 Object.assign(copy.en, {
   seo: {
-    title: `Linux for Vietnamese users: CaramOS ${VERSION}, a free OS`,
-    description: 'CaramOS is Linux for Vietnamese users: free, based on Linux Mint, with Vietnamese typing ready after install and Zalo one click away. Xfce runs on old 2 GB PCs.',
-    ogAlt: 'Banner for CaramOS 1.5.4, Linux for Vietnamese users: it updates itself, shows lunar dates and makes moving from Windows easier. Beside it, the App Center’s app picker at the first login, in Vietnamese.',
+    title: `CaramOS ${VERSION}: a free Linux desktop that feels familiar`,
+    description: 'A free Linux desktop based on Linux Mint. Windows, macOS and Hyprland looks, one-click apps, a driver check and background updates. Runs on 2 GB of RAM.',
+    ogAlt: 'Banner for CaramOS 1.6.0: the new CaramOS desktop, with the Windows, macOS and Hyprland styles of CaramOS Looks below it, in Vietnamese.',
   },
   skip: 'Skip to the main content',
   menu: [
-    ['Product', [['How it works ↓', '#cach-hoat-dong'], ['Choose an edition ↓', '#download'], ['Features', '/en/features/'], ['What’s new', '/en/whats-new/'], ['App Center', '/en/app-center/'], ['Vietnamese typing', '/en/vietnamese-typing/'], ['Printers', '/en/printers/'], ['Digital signatures', '/en/digital-signatures/']]],
-    ['Schools, companies', [['Schools', '/en/education/'], ['Businesses', '/en/business/']]],
+    ['What’s inside', [['CaramOS Looks', '/en/caramos-looks/'], ['App Center', '/en/app-center/'], ['Feedback & Help', '/en/feedback-help/'], ['Driver Check', '/en/driver-check/'], ['Printers', '/en/printers/'], ['Automatic updates', '/en/updates/'], ['Vietnamese typing', '/en/vietnamese-typing/'], ['All features', '/en/features/'], ['What’s new', '/en/whats-new/']]],
+    ['Education, business', [['Education', '/en/education/'], ['Business', '/en/business/']]],
     ['Help', [['Upgrade an old version ↓', '#hoi-5'], ['FAQ', '/en/faq/'], ['Community', '/en/community/'], ['Contact', '/en/contact/'], ['Support us', '/support/']]],
     ['News', '/en/news/'],
   ],
@@ -1402,7 +1426,7 @@ Object.assign(copy.en, {
   projectRepoLink: 'Open CaramOS on GitHub',
   partners: {
     title: 'Partners',
-    lead: 'Software made in Vietnam that runs on CaramOS.',
+    lead: 'Companies that bring their software to CaramOS.',
     items: [
       ['CHITUP Office', 'https://chitup.com/', '/assets/partners/chitup-office-mono.svg', 6564, 1228],
       ['skyPC', 'https://theskypc.com/en', '/assets/partners/skypc-mono.png', 804, 238],
@@ -1448,7 +1472,7 @@ Object.assign(copy.en, {
       points: [
         'The teacher watches, locks and controls the pupils\' computers. Pupils join with a 6-digit code.',
         'The Xfce edition runs on 2 GB of RAM, using about 610 MB right after boot.',
-        'An English interface with the words of the Tin học textbooks, and New ▸ Folder on right-click.',
+        'An English interface, and a file manager with a folder tree.',
         '17 learning apps in the App Center, such as GCompris, Scratch 3, Thonny and GeoGebra, one click to install.',
       ],
       link: 'See Linux for schools',
@@ -1479,7 +1503,7 @@ Object.assign(copy.en, {
   },
   compare: {
     tab: 'Compared with Mint',
-    title: 'How is CaramOS different from stock Linux Mint?',
+    title: 'How is CaramOS different from Linux Mint?',
     lead: 'CaramOS is based on Linux Mint 22.3. We measured the Cinnamon edition of both on the same virtual machine (4 cores, 6 GB of RAM), RAM 5 minutes after boot.',
     head: ['', 'CaramOS', 'Linux Mint 22.3'],
     rows: [
@@ -1493,20 +1517,20 @@ Object.assign(copy.en, {
   faq: {
     title: 'Common questions about CaramOS',
     items: [
-      ['What is CaramOS?', 'CaramOS is Linux for Vietnamese users, a free and open-source (GPL-3.0) operating system made by the Vietnam Linux Family community. It is based on Linux Mint 22.3 and Ubuntu 24.04 LTS. Once installed, it has Vietnamese, the Lotus input method, an App Center that installs apps with one click, Driver Check and an Update Center.'],
+      ['What is CaramOS?', 'A free and open-source (GPL-3.0) Linux desktop, made in Vietnam by the Vietnam Linux Family community. It is based on Linux Mint 22.3 and Ubuntu 24.04 LTS, and adds its own desktop looks, an App Center that installs apps with one click, Driver Check and background updates.'],
       ['Does CaramOS cost anything?', 'No. CaramOS is free and open source under the GPL-3.0, at home, at school or at a company. Downloading, installing and updating cost nothing. The source code is public on GitHub.'],
       ['Which edition for a slow or old computer with 2 GB of RAM?', 'The Xfce edition. Right after boot, Task Manager shows about 610 MB of RAM on a 2 GB computer, about 170 MB less than the Cinnamon edition. Computers with 4 GB of RAM or more take Cinnamon. On an old computer, try CaramOS from a USB stick first, so Driver Check can tell you which drivers are missing.'],
       ['What does the computer need?', 'A 64-bit computer that boots with UEFI or BIOS. 2 GB of RAM for the Xfce edition, 4 GB recommended. 20 GB of free disk space, and a USB stick of 4 GB or more to install from.'],
-      ['Can Linux show and type Vietnamese?', 'On CaramOS, yes, right after installing. The Cinnamon edition has a Vietnamese interface; on Xfce, choose Vietnamese at install. The Lotus input method is on with Telex. Ctrl+Shift switches between Vietnamese and English, and the tray shows a V for Vietnamese and a boxed A for English. VNI is picked in Cài đặt Lotus ▸ Tổng quan ▸ Kiểu gõ.', ['Read the guide to Vietnamese typing on Linux', '/en/vietnamese-typing/']],
-      ['Can Linux run Zalo?', 'On CaramOS, yes. The App Center installs Zalo for Linux with one click. The first time it opens, you sign in by scanning its QR code with Zalo on your phone. This Zalo is packaged by the community, not released by Zalo, and the App Center says so.'],
-      ['Can I bring my files over from Windows?', 'Yes. Open the menu and look for Windows Data Transfer. It copies documents, pictures, the files received in Zalo, browser bookmarks, Outlook mail and fonts from the Windows disk, the old computer’s disk or a shared folder on the network, and changes nothing on the Windows side. For old documents typed in TCVN3 or VNI fonts, right-click the file and choose Convert to Unicode.'],
+      ['Is it in English?', 'Yes. Pick “CaramOS (English)” when the USB stick starts: the desktop, the installer and the CaramOS apps are in English. Other languages can be chosen in the installer; the desktop follows them where Linux Mint is translated, while CaramOS’s own apps are in English and Vietnamese. To type Vietnamese, press Ctrl+Shift to turn on the built-in input method.', ['Typing Vietnamese on Linux', '/en/vietnamese-typing/']],
+      ['Which chat and meeting apps can I install?', 'Telegram, Discord, Signal, Slack, Zoom, Teams for Linux and more are in the App Center, one click each. Services without a Linux app usually work in the browser.'],
+      ['Can I bring my files over from Windows?', 'Yes. Open the menu and look for Windows Data Transfer. It copies documents, pictures, browser bookmarks, Outlook mail and fonts from the Windows disk, the old computer’s disk or a shared folder on the network, and changes nothing on the Windows side.'],
       ['Can I try it before installing?', 'Yes. Write the ISO to a USB stick and start the computer from it; trying CaramOS does not touch the hard disk. Driver Check tells you whether the computer suits CaramOS. To install, click the Install CaramOS icon on the Desktop.'],
-      ['Does CaramOS update itself?', 'Yes, since 1.5.0. The computer checks for a new CaramOS version every day, installs it while you work and tells you when it is done. It waits on a metered connection, on battery under 50% without the charger, when the disk is almost full, or while another program installs software. To update by hand, turn off Automatic updates in the Update Center (needs an administrator password). Ubuntu and Linux Mint fixes still install from the Update Manager as before.'],
+      ['Does CaramOS update itself?', 'Yes, since 1.5.0. The computer checks for a new CaramOS version every day, installs it while you work and tells you when it is done. It waits on a metered connection, on battery under 50% without the charger, when the disk is almost full, or while another program installs software. To update by hand, turn off Automatic updates in the Update Center (needs an administrator password). Since 1.5.4.9, Ubuntu and Linux Mint fixes install in the background too, with a switch of their own.'],
       ['How do I upgrade an older CaramOS?', 'Computers on CaramOS 1.0.2 or later have the Update Center. When a new version is out, click Update; nothing is reinstalled and your data stays. From 1.5.0 on, new versions install themselves. Computers still on 1.0.1 run the Update Center installer once; the command is in the upgrade question on the home page.', ['See the upgrade commands', '/en/#hoi-5']],
       ['Do Canon printers work?', 'Plug in a Canon CAPT laser printer such as the LBP2900, LBP3300 or LBP6300dn, and Driver Check recognizes it and installs the driver with one click. Canon PIXMA inkjets and other brands use the drivers already in CaramOS, added from Printers.', ['See the Printers on Linux page', '/en/printers/']],
-      ['Can CaramOS replace Windows?', 'Yes, for everyday work such as Zalo, the web, documents and spreadsheets, online meetings and films. The taskbar, the Start Menu and shortcuts such as Super+L and PrtSc work as on Windows. Windows-only software, such as Photoshop, AutoCAD or games with anti-cheat, does not run on CaramOS.'],
+      ['Can CaramOS replace Windows?', 'For everyday work, yes: the web, documents and spreadsheets, online meetings, music and films. The taskbar, the Start menu and shortcuts such as Super+L and PrtSc work as on Windows. Windows-only software, such as Photoshop, AutoCAD or games with anti-cheat, does not run on CaramOS.'],
       ['Windows 10 support has ended. Can I move to CaramOS?', 'Yes. Windows 10 support ended on 14 October 2025. Home computers keep getting security fixes only through Microsoft’s Extended Security Updates (ESU), which you have to enrol in and which end on 12 October 2027. Many older computers cannot move to Windows 11, which needs TPM 2.0 and a recent CPU. CaramOS is free, runs on 2 GB of RAM and gets security updates until 2029.'],
-      ['Can Linux open Word and Excel files?', 'Yes. On CaramOS, Word, Excel and PowerPoint files open in ONLYOFFICE, CHITUP Office, WPS Office or LibreOffice, each installed from the App Center with one click. Opening a Word file before an office suite is installed offers to install one. The Carlito font matches Calibri letter for letter in width, so documents from Windows keep their layout.'],
+      ['Can Linux open Word and Excel files?', 'Yes. On CaramOS, Word, Excel and PowerPoint files open in ONLYOFFICE, LibreOffice or WPS Office, each installed from the App Center with one click. Opening a Word file before an office suite is installed offers to install one. The Carlito font matches Calibri letter for letter in width, so documents from Windows keep their layout.'],
       ['Does installing Linux erase my data?', 'Trying it from a USB stick does not, because the live session leaves the hard disk alone. When installing, choosing to erase the disk deletes everything on it; the installer also offers other ways to install. Whichever you choose, copy your important files to a USB stick or another disk first.'],
       ['Is AI used to make CaramOS?', 'Yes. CaramOS is made by the Vietnam Linux Family (VNLF) community. Since October 2026, VNLF has used Claude, an AI model made by Anthropic, for the work it is given: writing code, testing in virtual machines, and drafting release notes, posts and videos. People at VNLF decide what CaramOS does, review Claude’s work and decide when each version is released. Most commits written with Claude carry a Co-Authored-By: Claude line on GitHub, and the README has a section about it.'],
     ],
@@ -1522,11 +1546,11 @@ Object.assign(copy.en, {
   downloadAll: 'All files of this release',
   copyCommand: 'Copy',
   copiedCommand: 'Copied',
-  footerNote: 'CaramOS, Linux for Vietnamese users, is a Vietnam Linux Family project, licensed under the GPL-3.0.',
+  footerNote: 'CaramOS is a free Linux desktop made in Vietnam by Vietnam Linux Family, under the GPL-3.0 licence.',
   footerLinks: [['GitHub ↗', links.repo], ['vietnamlinuxfamily.net ↗', links.vnlf]],
   footerGroups: [
     ['Product', [['Features', '/en/features/'], ['What’s new', '/en/whats-new/'], ['App Center', '/en/app-center/'], ['Vietnamese typing', '/en/vietnamese-typing/'], ['Printers', '/en/printers/'], ['Digital signatures', '/en/digital-signatures/'], ['Vietnam wallpapers', '/wallpapers/']]],
-    ['Schools, companies', [['Schools', '/en/education/'], ['Businesses', '/en/business/']]],
+    ['Education, business', [['Education', '/en/education/'], ['Business', '/en/business/']]],
     ['Community', [['News', '/en/news/'], ['FAQ', '/en/faq/'], ['Community', '/en/community/'], ['Report a bug ↗', links.issues], ['Support us', '/support/'], ['Contact', '/en/contact/']]],
   ],
   releaseScrollHint: 'Scroll inside the list for earlier releases.',
@@ -1637,7 +1661,7 @@ Object.assign(copy.en, {
           'Your wallpaper, your icon colour and the applets you removed stay as you set them.',
           'To update by hand as before, open the Update Center and turn off Automatic updates (needs an administrator password).',
         ],
-        media: { type: 'single', main: [`${shots}/update-center-auto-150.webp`, 'The Update Center listing the changes of a new version, with the Automatic updates switch turned on below'] },
+        media: { type: 'single', main: ['/assets/shots/en/updates.webp', 'The Update Center: CaramOS is up to date, with automatic updates and system fixes switched on'] },
         link: ['How to upgrade an older CaramOS', '#hoi-5'],
       },
       {
@@ -1646,9 +1670,9 @@ Object.assign(copy.en, {
         lead: 'The Windows Data Transfer app copies documents, pictures, bookmarks, Outlook mail and fonts from the old computer to this one. It only copies, and changes nothing on the Windows side.',
         points: [
           'From the Windows disk of this computer, the old computer’s disk on a USB adapter, or a shared folder of the old computer on the network.',
-          'Desktop, Documents, Pictures, Downloads, Music, Videos and the files received in Zalo go into the matching folders. A file whose name is taken gets “(2)” in its name, so nothing is overwritten.',
-          'Chrome, Edge and Cốc Cốc bookmarks come together in one file to import into Firefox. Outlook mail (.pst) opens in Thunderbird. Fonts you installed on Windows are installed again. Last, you pick the typing method you know: Telex or VNI.',
-          'Windows-only software, such as MISA SME or HTKK, works through Remmina: install it from the App Center’s “For your company” step, then open the company’s Windows Pro or Windows Server computer right on CaramOS.',
+          'Desktop, Documents, Pictures, Downloads, Music and Videos go into the matching folders. A file whose name is taken gets “(2)” in its name, so nothing is overwritten.',
+          'Chrome and Edge bookmarks come together in one file to import into Firefox. Outlook mail (.pst) opens in Thunderbird. Fonts you installed on Windows are installed again.',
+          'Still need a Windows-only program? Remmina, in the App Center, opens a Windows Pro or Windows Server computer in a window on CaramOS.',
           'Not sure an office computer runs CaramOS? Try it from the USB stick and click Save report in Driver Check to keep the results as a web page.',
         ],
         media: { type: 'single', main: [`${shots}/windows-transfer-150.webp`, 'Windows Data Transfer: picking Desktop, Documents, Pictures, Downloads, Music, Videos, the Zalo files and the browser bookmarks to copy'] },
@@ -1695,7 +1719,7 @@ Object.assign(copy.en, {
       ['A new look for the Update Center and the App Center', 'Both apps now match the look of the rest of the system. The App Center finds apps even when you type without accents.'],
       ['Lighter apps on modest computers', 'With 4 GB of RAM or less, or without a graphics driver, the App Center, Driver Check, Feedback & Help and Computer Lab each use 52–79 MB less RAM.'],
       ['A “For your company” step in the App Center', 'It has CaramOS Business, free, to manage staff computers on the office network, and Remmina to use a Windows computer remotely.', '/en/business/'],
-      ['Show desktop, PrtSc and the Trash as on Windows', 'Click the right edge of the taskbar to show the desktop. PrtSc copies the whole screen to the clipboard, ready to paste into Zalo or Word. The Trash sits on the desktop. Since 1.5.1.'],
+      ['Show desktop, PrtSc and the Trash as on Windows', 'Click the right edge of the taskbar to show the desktop. PrtSc copies the whole screen to the clipboard, ready to paste anywhere. The Trash sits on the desktop. Since 1.5.1.'],
       ['One-click installs from the apps website', 'On apps.vietnamlinuxfamily.net, Install on CaramOS opens the App Center on that app, ready to install. Since 1.5.2.'],
     ],
     moreLink: 'See Linux for businesses',
@@ -2024,7 +2048,7 @@ Object.assign(copy.en, {
     hero: {
       pain: 'A 2 GB computer lab crawling on Windows',
       title: 'Linux for schools, even on 2 GB computers',
-      lead: 'CaramOS is free on every computer in a school computer lab, lab management software included. The teacher watches and controls the pupils’ computers from their own, over the school network. Learning apps install with one click, and the interface uses the words of the Tin học textbooks.',
+      lead: 'CaramOS is free on every computer in a school computer lab, lab management software included. The teacher watches and controls the pupils’ computers from their own, over the school network. Learning apps install with one click.',
       download: 'Download Xfce for your lab',
       downloadNote: '2.9 GB, runs on 2 GB of RAM',
       contact: 'Send feedback or get in touch',
@@ -2061,7 +2085,7 @@ Object.assign(copy.en, {
     },
     oldPcs: {
       title: 'Old 2 GB computers can still teach',
-      lead: 'Right after boot, the Xfce edition uses about 610 MB of RAM on a 2 GB computer, about 170 MB less than Cinnamon. It keeps the App Center, Driver Check, Vietnamese typing and the Update Center.',
+      lead: 'Right after boot, the Xfce edition uses about 610 MB of RAM on a 2 GB computer, about 170 MB less than Cinnamon. It keeps the App Center, Driver Check and the Update Center.',
       points: [
         'Try it from the USB stick before installing. Driver Check tells you what is missing (Wi-Fi, sound, graphics), so you know which computers in the lab will work.',
         'The three-island taskbar, the Control Center and the Feedback & Help button work as on the Cinnamon edition.',
@@ -2071,12 +2095,11 @@ Object.assign(copy.en, {
       image: [`${shots}/xfce-desktop-150.webp`, 'CaramOS Xfce with the Control Center open at the right of the taskbar'],
     },
     textbook: {
-      title: 'Pupils can follow the textbook on screen',
-      lead: 'The Xfce edition uses an English interface by default, with the same words as the Tin học textbooks: New, Folder, Copy, Paste. Choosing Vietnamese at install gives a Vietnamese interface. Vietnamese typing works the same in both.',
+      title: 'Files and folders where pupils expect them',
+      lead: 'A computing class starts with files. The Xfce edition keeps them close to what pupils see in class books and at home.',
       points: [
-        'Right-click and choose New ▸ Folder (Mới ▸ Thư mục on the Cinnamon edition), with Word, Excel and PowerPoint templates.',
+        'Right-click and choose New ▸ Folder, with Word, Excel and PowerPoint templates.',
         'The left pane is a folder tree that opens level by level like Windows Explorer, ready for the lessons on folder trees.',
-        'The Lotus input method is on with Telex, and Ctrl+Shift switches between Vietnamese and English. VNI is picked in Cài đặt Lotus ▸ Tổng quan ▸ Kiểu gõ.',
         'Opening a Word or Excel file before an office suite is installed offers ONLYOFFICE, WPS Office or LibreOffice.',
       ],
       image: [`${shots}/xfce-files-150.webp`, 'Files on the Xfce edition: right-click New ▸ Folder, with the folder tree on the left'],
@@ -2087,8 +2110,8 @@ Object.assign(copy.en, {
       groups: [
         ['First steps with a computer', [
           ['GCompris', 'Over 180 learning games for ages 2 to 10: mouse and keyboard practice, maths, reading'],
-          ['Tux Paint', 'Drawing for children, easier than Paint, with a Vietnamese interface'],
-          ['Klavaro', 'Touch typing, with exercises in Vietnamese text'],
+          ['Tux Paint', 'Drawing for children, easier than Paint'],
+          ['Klavaro', 'Touch typing, step by step'],
         ]],
         ['Programming', [
           ['KTurtle', 'First programming: give orders to a turtle that draws'],
@@ -2106,7 +2129,7 @@ Object.assign(copy.en, {
       title: 'The whole lab updates itself, with help when you need it',
       items: [
         ['Updates on their own', 'Each computer checks for a new version at midnight and about 15 minutes after each start, then installs it while in use. Lab computers switched off before midnight still get fixes on the day of the lesson. To update by hand, turn off Automatic updates in the Update Center (needs an administrator password).'],
-        ['Feedback & Help', 'Click the question mark at the right of the taskbar to ask a question or report a bug, with a screenshot or a short video. The Vietnam Linux Family community answers, in Vietnamese.'],
+        ['Feedback & Help', 'Click the question mark at the right of the taskbar to ask a question or report a bug, with a screenshot or a short video. The CaramOS team and community read them.'],
         ['Security updates until 2029', 'CaramOS is based on Linux Mint 22.3 and Ubuntu 24.04 LTS, which gets security fixes until 2029.'],
       ],
     },
@@ -2128,14 +2151,13 @@ Object.assign(copy.en, {
       items: [
         ['Does the school pay anything for CaramOS?', 'No, however many computers the school has. CaramOS is free and open source under the GPL-3.0. Veyon, Epoptes and the learning apps in the App Center are free too; GeoGebra is free for learning but not open source.'],
         ['Which edition for a lab of slow 2 GB computers?', 'The Xfce edition. Right after boot, Task Manager shows about 610 MB of RAM on a 2 GB computer. When you set up the teacher’s computer, pick Epoptes to keep it light.'],
-        ['With an English interface, can pupils type Vietnamese?', 'Yes. The Lotus input method is on in both editions, with Telex by default; Ctrl+Shift switches between Vietnamese and English. VNI is picked in Cài đặt Lotus ▸ Tổng quan ▸ Kiểu gõ. For a Vietnamese interface, choose Vietnamese at install.'],
         ['What if the lab still has a few Windows computers?', 'Veyon on CaramOS works with Veyon on Windows. Install Veyon on the Windows computers yourself, because the Computer Lab tool only sets up CaramOS computers.'],
         ['Does it need the internet?', 'Only to install Veyon or Epoptes, the learning apps and updates. During lessons, the teacher’s and the pupils’ computers only need the same school cable or Wi-Fi network.'],
         ['How do we update the whole lab?', 'Since 1.5.0, each computer installs new versions by itself; nobody has to click. It checks at midnight and about 15 minutes after each start, so computers switched off before midnight still get fixes that day. A computer older than 1.5.0 needs Update now once. To update right away, run sudo caramos-ota --upgrade --yes in a terminal.'],
         ['Can a computer on the Cinnamon edition switch to Xfce?', 'Not by itself. To use Xfce, install it fresh from the Xfce ISO. Computer Lab, the learning apps and New ▸ Folder are in both editions.'],
-        ['Should a school run its computer lab on Linux?', 'Yes, if the lab teaches from the Tin học textbooks, word processing, Scratch, Python and the web. The Xfce edition of CaramOS runs on 2 GB of RAM and uses the textbooks’ words. CaramOS, Veyon, Epoptes and the learning apps in the App Center are all free. For lessons that need Windows-only software, keep a few licensed Windows computers.'],
+        ['Should a school run its computer lab on Linux?', 'Yes, if the lab teaches word processing, Scratch, Python and the web. The Xfce edition of CaramOS runs on 2 GB of RAM. CaramOS, Veyon, Epoptes and the learning apps in the App Center are all free. For lessons that need Windows-only software, keep a few licensed Windows computers.'],
         ['Is there free computer lab management software for Linux?', 'Yes. Veyon and Epoptes are free and open source, and run over the school network. On CaramOS, the Computer Lab tool installs and sets up either one: the teacher’s computer shows a 6-digit code, and pupils type it to join. With Veyon, the teacher watches every screen, shows their own screen, locks the pupils’ screens and takes control of one computer.'],
-        ['With CaramOS, does the school need to buy software licences?', 'No. CaramOS, ONLYOFFICE, LibreOffice and the learning apps in the App Center are free for schools. Paid software still needs a licence, even on Linux. In 2026, in Vietnam’s first criminal case over pirated Windows and Office, police also checked an educational institution and found 350 computers with signs of illegally activated Windows and Office (Tuổi Trẻ, 11 June 2026).'],
+        ['With CaramOS, does the school need to buy software licences?', 'No. CaramOS, ONLYOFFICE, LibreOffice and the learning apps in the App Center are free for schools. Paid software still needs a licence, even on Linux.'],
       ],
     },
     contact: {
@@ -2148,8 +2170,8 @@ Object.assign(copy.en, {
   },
   business: {
     seo: {
-      title: 'Linux for businesses in Vietnam: CaramOS Business, free',
-      description: 'Free, legal Linux for businesses in Vietnam. CaramOS Business runs office PCs from one computer: settings by department, an asset list in Excel, remote help.',
+      title: 'Linux for small offices: CaramOS Business, free',
+      description: 'Free Linux for office computers. CaramOS Business runs office PCs from one computer: settings by department, an asset list in Excel, remote help.',
       ogAlt: 'CaramOS Business: one admin computer for the whole office',
     },
     cta: 'Feedback',
@@ -2177,8 +2199,8 @@ Object.assign(copy.en, {
       lead: 'Each settings group turns on separately, and every group stays off until you turn it on. Accounting can block USB drives while Sales keeps Facebook. A single computer can also have its own settings, which win over its department’s.',
       head: ['Settings group', 'What the admin can set'],
       rows: [
-        ['Wallpaper', 'A picture for ordinary days and others for occasions such as Tết, 30 April or the company’s anniversary. It can be locked so staff do not change it.'],
-        ['Browser', 'Home page, company bookmarks, safe search, and websites blocked all the time or only during working hours (8:00–12:00 and 13:30–17:30 ready to use). Ready lists for social networks, video, games and shopping; Zalo is never in them. For Firefox, Chrome, Cốc Cốc, Edge and Brave.'],
+        ['Wallpaper', 'A picture for ordinary days and others for holidays or the company’s anniversary. It can be locked so staff do not change it.'],
+        ['Browser', 'Home page, company bookmarks, safe search, and websites blocked all the time or only during working hours (8:00–12:00 and 13:30–17:30 ready to use). Ready lists for social networks, video, games and shopping. For Firefox, Chrome, Edge and Brave.'],
         ['Printers', 'Network printers set up on every computer, with a default printer.'],
         ['Wi-Fi', 'The company’s Wi-Fi for laptops; the password is encrypted separately for each computer.'],
         ['USB storage', 'Allowed, read-only or blocked, with a temporary unlock for one computer. Keyboards, mice, printers and signing tokens keep working.'],
@@ -2244,7 +2266,7 @@ Object.assign(copy.en, {
         'Remote help starts only when the employee accepts, and they can stop it at any time.',
         'A remote restart, shutdown or logout always shows a countdown on screen.',
       ],
-      law: 'Vietnam’s Personal Data Protection Law 91/2025/QH15, in force since 1 January 2026, requires employees to be clearly told about the technical measures used on their computers.',
+      law: 'Tell staff what is managed on their computers. Many countries, Vietnam among them, require it by law.',
       image: [`${shots}/business-notice-030.webp`, 'The “This machine is managed by the company” window on an employee’s computer, in Vietnamese: the company manages it from the computer quan-ly and has the screen lock after 10 minutes and the automatic inventory on; the company cannot see the screen, what you type, the websites you visit, your messages or your files outside the company’s folders', 'After pairing, each staff computer shows this window: what the company turned on, and what it cannot see. Staff can read it again at any time in CaramOS Business.'],
     },
     security: {
@@ -2277,12 +2299,12 @@ Object.assign(copy.en, {
         ['Does it need the internet or a cloud service?', 'No cloud. The admin computer is a CaramOS computer in your office; settings, inventory and remote help travel on the company network. The internet is needed only for downloading software and updates.'],
         ['Can the company see what staff do?', 'No. CaramOS Business has no screenshot, keystroke logging, browsing history or location feature. IT sees an employee’s screen only when the employee accepts remote help, and the employee can stop it at any time.'],
         ['Can it manage Windows computers?', 'No. CaramOS Business manages computers running CaramOS, Cinnamon or Xfce, only.'],
-        ['Do MISA, e-invoices and digital signatures work?', 'Services that run in a browser, such as MISA AMIS or meInvoice, open in a browser on CaramOS. MISA SME, which installs on Windows, does not run on CaramOS; open the Windows computer that has it remotely with Remmina. For digital signatures, remote signing (MISA eSign, VNPT SmartCA) needs the least installing. When the company blocks USB storage, signing tokens still work.', ['See the Digital signatures page', '/en/digital-signatures/']],
+        ['What about programs that only run on Windows?', 'Anything that runs in a browser works. For a Windows-only program, keep one Windows computer and open it remotely with Remmina, from the App Center.'],
         ['What if the admin computer fails?', 'Restore its backup on another computer. The backup has its own passphrase, and staff computers find the new admin computer by themselves, with no re-pairing.'],
         ['How do I move to another admin computer?', 'On the old one, open Backup and press Hand over to another machine: it shows a 6-digit code. On the new one, install CaramOS Business, choose Take over from the old admin machine and type the code. The settings, the computer list and the log move over the office network, encrypted; the old computer stops being the admin, and staff computers follow the new one by themselves. Since version 0.4.0.'],
-        ['Should a company use Linux?', 'Yes, for office computers that mostly handle documents, spreadsheets, the web, Zalo and printing. Those computers run CaramOS for free, with no operating system licence to buy. A computer that needs Windows-only software keeps a licensed Windows. Try each computer from a USB stick and click Save report in Driver Check to see whether it fits.'],
+        ['Should a company use Linux?', 'Yes, for office computers that mostly handle documents, spreadsheets, the web, chat and printing. Those computers run CaramOS for free, with no operating system licence to buy. A computer that needs Windows-only software keeps a licensed Windows. Try each computer from a USB stick and click Save report in Driver Check to see whether it fits.'],
         ['Does Linux need a licence?', 'Not CaramOS. CaramOS is free software under the GPL-3.0: a company can install it on as many computers as it likes, with no licence fee. ONLYOFFICE Desktop Editors and LibreOffice are free for companies too. Paid software still needs a licence, even on Linux.'],
-        ['What is the fine for pirated Windows?', 'Under Decree 341/2025/ND-CP, unlicensed copying of software carries administrative fines from 5 million đồng, double for companies. In 2026 Vietnam saw its first criminal case over pirated Windows and Office (Tuổi Trẻ, 11 June 2026; Ministry of Public Security, 14 July 2026). A computer running CaramOS with ONLYOFFICE or LibreOffice needs no licence for its operating system or office suite.'],
+        ['Is CaramOS Business in English?', 'Yes. It follows the language of the desktop, English or Vietnamese. The pictures on this page show it in Vietnamese.'],
         ['What can CaramOS Business manage on company computers?', 'From one admin computer on the office network, you set the wallpaper, browsers, printers, Wi-Fi, USB storage, power schedule and firewall for the whole company or one department. Computers take their own inventory, and the asset list exports to Excel. Staff click Ask IT for help, and IT helps remotely once they accept. It is free.'],
       ],
     },
@@ -2432,6 +2454,9 @@ const info = infoCopy(links);
 for (const lang of ['vi', 'en']) {
   Object.assign(copy[lang], info[lang]);
   copy[lang].questions.faq = copy[lang].faq;
+  // CaramOS Looks, Driver Check, Feedback & Help, automatic updates (src/PartPage.jsx); the gallery is on the home page too
+  for (const [name, part] of Object.entries(partPages)) copy[lang][name] = part[lang];
+  copy[lang].lookGallery = lookGallery[lang];
 }
 
 typeset(copy.vi);

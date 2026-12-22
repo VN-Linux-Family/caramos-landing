@@ -3,7 +3,8 @@ import { posts, newsBase, postPath } from './news.js';
 // Every page of the site, in one list that both the browser (src/entry-client.jsx) and the prerender
 // (scripts/prerender.mjs) read, so a page added here is rendered to HTML and found again when it hydrates.
 //
-//   page       what App renders ('home', 'education', 'business', 'signing', 'typing', 'printing', 'appcenter', 'contact',
+//   page       what App renders ('home', 'education', 'business', 'signing', 'typing', 'printing', 'appcenter', 'looks',
+//              'drivers', 'helpdesk', 'updates' (these four: src/PartPage.jsx), 'contact',
 //              'questions', 'changes', 'tour', 'together', 'news', 'article', 'support'). The four in the middle are the
 //              FAQ, What's new, Features and Community pages (src/InfoPages.jsx), named so as not to clash with the
 //              home page's own copy (copy[lang].faq, .whatsNew, .features, .community).
@@ -25,6 +26,14 @@ export const routes = [
   { page: 'printing', lang: 'en', path: '/en/printers/' },
   { page: 'appcenter', lang: 'vi', path: '/app-center/' },
   { page: 'appcenter', lang: 'en', path: '/en/app-center/' },
+  { page: 'looks', lang: 'vi', path: '/caramos-looks/' },
+  { page: 'looks', lang: 'en', path: '/en/caramos-looks/' },
+  { page: 'drivers', lang: 'vi', path: '/kiem-tra-driver/' },
+  { page: 'drivers', lang: 'en', path: '/en/driver-check/' },
+  { page: 'helpdesk', lang: 'vi', path: '/gop-y-ho-tro/' },
+  { page: 'helpdesk', lang: 'en', path: '/en/feedback-help/' },
+  { page: 'updates', lang: 'vi', path: '/cap-nhat/' },
+  { page: 'updates', lang: 'en', path: '/en/updates/' },
   { page: 'contact', lang: 'vi', path: '/lien-he/' },
   { page: 'contact', lang: 'en', path: '/en/contact/' },
   { page: 'questions', lang: 'vi', path: '/hoi-dap/' },

@@ -44,7 +44,7 @@ export function contactCopy(links) {
     },
     en: {
       seo: {
-        title: 'Contact CaramOS, Linux for Vietnamese users',
+        title: 'Contact CaramOS',
         description: 'Email, Facebook, Telegram, Discord and GitHub for CaramOS and Vietnam Linux Family: questions, feedback, bug reports, or a correction to the site.',
       },
       navName: 'Contact',

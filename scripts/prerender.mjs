@@ -16,6 +16,10 @@
 //   /en/printers/     printers (en)        dist/en/printers/index.html
 //   /app-center/      App Center (vi)      dist/app-center/index.html
 //   /en/app-center/   App Center (en)      dist/en/app-center/index.html
+//   /caramos-looks/   CaramOS Looks        dist/caramos-looks/index.html, dist/en/caramos-looks/index.html
+//   /kiem-tra-driver/ Driver Check         dist/kiem-tra-driver/index.html, dist/en/driver-check/index.html
+//   /gop-y-ho-tro/    Feedback & Help      dist/gop-y-ho-tro/index.html, dist/en/feedback-help/index.html
+//   /cap-nhat/        automatic updates    dist/cap-nhat/index.html, dist/en/updates/index.html
 //   /lien-he/         contact (vi)         dist/lien-he/index.html
 //   /en/contact/      contact (en)         dist/en/contact/index.html
 //   /hoi-dap/         FAQ (vi)             dist/hoi-dap/index.html
@@ -59,7 +63,7 @@ const template = builtTemplate.replace(cssLink[0], () => `<style>${css}</style>`
 const today = new Date().toISOString().slice(0, 10);
 // The link preview of every page. It names the version, so each release draws a new one under a new name
 // (/assets is cached for a year); its description is copy[lang].seo.ogAlt.
-const ogImage = `${SITE}/assets/og-caramos-1.5.4.jpg`;
+const ogImage = `${SITE}/assets/og-caramos-1.6.0.jpg`;
 const org = {
   '@type': 'Organization',
   '@id': 'https://vietnamlinuxfamily.net/#organization',
@@ -84,8 +88,8 @@ const keywordsOf = {
   home: {
     vi: ['Linux cho người Việt', 'hệ điều hành Linux tiếng Việt', 'Linux tiếng Việt', 'hệ điều hành miễn phí',
       'thay thế Windows', 'Linux Mint tiếng Việt', 'Zalo trên Linux', 'máy tính cũ'],
-    en: ['Linux for Vietnamese users', 'Vietnamese Linux distribution', 'free operating system', 'Windows alternative',
-      'Linux Mint', 'Zalo on Linux'],
+    en: ['free Linux desktop', 'Linux for beginners', 'Windows alternative', 'Linux that looks like Windows',
+      'Linux Mint based distribution', 'Linux for old computers', 'Hyprland style desktop'],
   },
   education: {
     vi: ['Linux cho trường học', 'Linux cho giáo dục', 'phòng máy Tin học', 'quản lý phòng máy',
@@ -123,6 +127,23 @@ const keywordsOf = {
       'cài Claude Code trên Linux', 'so sánh GNOME Software', 'Ubuntu App Center', 'Linux Mint Software Manager', 'KDE Discover'],
     en: ['CaramOS App Center', 'Linux app store', 'install apps on Linux', 'Zalo on Linux', 'VS Code on Linux',
       'GNOME Software comparison', 'Ubuntu App Center', 'Linux Mint Software Manager', 'KDE Discover'],
+  },
+  looks: {
+    vi: ['CaramOS Looks', 'giao diện Linux đẹp', 'Linux giao diện giống Windows', 'Linux giao diện giống macOS', 'đổi giao diện Linux Mint',
+      'Hyprland', 'Unity'],
+    en: ['CaramOS Looks', 'Linux desktop themes', 'Linux that looks like Windows', 'Linux that looks like macOS', 'Hyprland style', 'Unity style'],
+  },
+  drivers: {
+    vi: ['kiểm tra driver Linux', 'cài driver NVIDIA trên Linux', 'driver Wi-Fi Broadcom Linux', 'máy có chạy được Linux không', 'chạy thử Linux từ USB'],
+    en: ['Linux driver check', 'NVIDIA driver on Linux', 'Broadcom Wi-Fi on Linux', 'will my computer run Linux', 'try Linux from USB'],
+  },
+  helpdesk: {
+    vi: ['hỗ trợ CaramOS', 'hỏi đáp Linux tiếng Việt', 'báo lỗi CaramOS', 'cộng đồng Linux Việt Nam'],
+    en: ['CaramOS support', 'Linux help in Vietnamese', 'report a CaramOS bug', 'Vietnamese Linux community'],
+  },
+  updates: {
+    vi: ['cập nhật CaramOS', 'Linux tự cập nhật', 'Trung tâm cập nhật CaramOS', 'nâng cấp CaramOS'],
+    en: ['CaramOS updates', 'automatic Linux updates', 'CaramOS Update Center', 'upgrade CaramOS'],
   },
   contact: {
     vi: ['liên hệ CaramOS', 'Vietnam Linux Family', 'cộng đồng Linux Việt Nam'],
@@ -580,6 +601,10 @@ const pagePreload = {
   typing: [...fontsPreload, imagePreload(copy.vi.typing.hero.image[0])],
   printing: [...fontsPreload],
   appcenter: [...fontsPreload, imagePreload(copy.vi.appcenter.hero.image[0])],
+  looks: [...fontsPreload, imagePreload(copy.vi.lookGallery[0][3][0])],
+  drivers: [...fontsPreload, imagePreload(copy.vi.drivers.hero.image[0])],
+  helpdesk: [...fontsPreload, imagePreload(copy.vi.helpdesk.hero.image[0])],
+  updates: [...fontsPreload, imagePreload(copy.vi.updates.hero.image[0])],
   contact: fontsPreload,
 };
 
@@ -704,7 +729,7 @@ const postAlternates = (post) => {
 };
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${['home', 'education', 'business', 'signing', 'typing', 'printing', 'appcenter', 'contact', 'questions', 'changes', 'tour', 'together'].flatMap((page) => ['vi', 'en'].map((lang) => urlEntry(urlOf(page, lang), alternatesOf(page)))).join('\n')}
+${['home', 'education', 'business', 'signing', 'typing', 'printing', 'appcenter', 'looks', 'drivers', 'helpdesk', 'updates', 'contact', 'questions', 'changes', 'tour', 'together'].flatMap((page) => ['vi', 'en'].map((lang) => urlEntry(urlOf(page, lang), alternatesOf(page)))).join('\n')}
 ${['vi', 'en'].map((lang) => urlEntry(urlOf('news', lang), alternatesOf('news'), { lastmod: newsLastmod(lang) })).join('\n')}
 ${posts.map((post) => urlEntry(absolute(postPath(post)), postAlternates(post), { lastmod: post.updated, image: absolute(post.image.src) })).join('\n')}
 ${urlEntry(`${SITE}/wallpapers/`)}

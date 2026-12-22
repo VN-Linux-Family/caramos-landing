@@ -18,7 +18,7 @@ import { VERSION } from '../server/release.js';
 const idsVi = ['caramos-la-gi', 'co-mat-phi-khong', 'may-yeu-ram-2gb', 'cau-hinh-may', 'tieng-viet-va-bo-go', 'cai-zalo',
   'chuyen-tu-windows', 'chay-thu-truoc-khi-cai', 'tu-cap-nhat', 'nang-cap-ban-cu', 'may-in-canon', 'thay-the-windows',
   'windows-10-het-ho-tro', 'word-excel', 'cai-co-mat-du-lieu', 'dung-ai'];
-const idsEn = ['what-is-caramos', 'is-it-free', 'old-2gb-computers', 'system-requirements', 'vietnamese-typing', 'zalo',
+const idsEn = ['what-is-caramos', 'is-it-free', 'old-2gb-computers', 'system-requirements', 'languages', 'chat-apps',
   'moving-from-windows', 'try-before-installing', 'automatic-updates', 'upgrading-older-versions', 'canon-printers',
   'replacing-windows', 'windows-10-end-of-support', 'word-and-excel', 'losing-data', 'use-of-ai'];
 // The groups of questions: [title, indexes into faq.items]. Every question is in exactly one group.
@@ -140,11 +140,11 @@ export function infoCopy(links) {
     en: {
       questions: {
         seo: {
-          title: 'CaramOS FAQ: Linux for Vietnamese users',
-          description: 'Is CaramOS free, which edition suits a 2 GB computer, does Zalo work, can it open Word and Excel files and print to a Canon printer? Answers to the questions people ask most.',
+          title: 'CaramOS FAQ: editions, languages, Windows files, updates',
+          description: 'Is CaramOS free, which edition suits a 2 GB computer, is it in English, can it open Word and Excel files and print to a Canon printer? Answers to the questions people ask most.',
         },
         navName: 'FAQ',
-        pain: 'Asking about Linux, getting answers in English',
+        pain: 'Reading ten forum threads for one answer',
         title: 'FAQ',
         lead: 'What people often ask before installing CaramOS and while using it.',
         ids: idsEn,
@@ -154,7 +154,7 @@ export function infoCopy(links) {
       changes: {
         seo: {
           title: `What’s new in CaramOS ${VERSION}: every release’s changes`,
-          description: 'What changed since CaramOS 1.5: automatic updates, moving from Windows, old documents, lunar dates, and the notes of every release.',
+          description: 'What changed since CaramOS 1.5: desktop looks, automatic updates, moving from Windows, and the notes of every release.',
         },
         navName: 'What’s new',
         pain: 'Updated, with no idea what changed',
@@ -168,18 +168,18 @@ export function infoCopy(links) {
       },
       tour: {
         seo: {
-          title: 'CaramOS features: Vietnamese typing, App Center, drivers, updates',
-          description: 'What CaramOS has after installing: Vietnamese typing, a one-click App Center, Driver Check, automatic updates, the lunar calendar, moving from Windows, official templates, labs and companies.',
+          title: 'CaramOS features: looks, App Center, drivers, updates',
+          description: 'What CaramOS has after installing: desktop looks, a one-click App Center, Driver Check, background updates, moving from Windows, and tools for labs and offices.',
         },
         navName: 'Features',
         pain: 'Install Linux, then tweak everything yourself',
         title: 'Features',
-        lead: 'Everything CaramOS comes with after installing: Vietnamese typing, apps, drivers, automatic updates, and on to computer labs, companies and digital signatures. Click any item for the details.',
+        lead: 'What CaramOS comes with, from the first start to a whole computer lab. Click any item for the details.',
         navLabel: 'On this page',
         index: [
           ['Your first day', [
             ['Driver Check', 'Try it from USB and see what the computer lacks before installing.', '#feature-driver-check'],
-            ['Vietnamese typing', 'The Lotus input method, Telex or VNI, ready at login.', '/en/vietnamese-typing/'],
+            ['CaramOS Looks', 'CaramOS, Windows, macOS, Hyprland or Unity style, light and dark.', '/en/caramos-looks/'],
             ['Canon printers', 'Plug in an LBP2900, LBP6300dn… and get an Install driver button.', '/en/printers/'],
             ['App Center', 'Install, remove and update apps in one click, with the source shown.', '#feature-app-center'],
             ['Moving from Windows', 'Copy documents, photos, bookmarks, Outlook mail and fonts.', '#feature-windows-transfer'],
@@ -188,33 +188,30 @@ export function infoCopy(links) {
             ['Control Center', 'Wi-Fi, volume and dark mode in one place.', '#feature-control-center'],
             ['Taskbar', 'Three rounded islands that feel like Windows.', '#feature-island-dock'],
             ['Light or dark', 'One click, and the whole screen follows.', '#feature-look'],
-            ['Lunar calendar', 'Lunar dates on the clock, leap months included.', '#feature-lunar'],
-            ['Official documents', 'Eight templates to Decree 30, VNI and TCVN3 conversion.', '#feature-official-templates'],
             ['Vietnam wallpapers', 'A photo of Vietnam’s nature and landmarks every day.', '/wallpapers/'],
           ]],
           ['Keeping it running', [
             ['Automatic updates', 'New versions install themselves, no password, no reinstall.', '#feature-auto-update'],
-            ['Feedback & help', 'Ask right from the taskbar, answered in Vietnamese.', '#feature-help'],
+            ['Feedback & help', 'Ask or report a bug right from the taskbar.', '#feature-help'],
             ['Xfce for 2 GB computers', 'About 610 MB of RAM after boot, for old computers and labs.', '/en/#download'],
             ['Compared with Linux Mint', 'What CaramOS adds and changes.', '#compare'],
           ]],
           ['For schools and companies', [
             ['Computer Lab', 'Teachers see, lock and control pupils’ computers, paired with a 6-digit code.', '/en/education/'],
             ['CaramOS Business', 'Manage staff computers from one PC, free.', '/en/business/'],
-            ['Digital signatures', 'Signing on Linux: what works, what does not.', '/en/digital-signatures/'],
+            ['Made for Vietnam', 'Vietnamese typing with Telex or VNI, and digital signatures.', '/en/vietnamese-typing/'],
           ]],
         ],
         pains: {
           'driver-check': 'Missing drivers found after the install',
           'app-center': 'Managing apps on Linux is torture',
           'auto-update': 'A forced restart in the middle of work',
-          help: 'Asking for help in English on foreign forums',
+          help: 'Digging through old forum threads',
           'control-center': 'Hunting through menus for Wi-Fi and volume',
           'island-dock': 'A strange taskbar where nothing is where you expect',
           look: 'A different look on every screen',
-          lunar: 'A computer that ignores the lunar calendar',
           'windows-transfer': 'Leaving your old files behind on Windows',
-          'official-templates': 'Setting the margins of every official letter by hand',
+          // no lunar calendar and official templates in English: InfoPages.jsx leaves out what has no line here
         },
         windowsTab: 'Moving from Windows',
         templates: {
@@ -230,9 +227,9 @@ export function infoCopy(links) {
           description: 'Ask about CaramOS and send feedback on the Vietnam Linux Family (VNLF) Facebook, Telegram and Discord. GPL-3.0 source code on GitHub: contribution guide, building the ISO, contributors.',
         },
         navName: 'Community',
-        pain: 'Asking for help in English on foreign forums',
+        pain: 'Shouting into the void',
         title: 'Community',
-        lead: 'Ask questions and send feedback on the Vietnam Linux Family (VNLF) channels, or work on CaramOS with us on GitHub.',
+        lead: 'Talk to us on GitHub, Discord or Telegram, or work on CaramOS with us. The groups are mostly in Vietnamese; English is welcome.',
         channelsTitle: 'Community channels',
         channelsLead: 'On a CaramOS computer, the ? at the right of the taskbar sends your question to the community too.',
         codeTitle: 'Work on CaramOS',

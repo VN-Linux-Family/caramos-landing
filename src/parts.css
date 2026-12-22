@@ -1,0 +1,20 @@
+/* The gallery of looks (src/LookGallery.jsx), on the home page and /caramos-looks/, and the pages of src/PartPage.jsx.
+   Same frame, line and ink as the screens and tabs of the home page. */
+.look-gallery { position: relative; z-index: 2; margin-top: 32px; }
+.look-gallery-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
+.look-names, .look-mode { display: flex; flex-wrap: wrap; gap: 8px; }
+.look-gallery button { min-height: 44px; padding: 8px 16px; border: 1px solid rgb(21 41 29 / .35); border-radius: 10px; background: transparent; color: rgb(21 41 29 / .8); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+.look-gallery button:hover { background: rgb(21 41 29 / .05); }
+.look-gallery button:is([aria-selected="true"], [aria-pressed="true"]) { border: 2px solid #15291d; padding: 7px 15px; color: #15291d; }
+.look-gallery img { display: block; width: 100%; height: auto; border: 1px solid #12291b; border-radius: 10px; }
+.look-gallery [role="tabpanel"] p { margin: 16px 0 0; font-size: 16px; line-height: 1.5; }
+.part-page .shot img { width: 100%; height: auto; border-radius: 10px; }
+.part-page .page-hero { align-items: center; }
+.part-page .page-hero:not(.is-text) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+@media (max-width: 960px) { .part-page .page-hero:not(.is-text) { grid-template-columns: minmax(0, 1fr); } }
+.part-page .page-hero.is-text { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy"; }
+.part-page .page-hero.is-text .page-lead { max-width: 40em; }
+@media (max-width: 760px) {
+  .look-gallery button { padding: 8px 12px; font-size: 14px; }
+  .look-gallery button:is([aria-selected="true"], [aria-pressed="true"]) { padding: 7px 11px; }
+}
