@@ -343,7 +343,7 @@ export const tm = {
       note: 'Add your name after the message to have it shown.',
       qrAlt: 'Bank transfer QR code to support CaramOS',
       loading: 'Loading this month’s numbers…',
-      missing: 'The account details did not load. You can give through MoMo, PayPal or Ko-fi on the support page.',
+      missing: 'This month’s numbers did not load. You can still give through PayPal or Ko-fi.',
       full: 'This month is covered. Thank you all so much!',
       progress: (p) => `${p}% of this month’s goal`,
     },
