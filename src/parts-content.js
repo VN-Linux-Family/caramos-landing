@@ -26,7 +26,7 @@ export const lookGallery = {
     ['hyprland', 'Kiểu Hyprland', 'Ba thanh nhỏ, dành cho người dùng bàn phím.', look('hypr-dark', 'Kiểu Hyprland bản tối: menu khung vuông ở giữa, ba thanh nhỏ ở dưới'), look('hypr-light', 'Kiểu Hyprland bản sáng: menu khung vuông ở giữa, ba thanh nhỏ ở dưới')],
   ],
   en: [
-    ['caramos', 'CaramOS', 'A floating taskbar with lunar dates.', look('caramos-dark', 'CaramOS in dark: the Start menu open on the left, a rounded taskbar, solar and lunar dates on the right'), look('caramos-light', 'CaramOS in light, with a wallpaper of mountains and a star fruit')],
+    ['caramos', 'CaramOS', 'A floating taskbar, one accent colour.', look('caramos-dark', 'CaramOS in dark: the Start menu open on the left, a rounded taskbar, solar and lunar dates on the right'), look('caramos-light', 'CaramOS in light, with a wallpaper of mountains and a star fruit')],
     ['classic', 'CaramOS classic', 'The desktop CaramOS has had until now.', look('caramos-classic-dark', 'CaramOS classic in dark: the Start menu open, the taskbar in three groups'), look('caramos-classic-light', 'CaramOS classic in light: the Start menu open, the taskbar in three groups')],
     ['windows', 'Windows style', 'A solid taskbar with Start in the middle.', look('win-dark', 'Windows style in dark: the Start menu open in the middle above a solid taskbar'), look('win-light', 'Windows style in light: the Start menu open in the middle above a solid taskbar')],
     ['macos', 'macOS style', 'A top bar, a Dock and a Control Center.', look('mac-dark', 'macOS style in dark: the Dock below, the Control Center open at the top right'), look('mac-light', 'macOS style in light: the Dock below, the Control Center open at the top right')],
@@ -175,7 +175,7 @@ const helpdesk = page({
 }, {
   seo: {
     title: 'Feedback & Help: CaramOS support on your desktop',
-    description: 'Click the ? on the CaramOS taskbar to ask for help, report a bug or suggest something. The Vietnam Linux Family community answers in Vietnamese, free of charge.',
+    description: 'Click the ? on the CaramOS taskbar to ask for help, report a bug or suggest something. Your message goes to the people who make CaramOS, free of charge.',
   },
   navName: 'Feedback & Help',
   hero: {
@@ -189,7 +189,7 @@ const helpdesk = page({
   faq: {
     title: 'Questions',
     items: [
-      ['Who answers?', 'The CaramOS team and members of the Vietnam Linux Family community, in Vietnamese.'],
+      ['Who answers?', 'The CaramOS team and members of the Vietnam Linux Family community. Most of them speak Vietnamese; write in English if you like.'],
       ['Where do I see the answers?', 'You get a notification. Your requests are listed in the ? menu.'],
       ['Can I attach pictures or video?', 'Yes. Blur private parts of a picture; videos can be up to 1 minute.'],
       ['What does my computer send?', 'Hardware details, only if you agree, without your user name, computer name or IP address.'],

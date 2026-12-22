@@ -223,7 +223,7 @@ export function appCenterCopy(links) {
     en: {
       seo: {
         title: 'CaramOS App Center: manage apps in one click',
-        description: 'Zalo, Chrome, office suites, learning apps, coding tools: find, install, remove and update them in one click in the CaramOS App Center. Missing an app? Ask for it.',
+        description: 'Chrome, VS Code, Telegram, office suites, learning apps, coding tools: find, install, remove and update them in one click in the CaramOS App Center. Missing an app? Ask for it.',
         image: '/assets/og-app-center-1.4-en.jpg',
         imageAlt: 'CaramOS App Center 1.4: searching for company chat finds Zalo, Slack and Mattermost.',
       },
@@ -232,7 +232,7 @@ export function appCenterCopy(links) {
       hero: {
         pain: 'Every app installs a different way',
         title: 'App Center: manage apps in one click',
-        lead: 'Zalo, Chrome, office suites, learning apps, even coding tools and AI assistants are all in one search box. Click Install, type your password and you are done. Removing or updating is one click too. The latest version, 1.4.2, came out on 14 December 2026.',
+        lead: 'Chrome, Telegram, office suites, learning apps, even coding tools and AI assistants are all in one search box. Click Install, type your password and you are done. Removing or updating is one click too. The latest version, 1.4.3.1, came out on 22 December 2026.',
         cta: 'Download CaramOS',
         link: 'See the comparison ↓',
         image: [`${shots}/app-center-1-4-tim-khong-dau.webp`, 'App Center, Find apps: searching for company chat finds Zalo, Teams for Linux, Slack, Element, Mattermost, Rocket.Chat and Webex, each with its source.', 1280, 752],
@@ -241,22 +241,22 @@ export function appCenterCopy(links) {
           ['116 picked apps', 'office, learning, chat, coding, AI assistants'],
           ['Nearly 2,000 apps', 'from the Ubuntu archive, in the same search'],
           ['62 MB', 'of RAM when open and idle, on a 4 GB computer'],
-          ['Vietnamese', 'throughout, 881 of 881 strings'],
+          ['Two languages', 'English and Vietnamese'],
         ],
       },
       vendor: {
-        title: 'From Zalo to VS Code, one click to install',
+        title: 'From Chrome to VS Code, one click to install',
         lead: 'The App Center does the hard part: adding software repositories, checking downloads, installing the libraries an app needs. You click Install and type your password. New versions show under Updates.',
         points: [
           'An app found in several places (the developer, the Ubuntu archive, Flathub) lists them all on its page, the recommended one on top and preselected, with the reason. An installed app can switch to another place.',
           'App pages show the stars and reviews from the VNLF apps site. Signed in with a VNLF account, you can write a review, reply or mark one Helpful from the App Center.',
-          'A community build, such as Zalo for Linux, says who packages it, and the App Center asks before installing it.',
+          'A community build, such as OneDrive, says who packages it, and the App Center asks before installing it.',
           'When an app comes with a checksum, the download is checked against it before installing, and a broken or swapped file is not installed.',
           'After you remove an app, Cleanup can remove what came with it too.',
         ],
         listTitle: 'Some of the apps you can install',
         groups: [
-          ['Office and everyday', 'Google Chrome, Microsoft Edge, Cốc Cốc, WPS Office, CHITUP Office, Zoom, AnyDesk, Ventoy'],
+          ['Office and everyday', 'Google Chrome, Microsoft Edge, WPS Office, Zoom, AnyDesk, Ventoy'],
           ['Chat, meetings, files, work', 'Slack, Signal, Element, Mattermost, Rocket.Chat, WeChat, Webex, TeamViewer, Dropbox, MEGA, Seafile, Notion, draw.io, AFFiNE, ClickUp, Vibe'],
           ['AI assistants', 'ChatGPT, Claude Desktop, LM Studio, AnythingLLM, Ollama, Cherry Studio, Chatbox, Open WebUI, Msty Studio, Pinokio, Stability Matrix'],
           ['Coding', 'Visual Studio Code, Zed, Grok Build (Cursor), Devin Desktop, Kiro, Antigravity IDE, Android Studio, Sublime Text, Sublime Merge, GitKraken, Warp'],
@@ -265,7 +265,7 @@ export function appCenterCopy(links) {
           ['Docker, API testing, SSH', 'Docker Engine, Postman, Hoppscotch, Insomnia, Tabby, Termius'],
           ['Digital signatures, teaching', 'Ký số đa năng (FlyGo), VGCA_XeOnline, eXeLearning'],
         ],
-        listNote: 'Zalo and OneDrive are community builds, and the App Center says so. The full list is in the App Center’s source code.',
+        listNote: 'OneDrive is a community build, and the App Center says so. The full list is in the App Center’s source code.',
         figures: [
           [`${shots}/app-center-1-4-2-nguon-cai.webp`, 'The Visual Studio Code page in App Center 1.4.2 (Vietnamese), Install source: the developer’s apt repository (recommended), the developer’s build, updates itself, about 955 MB; Flathub, sandboxed, not the developer’s build, version 1.150.0, about 289 MB.', 'VS Code comes from two places: Microsoft’s repository is recommended and preselected, Flathub is below.', 1080, 736],
           [`${shots}/app-center-1-4-2-danh-gia.webp`, 'The Scratch page in App Center 1.4.2 (Vietnamese), Reviews: sorted by Newest or Most helpful, one 5-star review with Helpful, Reply and Report buttons.', 'Reviews on an app page. Sign in with a VNLF account to write one.', 1080, 736],
@@ -273,7 +273,7 @@ export function appCenterCopy(links) {
       },
       search: {
         title: 'Forgot the app’s name? Type the job',
-        lead: '“Chat công ty” (company chat) finds Zalo, Slack and Mattermost. “Trợ lý AI” (AI assistant) finds LM Studio, Claude Desktop and ChatGPT. “Quản lý học sinh” (managing students) works too, because each app carries the words Vietnamese users type when they look for it.',
+        lead: 'Type what you want to do. Each app carries words people use when they look for it, in English and in Vietnamese, and accents do not matter.',
         points: [
           'One search covers three places: the apps the App Center picked, the apps on the VNLF apps site (from Flathub), and nearly 2,000 apps of the Ubuntu archive.',
           'Apps that come with CaramOS say Installed instead of offering another Flathub copy.',
@@ -288,7 +288,7 @@ export function appCenterCopy(links) {
           'Each request shows where it stands: Being looked for, Found, or No Linux version yet.',
           'Asking sends only the app’s name and the note you type. Signed in to a VNLF account, your requests follow the account to your other computers.',
           'Every app page has Report this app: it does not install, does not open, has wrong details, or looks unsafe. An install problem carries that app’s install log, with the computer name, user name, home folder, network addresses and e-mails removed. You see every line before it is sent.',
-          'Help others find: see what other CaramOS users are looking for, and suggest an app on the VNLF apps site.',
+          'Help others find: see what other CaramOS users need, suggest an app, or write how you got it to work, right in the App Center.',
         ],
         figures: [
           [`${shots}/app-center-1-4-nho-tim.webp`, 'Ask for an app (Vietnamese): Lark typed as the app name, a note field, Send, and Help others find.', 'Ask for an app: type the name, add a note if you like, then Send.', 1280, 560],
@@ -338,7 +338,6 @@ export function appCenterCopy(links) {
           ['Startup apps', 'Yes: switch login-startup apps on and off, grouped by role. Parts the system needs have no switch; click one to see what it does.', 'No.', 'No.', 'No.', 'No.'],
           ['Back up the app list, reinstall it elsewhere', 'Yes, to a file or the VNLF account, with automatic backup.', 'No.', 'No.', 'Not in the store; Mint’s separate Backup Tool saves the list of apt packages.', 'No.'],
           ['Open a Windows installer (.exe, .msi)', 'Suggests apps that run on Linux; the App Center’s own apps first.', 'No.', 'No.', 'No.', 'No.'],
-          ['Vietnamese interface', '881 of 881 strings (100%).', '1132 of 1177 (96%).', '47 of 306 (about 15%).', '129 of 129 (100%).', 'Under 10%.'],
         ],
         weakerTitle: 'Where the others are ahead of the App Center',
         weaker: [
@@ -357,7 +356,7 @@ export function appCenterCopy(links) {
           ['Do CaramOS computers already in use get the latest App Center?', 'Yes. They get new versions at the daily update check, with no need to reinstall CaramOS.'],
           ['Does the App Center send anything to a server?', 'Find apps asks the VNLF apps site for its list of apps; installing downloads from Flathub, the Ubuntu archive or the developer. Ask for an app sends only the app’s name and your note. Report this app sends exactly what the dialog shows, with an ID derived from the machine ID for reports only (not the computer’s name), so the answer reaches it. Signed in to a VNLF account, the App Center keeps only a sign-in token, never the password.'],
           ['Can I install a Flathub app that is not in the list?', 'Yes. The “Install on CaramOS” button on apps.vietnamlinuxfamily.net opens the App Center on that app. Without Flatpak on the computer, the App Center sets up Flatpak and Flathub first.'],
-          ['Can I write a review inside the App Center?', 'Not yet. The App Center shows the average rating from the VNLF apps site, for apps from that site; to rate an app, sign in and write a review on apps.vietnamlinuxfamily.net. When an app breaks, use Report this app; the CaramOS team reads every report.'],
+          ['Can I write a review inside the App Center?', 'Yes, since version 1.4.2. Sign in with a VNLF account to write a review, reply, or mark one Helpful.'],
         ],
       },
       home: { link: 'See what the App Center can do →' },
