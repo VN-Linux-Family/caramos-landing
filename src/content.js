@@ -319,6 +319,8 @@ export const copy = {
         'Menu chỉ còn App Center để cài ứng dụng: Trình quản lý phần mềm của Linux Mint được ẩn khỏi menu.',
         'Con trỏ chờ quay đều, không còn vừa quay vừa giật.',
         'Bản Cinnamon: bấm Trung tâm điều khiển là bảng hiện ra ngay, không còn khựng.',
+        // App Center 1.4.3.1 (tag v1.4.3.1, 22/12) reaches every computer at the daily check, whatever its CaramOS version.
+        'Ngày 22/12, App Center lên bản 1.4.3.1, máy tự nhận trong vòng một ngày. Mục mới "Tìm hộ người khác" cho thấy mọi người đang cần app nào. Bấm vào một app để gợi ý app dùng được, hoặc viết cách bạn đã cài. Bạn nhờ tìm app mà có người trả lời thì App Center báo cho bạn.',
       ]],
       // 1.5.4.11: OTA only (tag ota-1.5.4.11); the ISO stays 1.5.4. Tickets H-1268, H-1269, H-1272.
       ['1.5.4.11', 'Âm lịch trở lại trên bản Cinnamon, Trung tâm cập nhật hết báo lỗi oan', [
@@ -879,6 +881,7 @@ export const copy = {
         'The menu has one place to install apps, the App Center: Linux Mint\'s Software Manager is hidden from it.',
         'The busy cursor turns smoothly instead of stuttering.',
         'Cinnamon edition: the Control Center opens at once, without a stutter.',
+        'On 22/12 the App Center moved to 1.4.3.1, and computers get it within a day. The new "Help others find" section shows the apps people need. Open one to suggest an app that works, or to write how you installed it. When someone answers a request of yours, the App Center tells you.',
       ]],
       ['1.5.4.11', 'The lunar calendar is back on Cinnamon, no more false errors in the Update Center', [
         'On the Cinnamon edition, a computer that updated Cinnamon in the same run as CaramOS (for example with Linux Mint\'s Update Manager) lost the lunar dates in the taskbar calendar, along with a few other CaramOS changes such as the dot under open apps. This version brings them back after you log in again.',
