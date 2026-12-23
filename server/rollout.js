@@ -73,9 +73,9 @@ export async function handleRolloutPost(request, env, now = new Date()) {
   const token = typeof env.ROLLOUT_TOKEN === 'string' ? env.ROLLOUT_TOKEN : '';
   const given = /^Bearer (\S+)$/.exec(request.headers.get('Authorization') || '')?.[1] || '';
   if (token.length < MIN_TOKEN || !sameText(given, token)) return reply(401, { error: 'unauthorized' });
-  if (Number(request.headers.get('Content-Length') || 0) > MAX_BODY) return reply(413, { error: 'too large' });
+  if (Number(request.headers.get('Content-Length') || 0) > MAX_BODY) return reply(400, { error: 'too large' });
   const raw = await request.text();
-  if (raw.length > MAX_BODY) return reply(413, { error: 'too large' });
+  if (raw.length > MAX_BODY) return reply(400, { error: 'too large' });
   let value;
   try {
     value = JSON.parse(raw);

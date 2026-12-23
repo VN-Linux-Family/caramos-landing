@@ -199,7 +199,7 @@ test('POST: anything but a 5% row for a valid release is 400, and nothing is sto
     [1, 2], 'null', '{', 'x'.repeat(5000),
   ]) {
     const response = await handleRolloutPost(post(body), env, NOW);
-    assert.equal(response.status, typeof body === 'string' && body.length > 1024 ? 413 : 400, JSON.stringify(body).slice(0, 80));
+    assert.equal(response.status, 400, JSON.stringify(body).slice(0, 80));
   }
   assert.deepEqual(await listRollout(db), []);
   assert.deepEqual(await recentChanges(db), []);

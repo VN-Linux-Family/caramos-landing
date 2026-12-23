@@ -235,7 +235,8 @@ test('the percentages: what a number does, set, change, stop, with who and when'
   });
   const list = await (await handleAdmin(new Request(`${ORIGIN}/quan-tri?ty-le=1.7.0.2`, { headers: { Cookie: `${COOKIE}=${cookie}` } }),
     env, '', later)).text();
-  assert.match(list, /Đã lưu: bản 1\.7\.0\.2 ở 25%/);
+  // Inside the section: the browser scrolls to #ty-le, and on a phone what stands above it is out of sight.
+  assert.match(list, /<section id="ty-le">\s*<h2>Tỷ lệ phát hành<\/h2>\s*<div class="card ok">Đã lưu: bản 1\.7\.0\.2 ở 25%/);
   assert.match(list, /1\.7\.0~test5/);
   assert.match(list, /Đổi lần cuối: caramos, 2026-11-27 09:05 \(giờ Việt Nam\)/);
   // A row that is not stopped has a button that stops it.
@@ -288,7 +289,7 @@ test('deleting a row asks first, says that it opens the release, and is listed',
     { release: '1.7.0.2', old_percent: 0, new_percent: null, changed_by: 'caramos' }] });
   const list = await (await handleAdmin(new Request(`${ORIGIN}/quan-tri?da-xoa-ty-le=1.7.0.2`, { headers: { Cookie: `${COOKIE}=${cookie}` } }),
     env, '', later)).text();
-  assert.match(list, /Đã xóa dòng của bản 1\.7\.0\.2: mọi máy đều nhận bản này\./);
+  assert.match(list, /<h2>Tỷ lệ phát hành<\/h2>\s*<div class="card ok">Đã xóa dòng của bản 1\.7\.0\.2: mọi máy đều nhận bản này\./);
   assert.match(list, /<td>2026-11-27 09:01<\/td><td>1\.7\.0\.2<\/td><td>0%<\/td><td>đã xóa: 100%<\/td><td>caramos<\/td>/);
   const again = await handleAdmin(request('ty-le/xoa', { method: 'POST', cookie, form: { release: '1.7.0.2' } }), env, 'ty-le/xoa', later);
   assert.equal(again.status, 404);
@@ -318,8 +319,13 @@ test('without the table of percentages the notices still work, and the page says
   assert.equal(page.status, 200);
   const html = await page.text();
   assert.match(html, /Không đọc được tỷ lệ phát hành/);
+  // caramos-ota waits at most 14 days for an answer, so the page may not promise that nobody takes the release.
+  assert.match(html, /không quá 14 ngày/);
   assert.match(html, /Các thông báo/);
   const saved = await handleAdmin(request('ty-le/luu', { method: 'POST', cookie, form: { release: '1.7.0.2', percent: '0' } }), env, 'ty-le/luu', NOW);
   assert.equal(saved.status, 503);
   assert.match(await saved.text(), /Chưa lưu được/);
+  const deleted = await handleAdmin(request('ty-le/xoa', { method: 'POST', cookie, form: { release: '1.7.0.2' } }), env, 'ty-le/xoa', NOW);
+  assert.equal(deleted.status, 503);
+  assert.match(await deleted.text(), /Chưa xóa được/);
 });

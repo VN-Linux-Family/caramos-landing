@@ -13,8 +13,9 @@
 // id is a SHA-256 made on the computer of its /etc/machine-id, the UTC day and a fixed word; from caramos-ota 1.7.0 on
 // also of the permanent address of one network card, so that computers installed from one disk image (one machine id)
 // count one by one. It changes every day, so the days of one computer cannot be linked and no computer can be
-// identified; counting the distinct ids of a day gives the number of computers switched on that day. Users can turn the report off on their computer
-// (`sudo caramos-ota --stats off`). Nothing else is kept: no IP address, no time of day, no other field.
+// identified; counting the distinct ids of a day gives the number of computers switched on that day. Users can turn
+// the report off on their computer (`sudo caramos-ota --stats off`). Nothing else is kept: no IP address, no time of
+// day, no other field.
 //
 // The numbers are read with wrangler (package.json "stats:active"); there is no public read endpoint.
 

@@ -136,7 +136,7 @@ function page(title, body, status = 200, extra = {}) {
 <title>${escapeHtml(title)}</title>
 <style>
 :root{--bg:#f7f8f6;--fg:#1d2420;--dim:#5e6862;--line:#dfe4e0;--card:#fff;--accent:#2f7d4f;--warn:#b7791f;--bad:#b42318}
-@media (prefers-color-scheme:dark){:root{--bg:#151a17;--fg:#e9eeea;--dim:#a2aca5;--line:#2c3530;--card:#1d2420;--accent:#4caf78}}
+@media (prefers-color-scheme:dark){:root{--bg:#151a17;--fg:#e9eeea;--dim:#a2aca5;--line:#2c3530;--card:#1d2420;--accent:#4caf78;--bad:#f97066}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:860px;margin:0 auto;padding:24px 16px 48px}h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 10px}
 .dim{color:var(--dim)}a{color:var(--accent)}
@@ -156,6 +156,7 @@ form.inline{display:inline}header{display:flex;justify-content:space-between;ali
 .stopped .pct{color:var(--bad)}.row input.narrow{width:5.5em}h3{font-size:16px;margin:20px 0 8px}
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:14px}
 th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--dim);font-weight:600}tr:last-child td{border-bottom:0}
+@media (max-width:600px){th,td{white-space:normal;padding:6px}}
 </style></head><body><main>${body}</main></body></html>`;
   return new Response(html, { status, headers: { ...HEADERS, 'Content-Type': 'text/html; charset=utf-8', ...extra } });
 }
@@ -200,14 +201,17 @@ const showTime = (utc) => vietnamFromUtc(utc).replace('T', ' ');
 const showPercent = (value) => (value === null || value === undefined ? '' : `${value}%`);
 
 // Tỷ lệ phát hành: what a number does, the form for a new row, each row with its own form, and the latest changes.
-// rollout is {rows, changes} or {failed: true}; form is what was typed when it was refused, with its errors.
+// rollout is {rows, changes} or {failed: true}; form is what was typed when it was refused, with its
+// errors, or the flash after a change.
 function rolloutSection(rollout, form = {}) {
   const errors = form.errors || [];
+  // The answer to a change stands in the section: the browser scrolls to #ty-le, past anything above it.
   const head = `<h2>Tỷ lệ phát hành</h2>
+${form.flash ? `<div class="card ok">${escapeHtml(form.flash)}</div>` : ''}
 <p class="dim">Trước khi nhận bản CaramOS mới, máy hỏi trang này bản đó đang mở cho bao nhiêu phần trăm số máy. 0% là dừng, 100% là mọi máy đều nhận. Bản không có dòng nào ở đây là 100%. Lưu xong, máy thấy số mới trong vòng một phút.</p>`;
   if (rollout.failed) {
     return `<section id="ty-le">
-${head}<div class="card errors">Không đọc được tỷ lệ phát hành từ cơ sở dữ liệu. Lúc này máy hỏi sẽ nhận lỗi, không nhận số nào, nên chưa máy nào nhận bản mới.</div>
+${head}<div class="card errors">Không đọc được tỷ lệ phát hành từ cơ sở dữ liệu. Lúc này máy hỏi chỉ nhận được lỗi, nên máy đợi, nhưng không quá 14 ngày.</div>
 </section>`;
   }
   const rows = rollout.rows.map((row) => {
@@ -243,6 +247,13 @@ async function readRollout(db) {
   } catch {
     return { failed: true };
   }
+}
+
+// The database refused a change of a percentage: nothing is changed, and the page says so.
+function databaseFailed(title, what) {
+  return page(title, `<h1>${escapeHtml(title)}</h1>
+<div class="card errors">${escapeHtml(what)}: cơ sở dữ liệu báo lỗi. Thử lại sau ít phút.</div>
+<p><a href="/quan-tri#ty-le">Quay lại</a></p>`, 503);
 }
 
 function deletePage(row) {
@@ -360,13 +371,14 @@ export async function handleAdmin(request, env, path, now = new Date()) {
   if (method === 'GET' && path === '') {
     const saved = url.searchParams.get('da-luu');
     const rollout = await readRollout(db);
-    let flash = saved ? `Đã lưu thông báo #${saved}. Các máy nhận trong vài giờ tới.` : '';
+    const flash = saved ? `Đã lưu thông báo #${saved}. Các máy nhận trong vài giờ tới.` : '';
+    let changed = '';
     const savedRelease = url.searchParams.get('ty-le');
     const savedRow = !rollout.failed && rollout.rows.find((row) => row.release === savedRelease);
-    if (savedRow) flash = `Đã lưu: bản ${savedRow.release} ở ${savedRow.percent}%. Máy thấy số mới trong vòng một phút.`;
+    if (savedRow) changed = `Đã lưu: bản ${savedRow.release} ở ${savedRow.percent}%. Máy thấy số mới trong vòng một phút.`;
     const deleted = url.searchParams.get('da-xoa-ty-le');
-    if (validRelease(deleted)) flash = `Đã xóa dòng của bản ${deleted}: mọi máy đều nhận bản này.`;
-    return listPage(await listNotices(db), flash, rollout);
+    if (validRelease(deleted)) changed = `Đã xóa dòng của bản ${deleted}: mọi máy đều nhận bản này.`;
+    return listPage(await listNotices(db), flash, rollout, { flash: changed });
   }
   if (method === 'GET' && path === 'ty-le/xoa') {
     const release = url.searchParams.get('ban');
@@ -389,16 +401,20 @@ export async function handleAdmin(request, env, path, now = new Date()) {
     try {
       await setPercent(db, release, percent, user, now);
     } catch {
-      return page('Chưa lưu được', `<h1>Chưa lưu được</h1>
-<div class="card errors">Chưa lưu được tỷ lệ của bản ${escapeHtml(release)}: cơ sở dữ liệu báo lỗi. Thử lại sau ít phút.</div>
-<p><a href="/quan-tri#ty-le">Quay lại</a></p>`, 503);
+      return databaseFailed('Chưa lưu được', `Chưa lưu được tỷ lệ của bản ${release}`);
     }
     return redirect(`/quan-tri?ty-le=${encodeURIComponent(release)}#ty-le`);
   }
   if (method === 'POST' && path === 'ty-le/xoa') {
     const form = await request.formData();
     const release = String(form.get('release') ?? '');
-    const row = validRelease(release) ? await deletePercent(db, release, user, now) : null;
+    if (!validRelease(release)) return notFound();
+    let row;
+    try {
+      row = await deletePercent(db, release, user, now);
+    } catch {
+      return databaseFailed('Chưa xóa được', `Chưa xóa được dòng của bản ${release}`);
+    }
     if (!row) return notFound();
     return redirect(`/quan-tri?da-xoa-ty-le=${encodeURIComponent(release)}#ty-le`);
   }
