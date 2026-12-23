@@ -879,8 +879,8 @@ export function SvgIcon({ name }) {
   return <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
 }
 
-// /giao-duc/ and /en/education/: what CaramOS gives a school computer lab. The Vietnamese page is the shorter one: a
-// block or a list its words leave out is not drawn, and its pictures are the shots of public/assets/shots.
+// /giao-duc/ and /en/education/: what CaramOS gives a school computer lab. A block or a list
+// the words leave out is not drawn; the pictures are the shots of public/assets/shots.
 function EducationPage({ lang }) {
   const t = copy[lang];
   const e = t.education;
@@ -964,8 +964,7 @@ function EducationPage({ lang }) {
   </>;
 }
 
-// /doanh-nghiep/ and /en/business/: CaramOS Doanh nghiệp (free). The Vietnamese page is the shorter one, as above, with
-// screenshots of version 0.4.2; the English one has those of 0.3.0.
+// /doanh-nghiep/ and /en/business/: CaramOS Doanh nghiệp (free). The screenshots are of version 0.4.2.
 function BusinessPage({ lang }) {
   const t = copy[lang];
   const b = t.business;

@@ -102,17 +102,13 @@ export function FeaturesPage({ lang }) {
   const t = copy[lang];
   const f = t.tour;
   const block = (id) => t.whatsNew.blocks.find((item) => item.id === id);
-  const transfer = block('windows-transfer');
-  const documents = block('windows-documents');
-  // From the What's new tabs: moving from Windows (all its points), and the official document templates (Nghị định 30)
-  // with every point of the old-documents block and the picture of the templates menu.
-  const windows = transfer;
-  const templates = { points: documents.points, media: { type: 'single', main: documents.media.overlay }, ...f.templates };
+  // From What's new: moving from Windows. The official document templates (Nghị định 30) are on the Vietnamese page only.
+  const windows = block('windows-transfer');
   const autoUpdate = block('auto-update');
   // On this page the auto-update block's link goes to the home page's question about upgrading.
   const update = autoUpdate.link[1].startsWith('#') ? { ...autoUpdate, link: [autoUpdate.link[0], `${pathOf('home', lang)}${autoUpdate.link[1]}`] } : autoUpdate;
   // Every feature the index links to on this page, in the order of the index: first day, every day, keeping it running.
-  const all = [...t.features, windows, block('lunar'), templates, update];
+  const all = [...t.features, windows, block('lunar'), f.templates, update];
   const sections = f.index.flatMap(([, items]) => items)
     .flatMap(([, , href]) => all.filter((item) => item && href === `#feature-${item.id}`));
   return <InfoShell t={t} page="tour" lang={lang}>
