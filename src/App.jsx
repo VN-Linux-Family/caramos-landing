@@ -465,6 +465,9 @@ export function Shot({ image, overlay, eager }) {
   </div>;
 }
 
+// One of the pictures of public/assets/shots: a window on the CaramOS wallpaper, all of one size.
+const isShot = (src) => src.startsWith('/assets/shots/');
+
 // A screenshot with its caption: figure = [src, alt, caption]. A part of a window gets the usual frame; a whole window
 // cut out of the desktop (window: transparent round corners) only gets a shadow, like a window on the screen.
 function Screen({ figure, window: isWindow }) {
@@ -536,10 +539,10 @@ export function Feature({ feature, flip, heading: Heading = 'h3', pain, lang }) 
       <PagePain text={pain} lang={lang} />
       <Heading className={Heading === 'h2' ? 'page-h2' : undefined}>{title}</Heading>
       <p className="feature-lead">{lead}</p>
-      <ul className="ticks">{points.map((point) => <li key={point}><Rich text={point} /></li>)}</ul>
+      {points && <ul className="ticks">{points.map((point) => <li key={point}><Rich text={point} /></li>)}</ul>}
       {link && <a className="text-link" href={link[1]}>{link[0]}</a>}
     </div>
-    <FeatureMedia media={media} />
+    {media.type === 'shot' ? <Shot image={media.main} /> : <FeatureMedia media={media} />}
   </article>;
 }
 
@@ -676,7 +679,7 @@ export function Extras({ t, heading }) {
         <p>{text}</p>
       </li>)}
     </ul>
-    <div className="gallery">
+    {t.gallery && <div className="gallery">
       <h4>{t.galleryTitle}</h4>
       <div className="gallery-row">
         {t.gallery.map(([src, alt, caption]) => <figure key={src}>
@@ -684,7 +687,7 @@ export function Extras({ t, heading }) {
           <figcaption>{caption}</figcaption>
         </figure>)}
       </div>
-    </div>
+    </div>}
   </div>;
 }
 
@@ -876,7 +879,8 @@ export function SvgIcon({ name }) {
   return <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
 }
 
-// /giao-duc/ and /en/education/: what CaramOS 1.4.0 gives a school computer lab.
+// /giao-duc/ and /en/education/: what CaramOS gives a school computer lab. The Vietnamese page is the shorter one: a
+// block or a list its words leave out is not drawn, and its pictures are the shots of public/assets/shots.
 function EducationPage({ lang }) {
   const t = copy[lang];
   const e = t.education;
@@ -884,7 +888,7 @@ function EducationPage({ lang }) {
   return <>
     <a className="skip-link" href="#main">{t.skip}</a>
     <Header t={t} page="education" lang={lang} cta={[t.menuDownload, `#${a.start}`]} />
-    <main id="main" className="page-main">
+    <main id="main" className={`page-main${e.hero.overlay ? '' : ' part-page'}`}>
       <section className="page-hero" aria-labelledby="page-title">
         <div className="page-hero-copy">
           <PagePain text={e.hero.pain} lang={lang} />
@@ -902,7 +906,7 @@ function EducationPage({ lang }) {
       <MapSection id={a.map} text={e.map} diagram={diagrams.education} lang={lang} words={t.diagramWords} />
 
       <section className="section lab-section" aria-labelledby="lab-title">
-        <div className="page-split">
+        {e.lab.image ? <FeatureBlock id="lab" block={e.lab} /> : <div className="page-split">
           <div>
             <h2 id="lab-title" className="page-h2">{e.lab.title}</h2>
             <p className="page-intro">{e.lab.lead}</p>
@@ -911,7 +915,7 @@ function EducationPage({ lang }) {
             <h3 className="list-title">{e.lab.pointsTitle}</h3>
             <ul className="ticks">{e.lab.points.map((point) => <li key={point}>{point}</li>)}</ul>
           </div>
-        </div>
+        </div>}
         <div className="lab-choice">
           <h3 className="list-title">{e.lab.choiceTitle}</h3>
           <dl>{e.lab.choices.map(([name, note, text]) => <div key={name}><dt>{name} <span>({note})</span></dt><dd>{text}</dd></div>)}</dl>
@@ -928,7 +932,8 @@ function EducationPage({ lang }) {
             <h2 id="apps-title" className="page-h2">{e.apps.title}</h2>
             <p className="page-intro">{e.apps.lead}</p>
           </div>
-          <img className="framed" src={e.apps.image[0]} alt={e.apps.image[1]} {...sizeOf(e.apps.image[0])} loading="lazy" decoding="async" />
+          {isShot(e.apps.image[0]) ? <Shot image={e.apps.image} />
+            : <img className="framed" src={e.apps.image[0]} alt={e.apps.image[1]} {...sizeOf(e.apps.image[0])} loading="lazy" decoding="async" />}
         </div>
         <div className="app-groups">
           {e.apps.groups.map(([group, apps]) => <div key={group}>
@@ -938,12 +943,12 @@ function EducationPage({ lang }) {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="care-title">
+      {e.care && <section className="section" aria-labelledby="care-title">
         <h2 id="care-title" className="page-h2 care-title">{e.care.title}</h2>
         <ul className="extras-list is-three">
           {e.care.items.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}
         </ul>
-      </section>
+      </section>}
 
       <StepsSection id={a.start} steps={e.steps}>
         <div className="steps-downloads">
@@ -959,7 +964,8 @@ function EducationPage({ lang }) {
   </>;
 }
 
-// /doanh-nghiep/ and /en/business/: CaramOS Doanh nghiệp (free), with screenshots of version 0.3.0.
+// /doanh-nghiep/ and /en/business/: CaramOS Doanh nghiệp (free). The Vietnamese page is the shorter one, as above, with
+// screenshots of version 0.4.2; the English one has those of 0.3.0.
 function BusinessPage({ lang }) {
   const t = copy[lang];
   const b = t.business;
@@ -967,21 +973,21 @@ function BusinessPage({ lang }) {
   return <>
     <a className="skip-link" href="#main">{t.skip}</a>
     <Header t={t} page="business" lang={lang} cta={[b.cta, `#${a.contact}`]} />
-    <main id="main" className="page-main">
+    <main id="main" className={`page-main${b.hero.caption ? '' : ' part-page'}`}>
       <section className="page-hero is-business" aria-labelledby="page-title">
         <div className="page-hero-copy">
           <PagePain text={b.hero.pain} lang={lang} />
           <h1 id="page-title" className="page-title">{b.hero.title}</h1>
           <p className="page-lead">{b.hero.lead}</p>
-          <p className="status-note"><strong>{b.hero.status[0]}</strong> {b.hero.status[1]}</p>
+          {b.hero.status && <p className="status-note"><strong>{b.hero.status[0]}</strong> {b.hero.status[1]}</p>}
           <div className="hero-actions is-single">
             <a className="btn btn-amber btn-large" href={`#${a.start}`}><span>{b.hero.cta}</span></a>
             <a className="text-link" href={`#${a.map}`}>{b.hero.mapLink}</a>
           </div>
         </div>
-        <figure className="page-hero-media hero-figure is-bleed">
+        <figure className={`page-hero-media hero-figure${b.hero.caption ? ' is-bleed' : ''}`}>
           <Shot image={b.hero.image} eager />
-          <figcaption>{b.hero.caption}</figcaption>
+          {b.hero.caption && <figcaption>{b.hero.caption}</figcaption>}
         </figure>
         <Facts items={b.hero.facts} />
       </section>
@@ -1007,7 +1013,10 @@ function BusinessPage({ lang }) {
         </div>
       </section>
 
-      <section className="section page-split is-even" aria-labelledby="actions-title">
+      {b.help ? <>
+        <PageFeature id="actions" block={b.actions} />
+        <PageFeature id="help" block={b.help} flip />
+      </> : <section className="section page-split is-even" aria-labelledby="actions-title">
         <div>
           <h2 id="actions-title" className="page-h2">{b.actions.title}</h2>
           <p className="page-intro">{b.actions.lead}</p>
@@ -1019,15 +1028,15 @@ function BusinessPage({ lang }) {
           <ol className="steps">{b.actions.help.map(([title, text]) => <li key={title}><strong>{title}</strong><span>{text}</span></li>)}</ol>
           <Screen figure={b.actions.helpImage} window />
         </div>
-      </section>
+      </section>}
 
-      <section className="section page-split" aria-labelledby="files-title">
+      {b.files && <section className="section page-split" aria-labelledby="files-title">
         <div>
           <h2 id="files-title" className="page-h2">{b.files.title}</h2>
           <p className="page-intro">{b.files.lead}</p>
         </div>
         <ul className="ticks split-list">{b.files.points.map((point) => <li key={point}>{point}</li>)}</ul>
-      </section>
+      </section>}
 
       <section className="privacy" aria-labelledby="privacy-title">
         <div className="privacy-inner">
@@ -1048,7 +1057,7 @@ function BusinessPage({ lang }) {
               </div>
             </div>
           </div>
-          <Screen figure={b.privacy.image} window />
+          <Screen figure={b.privacy.image} window={!isShot(b.privacy.image[0])} />
         </div>
       </section>
 
@@ -1083,18 +1092,21 @@ export function MapSection({ id, text, diagram, lang, words }) {
 
 // A section with its text on one side and a screenshot on the other, like the home page's features.
 function PageFeature({ id, block, flip }) {
-  return <section className="section" aria-labelledby={`${id}-title`}>
-    <div className={`feature page-feature${flip ? ' is-flipped' : ''}`}>
-      <div className="feature-text">
-        <h2 id={`${id}-title`} className="page-h2">{block.title}</h2>
-        <p className="feature-lead">{block.lead}</p>
-        <ul className="ticks">{block.points.map((point) => <li key={point}>{point}</li>)}</ul>
-      </div>
-      <div className="feature-media">
-        <img className="media-main" src={block.image[0]} srcSet={srcSetOf(block.image[0])} sizes="(max-width: 960px) 100vw, 58vw" alt={block.image[1]} {...sizeOf(block.image[0])} loading="lazy" decoding="async" />
-      </div>
+  return <section className="section" aria-labelledby={`${id}-title`}><FeatureBlock id={id} block={block} flip={flip} /></section>;
+}
+
+function FeatureBlock({ id, block, flip }) {
+  return <div className={`feature page-feature${flip ? ' is-flipped' : ''}`}>
+    <div className="feature-text">
+      <h2 id={`${id}-title`} className="page-h2">{block.title}</h2>
+      <p className="feature-lead">{block.lead}</p>
+      {block.points && <ul className="ticks">{block.points.map((point) => <li key={point}>{point}</li>)}</ul>}
+      {block.link && <a className="text-link" href={block.link[1]}>{block.link[0]}</a>}
     </div>
-  </section>;
+    {isShot(block.image[0]) ? <Shot image={block.image} /> : <div className="feature-media">
+      <img className="media-main" src={block.image[0]} srcSet={srcSetOf(block.image[0])} sizes="(max-width: 960px) 100vw, 58vw" alt={block.image[1]} {...sizeOf(block.image[0])} loading="lazy" decoding="async" />
+    </div>}
+  </div>;
 }
 
 // "Bắt đầu thế nào": real steps in order, so they are numbered.

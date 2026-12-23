@@ -45,7 +45,7 @@ export const diagrams = {
       },
       {
         id: 'apps', x: 636, y: 24, w: 300,
-        title: { vi: ['App Center,', 'bước Học tập và dạy học'], en: ['App Center:', 'Learning and teaching'] },
+        title: { vi: ['App Center,', 'nhóm Giáo dục'], en: ['App Center,', 'Education group'] },
         lines: {
           vi: ['GCompris, Tux Paint, Klavaro,', 'KTurtle, Thonny, Scratch 3,', 'GeoGebra, Stellarium'],
           en: ['GCompris, Tux Paint, Klavaro,', 'KTurtle, Thonny, Scratch 3,', 'GeoGebra, Stellarium'],
