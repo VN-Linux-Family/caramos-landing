@@ -4,6 +4,8 @@
 //
 // channels: [icon, name, shown address, what it is for, href]. The icon is a name in App.jsx's SvgIcon, or 'github'
 // for the GitHub mark.
+// CaramOS 1.6.0 windows on its wallpaper, all the same size (public/assets/shots, each with an -800w copy for phones).
+const shot = (name, alt) => [`/assets/shots/${name}.webp`, alt, 1600, 1000];
 const bare = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 export function contactCopy(links) {
@@ -16,28 +18,30 @@ export function contactCopy(links) {
       },
       navName: 'Liên hệ',
       hero: {
-        title: 'Liên hệ với bọn mình',
-        lead: 'CaramOS do cộng đồng Vietnam Linux Family (VNLF) làm. Bạn có câu hỏi, góp ý, muốn báo lỗi hay cần sửa thông tin trên trang, hãy chọn kênh nào tiện nhất.',
+        title: 'Liên hệ',
+        lead: 'CaramOS do cộng đồng Vietnam Linux Family (VNLF) làm.',
       },
-      channelsTitle: 'Các kênh liên hệ',
+      channelsTitle: 'Nhắn cho bọn mình',
       channels: [
-        ['mail', 'Email', links.contactEmail, 'Góp ý, hợp tác, báo chí, và đề nghị sửa hoặc gỡ thông tin trên trang.', mail],
-        ['facebook', 'Nhóm Facebook', bare(links.facebook), 'Hỏi đáp và chia sẻ kinh nghiệm với cộng đồng VNLF.', links.facebook],
-        ['facebook', 'Facebook của chủ dự án', bare(links.contactFacebook), 'Nhắn trực tiếp cho người phụ trách CaramOS.', links.contactFacebook],
-        ['telegram', 'Telegram', bare(links.telegram), 'Trao đổi nhanh, thông báo và thảo luận cộng đồng.', links.telegram],
-        ['discord', 'Discord', bare(links.discord), 'Hỗ trợ kỹ thuật và phối hợp dự án theo từng kênh.', links.discord],
-        ['github', 'GitHub', bare(links.issues), 'Báo lỗi kỹ thuật, kèm cách làm lại lỗi đó.', links.issues],
-        ['website', 'Website VNLF', bare(links.vnlf), 'Bài viết và tài nguyên của Vietnam Linux Family.', links.vnlf],
+        ['mail', 'Email', links.contactEmail, 'Hợp tác, báo chí, sửa thông tin trên trang.', mail],
+        ['facebook', 'Nhóm Facebook', bare(links.facebook), 'Hỏi đáp với cộng đồng.', links.facebook],
+        ['facebook', 'Facebook của chủ dự án', bare(links.contactFacebook), 'Nhắn riêng cho người phụ trách CaramOS.', links.contactFacebook],
+        ['telegram', 'Telegram', bare(links.telegram), 'Trò chuyện, nhận thông báo.', links.telegram],
+        ['discord', 'Discord', bare(links.discord), 'Hỗ trợ kỹ thuật, cùng làm CaramOS.', links.discord],
+        ['github', 'GitHub', bare(links.issues), 'Báo lỗi kỹ thuật.', links.issues],
+        ['website', 'Website VNLF', bare(links.vnlf), 'Bài viết của Vietnam Linux Family.', links.vnlf],
       ],
       onComputer: {
         title: 'Ngay trên máy CaramOS',
-        text: 'Bấm dấu ? ở bên phải thanh tác vụ để mở Góp ý & hỗ trợ. Bạn gửi góp ý hoặc báo lỗi ngay từ máy, kèm thông tin máy để bọn mình tìm ra lỗi nhanh hơn; bỏ chọn ô Gửi kèm thông tin máy này nếu bạn không muốn gửi. Chỉ đội VNLF xem thông tin này, và địa chỉ email, địa chỉ IP, tên máy, tên người dùng của bạn đã được xóa.',
+        text: 'Bấm dấu ? ở góc phải thanh tác vụ để hỏi, báo lỗi hay góp ý.',
+        image: shot('ho-tro', 'Cửa sổ Góp ý & hỗ trợ với ba mục Nhờ giúp đỡ, Báo lỗi, Góp ý và ô mô tả vấn đề'),
+        link: ['Xem Góp ý & hỗ trợ', '/gop-y-ho-tro/'],
       },
       makers: {
         // The Digital signatures page's disclaimer links here.
         id: 'sua-thong-tin',
-        title: 'Bạn là tác giả phần mềm được nhắc trên trang?',
-        text: 'Trang Chữ ký số ghi phân tích chủ quan của VNLF về một số phần mềm của bên ngoài. Nếu bạn là tác giả hoặc đại diện của phần mềm đó và cần sửa thông tin hay muốn gỡ phần nói về phần mềm của mình, hãy gửi email kèm đường dẫn trang và phần cần sửa. Bọn mình sẽ xem và trả lời.',
+        title: 'Sửa thông tin trên trang',
+        text: 'Trang viết về phần mềm của bạn mà chưa đúng, hoặc bạn muốn gỡ phần đó? Gửi email cho bọn mình, kèm đường dẫn và chỗ cần sửa.',
         button: 'Gửi email',
         mail: `${mail}?subject=${encodeURIComponent('Đề nghị sửa thông tin trên trang CaramOS')}`,
       },

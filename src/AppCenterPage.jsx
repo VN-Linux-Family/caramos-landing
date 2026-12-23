@@ -2,6 +2,7 @@ import React from 'react';
 import { copy } from './content.js';
 import { pathOf } from './routes.js';
 import { Header, Footer, Facts, Questions, SectionHead, Shot, PagePain } from './App.jsx';
+import { PartHero, PartSection } from './PartBlocks.jsx';
 import './appcenter.css';
 
 // Links to other projects' source code: plain links.
@@ -11,7 +12,36 @@ const external = { rel: 'noopener' };
 // own builds, search, Ask for an app and Report this app, the sidebar sections that look after the whole computer,
 // memory, the comparison with the other Linux app stores (dated, with its sources) and the questions. Words are in
 // appcenter-content.js; the home page's App Center step, the menu and the footer link here.
+//
+// The Vietnamese page is shorter (AppCenterShort): one block per section of the App Center, the apps, the comparison in
+// a few words per cell, the questions.
 export function AppCenterPage({ lang }) {
+  return copy[lang].appcenter.sections ? <AppCenterShort lang={lang} /> : <AppCenterLong lang={lang} />;
+}
+
+function AppCenterShort({ lang }) {
+  const t = copy[lang];
+  const p = t.appcenter;
+  const a = p.anchors;
+  return <>
+    <a className="skip-link" href="#main">{t.skip}</a>
+    <Header t={t} page="appcenter" lang={lang} />
+    <main id="main" className="page-main part-page appcenter">
+      <PartHero h={p.hero} lang={lang} />
+      {p.sections.map((block, index) => <PartSection key={block.id} block={block} flipped={index % 2 === 1} />)}
+      <section className="section" id={p.apps.id} aria-labelledby={`${p.apps.id}-title`}>
+        <SectionHead id={`${p.apps.id}-title`} title={p.apps.title} lead={p.apps.lead} />
+        <AppGroups groups={p.apps.groups} />
+        <p className="footnote">{p.apps.note}</p>
+      </section>
+      <Comparison id={a.compare} compare={p.compare} short />
+      <Questions id={a.faq} title={p.faq.title} items={p.faq.items} ids={p.faq.ids} />
+    </main>
+    <Footer t={t} />
+  </>;
+}
+
+function AppCenterLong({ lang }) {
   const t = copy[lang];
   const p = t.appcenter;
   const a = p.anchors;
@@ -47,7 +77,7 @@ export function AppCenterPage({ lang }) {
         </div>
         <div className="ac-shots">{p.vendor.figures.map((figure) => <Figure key={figure[0]} figure={figure} />)}</div>
         <h3 className="ac-list-title">{p.vendor.listTitle}</h3>
-        <dl className="ac-groups">{p.vendor.groups.map(([group, apps]) => <div key={group}><dt>{group}</dt><dd>{apps}</dd></div>)}</dl>
+        <AppGroups groups={p.vendor.groups} />
         <p className="footnote">{p.vendor.listNote}</p>
       </section>
 
@@ -93,35 +123,46 @@ export function AppCenterPage({ lang }) {
         </div>
       </section>
 
-      <section className="section" id={a.compare} aria-labelledby={`${a.compare}-title`}>
-        <SectionHead id={`${a.compare}-title`} title={p.compare.title} lead={p.compare.lead} />
-        <div className="ac-table-wrap">
-          <table className="settings-table ac-compare">
-            <thead><tr>{p.compare.head.map((cell, index) => (index === 0 ? <td key="corner" /> : <th key={cell} scope="col">{cell}</th>))}</tr></thead>
-            <tbody>{p.compare.rows.map(([label, ...cells]) => <tr key={label}>
-              <th scope="row">{label}</th>
-              {cells.map((cell, index) => <td key={index} data-label={p.compare.head[index + 1]}>{cell}</td>)}
-            </tr>)}</tbody>
-          </table>
-        </div>
-        <p className="ac-note">{p.compare.notChecked} <a href={p.compare.report[1]} {...external}>{p.compare.report[0]}</a></p>
-        <div className="page-split ac-weaker">
-          <h3 className="ac-list-title">{p.compare.weakerTitle}</h3>
-          <ul className="ac-plain">{p.compare.weaker.map((item) => <li key={item}>{item}</li>)}</ul>
-        </div>
-        <details className="ac-sources">
-          <summary>{p.compare.sourcesTitle}</summary>
-          <ul>{p.compare.sources.map(([store, version, files]) => <li key={store}>
-            <strong>{store}</strong> {version}:{' '}
-            {files.map(([label, href], index) => <React.Fragment key={href}>{index > 0 && ', '}<a href={href} {...external}>{label}</a></React.Fragment>)}
-          </li>)}</ul>
-        </details>
-      </section>
+      <Comparison id={a.compare} compare={p.compare} />
 
       <Questions id={a.faq} title={p.faq.title} items={p.faq.items} />
     </main>
     <Footer t={t} />
   </>;
+}
+
+// The apps you can install, one line per group: groups = [[group, names], …].
+function AppGroups({ groups }) {
+  return <dl className="ac-groups">{groups.map(([group, apps]) => <div key={group}><dt>{group}</dt><dd>{apps}</dd></div>)}</dl>;
+}
+
+// The comparison with the other Linux app stores, dated, with its sources folded under it. short: a few words per cell,
+// so the rows are lower and the names of the stores say enough.
+function Comparison({ id, compare: c, short }) {
+  return <section className="section" id={id} aria-labelledby={`${id}-title`}>
+    <SectionHead id={`${id}-title`} title={c.title} lead={c.lead} />
+    <div className="ac-table-wrap">
+      <table className={`settings-table ac-compare${short ? ' is-short' : ''}`}>
+        <thead><tr>{c.head.map((cell, index) => (index === 0 ? <td key="corner" /> : <th key={cell} scope="col">{cell}</th>))}</tr></thead>
+        <tbody>{c.rows.map(([label, ...cells]) => <tr key={label}>
+          <th scope="row">{label}</th>
+          {cells.map((cell, index) => <td key={index} data-label={c.head[index + 1]}>{cell}</td>)}
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <p className="ac-note">{c.notChecked} <a href={c.report[1]} {...external}>{c.report[0]}</a></p>
+    {c.weaker && <div className="page-split ac-weaker">
+      <h3 className="ac-list-title">{c.weakerTitle}</h3>
+      <ul className="ac-plain">{c.weaker.map((item) => <li key={item}>{item}</li>)}</ul>
+    </div>}
+    <details className="ac-sources">
+      <summary>{c.sourcesTitle}</summary>
+      <ul>{c.sources.map(([store, version, files]) => <li key={store}>
+        <strong>{store}</strong> {version}:{' '}
+        {files.map(([label, href], index) => <React.Fragment key={href}>{index > 0 && ', '}<a href={href} {...external}>{label}</a></React.Fragment>)}
+      </li>)}</ul>
+    </details>
+  </section>;
 }
 
 // A screenshot with its caption and its own pixel size: figure = [src, alt, caption, width, height].
