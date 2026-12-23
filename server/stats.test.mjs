@@ -151,11 +151,12 @@ test('one line per code with its computers, newest day, whatever version they ru
   for (const [label, code, n] of [['Chưa tới lượt nhận bản mới', 'rollout', 2], ['Chưa hỏi được trang CaramOS', 'rollout-unreachable', 1],
     ['Bản mới chưa sẵn sàng để tải', 'not-published', 0], ['Chưa tải xong bản mới', 'not-downloaded', 0],
     ['Nguồn cập nhật của CaramOS đang bị tắt', 'ppa-disabled', 0], ['Có gói đang bị giữ ở bản cũ (apt-mark hold)', 'held', 1],
+    ['Phân vùng khởi động (/boot) có định dạng FAT', 'boot-fat', 0],
     ['Cập nhật bị lỗi', 'failed', 0], ['Lý do khác', 'other', 0], ['Lúc khởi động chưa có mạng', 'no-network', 0]]) {
     assert.ok(section.includes(line(label, code, n)), `${code} ${n}`);
   }
   // Each code once, in the order of the page: every code this site knows and "other".
-  assert.equal((section.match(/<tr><td>/g) || []).length, 20);
+  assert.equal((section.match(/<tr><td>/g) || []).length, 21);
 });
 
 test('a code the page has no words for still gets its line', () => {

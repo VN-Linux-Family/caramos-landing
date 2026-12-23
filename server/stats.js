@@ -115,6 +115,7 @@ const WAIT = {
   'not-downloaded': 'Chưa tải xong bản mới',
   'ppa-disabled': 'Nguồn cập nhật của CaramOS đang bị tắt',
   held: 'Có gói đang bị giữ ở bản cũ (apt-mark hold)',
+  'boot-fat': 'Phân vùng khởi động (/boot) có định dạng FAT',
   other: 'Lý do khác',
 };
 

@@ -163,7 +163,7 @@ test('other methods answer 405', async () => {
 });
 
 test('the codes of caramos-ota 1.7 are kept under their own names (real SQL)', async () => {
-  const codes = ['rollout', 'rollout-unreachable', 'not-published', 'not-downloaded', 'ppa-disabled', 'held'];
+  const codes = ['rollout', 'rollout-unreachable', 'not-published', 'not-downloaded', 'ppa-disabled', 'held', 'boot-fat'];
   const db = sqliteD1(['0002_active_machines.sql', '0006_active_setting.sql', '0007_active_wait.sql']);
   const now = new Date('2026-12-23T03:00:00Z');
   for (const wait of codes) {
