@@ -747,7 +747,7 @@ export function Questions({ id, title, items, ids, open = 0 }) {
     <div className="faq-list">
       {items.map(([question, answer, link], index) => <details key={question} id={ids?.[index]} open={index === open}>
         <summary><h3>{question}</h3></summary>
-        <p>{answer}</p>
+        <p><Rich text={answer} /></p>
         {link && <p><a href={link[1]}>{link[0]}</a></p>}
       </details>)}
     </div>
