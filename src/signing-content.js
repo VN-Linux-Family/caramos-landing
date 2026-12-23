@@ -146,7 +146,6 @@ export function signingCopy(links) {
       navName: 'Digital signatures',
       anchors: { map: 'map', what: 'what', today: 'today', apps: 'apps', help: 'help-us-test', faq: 'questions', ...appAnchors },
       hero: {
-        pain: 'Thinking digital signatures need Windows',
         title: 'Digital signatures on Linux: what works, what does\u00a0not',
         lead: 'A digital signature is the signature and stamp on an electronic document. CaramOS is based on Linux Mint and Ubuntu, so most of this page applies to them too. The CaramOS App Center has a Digital signatures step with three apps, one by CaramOS and two by others.',
         status: ['We have not tried any of this with a real token yet.', 'The page marks what we checked and what is only the maker’s word.'],

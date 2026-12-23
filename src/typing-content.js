@@ -113,7 +113,6 @@ export function typingCopy() {
       navName: 'Vietnamese typing',
       anchors,
       hero: {
-        pain: 'Hunting for a Vietnamese keyboard',
         title: 'Vietnamese typing on Linux: ready on CaramOS from the first login',
         lead: 'On Ubuntu or Linux Mint, typing Vietnamese with its marks usually means finding an input method, installing it and turning it on. CaramOS installs and turns on the Lotus input method for you, so Telex works as soon as you log in, like a Windows computer with Unikey already running. Prefer VNI? Switch in the Lotus settings.',
         cta: 'Download CaramOS',
