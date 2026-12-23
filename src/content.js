@@ -276,6 +276,17 @@ export const copy = {
     releaseScrollHint: 'Cuộn để xem các bản trước ↓',
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
+      // 1.6.0.1: OTA only (tag ota-1.6.0.1); the ISO stays 1.6.0.
+      ['1.6.0.1', 'Sửa lỗi thanh tác vụ và phím Windows trên bản Xfce', [
+        'Bản Xfce: bấm Start xong, các ứng dụng ở giữa thanh tác vụ vẫn sáng và bấm được như thường. Trước đây chúng mờ đi và không mở được gì.',
+        'Bản Xfce: tài khoản mới bấm phím Windows là menu Start mở. Tài khoản đang bị lỗi này thì đăng xuất rồi đăng nhập lại là hết.',
+        'Bản Xfce: thử kiểu Windows, macOS rồi chọn lại CaramOS thì hình nền cũng về lại như cũ.',
+        'Bản Xfce: góc nóng đã chọn trong CaramOS Looks vẫn chạy sau khi khởi động lại máy.',
+        'Bản Cinnamon: đổi độ bo góc hay viền cửa sổ trong CaramOS Looks thì các cửa sổ đang mở đổi theo ngay.',
+        'Bản Cinnamon: menu Start mở nhanh hơn ở lần đầu sau khi đổi giao diện.',
+        'Màn hình 4K để cỡ 200 %: ảnh chụp bằng phím PrtSc đúng cỡ màn hình, không còn phần đen.',
+        'Ô tìm trong bảng Super+V đã có chữ tiếng Việt.',
+      ]],
       // 1.6.0: OTA (tag v1.6.0) and new ISOs. CaramOS Looks ships as a beta (owner, 22/12/2026). At the release also change
       // server/release.js VERSION, RELEASE_DATE, the ISO sizes and the link preview.
       ['1.6.0', 'CaramOS Looks (beta): đổi giao diện theo ý thích', [
@@ -808,6 +819,16 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.6.0.1', 'Taskbar and Windows key fixes for the Xfce edition', [
+        'Xfce edition: the apps in the middle of the taskbar stay bright and clickable after you press Start. They used to fade and stop working.',
+        'Xfce edition: the Windows key opens the Start menu in new accounts. If yours has this problem, log out and back in once.',
+        'Xfce edition: your wallpaper comes back when you try another look and return to CaramOS.',
+        'Xfce edition: a hot corner chosen in CaramOS Looks keeps working after a restart.',
+        'Cinnamon edition: open windows follow at once when you change corners or borders in CaramOS Looks.',
+        'Cinnamon edition: the Start menu opens faster the first time after a change of look.',
+        '4K screens at 200%: PrtSc screenshots match the screen, with no black area.',
+        'The search box of the Super+V clipboard list is in Vietnamese on a Vietnamese desktop.',
+      ]],
       ['1.6.0', 'CaramOS Looks (beta): choose how your desktop looks', [
         'CaramOS Looks comes with six desktops in light and dark: the new CaramOS, CaramOS classic, and Windows, macOS, Hyprland and Unity styles. Open it from the Start menu, pick one, then adjust the taskbar, icons or wallpaper.',
         'Computers already on CaramOS keep the look they have. The next login offers the new one once; skip it if you like. New installs start on the new CaramOS look.',
