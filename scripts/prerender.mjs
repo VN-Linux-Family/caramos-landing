@@ -180,7 +180,7 @@ const faqNode = (url, inLanguage, items) => ({
   mainEntity: items.map(([question, answer]) => ({
     '@type': 'Question',
     name: question,
-    acceptedAnswer: { '@type': 'Answer', text: answer },
+    acceptedAnswer: { '@type': 'Answer', text: answer.replaceAll('`', '') },
   })),
 });
 

@@ -231,7 +231,7 @@ code, kbd, pre { font-family: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', 
 .feature-media.is-duo figcaption { margin-top: 14px; color: var(--ink-2); font-size: 15px; text-align: center; }
 /* A command quoted in a sentence. */
 .ticks code, .release code { padding: 1px 6px; border-radius: 6px; background: var(--mist); color: var(--ink); font-size: .9em; }
-.ticks code span, .release code span { white-space: nowrap; }
+.ticks code span, .release code span, .faq code span { white-space: nowrap; }
 
 /* What the latest version brought: its blocks are features; the smaller changes follow in three columns. */
 .whats-new-more > h3 { font-size: clamp(22px, 2.3vw, 30px); font-weight: 600; letter-spacing: -.02em; }

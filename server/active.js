@@ -7,11 +7,15 @@
 //   "org": "<16 hex>" shared on that day by the computers of one lab or one business (optional).
 // and from caramos-ota 1.5.4.2 on, only while a newer CaramOS version waits to install, why the last automatic try did
 // not install it (migrations/0007_active_wait.sql): "wait": one of WAITS, e.g. "no-network" (the start had no network)
-// or "in-use" (someone was logged in). An unknown code from a newer caramos-ota is kept as "other".
-// id is the SHA-256 of the computer's /etc/machine-id, the UTC day and a fixed word, made on the computer. It changes
-// every day, so the days of one computer cannot be linked and no computer can be identified; counting the distinct ids
-// of a day gives the number of computers switched on that day. Users can turn the report off on their computer
-// (`sudo caramos-ota --stats off`). Nothing else is kept: no IP address, no time of day, no other field.
+// or "in-use" (someone was logged in), and from caramos-ota 1.7.0 on also why it has not taken the newer version yet:
+// "rollout" (not its turn yet, server/rollout.js), "rollout-unreachable" (it could not ask this site), "not-published",
+// "not-downloaded", "ppa-disabled", "held" or "boot-fat" (/boot is FAT). An unknown code from a newer caramos-ota is kept as "other".
+// id is a SHA-256 made on the computer of its /etc/machine-id, the UTC day and a fixed word; from caramos-ota 1.7.0 on
+// also of the permanent address of one network card, so that computers installed from one disk image (one machine id)
+// count one by one. It changes every day, so the days of one computer cannot be linked and no computer can be
+// identified; counting the distinct ids of a day gives the number of computers switched on that day. Users can turn
+// the report off on their computer (`sudo caramos-ota --stats off`). Nothing else is kept: no IP address, no time of
+// day, no other field.
 //
 // The numbers are read with wrangler (package.json "stats:active"); there is no public read endpoint.
 
@@ -22,9 +26,10 @@ export const EDITIONS = new Set(['cinnamon', 'xfce']);
 // The roles of each setting; a computer at home has none.
 export const ROLES = { home: new Set(), school: new Set(['teacher', 'student']), business: new Set(['admin', 'employee']) };
 const ORG = /^[0-9a-f]{16}$/;
-// caramos_ota.auto_update.REASONS, and "failed" (the try failed).
+// caramos_ota.auto_update.REASONS, "failed" (the try failed), and the codes of caramos-ota 1.7.0.
 export const WAITS = new Set(['live', 'overlayroot', 'metered', 'battery', 'disk', 'apt-busy', 'ota-busy', 'failed-before',
-  'in-use', 'no-network', 'time-limit', 'gave-up', 'failed']);
+  'in-use', 'no-network', 'time-limit', 'gave-up', 'failed',
+  'rollout', 'rollout-unreachable', 'not-published', 'not-downloaded', 'ppa-disabled', 'held', 'boot-fat']);
 const WAIT = /^[a-z][a-z-]{0,31}$/;
 const FIELDS = new Set(['id', 'version', 'edition', 'setting', 'role', 'org', 'wait']);
 

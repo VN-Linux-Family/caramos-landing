@@ -83,6 +83,9 @@ export async function readStats(db, now = new Date()) {
     // Why a newer version waits on the computers of the newest day (caramos-ota 1.5.4.2 on, migrations/0007).
     activeWaits: db.prepare('SELECT version, wait, COUNT(*) AS n FROM active_machines '
       + 'WHERE day = (SELECT MAX(day) FROM active_machines) AND wait IS NOT NULL GROUP BY version, wait ORDER BY n DESC'),
+    // The same per code only, whatever version the computers run (TC-REP-06).
+    activeCodes: db.prepare('SELECT wait, COUNT(*) AS n FROM active_machines '
+      + 'WHERE day = (SELECT MAX(day) FROM active_machines) AND wait IS NOT NULL GROUP BY wait ORDER BY n DESC, wait'),
   };
   const names = Object.keys(queries);
   const results = await db.batch(names.map((name) => queries[name]));
@@ -105,8 +108,29 @@ const WAIT = {
   'ota-busy': 'Đang có lần cập nhật khác',
   overlayroot: 'Ổ đĩa đóng băng',
   live: 'Đang chạy thử từ USB',
+  // caramos-ota 1.7.0 on
+  rollout: 'Chưa tới lượt nhận bản mới',
+  'rollout-unreachable': 'Chưa hỏi được trang CaramOS',
+  'not-published': 'Bản mới chưa sẵn sàng để tải',
+  'not-downloaded': 'Chưa tải xong bản mới',
+  'ppa-disabled': 'Nguồn cập nhật của CaramOS đang bị tắt',
+  held: 'Có gói đang bị giữ ở bản cũ (apt-mark hold)',
+  'boot-fat': 'Phân vùng khởi động (/boot) có định dạng FAT',
   other: 'Lý do khác',
 };
+
+// One line per code with its computers on the newest day, every code the page knows, those without computers too: a
+// code that a newer caramos-ota sends and this site does not know yet shows as computers under "Lý do khác".
+function codesSection(stats) {
+  const day = stats.active[0];
+  const counts = new Map((stats.activeCodes || []).map((row) => [row.wait, row.n]));
+  const codes = [...Object.keys(WAIT), ...[...counts.keys()].filter((code) => !Object.hasOwn(WAIT, code))];
+  const rows = codes.map((code) => [WAIT[code] || code, code, counts.get(code) || 0]);
+  const when = day ? ` (ngày ${escapeHtml(`${day.day.slice(8)}/${day.day.slice(5, 7)}`)})` : '';
+  return `<section id="ly-do"><h2>Máy theo lý do chờ${when}</h2>
+<p class="dim">Mỗi lý do một dòng, máy chạy phiên bản nào cũng tính. Ngày phát hành bản mới, theo dõi hai dòng Cập nhật bị lỗi và Chưa hỏi được trang CaramOS.</p>
+${table(['Lý do', 'Mã', 'Máy'], rows)}</section>`;
+}
 
 function place(row) {
   const country = COUNTRY[row.country] || row.country || 'Không rõ';
@@ -230,6 +254,7 @@ ${settingsSection(stats)}
   stats.active.map((r) => [`${r.day.slice(8)}/${r.day.slice(5, 7)}`, r.total, r.cinnamon, r.xfce, r.home ?? 0, r.school ?? 0, r.labs ?? 0,
     r.business ?? 0, r.businesses ?? 0, r.unknown ?? 0]))}</section>
 <section><h2>Phiên bản đang chạy (ngày gần nhất)</h2>${table(['Phiên bản', 'Máy'], stats.activeVersions.map((r) => [r.version, r.n]))}</section>
+${codesSection(stats)}
 <section><h2>Máy có bản mới đang chờ, vì sao (ngày gần nhất)</h2><p class="dim">Từ caramos-ota 1.5.4.2: lý do lần tự cập nhật gần nhất chưa cài được bản mới.</p>${table(['Phiên bản', 'Lý do', 'Máy'], (stats.activeWaits || []).map((r) => [r.version, WAIT[r.wait] || r.wait, r.n]))}</section>
 </div>
 </main></body></html>`;
