@@ -24,12 +24,13 @@ function stats(overrides = {}) {
       { setting: 'business', n: 2, heads: 0, members: 2 }],
     activeVersions: [{ version: '1.5.1', n: 35 }, { version: '1.5.0', n: 5 }],
     activeWaits: [{ version: '1.0.16', wait: 'no-network', n: 4 }, { version: '1.0.16', wait: 'something', n: 1 }],
+    activeCodes: [{ wait: 'no-network', n: 4 }, { wait: 'rollout', n: 2 }],
     ...overrides,
   };
 }
 
 function fakeDb(data) {
-  const order = ['totals', 'editions', 'versions', 'daily', 'places', 'sources', 'systems', 'filtered', 'recent', 'active', 'activePlaces', 'activeVersions', 'activeWaits'];
+  const order = ['totals', 'editions', 'versions', 'daily', 'places', 'sources', 'systems', 'filtered', 'recent', 'active', 'activePlaces', 'activeVersions', 'activeWaits', 'activeCodes'];
   const statement = { bind: () => statement };
   return {
     prepare: () => statement,
@@ -86,7 +87,7 @@ test('what visitors send is escaped', () => {
 
 test('an empty database still renders', () => {
   const html = renderStats(stats({ totals: { total: 0, today: 0, week: 0, month: 0 }, editions: [], versions: [], daily: [],
-    places: [], sources: [], systems: [], recent: [], active: [], activePlaces: [], activeVersions: [], activeWaits: [] }));
+    places: [], sources: [], systems: [], recent: [], active: [], activePlaces: [], activeVersions: [], activeWaits: [], activeCodes: [] }));
   assert.ok(html.includes('Chưa có số liệu.'));
 });
 
@@ -130,4 +131,34 @@ test('computers by setting and place, newest day (real SQL)', async () => {
   const html = renderStats(result, new Date('2026-12-04T05:00:00Z'));
   assert.ok(html.includes('Phòng máy 1'));
   assert.ok(html.includes('1 máy giáo viên, 3 máy học sinh'));
+});
+
+test('one line per code with its computers, newest day, whatever version they run (real SQL)', async () => {
+  const db = sqliteD1(['0002_active_machines.sql', '0003_downloads.sql', '0005_download_kinds.sql', '0006_active_setting.sql', '0007_active_wait.sql']);
+  const insert = db.sqlite.prepare("INSERT INTO active_machines (day, id, version, edition, setting, wait) VALUES (?, ?, ?, 'cinnamon', 'home', ?)");
+  insert.run('2026-12-23', 'a', '1.7.0', 'rollout');
+  insert.run('2026-12-23', 'b', '1.6.0', 'rollout');
+  insert.run('2026-12-23', 'c', '1.7.0', 'rollout-unreachable');
+  insert.run('2026-12-23', 'd', '1.7.0', 'held');
+  insert.run('2026-12-23', 'e', '1.7.0', null);
+  insert.run('2026-12-22', 'f', '1.7.0', 'failed');
+  const result = await readStats(db, new Date('2026-12-23T05:00:00Z'));
+  assert.deepEqual(result.activeCodes, [{ wait: 'rollout', n: 2 }, { wait: 'held', n: 1 }, { wait: 'rollout-unreachable', n: 1 }]);
+  const html = renderStats(result, new Date('2026-12-23T05:00:00Z'));
+  const section = html.slice(html.indexOf('<section id="ly-do">'), html.indexOf('</section>', html.indexOf('<section id="ly-do">')));
+  assert.match(section, /Máy theo lý do chờ \(ngày 23\/12\)/);
+  const line = (label, code, n) => `<tr><td>${label}</td><td>${code}</td><td class="num">${n}</td></tr>`;
+  for (const [label, code, n] of [['Chưa tới lượt nhận bản mới', 'rollout', 2], ['Chưa hỏi được trang CaramOS', 'rollout-unreachable', 1],
+    ['Bản mới chưa sẵn sàng để tải', 'not-published', 0], ['Chưa tải xong bản mới', 'not-downloaded', 0],
+    ['Nguồn cập nhật của CaramOS đang bị tắt', 'ppa-disabled', 0], ['Có gói đang bị giữ ở bản cũ (apt-mark hold)', 'held', 1],
+    ['Cập nhật bị lỗi', 'failed', 0], ['Lý do khác', 'other', 0], ['Lúc khởi động chưa có mạng', 'no-network', 0]]) {
+    assert.ok(section.includes(line(label, code, n)), `${code} ${n}`);
+  }
+  // Each code once, in the order of the page: every code this site knows and "other".
+  assert.equal((section.match(/<tr><td>/g) || []).length, 20);
+});
+
+test('a code the page has no words for still gets its line', () => {
+  const html = renderStats(stats({ activeCodes: [{ wait: 'from-the-future', n: 3 }] }));
+  assert.ok(html.includes('<tr><td>from-the-future</td><td>from-the-future</td><td class="num">3</td></tr>'));
 });

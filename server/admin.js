@@ -1,4 +1,6 @@
-// /quan-tri: where the CaramOS team writes the notices that every CaramOS computer shows (server/notices.js).
+// /quan-tri: where the CaramOS team writes the notices that every CaramOS computer shows (server/notices.js), and sets
+// at how many percent a CaramOS release is open (Tỷ lệ phát hành, server/rollout.js). That section is the emergency
+// stop of a bad release, used from a phone: it comes first, and a row is stopped with one button.
 //
 // One account. Its name and password hash are Pages secrets (ADMIN_USER, ADMIN_PASSWORD_HASH: "pbkdf2-sha256$<rounds>$
 // <salt>$<hash>", made by scripts/admin-password.mjs), as is ADMIN_SESSION_SECRET, which signs the session cookie;
@@ -10,6 +12,7 @@ import { escapeHtml } from './stats.js';
 import {
   CONDITIONS, EDITIONS, LEVELS, LIMITS, deleteNotice, getNotice, listNotices, parseForm, saveNotice, vietnamFromUtc,
 } from './notices.js';
+import { deletePercent, getRollout, listRollout, parsePercent, recentChanges, setPercent, validRelease } from './rollout.js';
 
 export const COOKIE = 'caramos_admin';
 const SESSION_SECONDS = 12 * 3600;
@@ -149,6 +152,10 @@ button,.button{font:inherit;font-weight:600;border-radius:8px;padding:8px 14px;b
 button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button.danger{color:var(--bad)}
 .errors{border-color:var(--bad);color:var(--bad)}.ok{border-color:var(--accent)}
 form.inline{display:inline}header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.rollout-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.rollout-head strong{font-size:18px}.pct{font-size:24px;font-weight:700}
+.stopped .pct{color:var(--bad)}.row input.narrow{width:5.5em}h3{font-size:16px;margin:20px 0 8px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:14px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--dim);font-weight:600}tr:last-child td{border-bottom:0}
 </style></head><body><main>${body}</main></body></html>`;
   return new Response(html, { status, headers: { ...HEADERS, 'Content-Type': 'text/html; charset=utf-8', ...extra } });
 }
@@ -164,8 +171,8 @@ function notFound() {
 }
 
 function loginPage(message = '', status = 200) {
-  return page('Đăng nhập: thông báo CaramOS', `<h1>Thông báo tới máy CaramOS</h1>
-<p class="dim">Đăng nhập để viết thông báo gửi tới các máy đang dùng CaramOS.</p>
+  return page('Đăng nhập: quản trị CaramOS', `<h1>Quản trị CaramOS</h1>
+<p class="dim">Đăng nhập để đặt tỷ lệ phát hành và viết thông báo gửi tới các máy đang dùng CaramOS.</p>
 ${message ? `<div class="card errors">${escapeHtml(message)}</div>` : ''}
 <form class="card" method="post" action="/quan-tri/dang-nhap">
 <label for="user">Tài khoản</label><input type="text" id="user" name="user" autocomplete="username" required>
@@ -189,7 +196,66 @@ function when(row) {
   return row.ends_at ? `Từ ${show(row.starts_at)} đến ${show(row.ends_at)} (giờ Việt Nam)` : `Từ ${show(row.starts_at)} (giờ Việt Nam), không hẹn ngày tắt`;
 }
 
-function listPage(rows, flash = '') {
+const showTime = (utc) => vietnamFromUtc(utc).replace('T', ' ');
+const showPercent = (value) => (value === null || value === undefined ? '' : `${value}%`);
+
+// Tỷ lệ phát hành: what a number does, the form for a new row, each row with its own form, and the latest changes.
+// rollout is {rows, changes} or {failed: true}; form is what was typed when it was refused, with its errors.
+function rolloutSection(rollout, form = {}) {
+  const errors = form.errors || [];
+  const head = `<h2>Tỷ lệ phát hành</h2>
+<p class="dim">Trước khi nhận bản CaramOS mới, máy hỏi trang này bản đó đang mở cho bao nhiêu phần trăm số máy. 0% là dừng, 100% là mọi máy đều nhận. Bản không có dòng nào ở đây là 100%. Lưu xong, máy thấy số mới trong vòng một phút.</p>`;
+  if (rollout.failed) {
+    return `<section id="ty-le">
+${head}<div class="card errors">Không đọc được tỷ lệ phát hành từ cơ sở dữ liệu. Lúc này máy hỏi sẽ nhận lỗi, không nhận số nào, nên chưa máy nào nhận bản mới.</div>
+</section>`;
+  }
+  const rows = rollout.rows.map((row) => {
+    const release = escapeHtml(row.release);
+    const stop = row.percent === 0 ? '' : `<form class="inline" method="post" action="/quan-tri/ty-le/luu"><input type="hidden" name="release" value="${release}"><input type="hidden" name="percent" value="0"><button class="danger" type="submit">Dừng: đặt 0%</button></form>`;
+    return `<div class="card${row.percent === 0 ? ' stopped' : ''}">
+<div class="rollout-head"><strong>${release}</strong><span class="pct">${escapeHtml(row.percent)}%</span>${row.percent === 0 ? '<span class="tag critical">Đang dừng</span>' : ''}</div>
+<p class="meta">Đổi lần cuối: ${escapeHtml(row.changed_by)}, ${escapeHtml(showTime(row.changed_at))} (giờ Việt Nam)</p>
+<div class="row"><form class="inline" method="post" action="/quan-tri/ty-le/luu"><input type="hidden" name="release" value="${release}"><input class="narrow" type="text" inputmode="numeric" name="percent" value="${escapeHtml(row.percent)}" aria-label="Tỷ lệ mới cho bản ${release}"> <button type="submit">Lưu</button></form>
+${stop}<a class="button" href="/quan-tri/ty-le/xoa?ban=${encodeURIComponent(row.release)}">Xóa</a></div>
+</div>`;
+  }).join('');
+  const changes = rollout.changes.map((c) => `<tr><td>${escapeHtml(showTime(c.changed_at))}</td><td>${escapeHtml(c.release)}</td>`
+    + `<td>${c.old_percent === null ? 'chưa có' : escapeHtml(showPercent(c.old_percent))}</td>`
+    + `<td>${c.new_percent === null ? 'đã xóa: 100%' : escapeHtml(showPercent(c.new_percent))}</td><td>${escapeHtml(c.changed_by)}</td></tr>`).join('');
+  return `<section id="ty-le">
+${head}
+${errors.length ? `<div class="card errors">${errors.map((e) => `<div>${escapeHtml(e)}</div>`).join('')}</div>` : ''}
+<form class="card" method="post" action="/quan-tri/ty-le/luu">
+<div class="two"><div><label for="release">Bản <small>(ví dụ 1.7.0.2)</small></label><input type="text" id="release" name="release" value="${escapeHtml(form.release ?? '')}" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="1.7.0.2"></div>
+<div><label for="percent">Tỷ lệ <small>(%, từ 0 đến 100)</small></label><input type="text" inputmode="numeric" id="percent" name="percent" value="${escapeHtml(form.percent ?? '')}" autocomplete="off" placeholder="5"></div></div>
+<div class="row"><button class="primary" type="submit">Lưu tỷ lệ</button></div>
+</form>
+${rows || '<p class="dim">Chưa có bản nào có dòng ở đây: mọi bản đều mở cho mọi máy.</p>'}
+<h3>Thay đổi gần đây</h3>
+${changes ? `<div class="scroll"><table><thead><tr><th>Lúc (giờ Việt Nam)</th><th>Bản</th><th>Trước</th><th>Sau</th><th>Ai</th></tr></thead><tbody>${changes}</tbody></table></div>` : '<p class="dim">Chưa có thay đổi nào.</p>'}
+</section>`;
+}
+
+async function readRollout(db) {
+  try {
+    return { rows: await listRollout(db), changes: await recentChanges(db) };
+  } catch {
+    return { failed: true };
+  }
+}
+
+function deletePage(row) {
+  const release = escapeHtml(row.release);
+  return page(`Xóa dòng của bản ${row.release}`, `<h1>Xóa dòng của bản ${release}?</h1>
+<div class="card errors"><p>Xóa dòng này thì mọi máy đều nhận bản ${release}. Muốn dừng thì đặt 0%.</p>
+<p>Bây giờ bản ${release} đang ở ${escapeHtml(row.percent)}%.</p></div>
+<div class="row"><form class="inline" method="post" action="/quan-tri/ty-le/xoa"><input type="hidden" name="release" value="${release}"><button class="danger" type="submit">Xóa, cho mọi máy nhận</button></form>
+${row.percent === 0 ? '' : `<form class="inline" method="post" action="/quan-tri/ty-le/luu"><input type="hidden" name="release" value="${release}"><input type="hidden" name="percent" value="0"><button class="primary" type="submit">Không xóa, đặt 0%</button></form>`}
+<a class="button" href="/quan-tri#ty-le">Quay lại</a></div>`);
+}
+
+function listPage(rows, flash = '', rollout = { rows: [], changes: [] }, rolloutForm = {}, status = 200) {
   const items = rows.map((row) => `<div class="card notice">
 <div><span class="tag ${escapeHtml(row.level)}">${escapeHtml(LEVEL_LABEL[row.level] || row.level)}</span>${row.active ? '' : '<span class="tag off">Đang tắt</span>'}<span class="dim">#${escapeHtml(row.id)}</span></div>
 <h3>${escapeHtml(row.title_vi)}</h3><p>${escapeHtml(row.body_vi)}</p>
@@ -199,12 +265,14 @@ ${row.link_url ? `<p class="meta">Liên kết: ${escapeHtml(row.link_label_vi)} 
 <form class="inline" method="post" action="/quan-tri/bat-tat"><input type="hidden" name="id" value="${escapeHtml(row.id)}"><button type="submit">${row.active ? 'Tắt' : 'Bật lại'}</button></form>
 <form class="inline" method="post" action="/quan-tri/xoa"><input type="hidden" name="id" value="${escapeHtml(row.id)}"><button class="danger" type="submit">Xóa</button></form></div>
 </div>`).join('');
-  return page('Thông báo tới máy CaramOS', `<header><div><h1>Thông báo tới máy CaramOS</h1>
-<p class="dim">Mỗi máy CaramOS đọc danh sách này vài phút sau khi đăng nhập và cứ 4 giờ một lần, rồi hiện mỗi thông báo một lần cho mỗi người dùng. Máy chỉ hiện chữ và một liên kết, không chạy gì cả.</p></div>
+  return page('Quản trị CaramOS', `<header><h1>Quản trị CaramOS</h1>
 <form class="inline" method="post" action="/quan-tri/dang-xuat"><button type="submit">Đăng xuất</button></form></header>
 ${flash ? `<div class="card ok">${escapeHtml(flash)}</div>` : ''}
+${rolloutSection(rollout, rolloutForm)}
+<section id="thong-bao"><h2>Thông báo tới máy CaramOS</h2>
+<p class="dim">Mỗi máy CaramOS đọc danh sách này vài phút sau khi đăng nhập và cứ 4 giờ một lần, rồi hiện mỗi thông báo một lần cho mỗi người dùng. Máy chỉ hiện chữ và một liên kết, không chạy gì cả.</p>
 <div class="row"><a class="button" href="/quan-tri/moi"><strong>Viết thông báo mới</strong></a></div>
-<h2>Các thông báo</h2>${items || '<p class="dim">Chưa có thông báo nào.</p>'}`);
+<h2>Các thông báo</h2>${items || '<p class="dim">Chưa có thông báo nào.</p>'}</section>`, status);
 }
 
 function option(value, label, selected) {
@@ -286,12 +354,53 @@ export async function handleAdmin(request, env, path, now = new Date()) {
   }
   const signedIn = await validSession(cookieValue(request.headers.get('Cookie')), env.ADMIN_SESSION_SECRET, user, now);
   if (!signedIn) {
-    if (method === 'GET' && (path === '' || path === 'moi' || path.startsWith('sua/'))) return loginPage();
+    if (method === 'GET' && (path === '' || path === 'moi' || path.startsWith('sua/') || path === 'ty-le/xoa')) return loginPage();
     return redirect('/quan-tri');
   }
   if (method === 'GET' && path === '') {
     const saved = url.searchParams.get('da-luu');
-    return listPage(await listNotices(db), saved ? `Đã lưu thông báo #${saved}. Các máy nhận trong vài giờ tới.` : '');
+    const rollout = await readRollout(db);
+    let flash = saved ? `Đã lưu thông báo #${saved}. Các máy nhận trong vài giờ tới.` : '';
+    const savedRelease = url.searchParams.get('ty-le');
+    const savedRow = !rollout.failed && rollout.rows.find((row) => row.release === savedRelease);
+    if (savedRow) flash = `Đã lưu: bản ${savedRow.release} ở ${savedRow.percent}%. Máy thấy số mới trong vòng một phút.`;
+    const deleted = url.searchParams.get('da-xoa-ty-le');
+    if (validRelease(deleted)) flash = `Đã xóa dòng của bản ${deleted}: mọi máy đều nhận bản này.`;
+    return listPage(await listNotices(db), flash, rollout);
+  }
+  if (method === 'GET' && path === 'ty-le/xoa') {
+    const release = url.searchParams.get('ban');
+    const row = validRelease(release) ? await getRollout(db, release) : null;
+    return row ? deletePage(row) : notFound();
+  }
+  if (method === 'POST' && path === 'ty-le/luu') {
+    const form = await request.formData();
+    const release = String(form.get('release') ?? '').trim();
+    const typed = form.get('percent');
+    const errors = [];
+    if (!release) errors.push('Cần nhập bản, ví dụ 1.7.0.2.');
+    else if (!validRelease(release)) errors.push(`Bản "${release}" không đúng dạng. Viết như máy hỏi, ví dụ 1.7.0.2 hoặc 1.7.0~test5, không có phần -0caramos1.`);
+    const { percent, error } = parsePercent(typeof typed === 'string' ? typed : '');
+    if (error) errors.push(error);
+    if (errors.length) {
+      return listPage(await listNotices(db), '', await readRollout(db),
+        { release, percent: typeof typed === 'string' ? typed : '', errors }, 400);
+    }
+    try {
+      await setPercent(db, release, percent, user, now);
+    } catch {
+      return page('Chưa lưu được', `<h1>Chưa lưu được</h1>
+<div class="card errors">Chưa lưu được tỷ lệ của bản ${escapeHtml(release)}: cơ sở dữ liệu báo lỗi. Thử lại sau ít phút.</div>
+<p><a href="/quan-tri#ty-le">Quay lại</a></p>`, 503);
+    }
+    return redirect(`/quan-tri?ty-le=${encodeURIComponent(release)}#ty-le`);
+  }
+  if (method === 'POST' && path === 'ty-le/xoa') {
+    const form = await request.formData();
+    const release = String(form.get('release') ?? '');
+    const row = validRelease(release) ? await deletePercent(db, release, user, now) : null;
+    if (!row) return notFound();
+    return redirect(`/quan-tri?da-xoa-ty-le=${encodeURIComponent(release)}#ty-le`);
   }
   if (method === 'GET' && path === 'moi') return formPage();
   if (method === 'GET' && path.startsWith('sua/')) {

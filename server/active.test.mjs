@@ -161,3 +161,18 @@ test('other methods answer 405', async () => {
   assert.equal(response.status, 405);
   assert.equal(response.headers.get('Allow'), 'POST');
 });
+
+test('the codes of caramos-ota 1.7 are kept under their own names (real SQL)', async () => {
+  const codes = ['rollout', 'rollout-unreachable', 'not-published', 'not-downloaded', 'ppa-disabled', 'held'];
+  const db = sqliteD1(['0002_active_machines.sql', '0006_active_setting.sql', '0007_active_wait.sql']);
+  const now = new Date('2026-12-23T03:00:00Z');
+  for (const wait of codes) {
+    assert.deepEqual(parseReport({ ...GOOD, version: '1.7.0', wait, setting: 'home' }),
+      { ...GOOD, ...NONE, version: '1.7.0', setting: 'home', wait }, wait);
+    const id = createHash('sha256').update(wait).digest('hex');
+    assert.equal((await handleReport(post({ ...GOOD, id, version: '1.7.0', wait, setting: 'home' }), db, now)).status, 204);
+  }
+  assert.equal((await handleReport(post({ ...GOOD, version: '1.7.0', wait: 'from-the-future' }), db, now)).status, 204);
+  assert.deepEqual(db.sqlite.prepare('SELECT wait FROM active_machines ORDER BY wait').all().map((row) => row.wait),
+    [...codes, 'other'].sort());
+});

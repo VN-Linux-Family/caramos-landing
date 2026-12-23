@@ -10,9 +10,9 @@ const NOW = new Date('2026-11-27T02:00:00Z');
 const SECRET = 's'.repeat(40);
 const PASSWORD = 'mật khẩu thật dài 2026';
 
-async function environment() {
+async function environment(migrations = ['0004_notices.sql', '0008_rollout.sql']) {
   return {
-    DB: sqliteD1(['0004_notices.sql']),
+    DB: sqliteD1(migrations),
     ADMIN_USER: 'caramos',
     ADMIN_PASSWORD_HASH: await hashPassword(PASSWORD, new Uint8Array(16).fill(7), 10000),
     ADMIN_SESSION_SECRET: SECRET,
@@ -198,4 +198,128 @@ test('what people typed is shown as text, never as HTML', async () => {
   assert.ok(!list.includes('<script>alert(1)</script>'));
   assert.ok(list.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
   assert.ok(!list.includes('<img src=x'));
+});
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Tỷ lệ phát hành (server/rollout.js)
+
+async function rolloutRows(env) {
+  return {
+    rows: (await env.DB.prepare('SELECT release, percent, changed_by, changed_at FROM rollout ORDER BY release').all()).results,
+    changes: (await env.DB.prepare('SELECT release, old_percent, new_percent, changed_by FROM rollout_changes ORDER BY id').all()).results,
+  };
+}
+
+test('the percentages: what a number does, set, change, stop, with who and when', async () => {
+  const env = await environment();
+  const cookie = await signIn(env);
+  const empty = await (await handleAdmin(request('', { cookie }), env, '', NOW)).text();
+  assert.match(empty, /<section id="ty-le"[^>]*>\s*<h2>Tỷ lệ phát hành<\/h2>/);
+  assert.match(empty, /0% là dừng/);
+  assert.match(empty, /100% là mọi máy/);
+  assert.match(empty, /Bản không có dòng nào ở đây là 100%/);
+  assert.match(empty, /<form class="card" method="post" action="\/quan-tri\/ty-le\/luu">/);
+  const saved = await handleAdmin(request('ty-le/luu', { method: 'POST', cookie, form: { release: '1.7.0.2', percent: '5' } }), env,
+    'ty-le/luu', NOW);
+  assert.equal(saved.status, 303);
+  assert.equal(saved.headers.get('Location'), '/quan-tri?ty-le=1.7.0.2#ty-le');
+  const later = new Date(NOW.getTime() + 5 * 60 * 1000);
+  await handleAdmin(request('ty-le/luu', { method: 'POST', cookie, form: { release: '1.7.0.2', percent: '25' } }), env, 'ty-le/luu', later);
+  await handleAdmin(request('ty-le/luu', { method: 'POST', cookie, form: { release: '1.7.0~test5', percent: '0' } }), env, 'ty-le/luu', later);
+  assert.deepEqual(await rolloutRows(env), {
+    rows: [{ release: '1.7.0.2', percent: 25, changed_by: 'caramos', changed_at: '2026-11-27T02:05:00Z' },
+      { release: '1.7.0~test5', percent: 0, changed_by: 'caramos', changed_at: '2026-11-27T02:05:00Z' }],
+    changes: [{ release: '1.7.0.2', old_percent: null, new_percent: 5, changed_by: 'caramos' },
+      { release: '1.7.0.2', old_percent: 5, new_percent: 25, changed_by: 'caramos' },
+      { release: '1.7.0~test5', old_percent: null, new_percent: 0, changed_by: 'caramos' }],
+  });
+  const list = await (await handleAdmin(new Request(`${ORIGIN}/quan-tri?ty-le=1.7.0.2`, { headers: { Cookie: `${COOKIE}=${cookie}` } }),
+    env, '', later)).text();
+  assert.match(list, /Đã lưu: bản 1\.7\.0\.2 ở 25%/);
+  assert.match(list, /1\.7\.0~test5/);
+  assert.match(list, /Đổi lần cuối: caramos, 2026-11-27 09:05 \(giờ Việt Nam\)/);
+  // A row that is not stopped has a button that stops it.
+  assert.match(list, /name="release" value="1\.7\.0\.2"><input type="hidden" name="percent" value="0"><button class="danger" type="submit">Dừng: đặt 0%<\/button>/);
+  assert.match(list, /href="\/quan-tri\/ty-le\/xoa\?ban=1\.7\.0\.2"/);
+  assert.match(list, /<h3>Thay đổi gần đây<\/h3>/);
+  assert.match(list, /<td>2026-11-27 09:05<\/td><td>1\.7\.0\.2<\/td><td>5%<\/td><td>25%<\/td><td>caramos<\/td>/);
+  assert.match(list, /<td>2026-11-27 09:00<\/td><td>1\.7\.0\.2<\/td><td>chưa có<\/td><td>5%<\/td><td>caramos<\/td>/);
+});
+
+test('the percentages: an empty field, -1, 101, 5.5 and a Debian revision are refused, and nothing is stored', async () => {
+  const env = await environment();
+  const cookie = await signIn(env);
+  for (const [release, percent, error] of [['1.7.0.2', '', /Cần nhập tỷ lệ/], ['1.7.0.2', '   ', /Cần nhập tỷ lệ/],
+    ['1.7.0.2', '-1', /số nguyên từ 0 đến 100/], ['1.7.0.2', '101', /số nguyên từ 0 đến 100/], ['1.7.0.2', '5.5', /số nguyên từ 0 đến 100/],
+    ['1.7.0-0caramos1', '5', /Bản &quot;1\.7\.0-0caramos1&quot; không đúng dạng/], ['', '5', /Cần nhập bản/]]) {
+    const response = await handleAdmin(request('ty-le/luu', { method: 'POST', cookie, form: { release, percent } }), env, 'ty-le/luu', NOW);
+    assert.equal(response.status, 400, `${release} ${percent}`);
+    const html = await response.text();
+    assert.match(html, error, `${release} ${percent}`);
+    // What was typed stays in the form.
+    assert.ok(html.includes(`value="${release.replace(/"/g, '&quot;')}"`), release);
+  }
+  const missingField = await handleAdmin(request('ty-le/luu', { method: 'POST', cookie, form: { release: '1.7.0.2' } }), env, 'ty-le/luu', NOW);
+  assert.equal(missingField.status, 400);
+  assert.deepEqual(await rolloutRows(env), { rows: [], changes: [] });
+});
+
+test('deleting a row asks first, says that it opens the release, and is listed', async () => {
+  const env = await environment();
+  const cookie = await signIn(env);
+  await handleAdmin(request('ty-le/luu', { method: 'POST', cookie, form: { release: '1.7.0.2', percent: '0' } }), env, 'ty-le/luu', NOW);
+  const question = await handleAdmin(new Request(`${ORIGIN}/quan-tri/ty-le/xoa?ban=1.7.0.2`, { headers: { Cookie: `${COOKIE}=${cookie}` } }),
+    env, 'ty-le/xoa', NOW);
+  assert.equal(question.status, 200);
+  const html = await question.text();
+  assert.match(html, /Xóa dòng này thì mọi máy đều nhận bản 1\.7\.0\.2\. Muốn dừng thì đặt 0%\./);
+  assert.match(html, /<form class="inline" method="post" action="\/quan-tri\/ty-le\/xoa"><input type="hidden" name="release" value="1\.7\.0\.2">/);
+  assert.equal((await rolloutRows(env)).rows.length, 1, 'asking deletes nothing');
+  for (const missing of ['ty-le/xoa?ban=1.7.0.9', 'ty-le/xoa?ban=%3Cb%3E', 'ty-le/xoa']) {
+    const r = await handleAdmin(new Request(`${ORIGIN}/quan-tri/${missing}`, { headers: { Cookie: `${COOKIE}=${cookie}` } }), env, 'ty-le/xoa', NOW);
+    assert.equal(r.status, 404, missing);
+  }
+  const later = new Date(NOW.getTime() + 60 * 1000);
+  const deleted = await handleAdmin(request('ty-le/xoa', { method: 'POST', cookie, form: { release: '1.7.0.2' } }), env, 'ty-le/xoa', later);
+  assert.equal(deleted.status, 303);
+  assert.equal(deleted.headers.get('Location'), '/quan-tri?da-xoa-ty-le=1.7.0.2#ty-le');
+  assert.deepEqual(await rolloutRows(env), { rows: [], changes: [
+    { release: '1.7.0.2', old_percent: null, new_percent: 0, changed_by: 'caramos' },
+    { release: '1.7.0.2', old_percent: 0, new_percent: null, changed_by: 'caramos' }] });
+  const list = await (await handleAdmin(new Request(`${ORIGIN}/quan-tri?da-xoa-ty-le=1.7.0.2`, { headers: { Cookie: `${COOKIE}=${cookie}` } }),
+    env, '', later)).text();
+  assert.match(list, /Đã xóa dòng của bản 1\.7\.0\.2: mọi máy đều nhận bản này\./);
+  assert.match(list, /<td>2026-11-27 09:01<\/td><td>1\.7\.0\.2<\/td><td>0%<\/td><td>đã xóa: 100%<\/td><td>caramos<\/td>/);
+  const again = await handleAdmin(request('ty-le/xoa', { method: 'POST', cookie, form: { release: '1.7.0.2' } }), env, 'ty-le/xoa', later);
+  assert.equal(again.status, 404);
+});
+
+test('the percentages: without a session nothing changes; a row of the upload command says so', async () => {
+  const env = await environment();
+  const r = await handleAdmin(request('ty-le/luu', { method: 'POST', form: { release: '1.7.0.2', percent: '0' } }), env, 'ty-le/luu', NOW);
+  assert.equal(r.status, 303);
+  assert.equal(r.headers.get('Location'), '/quan-tri');
+  const ask = await handleAdmin(request('ty-le/xoa'), env, 'ty-le/xoa', NOW);
+  assert.match(await ask.text(), /Đăng nhập/);
+  const forged = await handleAdmin(request('ty-le/luu', { method: 'POST', origin: 'https://evil.example', form: { release: '1.7.0.2', percent: '100' } }),
+    env, 'ty-le/luu', NOW);
+  assert.equal(forged.status, 403);
+  assert.deepEqual(await rolloutRows(env), { rows: [], changes: [] });
+  await env.DB.prepare("INSERT INTO rollout (release, percent, changed_by, changed_at) VALUES ('1.7.0.3', 5, 'lệnh tải lên', '2026-11-27T01:00:00Z')").run();
+  const cookie = await signIn(env);
+  const list = await (await handleAdmin(request('', { cookie }), env, '', NOW)).text();
+  assert.match(list, /Đổi lần cuối: lệnh tải lên, 2026-11-27 08:00/);
+});
+
+test('without the table of percentages the notices still work, and the page says what is wrong', async () => {
+  const env = await environment(['0004_notices.sql']);
+  const cookie = await signIn(env);
+  const page = await handleAdmin(request('', { cookie }), env, '', NOW);
+  assert.equal(page.status, 200);
+  const html = await page.text();
+  assert.match(html, /Không đọc được tỷ lệ phát hành/);
+  assert.match(html, /Các thông báo/);
+  const saved = await handleAdmin(request('ty-le/luu', { method: 'POST', cookie, form: { release: '1.7.0.2', percent: '0' } }), env, 'ty-le/luu', NOW);
+  assert.equal(saved.status, 503);
+  assert.match(await saved.text(), /Chưa lưu được/);
 });
