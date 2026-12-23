@@ -2,6 +2,7 @@ import React, { Fragment } from 'react';
 import { copy, sizeOf, srcSetOf } from './content.js';
 import { pathOf } from './routes.js';
 import { Header, Footer, Facts, Questions, SectionHead, Shot, PagePain } from './App.jsx';
+import { PartHero, PartSection } from './PartBlocks.jsx';
 import './typing.css';
 
 // Links to other projects (Lotus, Unikey, Bamboo): plain links to their own pages.
@@ -10,7 +11,74 @@ const external = { rel: 'noopener' };
 // /go-tieng-viet/ and /en/vietnamese-typing/: typing Vietnamese on Linux, how it works on CaramOS (Fcitx5 + Lotus,
 // Telex), switching to VNI or VIQR, what Lotus does, the input methods for Ubuntu and Linux Mint, old TCVN3/VNI
 // documents and what does not work yet. Words are in typing-content.js; the home page's typing section links here.
+//
+// The Vietnamese page is shorter (TypingShort): V and A, the typing styles, old documents, Lotus, the input methods for
+// Ubuntu and Linux Mint, the questions.
 export function TypingPage({ lang }) {
+  return copy[lang].typing.sections ? <TypingShort lang={lang} /> : <TypingLong lang={lang} />;
+}
+
+function TypingShort({ lang }) {
+  const t = copy[lang];
+  const g = t.typing;
+  const a = g.anchors;
+  return <>
+    <a className="skip-link" href="#main">{t.skip}</a>
+    <Header t={t} page="typing" lang={lang} />
+    <main id="main" className="page-main part-page typing">
+      <PartHero h={g.hero} lang={lang} />
+      {g.sections.map((block, index) => <PartSection key={block.id} block={block} flipped={index % 2 === 1}>
+        {block.table && <table className="settings-table typing-keys">
+          <thead><tr>{block.table.head.map((cell) => <th key={cell} scope="col">{cell}</th>)}</tr></thead>
+          <tbody>{block.table.rows.map(([style, ...cells]) => <tr key={style}>
+            <th scope="row" translate="no">{style}</th>
+            {cells.map((cell, n) => <td key={n} data-label={block.table.head[n + 1]}><Code text={cell} /></td>)}
+          </tr>)}</tbody>
+        </table>}
+      </PartSection>)}
+
+      <LotusSection id={a.lotus} lotus={g.lotus} />
+
+      <section className="section" id={a.others} aria-labelledby={`${a.others}-title`}>
+        <SectionHead id={`${a.others}-title`} title={g.others.title} lead={g.others.lead} />
+        <OthersTable others={g.others} />
+        <div className="page-split typing-ubuntu">
+          <h3 className="typing-steps-title">{g.others.stepsTitle}</h3>
+          <div>
+            <Steps items={g.others.steps} />
+            <p className="typing-note">{g.others.note}</p>
+          </div>
+        </div>
+      </section>
+
+      <Questions id={a.faq} title={g.faq.title} items={g.faq.items} ids={g.faq.ids} />
+    </main>
+    <Footer t={t} />
+  </>;
+}
+
+// What Lotus does, in short items.
+function LotusSection({ id, lotus }) {
+  return <section className="section" id={id} aria-labelledby={`${id}-title`}>
+    <SectionHead id={`${id}-title`} title={lotus.title} lead={lotus.lead} />
+    <div className="extras-list is-three">{lotus.items.map(([title, text]) => <div key={title}><h3>{title}</h3><p><Code text={text} /></p></div>)}</div>
+    <a className="text-link" href={lotus.link[1]} {...external}>{lotus.link[0]}</a>
+  </section>;
+}
+
+// The input methods of other distributions: rows = [name, framework, source, note, link]. The note's column is there only
+// when the head names it.
+function OthersTable({ others }) {
+  return <table className="settings-table typing-others">
+    <thead><tr>{others.head.map((cell) => <th key={cell} scope="col">{cell}</th>)}</tr></thead>
+    <tbody>{others.rows.map(([name, base, source, note, href]) => <tr key={name}>
+      <th scope="row" translate="no">{href ? <a href={href} {...external}>{name}</a> : name}</th>
+      {[base, source, note].slice(0, others.head.length - 1).map((cell, n) => <td key={n} data-label={others.head[n + 1]}>{cell}</td>)}
+    </tr>)}</tbody>
+  </table>;
+}
+
+function TypingLong({ lang }) {
   const t = copy[lang];
   const g = t.typing;
   const a = g.anchors;
@@ -67,23 +135,11 @@ export function TypingPage({ lang }) {
         <p className="typing-note">{g.change.charset}</p>
       </section>
 
-      <section className="section" id={a.lotus} aria-labelledby={`${a.lotus}-title`}>
-        <SectionHead id={`${a.lotus}-title`} title={g.lotus.title} lead={g.lotus.lead} />
-        <div className="extras-list is-three">{g.lotus.items.map(([title, text]) => <div key={title}><h3>{title}</h3><p><Code text={text} /></p></div>)}</div>
-        <a className="text-link" href={g.lotus.link[1]} {...external}>{g.lotus.link[0]}</a>
-      </section>
+      <LotusSection id={a.lotus} lotus={g.lotus} />
 
       <section className="section" id={a.others} aria-labelledby={`${a.others}-title`}>
         <SectionHead id={`${a.others}-title`} title={g.others.title} lead={g.others.lead} />
-        <table className="settings-table typing-others">
-          <thead><tr>{g.others.head.map((cell) => <th key={cell} scope="col">{cell}</th>)}</tr></thead>
-          <tbody>{g.others.rows.map(([name, base, source, note, href]) => <tr key={name}>
-            <th scope="row" translate="no">{href ? <a href={href} {...external}>{name}</a> : name}</th>
-            <td data-label={g.others.head[1]}>{base}</td>
-            <td data-label={g.others.head[2]}>{source}</td>
-            <td data-label={g.others.head[3]}>{note}</td>
-          </tr>)}</tbody>
-        </table>
+        <OthersTable others={g.others} />
         <div className="page-split typing-ubuntu">
           <h3 className="typing-steps-title">{g.others.stepsTitle}</h3>
           <div>

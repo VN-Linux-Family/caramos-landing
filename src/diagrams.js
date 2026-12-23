@@ -235,7 +235,7 @@ export const diagrams = {
         id: 'where', x: 24, y: 726, w: 270, tone: 'note',
         title: { vi: 'Cài ở đâu?', en: 'Where to get them' },
         lines: {
-          vi: ['App Center, bước Chữ ký số.', 'Không có gì chọn sẵn.', 'Phần mềm bên ngoài hiện', 'thông báo trước khi cài.'],
+          vi: ['App Center, mục Gợi ý,', 'nhóm Chữ ký số.', 'Phần mềm bên ngoài có', 'thông báo trước khi cài.'],
           en: ['App Center, Digital', 'signatures step. Nothing is', 'selected for you. Apps by', 'others show a notice first.'],
         },
       },
@@ -281,7 +281,7 @@ export const diagrams = {
         id: 'flygo', x: 604, y: 430, w: 332, tone: 'outside',
         title: { vi: 'Ký số đa năng', en: 'Ký số đa năng' },
         lines: {
-          vi: ['bên ngoài, của FlyGo. Theo họ,', 'nó thay chương trình ký của cổng', 'cho token ePass2003 của MISA-CA,', 'FPT-CA, VNPT-CA. Chưa thấy ai', 'kiểm chứng với token thật'],
+          vi: ['bên ngoài, của FlyGo. Theo FlyGo,', 'thay được chương trình ký của cổng', 'cho token ePass2003 của MISA-CA,', 'FPT-CA, VNPT-CA. Chưa thấy ai', 'kiểm chứng với token thật'],
           en: ['by others: FlyGo. FlyGo says it', 'replaces the portals’ signing', 'program for ePass2003 tokens', 'from MISA-CA, FPT-CA, VNPT-CA;', 'we have seen no one confirm it'],
         },
       },
@@ -327,7 +327,7 @@ export const diagrams = {
       en: 'Map: from plugging a printer in to paper in the tray on CaramOS',
     },
     summary: {
-      vi: 'Máy in laser Canon dùng CAPT cắm USB: Kiểm tra driver báo máy in chưa có driver, bấm một nút để cài captdriver hoặc driver của Canon. Máy in Canon CAPT trong mạng LAN: Kiểm tra driver, Thêm máy in…, nhập địa chỉ IP. Máy in HP, Brother, Epson, Canon PIXMA: nhiều mẫu có sẵn driver, chưa tự hiện thì thêm trong mục Máy in. Máy in sẵn sàng thì chọn nó khi in. Lệnh in kẹt hay in nhầm máy thì mở Hàng đợi in để hủy hoặc chuyển sang máy in khác. Cài không được thì bấm Nhờ giúp đỡ. Bọn mình mới thử với máy in giả lập.',
+      vi: 'Máy in laser Canon dùng CAPT cắm USB: Kiểm tra driver báo máy in chưa có driver, bấm một nút để cài captdriver hoặc driver của Canon. Máy in Canon CAPT trong mạng LAN: Kiểm tra driver, Thêm máy in…, nhập địa chỉ IP. Máy in HP, Brother, Epson, Canon PIXMA: nhiều mẫu có sẵn driver, chưa tự hiện thì thêm trong mục Máy in. Cài xong thì chọn máy in đó khi in. Lệnh in kẹt hay in nhầm máy thì mở Hàng đợi in để hủy hoặc chuyển sang máy in khác. Cài không được thì bấm Nhờ giúp đỡ. Bọn mình mới thử với máy in giả lập.',
       en: 'A Canon CAPT laser printer over USB: Driver Check reports that it has no driver; one click installs captdriver or Canon’s driver. A Canon CAPT printer on the network: Driver Check, Add printer…, type its IP address. HP, Brother, Epson and Canon PIXMA printers: many models have drivers already; if one does not show up, add it from Printers. Once the printer is ready, pick it when you print. A stuck job or the wrong printer: Print Queue cancels the job or moves it to another printer. If an install fails, click Ask for help. Tried with emulated printers only.',
     },
     groups: [],

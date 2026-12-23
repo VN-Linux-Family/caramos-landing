@@ -32,6 +32,10 @@
 .settings-table.ac-compare thead th:first-of-type,
 .settings-table.ac-compare tbody td:first-of-type { padding-left: 14px; background: #eef4ef; color: var(--ink); }
 .settings-table.ac-compare thead th:first-of-type { border-radius: 10px 10px 0 0; color: var(--green); }
+/* A few words per cell (the Vietnamese page): lower rows. */
+.settings-table.ac-compare.is-short { font-size: 15px; }
+.settings-table.ac-compare.is-short th, .settings-table.ac-compare.is-short td { padding-top: 11px; padding-bottom: 11px; }
+.settings-table.ac-compare.is-short tr > :nth-child(3) { padding-left: 14px; }
 .ac-note { max-width: 62em; margin-top: 18px; color: var(--ink-2); font-size: 14.5px; }
 .ac-weaker { margin-top: clamp(40px, 5vw, 56px); }
 .ac-weaker .ac-list-title { margin: 0; }
@@ -53,9 +57,11 @@
   .settings-table.ac-compare tr { padding: 18px 0; border-top: 1px solid var(--line); }
   .settings-table.ac-compare th, .settings-table.ac-compare td { padding: 0; border: 0; }
   .settings-table.ac-compare tbody th { width: auto; margin-bottom: 8px; font-size: 17px; }
+  .settings-table.ac-compare.is-short tr > :nth-child(3) { padding-left: 0; }
+  .settings-table.ac-compare.is-short td, .settings-table.ac-compare.is-short tbody th { padding-top: 0; padding-bottom: 0; }
   .settings-table.ac-compare td { margin-top: 6px; }
   .settings-table.ac-compare td::before { content: attr(data-label) ': '; color: var(--ink); font-weight: 600; }
-  .settings-table.ac-compare tbody td:first-of-type { padding: 8px 12px; border-radius: 8px; }
+  .settings-table.ac-compare tbody td:first-of-type, .settings-table.ac-compare.is-short tbody td:first-of-type { padding: 8px 12px; border-radius: 8px; }
 }
 
 @media (max-width: 760px) {
