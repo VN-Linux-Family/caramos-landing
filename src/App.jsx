@@ -36,7 +36,7 @@ export function App({ page, lang, slug }) {
           : page === 'printing' ? <PrintersPage lang={lang} />
           : page === 'appcenter' ? <AppCenterPage lang={lang} />
           : PARTS.includes(page) ? <PartPage page={page} lang={lang} />
-          : page === 'guide' ? <GuidePage page={page} lang={lang} />
+          : page === 'guide' || page === 'convert' ? <GuidePage page={page} lang={lang} />
           : page === 'contact' ? <ContactPage lang={lang} />
           : page === 'questions' ? <FaqPage lang={lang} />
           : page === 'changes' ? <WhatsNewPage lang={lang} />

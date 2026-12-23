@@ -40,3 +40,9 @@
   .article-body .article-table.is-named td { margin-top: 6px; }
   .article-body .article-table.is-named td::before { content: attr(data-label) ': '; color: var(--ink); font-weight: 600; }
 }
+/* A note already stands on this colour: its code needs no room around it. */
+.guide .article-note code { padding: 0; background: none; }
+/* Commands typed by hand on another computer (Blocks.jsx): one that is too long goes on over the next line. */
+.article-code pre.is-typed { white-space: pre-wrap; }
+.article-line { display: block; padding-left: 2ch; text-indent: -2ch; }
+@media (max-width: 760px) { .article-code pre.is-typed { padding: 12px; font-size: 12px; } }

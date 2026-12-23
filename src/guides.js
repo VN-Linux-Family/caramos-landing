@@ -6,6 +6,11 @@ import { copy } from './content.js';
 import { blocksOf } from './markdown.js';
 import updateVi from './guides/update.vi.md?raw';
 import updateEn from './guides/update.en.md?raw';
+import { CONVERT, convertCopy, convertValues } from './convert-content.js';
+import { wayBackBlocks } from './way-back.js';
+import convertVi from './guides/convert.vi.md?raw';
+import convertEn from './guides/convert.en.md?raw';
+import wayBack from './guides/way-back.txt?raw';
 
 const numbered = { vi: 'muc', en: 'section' };
 
@@ -32,4 +37,11 @@ export const guides = {
     vi: guide(updateVi, 'vi', 'update', { current }),
     en: guide(updateEn, 'en', 'update', { current }),
   },
+  // Only when the page exists (src/convert-content.js), so that a closed page's text is not in the site's script either.
+  ...(CONVERT === 'closed' ? {} : {
+    convert: {
+      vi: [...guide(convertVi, 'vi', 'convert', convertValues('vi')), ...wayBackBlocks(wayBack, 'vi', convertCopy.vi.ownFile)],
+      en: [...guide(convertEn, 'en', 'convert', convertValues('en')), ...wayBackBlocks(wayBack, 'en', convertCopy.en.ownFile)],
+    },
+  }),
 };

@@ -10,6 +10,7 @@ import { appCenterCopy } from './appcenter-content.js';
 import { infoCopy } from './info-content.js';
 import { partPages, lookGallery } from './parts-content.js';
 import { guideCopy } from './guide-content.js';
+import { CONVERT, convertCopy, convertPaths } from './convert-content.js';
 
 export { VERSION };
 
@@ -2230,6 +2231,12 @@ for (const lang of ['vi', 'en']) {
   copy[lang].lookGallery = lookGallery[lang];
   // When a computer does not get the new version (src/GuidePage.jsx)
   copy[lang].guide = guideCopy[lang];
+  // From Linux Mint to CaramOS (src/GuidePage.jsx too): in the menu, right under how to upgrade, once the page is open
+  if (CONVERT !== 'closed') copy[lang].convert = convertCopy[lang];
+  if (CONVERT === 'open') {
+    const help = copy[lang].menu.find(([, items]) => Array.isArray(items) && items.some(([, target]) => target === '#hoi-5'))[1];
+    help.splice(1, 0, [convertCopy[lang].navName, convertPaths[lang]]);
+  }
 }
 
 typeset(copy.vi);

@@ -11,7 +11,7 @@ export function Blocks({ blocks, words }) {
       case 'ul': return <ul key={index}><Items items={block.items} words={words} /></ul>;
       case 'ol': return <ol key={index}><Items items={block.items} words={words} /></ol>;
       case 'note': return <p key={index} className="article-note"><Parts parts={block.parts} /></p>;
-      case 'code': return <CodeBlock key={index} text={block.text} words={words} />;
+      case 'code': return <CodeBlock key={index} text={block.text} words={words} copy={block.copy !== false} />;
       case 'table': return <Table key={index} head={block.head} rows={block.rows} />;
       case 'img': return <figure key={index} className="article-inline-figure">
         <img src={block.src} alt={block.alt} width={block.width} height={block.height} loading="lazy" decoding="async" />
@@ -43,7 +43,9 @@ function Table({ head, rows }) {
 }
 
 // A command or a file, as written, with a button that copies it. Without clipboard access the text stays selectable.
-function CodeBlock({ text, words }) {
+// Commands without the button are typed by hand on another computer: on a phone a long one goes on over the next line, a
+// little to the right. It breaks at its spaces only: a path in two pieces would be typed with a space in it.
+function CodeBlock({ text, words, copy }) {
   const [copied, setCopied] = useState(false);
   const copyText = async () => {
     try {
@@ -63,19 +65,20 @@ function CodeBlock({ text, words }) {
     window.setTimeout(() => setCopied(false), 1800);
   };
   return <div className="article-code">
-    <pre><code translate="no">{text}</code></pre>
-    <button type="button" onClick={copyText}>{copied ? words.copied : words.copy}</button>
-    <p className="visually-hidden" role="status" aria-live="polite">{copied ? words.copiedStatus : ''}</p>
+    {copy ? <pre><code translate="no">{text}</code></pre>
+      : <pre className="is-typed"><code translate="no">{text.split('\n').map((line, index) => <span key={index} className="article-line">{line.split(' ').map((word, i) => <Fragment key={i}>{i > 0 && ' '}<span className="nobr">{word}</span></Fragment>)}{'\n'}</span>)}</code></pre>}
+    {copy && <button type="button" onClick={copyText}>{copied ? words.copied : words.copy}</button>}
+    {copy && <p className="visually-hidden" role="status" aria-live="polite">{copied ? words.copiedStatus : ''}</p>}
   </div>;
 }
 
-const piecesOf = (word) => (word.length > 32 ? word.match(/[^/]*\/|[^/]+$/g) : [word]);
+const piecesOf = (word) => (word.length <= 32 ? [word] : word.includes('/') ? word.match(/[^/]*\/|[^/]+$/g) : word.match(/.{1,16}/g));
 
 function Parts({ parts }) {
   return parts.map((part, index) => {
     if (part.bold !== undefined) return <strong key={index}>{part.bold}</strong>;
     // Each word of inline code stays on one line (news.css, .nobr); the line may break at the spaces between them, and
-    // after the slashes of a path too long for a phone.
+    // after the slashes of a path, or inside a checksum, too long for a phone. Copied text has no space there.
     if (part.code !== undefined) {
       return <code key={index}>{part.code.split(' ').map((word, i) => <Fragment key={i}>{i > 0 && ' '}{piecesOf(word).map((piece, n) => <Fragment key={n}>{n > 0 && <wbr />}<span className="nobr">{piece}</span></Fragment>)}</Fragment>)}</code>;
     }
