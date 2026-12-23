@@ -20,6 +20,8 @@
 //   /kiem-tra-driver/ Driver Check         dist/kiem-tra-driver/index.html, dist/en/driver-check/index.html
 //   /gop-y-ho-tro/    Feedback & Help      dist/gop-y-ho-tro/index.html, dist/en/feedback-help/index.html
 //   /cap-nhat/        automatic updates    dist/cap-nhat/index.html, dist/en/updates/index.html
+//   /huong-dan/cap-nhat/  when a computer does not get the new version  dist/huong-dan/cap-nhat/index.html,
+//                     dist/en/guide/updates/index.html
 //   /lien-he/         contact (vi)         dist/lien-he/index.html
 //   /en/contact/      contact (en)         dist/en/contact/index.html
 //   /hoi-dap/         FAQ (vi)             dist/hoi-dap/index.html
@@ -144,6 +146,10 @@ const keywordsOf = {
   updates: {
     vi: ['cập nhật CaramOS', 'Linux tự cập nhật', 'Trung tâm cập nhật CaramOS', 'nâng cấp CaramOS'],
     en: ['CaramOS updates', 'automatic Linux updates', 'CaramOS Update Center', 'upgrade CaramOS'],
+  },
+  guide: {
+    vi: ['CaramOS không cập nhật được', 'Trung tâm cập nhật CaramOS', 'nguồn cập nhật CaramOS', 'cập nhật phòng máy đóng băng'],
+    en: ['CaramOS does not update', 'CaramOS Update Center', 'CaramOS update source', 'update a frozen computer lab'],
   },
   contact: {
     vi: ['liên hệ CaramOS', 'Vietnam Linux Family', 'cộng đồng Linux Việt Nam'],
@@ -399,7 +405,7 @@ const website = {
   inLanguage: ['vi-VN', 'en-US'],
   publisher: { '@id': org['@id'] },
 };
-const wordsIn = (post) => post.blocks.map((block) => (block.parts ? textOf(block.parts) : block.text ?? (block.items || []).map(textOf).join(' ')))
+const wordsIn = (post) => post.blocks.map((block) => (block.parts ? textOf(block.parts) : block.text ?? (block.items || []).map((item) => textOf(item.parts)).join(' ')))
   .join(' ').split(/\s+/).filter(Boolean).length;
 
 // The news page: a CollectionPage listing every post of its language.
@@ -605,6 +611,7 @@ const pagePreload = {
   drivers: [...fontsPreload, imagePreload(copy.vi.drivers.hero.image[0])],
   helpdesk: [...fontsPreload, imagePreload(copy.vi.helpdesk.hero.image[0])],
   updates: [...fontsPreload, imagePreload(copy.vi.updates.hero.image[0])],
+  guide: fontsPreload,
   contact: fontsPreload,
 };
 
@@ -729,7 +736,7 @@ const postAlternates = (post) => {
 };
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${['home', 'education', 'business', 'signing', 'typing', 'printing', 'appcenter', 'looks', 'drivers', 'helpdesk', 'updates', 'contact', 'questions', 'changes', 'tour', 'together'].flatMap((page) => ['vi', 'en'].map((lang) => urlEntry(urlOf(page, lang), alternatesOf(page)))).join('\n')}
+${['home', 'education', 'business', 'signing', 'typing', 'printing', 'appcenter', 'looks', 'drivers', 'helpdesk', 'updates', 'guide', 'contact', 'questions', 'changes', 'tour', 'together'].flatMap((page) => ['vi', 'en'].map((lang) => urlEntry(urlOf(page, lang), alternatesOf(page)))).join('\n')}
 ${['vi', 'en'].map((lang) => urlEntry(urlOf('news', lang), alternatesOf('news'), { lastmod: newsLastmod(lang) })).join('\n')}
 ${posts.map((post) => urlEntry(absolute(postPath(post)), postAlternates(post), { lastmod: post.updated, image: absolute(post.image.src) })).join('\n')}
 ${urlEntry(`${SITE}/wallpapers/`)}
@@ -797,6 +804,7 @@ const llms = `# CaramOS
 - Source code (GPL-3.0): ${links.repo}
 - Community: ${links.facebook}, ${links.telegram}, ${links.discord}
 - More pages: questions ${urlOf('questions', 'en')}, what's new and the notes of every release ${urlOf('changes', 'en')}, features ${urlOf('tour', 'en')}, community and source code ${urlOf('together', 'en')}. In Vietnamese: ${urlOf('questions', 'vi')}, ${urlOf('changes', 'vi')}, ${urlOf('tour', 'vi')}, ${urlOf('together', 'vi')}.
+- When a computer does not get the new version, step by step: ${urlOf('guide', 'en')} (English), ${urlOf('guide', 'vi')} (Vietnamese).
 
 ## Linux cho người Việt (Linux for Vietnamese users)
 

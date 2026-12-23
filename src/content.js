@@ -9,6 +9,7 @@ import { printersCopy } from './printers-content.js';
 import { appCenterCopy } from './appcenter-content.js';
 import { infoCopy } from './info-content.js';
 import { partPages, lookGallery } from './parts-content.js';
+import { guideCopy } from './guide-content.js';
 
 export { VERSION };
 
@@ -2227,6 +2228,8 @@ for (const lang of ['vi', 'en']) {
   // CaramOS Looks, Driver Check, Feedback & Help, automatic updates (src/PartPage.jsx); the gallery is on the home page too
   for (const [name, part] of Object.entries(partPages)) copy[lang][name] = part[lang];
   copy[lang].lookGallery = lookGallery[lang];
+  // When a computer does not get the new version (src/GuidePage.jsx)
+  copy[lang].guide = guideCopy[lang];
 }
 
 typeset(copy.vi);

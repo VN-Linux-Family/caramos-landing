@@ -18,116 +18,11 @@
 //   category     one word or two for the label above the headline
 //   tags         comma-separated; they go into the article's keywords
 //
-// Then the text, in a small part of Markdown: paragraphs, ## and ### headings, lists (- or 1.), > for a note,
-// ![alt](src WxH) for a picture, a command or a file between two ``` lines (shown as written, with a Copy button),
-// and inside a line **bold**, `code` and [links](url).
+// Then the text, in the small part of Markdown src/markdown.js reads.
 import { typeset } from './content.js';
+import { blocksOf } from './markdown.js';
 
 const files = import.meta.glob('./news/*/*.md', { query: '?raw', import: 'default', eager: true });
-
-// "a **b** [c](d)" → [{ text: 'a ' }, { bold: 'b' }, { text: ' ' }, { link: 'c', href: 'd' }]
-function inline(line) {
-  const parts = [];
-  const pattern = /\*\*([^*]+)\*\*|`([^`]+)`|\[([^\]]+)\]\(([^)\s]+)\)/g;
-  let last = 0;
-  for (const match of line.matchAll(pattern)) {
-    if (match.index > last) parts.push({ text: line.slice(last, match.index) });
-    if (match[1] !== undefined) parts.push({ bold: match[1] });
-    else if (match[2] !== undefined) parts.push({ code: match[2] });
-    else parts.push({ link: match[3], href: match[4] });
-    last = match.index + match[0].length;
-  }
-  if (last < line.length) parts.push({ text: line.slice(last) });
-  return parts;
-}
-
-// The text of a post as blocks: { type: 'p' | 'h2' | 'h3' | 'note', parts }, { type: 'ul' | 'ol', items: [parts] },
-// { type: 'img', src, alt, width, height }, { type: 'code', text }. Headings get an id from their words, for links to
-// a part of the post.
-function blocksOf(body, file) {
-  const blocks = [];
-  let paragraph = [];
-  let list = null;
-  let code = null;
-  const flush = () => {
-    if (paragraph.length) blocks.push({ type: 'p', parts: inline(paragraph.join(' ')) });
-    paragraph = [];
-    list = null;
-  };
-  for (const raw of body.split('\n')) {
-    const line = raw.trim();
-    let match;
-    if (code) {
-      // Inside ``` lines every line stays as written, spaces at the start too.
-      if (line.startsWith('```')) {
-        blocks.push({ type: 'code', text: code.join('\n') });
-        code = null;
-      } else {
-        code.push(raw.trimEnd());
-      }
-    } else if (line.startsWith('```')) {
-      flush();
-      code = [];
-    } else if (!line) {
-      flush();
-    } else if ((match = line.match(/^(#{2,3}) (.+)$/))) {
-      flush();
-      blocks.push({ type: match[1].length === 2 ? 'h2' : 'h3', id: slugOf(match[2]), parts: inline(match[2]) });
-    } else if ((match = line.match(/^!\[([^\]]*)\]\((\S+) (\d+)x(\d+)\)$/))) {
-      flush();
-      blocks.push({ type: 'img', alt: match[1], src: match[2], width: Number(match[3]), height: Number(match[4]) });
-    } else if ((match = line.match(/^(-|\d+\.) (.+)$/))) {
-      if (paragraph.length) flush();
-      const type = match[1] === '-' ? 'ul' : 'ol';
-      if (!list || list.type !== type) {
-        list = { type, items: [] };
-        blocks.push(list);
-      }
-      list.items.push(inline(match[2]));
-    } else if ((match = line.match(/^> (.+)$/))) {
-      flush();
-      blocks.push({ type: 'note', parts: inline(match[1]) });
-    } else if (list) {
-      // A line under a list item continues it.
-      const items = list.items;
-      items[items.length - 1] = inline(`${plainOf(items[items.length - 1])} ${line}`);
-    } else {
-      paragraph.push(line);
-    }
-  }
-  if (code) throw new Error(`news post ${file}: a \`\`\` block is not closed`);
-  flush();
-  if (!blocks.length) throw new Error(`news post ${file} has no text`);
-  return blocks;
-}
-
-// Typography (content.js, typeset) for the words of a post. Code stays exactly as written, so a command copied
-// from the page keeps its straight quotes and still runs.
-function typesetBlocks(blocks) {
-  const words = (parts) => parts.map((part) => (part.code !== undefined ? part : typeset(part)));
-  return blocks.map((block) => {
-    if (block.type === 'code') return block;
-    if (block.parts) return { ...block, parts: words(block.parts) };
-    if (block.items) return { ...block, items: block.items.map(words) };
-    return typeset(block);
-  });
-}
-
-// Back to Markdown-ish text, for a list item that goes on over two lines.
-function plainOf(parts) {
-  return parts.map((part) => part.text ?? (part.bold !== undefined ? `**${part.bold}**` : part.code !== undefined ? `\`${part.code}\`` : `[${part.link}](${part.href})`)).join('');
-}
-
-// Words to plain text, for headings' ids, RSS and llms.txt.
-export function textOf(parts) {
-  return parts.map((part) => part.text ?? part.bold ?? part.code ?? part.link).join('');
-}
-
-// "Cài CHITUP Office trên CaramOS" → "cai-chitup-office-tren-caramos"
-export function slugOf(text) {
-  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D')
-    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-}
 
 function parse(file, raw) {
   const [, lang, slug] = file.match(/\.\/news\/(vi|en)\/([a-z0-9-]+)\.md$/) || [];
@@ -158,7 +53,7 @@ function parse(file, raw) {
     category: meta.category || '',
     tags: (meta.tags || '').split(',').map((tag) => tag.trim()).filter(Boolean),
   });
-  post.blocks = typesetBlocks(blocksOf(raw.slice(head[0].length), file));
+  post.blocks = blocksOf(raw.slice(head[0].length), `news post ${file}`);
   // The pictures made from the main one (see the top of this file).
   const base = meta.image.replace(/\.webp$/, '');
   post.image.small = `${base}-720w.webp`;

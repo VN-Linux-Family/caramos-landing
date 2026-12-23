@@ -7,7 +7,8 @@ export { tm } from './thuymac/tm-content.js';
 export { routes, pathOf } from './routes.js';
 export { diagrams, diagramWarnings } from './diagrams.js';
 
-export { posts, postsIn, postPath, translationOf, newsCopy, newsBase, textOf } from './news.js';
+export { posts, postsIn, postPath, translationOf, newsCopy, newsBase } from './news.js';
+export { textOf } from './markdown.js';
 
 export function render(page, lang, slug) {
   return renderToString(<App page={page} lang={lang} slug={slug} />);

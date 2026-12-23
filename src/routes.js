@@ -4,7 +4,8 @@ import { posts, newsBase, postPath } from './news.js';
 // (scripts/prerender.mjs) read, so a page added here is rendered to HTML and found again when it hydrates.
 //
 //   page       what App renders ('home', 'education', 'business', 'signing', 'typing', 'printing', 'appcenter', 'looks',
-//              'drivers', 'helpdesk', 'updates' (these four: src/PartPage.jsx), 'contact',
+//              'drivers', 'helpdesk', 'updates' (these four: src/PartPage.jsx), 'guide' (when a computer does not
+//              get the new version: src/GuidePage.jsx), 'contact',
 //              'questions', 'changes', 'tour', 'together', 'news', 'article', 'support'). The four in the middle are the
 //              FAQ, What's new, Features and Community pages (src/InfoPages.jsx), named so as not to clash with the
 //              home page's own copy (copy[lang].faq, .whatsNew, .features, .community).
@@ -34,6 +35,8 @@ export const routes = [
   { page: 'helpdesk', lang: 'en', path: '/en/feedback-help/' },
   { page: 'updates', lang: 'vi', path: '/cap-nhat/' },
   { page: 'updates', lang: 'en', path: '/en/updates/' },
+  { page: 'guide', lang: 'vi', path: '/huong-dan/cap-nhat/' },
+  { page: 'guide', lang: 'en', path: '/en/guide/updates/' },
   { page: 'contact', lang: 'vi', path: '/lien-he/' },
   { page: 'contact', lang: 'en', path: '/en/contact/' },
   { page: 'questions', lang: 'vi', path: '/hoi-dap/' },

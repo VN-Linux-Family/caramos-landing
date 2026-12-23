@@ -17,6 +17,7 @@ is `src/routes.js`, which both sides read:
 | `/giao-duc/`, `/en/education/` | schools (Education) |
 | `/doanh-nghiep/`, `/en/business/` | companies (Business, in testing) |
 | `/may-in/`, `/en/printers/` | printers (Canon CAPT drivers in Driver Check, other printers, Print Queue); words in `src/printers-content.js` |
+| `/huong-dan/cap-nhat/`, `/en/guide/updates/` | when a computer does not get the new CaramOS; the text is Markdown in `src/guides/` |
 | `/support/` | donations |
 
 - Every word is in `src/content.js` (`copy.vi`, `copy.en`); the components are in `src/App.jsx`.
