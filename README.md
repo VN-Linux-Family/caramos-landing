@@ -78,6 +78,33 @@ yarn install
 yarn dev
 ```
 
+## The rollout percentages
+
+`GET /api/rollout?release=1.7.0.2` tells a computer at how many percent a CaramOS release is open (`server/rollout.js`,
+table in `migrations/0008_rollout.sql`). The numbers are set at `/quan-tri`, section Tỷ lệ phát hành: 0 stops a
+release, a release without a row is open to every computer. When the database fails, the answer is 503, never a
+made-up number.
+
+0% is always saved. Any other number, and a deletion, only while the release still has the number that the page was
+opened with; otherwise nothing is changed and the page shows the number now. A change sent after the session has ended
+is not saved, and the page says so after signing in. The page shows at most 50 rows changed by people and 50 of the
+upload command; one that is not shown can still be stopped with the form.
+
+`POST /api/rollout` is for the upload command of a handover release. It can only create a 5% row for a release that has
+none, and needs the secret `ROLLOUT_TOKEN` (at least 32 characters, for example from `openssl rand -hex 32`, in no
+other use). Without the secret every POST answers 401.
+
+To try it on your own computer, make a `.dev.vars` with test values (it is not in git), then:
+
+```bash
+npx wrangler d1 migrations apply caramos-dong-hanh --local
+yarn dev:api
+```
+
+`--local` is a database in the folder `.wrangler`, not the real one. `.dev.vars` needs `STATS_KEY`, `ADMIN_USER`,
+`ADMIN_PASSWORD_HASH` (`node scripts/admin-password.mjs`), `ADMIN_SESSION_SECRET` (at least 32 characters) and
+`ROLLOUT_TOKEN`; put the hash in single quotes, because it contains `$`.
+
 ## Production build
 
 ```bash
@@ -111,3 +138,78 @@ Recommended Pages settings:
 yarn build
 npx wrangler pages deploy dist --project-name caramos-landing
 ```
+
+### Database migrations
+
+Apply a new migration to a database before the code that reads it is deployed there. First look at what the database
+says it has:
+
+```bash
+npx wrangler d1 migrations list caramos-dong-hanh --remote
+```
+
+If only the new file is listed, run `npx wrangler d1 migrations apply caramos-dong-hanh --remote`. If older files that
+are in use are listed too, they were applied by hand: do not run `apply`, which would run them again. Run the one new
+file instead, for example `npx wrangler d1 execute caramos-dong-hanh --remote --file migrations/0008_rollout.sql`.
+
+### Previews and their database
+
+A preview must not use the real database: reports sent to it would count as real computers, and a percentage set there
+would be the real one. In `wrangler.json`, `env.preview.d1_databases` replaces the list of the top level for previews.
+It is empty for now, so **a preview has no database**: `/api/rollout` answers 503, `/quan-tri` and `/thong-ke/…` answer
+404, and nothing is stored. Wrangler warns that `DB` is missing in `env.preview`; that is meant. Do not delete
+`env.preview`: without it a preview gets the real database again. `yarn test` checks this.
+
+To give previews a database of their own (needs the Cloudflare account):
+
+1. Create it, and copy the `database_id` that it prints:
+
+   ```bash
+   npx wrangler d1 create caramos-landing-preview
+   ```
+
+   If it offers to add the database to `wrangler.json`, say no: it would go to the top level.
+2. Put it into `wrangler.json`, with the printed id:
+
+   ```json
+   "env": {
+     "preview": {
+       "d1_databases": [
+         {
+           "binding": "DB",
+           "database_name": "caramos-landing-preview",
+           "database_id": "<the printed id>",
+           "migrations_dir": "migrations"
+         }
+       ]
+     }
+   }
+   ```
+
+   Then run `yarn test`.
+3. Apply every migration to it:
+
+   ```bash
+   npx wrangler d1 migrations apply caramos-landing-preview --remote --env preview
+   ```
+
+4. Set the preview's own secrets, with values that are not the real ones: `STATS_KEY`, `ADMIN_USER`,
+   `ADMIN_PASSWORD_HASH`, `ADMIN_SESSION_SECRET`, `ROLLOUT_TOKEN`. **Without `--env preview` the command changes the
+   real site's secret.**
+
+   ```bash
+   npx wrangler pages secret put STATS_KEY --project-name caramos-landing --env preview
+   ```
+
+5. Deploy the preview from a branch other than `main`:
+
+   ```bash
+   yarn build
+   npx wrangler pages deploy dist --project-name caramos-landing --branch caramos-1.7-rollout
+   ```
+
+6. **Before anything is sent to it,** open `/thong-ke/<the preview's key>` on the preview. It must show no downloads and
+   no computers. If it shows the real numbers, it uses the real database: stop.
+
+A program that checks the preview cannot sign in, so the preview must open without a login page (Cloudflare Access) in
+front of it.

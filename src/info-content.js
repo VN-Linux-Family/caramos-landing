@@ -3,7 +3,7 @@
 // page's content in content.js (faq, whatsNew, releaseNotes, features, compare, extras, ecosystem, openSource); this
 // file holds what each page adds around it: its title, lead, search snippet, anchors and the few new lines.
 //
-//   questions  /hoi-dap/     /en/faq/          the 16 questions, in four groups, each with a stable id
+//   questions  /hoi-dap/     /en/faq/          the 17 questions, in four groups, each with a stable id
 //   changes    /co-gi-moi/   /en/whats-new/    the What's new tabs and every release's notes
 //   tour       /tinh-nang/   /en/features/     Control Center, taskbar, look, moving from Windows, templates, Mint, extras
 //   together   /cong-dong/   /en/community/    the community channels and the source code
@@ -17,13 +17,13 @@ import { VERSION } from '../server/release.js';
 // a new question gets a new id at the same place; an id never changes once published.
 const idsVi = ['caramos-la-gi', 'co-mat-phi-khong', 'may-yeu-ram-2gb', 'cau-hinh-may', 'tieng-viet-va-bo-go', 'cai-zalo',
   'chuyen-tu-windows', 'chay-thu-truoc-khi-cai', 'tu-cap-nhat', 'nang-cap-ban-cu', 'may-in-canon', 'thay-the-windows',
-  'windows-10-het-ho-tro', 'word-excel', 'cai-co-mat-du-lieu', 'dung-ai'];
+  'windows-10-het-ho-tro', 'word-excel', 'cai-co-mat-du-lieu', 'dung-ai', 'dem-so-may'];
 const idsEn = ['what-is-caramos', 'is-it-free', 'old-2gb-computers', 'system-requirements', 'languages', 'chat-apps',
   'moving-from-windows', 'try-before-installing', 'automatic-updates', 'upgrading-older-versions', 'canon-printers',
-  'replacing-windows', 'windows-10-end-of-support', 'word-and-excel', 'losing-data', 'use-of-ai'];
+  'replacing-windows', 'windows-10-end-of-support', 'word-and-excel', 'losing-data', 'use-of-ai', 'counting-computers'];
 // The groups of questions: [title, indexes into faq.items]. Every question is in exactly one group.
 const groups = (titles) => [
-  [titles[0], [0, 1, 11, 12, 15]],
+  [titles[0], [0, 1, 11, 12, 15, 16]],
   [titles[1], [2, 3, 7, 14]],
   [titles[2], [4, 5, 13, 10, 6]],
   [titles[3], [8, 9]],
