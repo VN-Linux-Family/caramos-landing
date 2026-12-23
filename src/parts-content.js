@@ -12,6 +12,8 @@
 // - Driver Check, Feedback & Help, updates: the facts already on the site (content.js features and whatsNew).
 const shots = '/assets/screenshots';
 const look = (name, alt) => [`${shots}/looks-160-${name}-1600w.webp`, alt, 1600, 900, `${shots}/looks-160-${name}-800w.webp`];
+// the same desktops with the English interface, on a 1.6.0 VM
+const lookEn = (name, alt) => [`/assets/shots/en/look-${name}.webp`, alt, 1600, 900, `/assets/shots/en/look-${name}-800w.webp`];
 // a window on the CaramOS wallpaper, every one the same size (public/assets/shots, shot at 200 % and cut to 1040 × 650)
 const shot = (name, alt) => [`/assets/shots/${name}.webp`, alt, 1600, 1000];
 const page = (vi, en) => ({ vi, en });
@@ -26,11 +28,11 @@ export const lookGallery = {
     ['hyprland', 'Kiểu Hyprland', 'Ba thanh nhỏ, dành cho người dùng bàn phím.', look('hypr-dark', 'Kiểu Hyprland bản tối: menu khung vuông ở giữa, ba thanh nhỏ ở dưới'), look('hypr-light', 'Kiểu Hyprland bản sáng: menu khung vuông ở giữa, ba thanh nhỏ ở dưới')],
   ],
   en: [
-    ['caramos', 'CaramOS', 'A floating taskbar, one accent colour.', look('caramos-dark', 'CaramOS in dark: the Start menu open on the left, a rounded taskbar, solar and lunar dates on the right'), look('caramos-light', 'CaramOS in light, with a wallpaper of mountains and a star fruit')],
-    ['classic', 'CaramOS classic', 'The desktop CaramOS has had until now.', look('caramos-classic-dark', 'CaramOS classic in dark: the Start menu open, the taskbar in three groups'), look('caramos-classic-light', 'CaramOS classic in light: the Start menu open, the taskbar in three groups')],
-    ['windows', 'Windows style', 'A solid taskbar with Start in the middle.', look('win-dark', 'Windows style in dark: the Start menu open in the middle above a solid taskbar'), look('win-light', 'Windows style in light: the Start menu open in the middle above a solid taskbar')],
-    ['macos', 'macOS style', 'A top bar, a Dock and a Control Center.', look('mac-dark', 'macOS style in dark: the Dock below, the Control Center open at the top right'), look('mac-light', 'macOS style in light: the Dock below, the Control Center open at the top right')],
-    ['hyprland', 'Hyprland style', 'Three small bars, made for the keyboard.', look('hypr-dark', 'Hyprland style in dark: a square menu in the middle, three small bars below'), look('hypr-light', 'Hyprland style in light: a square menu in the middle, three small bars below')],
+    ['caramos', 'CaramOS', 'A floating taskbar, one accent colour.', lookEn('caramos-dark', 'CaramOS in dark: the Start menu open on the left, a rounded taskbar, the date and the lunar date on the right'), lookEn('caramos-light', 'CaramOS in light, the Start menu open over a wallpaper of misty mountains')],
+    ['classic', 'CaramOS classic', 'The desktop CaramOS has had until now.', lookEn('caramos-classic-dark', 'CaramOS classic in dark: the Start menu open, the taskbar in three groups'), lookEn('caramos-classic-light', 'CaramOS classic in light: the Start menu open, the taskbar in three groups')],
+    ['windows', 'Windows style', 'A solid taskbar with Start in the middle.', lookEn('win-dark', 'Windows style in dark: the Start menu open in the middle above a solid taskbar'), lookEn('win-light', 'Windows style in light: the Start menu open in the middle above a solid taskbar')],
+    ['macos', 'macOS style', 'A top bar, a Dock and a Control Center.', lookEn('mac-dark', 'macOS style in dark: the Dock below, the Control Center open at the top right'), lookEn('mac-light', 'macOS style in light: the Dock below, the Control Center open at the top right')],
+    ['hyprland', 'Hyprland style', 'Three small bars, made for the keyboard.', lookEn('hypr-dark', 'Hyprland style in dark: a square menu in the middle, three small bars below'), lookEn('hypr-light', 'Hyprland style in light: a square menu in the middle, three small bars below')],
   ],
 };
 

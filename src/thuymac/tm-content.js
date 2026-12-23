@@ -236,7 +236,7 @@ export const tm = {
         lead: 'About 610 MB of RAM after start. A computer with 2 GB is enough.',
         link: '#download',
         linkText: 'Compare the two editions',
-        image: ['en/xfce', 'The CaramOS Xfce desktop with the Control Center open'],
+        image: ['en/xfce-160', 'The CaramOS Xfce desktop with the Control Center open'],
       },
       drivers: {
         name: 'Driver Check',

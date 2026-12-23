@@ -808,7 +808,7 @@ ${en.seo.description}
 
 ${news.lead}
 
-${news.blocks.map((block) => `### ${block.title}\n\n${block.lead}\n\n${block.points.map((point) => `- ${point}`).join('\n')}`).join('\n\n')}
+${news.blocks.map((block) => `### ${block.title}\n\n${block.lead}${block.points ? `\n\n${block.points.map((point) => `- ${point}`).join('\n')}` : ''}`).join('\n\n')}
 
 ### ${news.moreTitle}
 
@@ -820,7 +820,7 @@ ${urlOf('education', 'en')} (English), ${urlOf('education', 'vi')} (Vietnamese).
 
 ${vi.education.seo.description}
 
-${en.education.lab.lead}
+${en.education.lab.lead} ${en.education.lab.points.join(' ')}
 
 ${[en.education.oldPcs, en.education.textbook].map((block) => `${block.lead}`).join('\n\n')}
 
@@ -836,11 +836,11 @@ ${vi.education.faq.items.map(([question, answer]) => `- **${question}** ${answer
 
 ## Linux for companies: CaramOS Business (Linux cho doanh nghiệp)
 
-${urlOf('business', 'en')} (English), ${urlOf('business', 'vi')} (Vietnamese). ${en.business.hero.status.join(' ')}
+${urlOf('business', 'en')} (English), ${urlOf('business', 'vi')} (Vietnamese).
 
 ${vi.business.seo.description}
 
-${en.business.hero.lead} Every feature is off until the admin turns it on, for the whole company or one department. It is free.
+${en.business.hero.lead} ${en.business.hero.facts.map((fact) => `${fact.join(': ')}.`).join(' ')}
 
 ${en.business.settings.rows.map(([name, text]) => `- ${name}: ${text}`).join('\n')}
 
@@ -894,15 +894,13 @@ ${urlOf('printing', 'en')} (English), ${urlOf('printing', 'vi')} (Vietnamese). $
 
 ${en.printing.hero.lead} ${en.printing.hero.status.join(' ')}
 
-Canon CAPT printers over USB (Driver Check): ${en.printing.usb.steps.map(([title, text]) => `${title}: ${text}`).join(' ')}
+Canon CAPT printers over USB: ${en.printing.usb.lead} ${en.printing.usb.groups.map(([title, text]) => `${title}: ${text}`).join(' ')} ${en.printing.usb.unsupported}
 
-Canon CAPT printers on the network: ${en.printing.lan.steps.map(([title, text]) => `${title}: ${text}`).join(' ')}
+Canon CAPT printers on the network: ${en.printing.lan.lead}
 
 Other printers: ${en.printing.others.lead} ${en.printing.others.drivers.map(([brand, text]) => `${brand}: ${text}`).join(' ')} ${en.printing.others.more}
 
-Print Queue: ${en.printing.queue.lead} ${en.printing.queue.steps.map(([title, text]) => `${title}: ${text}`).join(' ')}
-
-Not checked yet: ${en.printing.limits.items.join(' ')}
+Print Queue: ${en.printing.queue.lead}
 
 ### ${en.printing.faq.title}
 
@@ -918,23 +916,15 @@ ${urlOf('appcenter', 'en')} (English), ${urlOf('appcenter', 'vi')} (Vietnamese).
 
 ${en.appcenter.hero.lead}
 
-${en.appcenter.vendor.lead} ${en.appcenter.vendor.points.join(' ')} ${en.appcenter.vendor.groups.map(([group, apps]) => `${group}: ${apps}.`).join(' ')} ${en.appcenter.vendor.listNote}
+${en.appcenter.sections.map(({ title, lead }) => `- **${title}.** ${lead}`).join('\n')}
 
-Search: ${en.appcenter.search.lead} ${en.appcenter.search.points.join(' ')}
-
-Ask for an app, Report this app: ${en.appcenter.ask.lead} ${en.appcenter.ask.points.join(' ')}
-
-${en.appcenter.manage.items.map(([title, text]) => `${title}: ${text}`).join(' ')}
-
-Memory: ${en.appcenter.light.lead} ${en.appcenter.light.points.join(' ')}
+${en.appcenter.apps.title}: ${en.appcenter.apps.lead} ${en.appcenter.apps.groups.map(([group, apps]) => `${group}: ${apps}.`).join(' ')} ${en.appcenter.apps.note}
 
 ### ${en.appcenter.compare.title}
 
 ${en.appcenter.compare.lead}
 
-${en.appcenter.compare.rows.map(([label, ...cells]) => `- **${label}**: ${cells.map((cell, index) => `${en.appcenter.compare.head[index + 1]}: ${cell}`).join(' ')}`).join('\n')}
-
-${en.appcenter.compare.weakerTitle}: ${en.appcenter.compare.weaker.join(' ')}
+${en.appcenter.compare.rows.map(([label, ...cells]) => `- **${label}**: ${cells.map((cell, index) => `${en.appcenter.compare.head[index + 1]}: ${cell}`).join('; ')}`).join('\n')}
 
 Sources: ${en.appcenter.compare.sources.map(([store, version, files]) => `${store} ${version}: ${files.map(([, href]) => href).join(', ')}`).join('; ')}.
 
