@@ -4,3 +4,5 @@
 .page-hero.is-text .page-lead { max-width: 40em; }
 .contact-h2 { font-size: clamp(24px, 2.6vw, 32px); }
 .contact-mail { margin-top: 24px; }
+/* A row as tall as its longest address: the other links stay close to their names. */
+section[aria-labelledby="channels-title"] .channel-list a { align-content: start; }

@@ -1,0 +1,4 @@
+/* The blocks of the short Vietnamese pages (src/PartBlocks.jsx), over the rules of parts.css. */
+.part-more { margin-top: clamp(28px, 3.5vw, 44px); }
+.part-more > :first-child { margin-top: 0; }
+.part-page .section-head + .extras-list { margin-top: 0; }

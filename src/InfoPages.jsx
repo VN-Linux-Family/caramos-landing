@@ -101,28 +101,25 @@ export function WhatsNewPage({ lang }) {
 export function FeaturesPage({ lang }) {
   const t = copy[lang];
   const f = t.tour;
-  const feature = (id) => t.features.find((item) => item.id === id);
   const block = (id) => t.whatsNew.blocks.find((item) => item.id === id);
   const transfer = block('windows-transfer');
   const documents = block('windows-documents');
   // From the What's new tabs: moving from Windows (all its points), and the official document templates (Nghị định 30)
   // with every point of the old-documents block and the picture of the templates menu.
   const windows = transfer;
-  const templates = { ...f.templates, points: documents.points, media: { type: 'single', main: documents.media.overlay } };
+  const templates = { points: documents.points, media: { type: 'single', main: documents.media.overlay }, ...f.templates };
   const autoUpdate = block('auto-update');
   // On this page the auto-update block's link goes to the home page's question about upgrading.
-  const update = { ...autoUpdate, link: [autoUpdate.link[0], `${lang === 'en' ? '/en/' : '/'}${autoUpdate.link[1]}`] };
-  // Every feature of the page, in the order of the index: first day, every day, keeping it running.
-  const sections = [
-    feature('driver-check'), feature('app-center'), windows,
-    feature('control-center'), feature('island-dock'), feature('look'), block('lunar'), templates,
-    update, feature('help'),
-  ].filter((item) => f.pains[item.id]);
+  const update = autoUpdate.link[1].startsWith('#') ? { ...autoUpdate, link: [autoUpdate.link[0], `${pathOf('home', lang)}${autoUpdate.link[1]}`] } : autoUpdate;
+  // Every feature the index links to on this page, in the order of the index: first day, every day, keeping it running.
+  const all = [...t.features, windows, block('lunar'), templates, update];
+  const sections = f.index.flatMap(([, items]) => items)
+    .flatMap(([, , href]) => all.filter((item) => item && href === `#feature-${item.id}`));
   return <InfoShell t={t} page="tour" lang={lang}>
     <PageHead title={f.title} lead={f.lead} pain={f.pain} lang={lang} />
     <FeatureIndex groups={f.index} label={f.navLabel} />
     {sections.map((item, i) => <div className="section" key={item.id}>
-      <Feature feature={item} flip={i % 2 === 1} heading="h2" pain={f.pains[item.id]} lang={lang} />
+      <Feature feature={item} flip={i % 2 === 1} heading="h2" pain={f.pains?.[item.id]} lang={lang} />
     </div>)}
     <div className="section"><Compare t={t} heading="h2" /></div>
     <div className="section"><Extras t={t} heading="h2" /></div>

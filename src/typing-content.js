@@ -12,8 +12,12 @@
 // - Other distributions: Ubuntu noble ships fcitx5-unikey 5.1.2 and ibus-unikey (Launchpad); IBus Bamboo's README
 //   says the project has stalled and points to fcitx5-unikey. The Ubuntu steps were not retried on a fresh Ubuntu,
 //   and the page says so.
+// - CaramOS 1.6.0 (23/12/2026): Lotus 7.0.3, the same settings; its updates install by themselves with the system's
+//   (since 1.5.4.9). Pictures: a CaramOS 1.6.0 VM.
 // Not claimed: typing inside the installer (it does not work; the page says so), typing in Zalo, Wayland.
 const shots = '/assets/screenshots';
+// CaramOS 1.6.0 windows on its wallpaper, all the same size (public/assets/shots, each with an -800w copy for phones).
+const shot = (name, alt) => [`/assets/shots/${name}.webp`, alt, 1600, 1000];
 const lotusSite = 'https://lotusinputmethod.github.io/';
 const lotusRepo = 'https://github.com/LotusInputMethod/fcitx5-lotus';
 const bambooRepo = 'https://github.com/BambooEngine/ibus-bamboo';
@@ -32,123 +36,73 @@ export function typingCopy() {
       // The breadcrumb's name for this page (the page is not in the menu).
       navName: 'Gõ tiếng Việt',
       anchors,
-      // Vietnamese is the source text, written in Vietnamese first; the English below follows it.
+      // Written on its own and kept short, like parts-content.js (owner, 22/12/2026): TypingPage.jsx draws `sections` here.
+      // The English has the earlier, longer blocks.
       hero: {
-        pain: 'Cài Linux xong lại đi tìm bộ gõ tiếng Việt',
-        title: 'Gõ tiếng Việt trên Linux: với CaramOS, bật máy lên là gõ được',
-        lead: 'Cài Ubuntu hay Linux Mint xong, muốn gõ tiếng Việt có dấu thì thường phải tự đi tìm bộ gõ, cài vào rồi bật lên. CaramOS cài sẵn bộ gõ Lotus cho bạn: đăng nhập vào là gõ Telex được ngay, y như máy Windows bật sẵn Unikey. Ai quen VNI thì đổi trong Cài đặt Lotus.',
+        title: 'Gõ tiếng Việt trên Linux',
+        lead: 'CaramOS cài sẵn bộ gõ Lotus, đăng nhập vào là gõ được ngay.',
         cta: 'Tải CaramOS',
-        link: 'Quen gõ VNI? Xem cách đổi',
-        image: [`${shots}/go-tieng-viet-150.webp`, 'Gõ tiếng Việt kiểu Telex trong trình soạn thảo ngay sau khi cài CaramOS 1.5.2; khay hệ thống hiện chữ V'],
-        caption: 'Gõ Telex trong trình soạn thảo ngay sau khi cài CaramOS 1.5.2. Chữ V ở góc phải thanh tác vụ báo bạn đang gõ tiếng Việt.',
-        facts: [
-          ['Bộ gõ', 'Lotus (chạy trên Fcitx5), có sẵn ở cả bản Cinnamon lẫn Xfce'],
-          ['Kiểu gõ', 'mặc định Telex, đổi sang VNI hay VIQR trong Cài đặt Lotus'],
-          ['Gõ tiếng Anh', 'bấm Ctrl+Shift, chữ V ở thanh tác vụ đổi thành chữ A'],
-        ],
+        link: ['Đang dùng Ubuntu, Linux Mint? ↓', `#${anchors.others}`],
+        image: shot('go-tieng-viet', 'Trình soạn thảo của CaramOS với thư mời họp phụ huynh gõ bằng tiếng Việt có dấu'),
       },
-      caramos: {
-        title: 'Gõ tiếng Việt trên CaramOS',
-        lead: 'Không phải cài thêm gì, cứ thế mà gõ:',
-        steps: [
-          ['Mở chỗ cần gõ', 'Trình soạn thảo, trình duyệt, hay ô tìm kiếm trong menu Start.'],
-          ['Gõ kiểu Telex', 'Gõ {{tieengs Vieetj}} ra “tiếng Việt”, gõ {{dd}} ra “đ”.'],
-          ['Cần gõ tiếng Anh thì bấm Ctrl+Shift', 'Chữ V ở thanh tác vụ đổi thành chữ A. Bấm Ctrl+Shift lần nữa là về lại tiếng Việt.'],
-        ],
-        alsoTitle: 'Những thứ CaramOS đã chỉnh sẵn',
-        also: [
-          'Mỗi lần đăng nhập, bộ gõ tự bật và để sẵn tiếng Việt.',
-          'Chạy thử từ USB, chưa cài vào máy, cũng đã gõ được tiếng Việt.',
-          'Chỉnh gì trong Lotus (kiểu gõ, kiểm tra chính tả, phím tắt) thì tắt máy bật lại vẫn giữ nguyên.',
-          'Gõ mật khẩu không sợ bị thêm dấu: đang bật tiếng Việt mà gõ “bans” thì mật khẩu vẫn là “bans”, không thành “bán”. Mật khẩu cũng không hiện ra khi gõ.',
-          'Ứng dụng cài từ Flathub cũng gõ tiếng Việt bình thường, không phải chỉnh gì.',
-        ],
-      },
-      change: {
-        title: 'Đổi kiểu gõ: Telex, VNI hay VIQR',
-        lead: 'Quen gõ VNI từ hồi dùng Unikey? Đổi trong Cài đặt Lotus:',
-        steps: [
-          ['Mở Cài đặt Lotus', 'Bấm menu Start, gõ “Lotus”, chọn mục cài đặt của Lotus.'],
-          ['Vào mục Tổng quan', 'Chọn kiểu bạn quen ở ô Kiểu gõ.'],
-          ['Gõ thử', 'Lần sau bật máy vẫn là kiểu bạn đã chọn.'],
-        ],
-        tableTitle: 'Lotus có những kiểu gõ nào',
-        head: ['Kiểu gõ', 'Gõ thế nào'],
-        rows: [
-          ['Telex', 'Thêm dấu bằng chữ cái: s sắc, f huyền, r hỏi, x ngã, j nặng; {{aa}} ra â, {{aw}} ra ă, {{ow}} ra ơ, {{uw}} ra ư, {{dd}} ra đ. CaramOS để sẵn kiểu này.'],
-          ['VNI', 'Thêm dấu bằng số: 1 sắc, 2 huyền, 3 hỏi, 4 ngã, 5 nặng; {{a6}} ra â, {{a8}} ra ă, {{o7}} ra ơ, {{u7}} ra ư, {{d9}} ra đ.'],
-          ['VIQR', 'Thêm dấu bằng ký hiệu: \' sắc, ` huyền, ? hỏi, ~ ngã, . nặng; {{a^}} ra â, {{a(}} ra ă, {{o+}} ra ơ, {{u+}} ra ư, {{dd}} ra đ.'],
-          ['Telex + VNI, Telex + VNI + VIQR', 'Gõ lẫn được nhiều kiểu. Hợp với máy cả nhà dùng chung, người gõ Telex, người gõ VNI.'],
-          ['Microsoft layout', 'Giống bàn phím tiếng Việt của Windows.'],
-          ['VNI Bàn phím tiếng Pháp', 'Kiểu VNI dành cho bàn phím tiếng Pháp.'],
-          ['Custom', 'Tự đặt phím cho từng dấu.'],
-        ],
-        charset: 'Mặc định Lotus gõ ra Unicode, bảng mã chuẩn hiện nay. Muốn sửa văn bản cũ soạn bằng phông .VnTime thì đổi ô Bảng mã sang TCVN3 (ABC), còn phông VNI-Times thì chọn VNI Windows.',
-      },
+      sections: [
+        { id: anchors.caramos, title: 'Chuyển sang tiếng Anh', lead: 'Bấm Ctrl+Shift, bấm lần nữa là về tiếng Việt. Thanh tác vụ hiện chữ V hoặc chữ A.', image: shot('go-tieng-viet-thanh', 'Lời nhắn cho lớp 5A gõ trong trình soạn thảo, thanh tác vụ bên dưới hiện chữ V cạnh ngày âm lịch và đồng hồ') },
+        {
+          id: anchors.change, title: 'Telex, VNI, VIQR', lead: 'Máy để sẵn Telex. Quen VNI thì mở Cài đặt Lotus, đổi ở ô Kiểu gõ.',
+          image: shot('kieu-go', 'Cài đặt Lotus, mục Tổng quan, ô Kiểu gõ đang mở: Telex, VNI, Telex + VNI, Telex + VNI + VIQR, VIQR, Microsoft layout'),
+          table: {
+            head: ['Kiểu gõ', 'Dấu thanh', 'Chữ có mũ, có móc'],
+            rows: [
+              ['Telex', '{{s}} sắc, {{f}} huyền, {{r}} hỏi, {{x}} ngã, {{j}} nặng', '{{aa}} â, {{aw}} ă, {{ow}} ơ, {{uw}} ư, {{dd}} đ'],
+              ['VNI', '{{1}} sắc, {{2}} huyền, {{3}} hỏi, {{4}} ngã, {{5}} nặng', '{{a6}} â, {{a8}} ă, {{o7}} ơ, {{u7}} ư, {{d9}} đ'],
+              ['VIQR', '{{\'}} sắc, {{`}} huyền, {{?}} hỏi, {{~}} ngã, {{.}} nặng', '{{a^}} â, {{a(}} ă, {{o+}} ơ, {{u+}} ư, {{dd}} đ'],
+            ],
+          },
+        },
+        { id: anchors.old, title: 'Văn bản cũ lỗi phông', lead: 'Văn bản gõ bằng .VnTime, VNI-Times mở ra toàn chữ lạ thì bấm chuột phải, chọn Chuyển mã sang Unicode. Tệp cũ giữ nguyên.', image: shot('chuyen-ma-unicode', 'Chuyển mã sang Unicode xong: tệp Công văn năm 2005 (Unicode).docx nằm cạnh tệp cũ') },
+      ],
       lotus: {
-        title: 'Về bộ gõ Lotus',
-        lead: 'Lotus là bộ gõ tiếng Việt mã nguồn mở (GPL-3.0) do các bạn lập trình viên Việt Nam làm, phát triển tiếp từ bộ gõ VMK và lõi gõ của Bamboo. CaramOS cài Lotus từ kho phần mềm của chính dự án, nên Lotus có bản mới là bạn thấy trong Trình quản lý cập nhật như mọi bản cập nhật khác.',
+        title: 'Bộ gõ Lotus',
+        lead: 'Mã nguồn mở, do lập trình viên Việt Nam làm. Có bản mới thì CaramOS tự cập nhật.',
         items: [
-          ['Kiểm tra chính tả', 'Bật sẵn. Gõ từ tiếng Anh như “windows” thì Lotus để nguyên, không chèn dấu vào.'],
-          ['Bỏ dấu tự do', 'Gõ dấu ngay sau nguyên âm hay để cuối từ đều được, Lotus tự đặt dấu vào đúng chỗ.'],
-          ['Dấu kiểu mới', 'Mặc định Lotus đặt dấu kiểu mới: oà, uý. Quen kiểu cũ òa, úy thì tắt ô “Sử dụng oà, uý” trong Cài đặt Lotus.'],
-          ['Gõ tắt', 'Tự thêm từ gõ tắt, ví dụ gõ {{vn}} ra “Việt Nam”.'],
-          ['Gạch chân chữ đang gõ', 'CaramOS để Lotus ở chế độ Gạch chân: chữ đang gõ có gạch chân, gõ xong từ thì hết. Không thích gạch chân thì chọn chế độ khác ở ô Chế độ.'],
-          ['Chữ V, chữ A', 'Chữ V ở thanh tác vụ là đang gõ tiếng Việt, chữ A trong ô vuông là tiếng Anh. Bấm vào đó cũng chuyển được.'],
+          ['Kiểm tra chính tả', 'Gõ “windows” vẫn ra “windows”, không bị chèn dấu.'],
+          ['Gõ tắt', 'Đặt sẵn từ hay dùng, ví dụ {{vn}} ra “Việt Nam”.'],
+          ['Dấu kiểu cũ, kiểu mới', 'Máy để sẵn oà, uý. Quen òa, úy thì tắt ô “Sử dụng oà, uý”.'],
+          ['Mật khẩu', 'Đang bật tiếng Việt, gõ mật khẩu “bans” vẫn là “bans”.'],
+          ['Gạch chân khi gõ', 'Không thích thì đổi ở ô Chế độ trong Cài đặt Lotus.'],
+          ['Chạy thử từ USB', 'Chưa cài CaramOS vào máy cũng gõ được.'],
         ],
-        link: ['Trang dự án Lotus', lotusSite],
+        link: ['Trang của Lotus', lotusSite],
       },
       others: {
-        title: 'Gõ tiếng Việt trên Ubuntu, Linux Mint và các bản Linux khác',
-        lead: 'Linux có hai khung bộ gõ là IBus và Fcitx5, bộ gõ tiếng Việt nào cũng chạy trên một trong hai. Người Việt hay dùng bốn bộ gõ sau:',
-        head: ['Bộ gõ', 'Chạy trên', 'Cài từ đâu', 'Ghi chú'],
+        title: 'Bộ gõ cho Ubuntu, Linux Mint',
+        lead: 'Không dùng CaramOS thì bạn cài một trong bốn bộ gõ này, đều miễn phí.',
+        head: ['Bộ gõ', 'Chạy trên', 'Cài từ đâu'],
         rows: [
-          ['Lotus (fcitx5-lotus)', 'Fcitx5', 'Kho phần mềm riêng của dự án Lotus', 'Bộ gõ CaramOS dùng. Trang dự án có hướng dẫn cài cho Ubuntu, Debian, Fedora, Arch, NixOS.', lotusRepo],
-          ['Unikey (fcitx5-unikey)', 'Fcitx5', 'Kho phần mềm của Ubuntu, gói fcitx5-unikey', 'Dùng lõi gõ của Unikey. Chính trang IBus Bamboo khuyên chuyển sang bộ gõ này.', unikeyRepo],
-          ['Unikey (ibus-unikey)', 'IBus', 'Kho phần mềm của Ubuntu, gói ibus-unikey', 'Chạy trên IBus, khung bộ gõ mặc định của Ubuntu.'],
-          ['Bamboo (ibus-bamboo)', 'IBus', 'PPA của dự án', 'Trang dự án ghi đã đình trệ khá lâu, có thể sẽ không ai bảo trì nữa.', bambooRepo],
+          ['Lotus (fcitx5-lotus)', 'Fcitx5', 'Kho của dự án Lotus', '', lotusRepo],
+          ['Unikey (fcitx5-unikey)', 'Fcitx5', 'Kho Ubuntu', '', unikeyRepo],
+          ['Unikey (ibus-unikey)', 'IBus', 'Kho Ubuntu', ''],
+          ['Bamboo (ibus-bamboo)', 'IBus', 'PPA của dự án, đã đình trệ khá lâu', '', bambooRepo],
         ],
-        stepsTitle: 'Ví dụ: cài Unikey cho Fcitx5 trên Ubuntu 24.04, Linux Mint 22',
+        stepsTitle: 'Cài Unikey trên Ubuntu 24.04, Linux Mint 22',
         steps: [
-          ['Cài Fcitx5 và Unikey', 'Mở Terminal, chạy lệnh {{sudo apt install fcitx5 fcitx5-unikey fcitx5-config-qt}}.'],
-          ['Cho Fcitx5 tự chạy khi đăng nhập', 'Chạy {{im-config -n fcitx5}}, xong đăng xuất rồi đăng nhập lại.'],
-          ['Thêm Unikey', 'Mở Fcitx 5 Configuration, thêm Unikey vào danh sách bộ gõ ở cột trái. Muốn chuyển bộ gõ thì bấm Ctrl+Space.'],
+          ['Cài gói', 'Mở Terminal, chạy {{sudo apt install fcitx5 fcitx5-unikey fcitx5-config-qt}}.'],
+          ['Bật Fcitx5', 'Chạy {{im-config -n fcitx5}}, đăng xuất rồi đăng nhập lại.'],
+          ['Thêm Unikey', 'Mở Fcitx 5 Configuration, thêm Unikey vào cột trái. Bấm Ctrl+Space để chuyển bộ gõ.'],
         ],
-        note: 'Bọn mình chưa thử lại các bước này trên máy Ubuntu mới cài, tên gói lấy theo kho phần mềm Ubuntu 24.04. Bộ gõ nào cũng có hướng dẫn riêng trên trang của nó.',
-        caramos: 'Ngại tự cài? CaramOS dựa trên Linux Mint 22.3 và đã cài sẵn Lotus.',
-        cta: 'Tải CaramOS',
-      },
-      old: {
-        title: 'Văn bản cũ gõ bằng .VnTime, VNI-⁠Times bị lỗi chữ?',
-        lead: 'Văn bản soạn từ thời còn dùng bảng mã TCVN3 hay VNI phải có đúng phông cũ mới hiện đúng chữ. Máy mới không có phông đó, nên “CỘNG HÒA XÃ HỘI” biến thành “CéNG HßA X· HéI”.',
-        points: [
-          'Trên CaramOS (từ bản 1.5.0), bấm chuột phải vào tệp, chọn Chuyển mã sang Unicode.',
-          'CaramOS tạo một tệp mới ngay cạnh tệp cũ, tên có thêm “(Unicode)”, dùng phông Times New Roman. Tệp cũ để nguyên.',
-          'Mở tệp mới ra là gõ tiếp bằng Lotus như bình thường.',
-        ],
-        image: [`${shots}/unicode-convert-150.webp`, 'Chuyển mã sang Unicode xong: tệp “Công văn năm 2005 (Unicode).docx” nằm cạnh tệp cũ trong Tệp'],
-      },
-      limits: {
-        title: 'Những chỗ chưa ổn',
-        lead: 'Còn hai chỗ chưa ổn, bọn mình nói trước để bạn khỏi bất ngờ:',
-        items: [
-          'Trong lúc cài CaramOS, bộ gõ chưa chạy nên chỉ gõ được chữ không dấu. Cài xong, đăng nhập vào là gõ bình thường.',
-          'Cài đặt Lotus và cửa sổ cấu hình Fcitx5 còn sót vài chữ tiếng Anh.',
-        ],
-        report: ['Gõ tiếng Việt bị lỗi? Báo cho bọn mình', issues],
+        note: 'Tên gói lấy theo kho Ubuntu 24.04, bọn mình chưa thử lại trên máy Ubuntu mới cài.',
       },
       faq: {
-        title: 'Hỏi đáp về gõ tiếng Việt trên Linux',
+        title: 'Câu hỏi thường gặp',
         items: [
-          ['Linux có gõ tiếng Việt được không?', 'Được. Linux có nhiều bộ gõ tiếng Việt miễn phí như Lotus, Unikey (fcitx5-unikey, ibus-unikey) hay Bamboo. Dùng Ubuntu, Linux Mint thì bạn tự cài một bộ gõ rồi bật lên. Dùng CaramOS thì khỏi cài: bộ gõ Lotus có sẵn, bật máy lên là gõ Telex được.'],
-          ['Có Unikey cho Linux không?', 'UniKey bạn quen dùng là phần mềm chạy trên Windows. Trên Linux có fcitx5-unikey và ibus-unikey dùng lõi gõ của Unikey, cài từ kho phần mềm của Ubuntu. CaramOS thì dùng Lotus, gõ Telex hay VNI cũng như Unikey.'],
-          ['Chuyển qua lại giữa tiếng Việt và tiếng Anh thế nào?', 'Trên CaramOS, bấm Ctrl+Shift. Chữ V ở thanh tác vụ là đang gõ tiếng Việt, chữ A trong ô vuông là tiếng Anh. Bấm vào chữ đó cũng chuyển được.'],
-          ['Gõ kiểu VNI trên CaramOS được không?', 'Được. Mở Cài đặt Lotus, vào mục Tổng quan, chọn VNI ở ô Kiểu gõ. Ngoài ra còn VIQR, Telex + VNI và kiểu bàn phím Microsoft.'],
-          ['Sao chữ đang gõ lại có gạch chân?', 'Vì CaramOS để Lotus ở chế độ Gạch chân: chữ đang gõ có gạch chân, gõ xong từ thì hết. Lotus còn mấy chế độ không gạch chân ở ô Chế độ trong Cài đặt Lotus. Ứng dụng nào gõ bị lỗi ở chế độ mới thì bạn chọn lại Gạch chân.'],
-          ['Đang dùng Ubuntu hay Linux Mint thì cài Lotus được không?', 'Được. Lotus có kho phần mềm riêng, trang dự án có hướng dẫn cài cho Ubuntu, Debian, Fedora, Arch và NixOS.', ['Hướng dẫn cài Lotus', `${lotusSite}#installation`]],
-          ['Mở văn bản cũ thấy toàn chữ lỗi thì làm sao?', 'Nếu văn bản gõ bằng phông .VnTime hay VNI-Times thì trên CaramOS, bấm chuột phải vào tệp, chọn Chuyển mã sang Unicode. CaramOS tạo tệp mới có thêm “(Unicode)” trong tên, tệp cũ để nguyên.'],
-          ['Chạy thử từ USB có gõ tiếng Việt được không?', 'Được, từ bản 1.3.3. Riêng lúc đang cài CaramOS thì chưa gõ được chữ có dấu.'],
+          ['Linux có gõ tiếng Việt được không?', 'Được. CaramOS cài sẵn bộ gõ Lotus. Ubuntu, Linux Mint thì bạn cài thêm Lotus, Unikey hoặc Bamboo.', ['Hướng dẫn cài Lotus', `${lotusSite}#installation`]],
+          ['Có Unikey cho Linux không?', 'Có fcitx5-unikey và ibus-unikey, dùng lõi gõ của Unikey, cài từ kho Ubuntu. Lotus trên CaramOS gõ Telex, VNI cũng như Unikey.'],
+          ['Lúc cài CaramOS có gõ tiếng Việt được không?', 'Chưa. Lúc đó chỉ gõ được chữ không dấu. Cài xong, đăng nhập vào là gõ được.'],
+          ['Sao chữ đang gõ có gạch chân?', 'Lotus đang ở chế độ Gạch chân, gõ xong từ thì hết. Muốn bỏ thì đổi ô Chế độ trong Cài đặt Lotus. App nào gõ bị lỗi thì chọn lại Gạch chân.'],
+          ['Sửa văn bản .VnTime, VNI-Times mà không chuyển mã được không?', 'Được. Trong Cài đặt Lotus, đổi ô Bảng mã sang TCVN3 (ABC) cho phông .VnTime, VNI Windows cho phông VNI-Times.'],
+          ['Gõ bị lỗi thì báo ở đâu?', 'Bấm dấu ? ở góc phải thanh tác vụ để mở Góp ý & hỗ trợ.', ['Xem Góp ý & hỗ trợ', '/gop-y-ho-tro/']],
         ],
+        ids: [undefined, undefined, anchors.limits],
       },
     },
     en: {

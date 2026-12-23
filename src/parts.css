@@ -12,6 +12,13 @@
 .part-page .page-hero { align-items: center; }
 .part-page .page-hero:not(.is-text) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 @media (max-width: 960px) { .part-page .page-hero:not(.is-text) { grid-template-columns: minmax(0, 1fr); } }
+/* The Business page: room for "Doanh nghiệp" on one line, and the staff notice next to the lists on the deep green band. */
+@media (min-width: 961px) {
+  .part-page .page-hero.is-business:not(.is-text) { grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); }
+  .part-page .privacy-inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+.part-page .privacy .screen { max-width: none; }
+.part-page .privacy h2 { font-size: clamp(30px, 3.6vw, 48px); font-weight: 600; line-height: 1.05; }
 .part-page .page-hero.is-text { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy"; }
 .part-page .page-hero.is-text .page-lead { max-width: 40em; }
 @media (max-width: 760px) {
