@@ -1277,7 +1277,7 @@ Object.assign(copy.vi, {
         'Giao diện tiếng Anh đúng chữ trong sách Tin học, chuột phải có New ▸ Folder.',
         'App Center có 17 phần mềm học tập, như GCompris, Scratch 3, Thonny và GeoGebra, cài bằng một nút.',
       ],
-      link: 'Xem trang Linux cho trường học',
+      link: 'Xem trang CaramOS cho giáo dục',
       image: [`${shots}/lab-veyon-140.webp`, 'Veyon Master trên máy giáo viên thấy màn hình của máy học sinh', 1072, 670],
       overlay: [`${shots}/lab-code-140.webp`, 'Mã ghép nối 6 số trên máy giáo viên', 620, 433],
     },
@@ -1677,8 +1677,7 @@ Object.assign(copy.vi, {
       ogAlt: 'Phòng máy CaramOS: máy giáo viên thấy màn hình học sinh và mã ghép nối 6 số',
     },
     hero: {
-      pain: 'Máy 2 GB chạy ì ạch',
-      title: 'Linux cho trường học',
+      title: 'CaramOS cho giáo dục',
       lead: 'Phòng máy Tin học miễn phí, chạy được cả trên máy cũ. Giáo viên xem và điều khiển máy học sinh ngay trên máy của mình.',
       download: 'Tải bản Xfce',
       downloadNote: '2,9 GB, cho máy 2 GB RAM',
@@ -1791,7 +1790,6 @@ Object.assign(copy.vi, {
     },
     cta: 'Góp ý',
     hero: {
-      pain: 'Cài tay từng máy trong công ty',
       title: 'CaramOS Doanh nghiệp',
       lead: 'Quản lý máy tính của cả công ty từ một máy, ngay trong mạng nội bộ.',
       cta: 'Cách bắt đầu',
