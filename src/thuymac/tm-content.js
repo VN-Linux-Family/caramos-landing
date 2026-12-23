@@ -129,7 +129,7 @@ export const tm = {
     },
     faq: {
       title: 'Trước khi cài',
-      all: ['Xem cả 16 câu hỏi →', '/hoi-dap/'],
+      all: ['Xem cả 17 câu hỏi →', '/hoi-dap/'],
       copy: 'Chép lệnh', copied: 'Đã chép',
       items: [
         ['Dùng Linux có khó không?', ['Dùng CaramOS thì dễ. Cài ứng dụng, cài driver hay cập nhật đều có nút để bấm, bạn không phải gõ lệnh. Lỡ gặp khó thì bấm dấu ? trên thanh tác vụ để hỏi cộng đồng.']],
