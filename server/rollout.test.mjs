@@ -116,10 +116,10 @@ test('set, change and delete: every change is listed with who, when, old and new
   assert.deepEqual(await getRollout(db, '1.7.0.2'),
     { release: '1.7.0.2', percent: 25, changed_by: 'caramos', changed_at: '2026-12-23T03:05:00Z' });
   const deleted = await deletePercent(db, '1.7.0.2', 'caramos', new Date('2026-12-23T03:10:00Z'));
-  assert.equal(deleted.percent, 25);
+  assert.equal(deleted.row.percent, 25);
   assert.equal(await getRollout(db, '1.7.0.2'), null);
-  assert.equal(await deletePercent(db, '1.7.0.2', 'caramos', NOW), null, 'nothing left to delete');
-  assert.deepEqual((await listRollout(db)), []);
+  assert.deepEqual(await deletePercent(db, '1.7.0.2', 'caramos', NOW), { deleted: false, row: null }, 'nothing left to delete');
+  assert.deepEqual((await listRollout(db)), { rows: [], more: false });
   const changes = await recentChanges(db);
   assert.deepEqual(changes.map(({ release, old_percent, new_percent, changed_by, changed_at }) => [release, old_percent, new_percent,
     changed_by, changed_at]), [
@@ -201,7 +201,7 @@ test('POST: anything but a 5% row for a valid release is 400, and nothing is sto
     const response = await handleRolloutPost(post(body), env, NOW);
     assert.equal(response.status, 400, JSON.stringify(body).slice(0, 80));
   }
-  assert.deepEqual(await listRollout(db), []);
+  assert.deepEqual((await listRollout(db)).rows, []);
   assert.deepEqual(await recentChanges(db), []);
 });
 
@@ -210,4 +210,32 @@ test('POST: a database that fails is 503', async () => {
     const response = await handleRolloutPost(post({ schema: 1, release: '1.7.0.2', percent: 5 }), { DB, ROLLOUT_TOKEN: TOKEN }, NOW);
     assert.equal(response.status, 503);
   }
+});
+
+test('a leading zero stays allowed at the address, as the contract says', async () => {
+  const db = database();
+  const response = await handleRolloutGet(get('?release=1.07.0.2'), db);
+  assert.equal(response.status, 200);
+  assert.equal((await json(response)).percent, 100);
+});
+
+test('a number is changed only while it is what the caller saw; the check and the change are one step', async () => {
+  const db = database();
+  assert.equal((await setPercent(db, '1.7.0.2', 5, 'a', NOW, null)).saved, true, 'no row, as seen');
+  const refused = await setPercent(db, '1.7.0.2', 50, 'a', NOW, null);
+  assert.equal(refused.saved, false);
+  assert.equal(refused.row.percent, 5);
+  assert.equal((await setPercent(db, '1.7.0.2', 50, 'a', NOW, 25)).saved, false);
+  const both = await Promise.all([25, 50].map((percent) => setPercent(db, '1.7.0.2', percent, 'a', NOW, 5)));
+  assert.deepEqual(both.map((r) => r.saved), [true, false]);
+  assert.equal((await setPercent(db, '1.7.0.2', 0, 'a', NOW)).saved, true, 'without a number seen it always goes through');
+  assert.equal((await deletePercent(db, '1.7.0.2', 'a', NOW, 25)).deleted, false);
+  assert.equal((await getRollout(db, '1.7.0.2')).percent, 0);
+  assert.equal((await deletePercent(db, '1.7.0.2', 'a', NOW, 0)).deleted, true);
+  assert.equal((await recentChanges(db)).length, 4, 'what was refused is not in the list');
+});
+
+test('the English answer about counting keeps its limit: from the number alone', async () => {
+  const { copy } = await import('../src/content.js');
+  assert.match(JSON.stringify(copy.en), /neither can be worked out from the number alone\./);
 });

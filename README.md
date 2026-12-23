@@ -85,6 +85,11 @@ table in `migrations/0008_rollout.sql`). The numbers are set at `/quan-tri`, sec
 release, a release without a row is open to every computer. When the database fails, the answer is 503, never a
 made-up number.
 
+0% is always saved. Any other number, and a deletion, only while the release still has the number that the page was
+opened with; otherwise nothing is changed and the page shows the number now. A change sent after the session has ended
+is not saved, and the page says so after signing in. The page shows at most 50 rows changed by people and 50 of the
+upload command; one that is not shown can still be stopped with the form.
+
 `POST /api/rollout` is for the upload command of a handover release. It can only create a 5% row for a release that has
 none, and needs the secret `ROLLOUT_TOKEN` (at least 32 characters, for example from `openssl rand -hex 32`, in no
 other use). Without the secret every POST answers 401.

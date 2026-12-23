@@ -12,7 +12,9 @@ import { escapeHtml } from './stats.js';
 import {
   CONDITIONS, EDITIONS, LEVELS, LIMITS, deleteNotice, getNotice, listNotices, parseForm, saveNotice, vietnamFromUtc,
 } from './notices.js';
-import { deletePercent, getRollout, listRollout, parsePercent, recentChanges, setPercent, validRelease } from './rollout.js';
+import {
+  deletePercent, getRollout, listRollout, parsePercent, recentChanges, setPercent, validRelease, withoutLeadingZeros,
+} from './rollout.js';
 
 export const COOKIE = 'caramos_admin';
 const SESSION_SECONDS = 12 * 3600;
@@ -171,11 +173,26 @@ function notFound() {
   return new Response('Not found', { status: 404, headers: { ...HEADERS, 'Content-Type': 'text/plain; charset=utf-8' } });
 }
 
-function loginPage(message = '', status = 200) {
+// A change that came after the session had ended: which part it was for goes along through the sign-in (chua-luu), so that
+// the page can say that it was not saved. Only these words are taken, and nothing of the form itself.
+const LOST = {
+  'ty-le': 'Phiên đăng nhập đã hết, nên thay đổi tỷ lệ vừa rồi CHƯA được lưu.',
+  'thong-bao': 'Phiên đăng nhập đã hết, nên thay đổi thông báo vừa rồi CHƯA được lưu.',
+};
+const lostPart = (value) => (typeof value === 'string' && Object.hasOwn(LOST, value) ? value : '');
+
+function lostBy(path) {
+  if (path.startsWith('ty-le/')) return 'ty-le';
+  return ['luu', 'xoa', 'bat-tat'].includes(path) ? 'thong-bao' : '';
+}
+
+function loginPage(message = '', status = 200, lost = '') {
   return page('Đăng nhập: quản trị CaramOS', `<h1>Quản trị CaramOS</h1>
 <p class="dim">Đăng nhập để đặt tỷ lệ phát hành và viết thông báo gửi tới các máy đang dùng CaramOS.</p>
+${lost ? `<div class="card errors">${LOST[lost]} Đăng nhập rồi làm lại.</div>` : ''}
 ${message ? `<div class="card errors">${escapeHtml(message)}</div>` : ''}
 <form class="card" method="post" action="/quan-tri/dang-nhap">
+${lost ? `<input type="hidden" name="chua-luu" value="${lost}">` : ''}
 <label for="user">Tài khoản</label><input type="text" id="user" name="user" autocomplete="username" required>
 <label for="password">Mật khẩu</label><input type="password" id="password" name="password" autocomplete="current-password" required>
 <div class="row"><button class="primary" type="submit">Đăng nhập</button></div>
@@ -201,17 +218,19 @@ const showTime = (utc) => vietnamFromUtc(utc).replace('T', ' ');
 const showPercent = (value) => (value === null || value === undefined ? '' : `${value}%`);
 
 // Tỷ lệ phát hành: what a number does, the form for a new row, each row with its own form, and the latest changes.
-// rollout is {rows, changes} or {failed: true}; form is what was typed when it was refused, with its
-// errors, or the flash after a change.
+// rollout is {rows, more, changes} or {failed: true}; form is what was typed when it was refused, with its errors, or the
+// flash after a change, or the alert when a change was not saved. Each row's form carries the number it was opened with
+// (seen), so that an old page does not overwrite a newer number; the form for a new row carries an empty one.
 function rolloutSection(rollout, form = {}) {
   const errors = form.errors || [];
   // The answer to a change stands in the section: the browser scrolls to #ty-le, past anything above it.
   const head = `<h2>Tỷ lệ phát hành</h2>
+${form.alert ? `<div class="card errors">${escapeHtml(form.alert)}</div>` : ''}
 ${form.flash ? `<div class="card ok">${escapeHtml(form.flash)}</div>` : ''}
-<p class="dim">Trước khi nhận bản CaramOS mới, máy hỏi trang này bản đó đang mở cho bao nhiêu phần trăm số máy. 0% là dừng, 100% là mọi máy đều nhận. Bản không có dòng nào ở đây là 100%. Lưu xong, máy thấy số mới trong vòng một phút.</p>`;
+<p class="dim">Trước khi nhận bản CaramOS mới, máy hỏi trang này bản đó đang mở cho bao nhiêu phần trăm số máy. 0% là dừng, 100% là mọi máy đều nhận. Bản không có dòng nào ở đây là 100%. Sau khi lưu một phút, máy nào hỏi cũng nhận số mới. Mỗi máy chỉ hỏi sau khi bật và mỗi ngày một lần.</p>`;
   if (rollout.failed) {
     return `<section id="ty-le">
-${head}<div class="card errors">Không đọc được tỷ lệ phát hành từ cơ sở dữ liệu. Lúc này máy hỏi chỉ nhận được lỗi, nên máy đợi, nhưng không quá 14 ngày.</div>
+${head}<div class="card errors">Không đọc được tỷ lệ phát hành từ cơ sở dữ liệu. Lúc này máy hỏi chỉ nhận được lỗi. Máy nào đã từng nhận con số của một bản thì theo con số nhận lần cuối, nên vẫn có máy cập nhật; nếu con số đó là 0% thì máy vẫn dừng. Máy chưa từng nhận con số nào của bản đó thì đợi, nhưng không quá 14 ngày.</div>
 </section>`;
   }
   const rows = rollout.rows.map((row) => {
@@ -220,7 +239,7 @@ ${head}<div class="card errors">Không đọc được tỷ lệ phát hành t�
     return `<div class="card${row.percent === 0 ? ' stopped' : ''}">
 <div class="rollout-head"><strong>${release}</strong><span class="pct">${escapeHtml(row.percent)}%</span>${row.percent === 0 ? '<span class="tag critical">Đang dừng</span>' : ''}</div>
 <p class="meta">Đổi lần cuối: ${escapeHtml(row.changed_by)}, ${escapeHtml(showTime(row.changed_at))} (giờ Việt Nam)</p>
-<div class="row"><form class="inline" method="post" action="/quan-tri/ty-le/luu"><input type="hidden" name="release" value="${release}"><input class="narrow" type="text" inputmode="numeric" name="percent" value="${escapeHtml(row.percent)}" aria-label="Tỷ lệ mới cho bản ${release}"> <button type="submit">Lưu</button></form>
+<div class="row"><form class="inline" method="post" action="/quan-tri/ty-le/luu"><input type="hidden" name="release" value="${release}"><input type="hidden" name="seen" value="${escapeHtml(row.percent)}"><input class="narrow" type="text" inputmode="numeric" name="percent" value="${escapeHtml(row.percent)}" aria-label="Tỷ lệ mới cho bản ${release}"> <button type="submit">Lưu</button></form>
 ${stop}<a class="button" href="/quan-tri/ty-le/xoa?ban=${encodeURIComponent(row.release)}">Xóa</a></div>
 </div>`;
   }).join('');
@@ -230,23 +249,51 @@ ${stop}<a class="button" href="/quan-tri/ty-le/xoa?ban=${encodeURIComponent(row.
   return `<section id="ty-le">
 ${head}
 ${errors.length ? `<div class="card errors">${errors.map((e) => `<div>${escapeHtml(e)}</div>`).join('')}</div>` : ''}
-<form class="card" method="post" action="/quan-tri/ty-le/luu">
+<form class="card" method="post" action="/quan-tri/ty-le/luu"><input type="hidden" name="seen" value="">
 <div class="two"><div><label for="release">Bản <small>(ví dụ 1.7.0.2)</small></label><input type="text" id="release" name="release" value="${escapeHtml(form.release ?? '')}" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="1.7.0.2"></div>
 <div><label for="percent">Tỷ lệ <small>(%, từ 0 đến 100)</small></label><input type="text" inputmode="numeric" id="percent" name="percent" value="${escapeHtml(form.percent ?? '')}" autocomplete="off" placeholder="5"></div></div>
 <div class="row"><button class="primary" type="submit">Lưu tỷ lệ</button></div>
 </form>
 ${rows || '<p class="dim">Chưa có bản nào có dòng ở đây: mọi bản đều mở cho mọi máy.</p>'}
+${rollout.more ? '<p class="dim">Danh sách này không hiện hết các bản. Muốn dừng một bản không thấy ở đây thì nhập bản đó vào ô ở trên, tỷ lệ 0.</p>' : ''}
 <h3>Thay đổi gần đây</h3>
 ${changes ? `<div class="scroll"><table><thead><tr><th>Lúc (giờ Việt Nam)</th><th>Bản</th><th>Trước</th><th>Sau</th><th>Ai</th></tr></thead><tbody>${changes}</tbody></table></div>` : '<p class="dim">Chưa có thay đổi nào.</p>'}
 </section>`;
 }
 
-async function readRollout(db) {
+// What the section shows. The row of the release that the page speaks about comes first, also when the list is too long
+// for it.
+async function readRollout(db, release = null) {
   try {
-    return { rows: await listRollout(db), changes: await recentChanges(db) };
+    const { rows, more } = await listRollout(db);
+    const changes = await recentChanges(db);
+    const row = validRelease(release) ? await getRollout(db, release) : null;
+    return { rows: row ? [row, ...rows.filter((other) => other.release !== release)] : rows, more, changes };
   } catch {
     return { failed: true };
   }
+}
+
+// The percentage a form was opened with; null when it was opened without a row, or before the forms carried it.
+function seenPercent(form) {
+  const value = form.get('seen');
+  return typeof value === 'string' && /^\d{1,3}$/.test(value) ? Number(value) : null;
+}
+
+// The number changed after the page was opened: what is in force now, and how to go on.
+function notSaved(release, seen, row) {
+  if (!row) {
+    return `Chưa lưu gì, vì trang bạn mở đã cũ: lúc đó bản ${release} ở ${seen}%, bây giờ không còn dòng nào nên mọi máy đều nhận (100%). Muốn đặt lại thì nhập bản và tỷ lệ vào ô ở dưới.`;
+  }
+  const next = 'Muốn đổi thì sửa số ở dòng của bản đó rồi bấm Lưu.';
+  if (seen === null) return `Chưa lưu gì: bản ${release} đã có dòng ở dưới, đang ở ${row.percent}%. ${next}`;
+  return `Chưa lưu gì, vì trang bạn mở đã cũ: lúc đó bản ${release} ở ${seen}%, bây giờ đang ở ${row.percent}%. ${next}`;
+}
+
+function notDeleted(release, seen, row) {
+  const next = `Xóa dòng này thì mọi máy đều nhận bản ${release}. Vẫn muốn xóa thì bấm Xóa ở dòng đó.`;
+  if (seen === null) return `Chưa xóa gì: bản ${release} đang ở ${row.percent}%. ${next}`;
+  return `Chưa xóa gì, vì trang bạn mở đã cũ: lúc đó bản ${release} ở ${seen}%, bây giờ đang ở ${row.percent}%. ${next}`;
 }
 
 // The database refused a change of a percentage: nothing is changed, and the page says so.
@@ -261,12 +308,12 @@ function deletePage(row) {
   return page(`Xóa dòng của bản ${row.release}`, `<h1>Xóa dòng của bản ${release}?</h1>
 <div class="card errors"><p>Xóa dòng này thì mọi máy đều nhận bản ${release}. Muốn dừng thì đặt 0%.</p>
 <p>Bây giờ bản ${release} đang ở ${escapeHtml(row.percent)}%.</p></div>
-<div class="row"><form class="inline" method="post" action="/quan-tri/ty-le/xoa"><input type="hidden" name="release" value="${release}"><button class="danger" type="submit">Xóa, cho mọi máy nhận</button></form>
+<div class="row"><form class="inline" method="post" action="/quan-tri/ty-le/xoa"><input type="hidden" name="release" value="${release}"><input type="hidden" name="seen" value="${escapeHtml(row.percent)}"><button class="danger" type="submit">Xóa, cho mọi máy nhận</button></form>
 ${row.percent === 0 ? '' : `<form class="inline" method="post" action="/quan-tri/ty-le/luu"><input type="hidden" name="release" value="${release}"><input type="hidden" name="percent" value="0"><button class="primary" type="submit">Không xóa, đặt 0%</button></form>`}
 <a class="button" href="/quan-tri#ty-le">Quay lại</a></div>`);
 }
 
-function listPage(rows, flash = '', rollout = { rows: [], changes: [] }, rolloutForm = {}, status = 200) {
+function listPage(rows, flash = '', rollout = { rows: [], changes: [] }, rolloutForm = {}, status = 200, alert = '') {
   const items = rows.map((row) => `<div class="card notice">
 <div><span class="tag ${escapeHtml(row.level)}">${escapeHtml(LEVEL_LABEL[row.level] || row.level)}</span>${row.active ? '' : '<span class="tag off">Đang tắt</span>'}<span class="dim">#${escapeHtml(row.id)}</span></div>
 <h3>${escapeHtml(row.title_vi)}</h3><p>${escapeHtml(row.body_vi)}</p>
@@ -278,6 +325,7 @@ ${row.link_url ? `<p class="meta">Liên kết: ${escapeHtml(row.link_label_vi)} 
 </div>`).join('');
   return page('Quản trị CaramOS', `<header><h1>Quản trị CaramOS</h1>
 <form class="inline" method="post" action="/quan-tri/dang-xuat"><button type="submit">Đăng xuất</button></form></header>
+${alert ? `<div class="card errors">${escapeHtml(alert)}</div>` : ''}
 ${flash ? `<div class="card ok">${escapeHtml(flash)}</div>` : ''}
 ${rolloutSection(rollout, rolloutForm)}
 <section id="thong-bao"><h2>Thông báo tới máy CaramOS</h2>
@@ -353,32 +401,42 @@ export async function handleAdmin(request, env, path, now = new Date()) {
   const user = String(env.ADMIN_USER);
   if (method === 'POST' && path === 'dang-nhap') {
     const who = await visitor(request, env);
-    if (await tooManyFailures(db, who, now)) return loginPage('Sai mật khẩu nhiều lần. Thử lại sau 15 phút.', 429);
     const form = await request.formData();
+    const lost = lostPart(form.get('chua-luu'));
+    if (await tooManyFailures(db, who, now)) return loginPage('Sai mật khẩu nhiều lần. Thử lại sau 15 phút.', 429, lost);
     const okUser = sameText(String(form.get('user') || ''), user);
     const okPassword = await verifyPassword(String(form.get('password') || ''), env.ADMIN_PASSWORD_HASH);
     if (!okUser || !okPassword) {
       await recordFailure(db, who, now);
-      return loginPage('Tài khoản hoặc mật khẩu không đúng.', 401);
+      return loginPage('Tài khoản hoặc mật khẩu không đúng.', 401, lost);
     }
-    return redirect('/quan-tri', sessionCookie(await makeSession(env.ADMIN_SESSION_SECRET, user, now), SESSION_SECONDS));
+    const back = { 'ty-le': '/quan-tri?chua-luu=ty-le#ty-le', 'thong-bao': '/quan-tri?chua-luu=thong-bao' }[lost] || '/quan-tri';
+    return redirect(back, sessionCookie(await makeSession(env.ADMIN_SESSION_SECRET, user, now), SESSION_SECONDS));
   }
   const signedIn = await validSession(cookieValue(request.headers.get('Cookie')), env.ADMIN_SESSION_SECRET, user, now);
+  const lost = lostPart(url.searchParams.get('chua-luu'));
   if (!signedIn) {
-    if (method === 'GET' && (path === '' || path === 'moi' || path.startsWith('sua/') || path === 'ty-le/xoa')) return loginPage();
-    return redirect('/quan-tri');
+    if (method === 'GET' && (path === '' || path === 'moi' || path.startsWith('sua/') || path === 'ty-le/xoa')) return loginPage('', 200, lost);
+    const part = method === 'POST' ? lostBy(path) : '';
+    return redirect(part ? `/quan-tri?chua-luu=${part}` : '/quan-tri');
   }
   if (method === 'GET' && path === '') {
     const saved = url.searchParams.get('da-luu');
-    const rollout = await readRollout(db);
-    const flash = saved ? `Đã lưu thông báo #${saved}. Các máy nhận trong vài giờ tới.` : '';
-    let changed = '';
     const savedRelease = url.searchParams.get('ty-le');
-    const savedRow = !rollout.failed && rollout.rows.find((row) => row.release === savedRelease);
-    if (savedRow) changed = `Đã lưu: bản ${savedRow.release} ở ${savedRow.percent}%. Máy thấy số mới trong vòng một phút.`;
     const deleted = url.searchParams.get('da-xoa-ty-le');
-    if (validRelease(deleted)) changed = `Đã xóa dòng của bản ${deleted}: mọi máy đều nhận bản này.`;
-    return listPage(await listNotices(db), flash, rollout, { flash: changed });
+    const rollout = await readRollout(db, savedRelease || deleted);
+    const flash = saved ? `Đã lưu thông báo #${saved}. Các máy nhận trong vài giờ tới.` : '';
+    const rowOf = (release) => rollout.rows.find((row) => row.release === release);
+    let changed = '';
+    if (!rollout.failed) {
+      const savedRow = rowOf(savedRelease);
+      if (savedRow) changed = `Đã lưu: bản ${savedRow.release} ở ${savedRow.percent}%. Từ một phút nữa, máy nào hỏi cũng nhận số này.`;
+      // An old address must not say so of a release that has a row again.
+      else if (validRelease(deleted) && !rowOf(deleted)) changed = `Đã xóa dòng của bản ${deleted}: mọi máy đều nhận bản này.`;
+    }
+    const alert = lost === 'ty-le' ? `${LOST[lost]} Xem số đang có ở dưới rồi làm lại.` : '';
+    return listPage(await listNotices(db), flash, rollout, { flash: changed, alert }, 200,
+      lost === 'thong-bao' ? `${LOST[lost]} Xem danh sách ở dưới rồi làm lại.` : '');
   }
   if (method === 'GET' && path === 'ty-le/xoa') {
     const release = url.searchParams.get('ban');
@@ -394,14 +452,33 @@ export async function handleAdmin(request, env, path, now = new Date()) {
     else if (!validRelease(release)) errors.push(`Bản "${release}" không đúng dạng. Viết như máy hỏi, ví dụ 1.7.0.2 hoặc 1.7.0~test5, không có phần -0caramos1.`);
     const { percent, error } = parsePercent(typeof typed === 'string' ? typed : '');
     if (error) errors.push(error);
+    const plain = errors.length ? null : withoutLeadingZeros(release);
+    if (plain) {
+      let row;
+      try {
+        row = await getRollout(db, release);
+      } catch {
+        return databaseFailed('Chưa lưu được', `Chưa lưu được tỷ lệ của bản ${release}`);
+      }
+      // A row that is there can still be changed and stopped.
+      if (!row) {
+        errors.push(`Không máy nào hỏi về bản "${release}", vì số phiên bản không viết thừa số 0 ở đầu. Có phải bạn muốn viết ${plain}?${percent === 0 ? ' Trang chưa dừng bản nào.' : ''}`);
+      }
+    }
     if (errors.length) {
       return listPage(await listNotices(db), '', await readRollout(db),
         { release, percent: typeof typed === 'string' ? typed : '', errors }, 400);
     }
+    // A stop is never held up by what the page showed.
+    const seen = percent === 0 ? undefined : seenPercent(form);
+    let result;
     try {
-      await setPercent(db, release, percent, user, now);
+      result = await setPercent(db, release, percent, user, now, seen);
     } catch {
       return databaseFailed('Chưa lưu được', `Chưa lưu được tỷ lệ của bản ${release}`);
+    }
+    if (seen !== undefined && !result.saved) {
+      return listPage(await listNotices(db), '', await readRollout(db, release), { alert: notSaved(release, seen, result.row) }, 409);
     }
     return redirect(`/quan-tri?ty-le=${encodeURIComponent(release)}#ty-le`);
   }
@@ -409,13 +486,17 @@ export async function handleAdmin(request, env, path, now = new Date()) {
     const form = await request.formData();
     const release = String(form.get('release') ?? '');
     if (!validRelease(release)) return notFound();
-    let row;
+    const seen = seenPercent(form);
+    let result;
     try {
-      row = await deletePercent(db, release, user, now);
+      result = await deletePercent(db, release, user, now, seen);
     } catch {
       return databaseFailed('Chưa xóa được', `Chưa xóa được dòng của bản ${release}`);
     }
-    if (!row) return notFound();
+    if (!result.row) return notFound();
+    if (!result.deleted) {
+      return listPage(await listNotices(db), '', await readRollout(db, release), { alert: notDeleted(release, seen, result.row) }, 409);
+    }
     return redirect(`/quan-tri?da-xoa-ty-le=${encodeURIComponent(release)}#ty-le`);
   }
   if (method === 'GET' && path === 'moi') return formPage();
