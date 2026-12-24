@@ -6,7 +6,7 @@ export { copy, VERSION, links, SITE, RELEASE_DATE, shots, heroShot, srcSetOf, da
 export { tm } from './thuymac/tm-content.js';
 export { routes, pathOf } from './routes.js';
 export { diagrams, diagramWarnings } from './diagrams.js';
-export { CONVERT, convertFile, missingOf, scriptName, scriptProblems } from './convert-content.js';
+export { CONVERT, convertFile, missingOf, scriptName, scriptProblems, packageProblem } from './convert-content.js';
 
 export { posts, postsIn, postPath, translationOf, newsCopy, newsBase } from './news.js';
 export { textOf } from './markdown.js';

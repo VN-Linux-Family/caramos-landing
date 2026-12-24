@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CONVERT, convertFile, convertValues, missingOf, oneLine, scriptName, scriptProblems } from '../src/convert-content.js';
+import { CONVERT, convertFile, convertValues, missingOf, oneLine, packageProblem, scriptName, scriptProblems } from '../src/convert-content.js';
 import { wayBackBlocks } from '../src/way-back.js';
 import { blocksOf } from '../src/markdown.js';
 
@@ -93,6 +93,15 @@ test('the script on the site is the one of the file that the page names', () => 
   for (const cut of [good.slice(0, -2), good.slice(0, good.indexOf('main "$@"')), good.replaceAll('\n', '\r\n')]) {
     assert.deepEqual(scriptProblems(cut, file), ['script'], 'cut, or with Windows line ends');
   }
+});
+
+test('the package on the site is the one file that the page names', () => {
+  const name = 'caramos-convert_1.0.0_all.deb';
+  assert.equal(packageProblem({ [name]: sha }, file), null);
+  assert.match(packageProblem({}, file), /is missing/);
+  assert.match(packageProblem({ 'caramos-convert_0.9_all.deb': sha }, file), /is missing/);
+  assert.match(packageProblem({ [name]: sha, 'caramos-convert_0.9_all.deb': sha }, file), /only .* not caramos-convert_0\.9_all\.deb/);
+  assert.match(packageProblem({ [name]: 'c'.repeat(64) }, file), /has the SHA-256 c{64}, not b{64}/);
 });
 
 // "read this script first" on the page: the site sends .sh as application/x-sh with nosniff, which browsers save.

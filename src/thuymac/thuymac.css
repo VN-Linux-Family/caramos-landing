@@ -392,6 +392,8 @@ main.tm.has-spot .tm-band:not(.is-near) .tm-motif { --near: .35; }
 /* "Đang dùng Linux Mint?" under it, once that page is open: light on the dark band, like the links of .tm-tech. */
 .tm-installed a { color: rgb(246 244 238); font-weight: 600; text-decoration: underline; text-decoration-color: rgb(246 244 238 / .45); text-underline-offset: 4px; }
 .tm-installed a:hover { text-decoration-color: currentColor; }
+.tm-download .tm-cmd { margin-top: 12px; }
+.tm-download .tm-cmd code { background: rgb(246 244 238 / .12); color: rgb(246 244 238); }
 
 /* ---------- M16: lend a hand ---------- */
 .tm-give .tm-lead { margin-top: 16px !important; }

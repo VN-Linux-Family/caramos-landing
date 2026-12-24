@@ -24,7 +24,7 @@
 //                     dist/en/guide/updates/index.html
 //   /linux-mint/      from Linux Mint to CaramOS  dist/linux-mint/index.html, dist/en/linux-mint/index.html; only when
 //                     src/convert-content.js says so, else both addresses are a 404, and so is the script of its one
-//                     line, dist/install-caramos-mint.sh
+//                     line, dist/install-caramos-mint.sh, and its file, dist/caramos-convert_<version>_all.deb
 //   /lien-he/         contact (vi)         dist/lien-he/index.html
 //   /en/contact/      contact (en)         dist/en/contact/index.html
 //   /hoi-dap/         FAQ (vi)             dist/hoi-dap/index.html
@@ -41,7 +41,8 @@
 //
 // It also writes dist/404.html (Cloudflare Pages then answers unknown paths with a real 404), dist/sitemap.xml,
 // dist/llms.txt and the news feeds dist/tin-tuc/rss.xml and dist/en/news/rss.xml.
-import { readFileSync, writeFileSync, mkdirSync, statSync, existsSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -51,7 +52,7 @@ const server = await import(pathToFileURL(join(root, 'dist-ssr', 'entry-server.j
 const {
   render, copy, menuLinks, VERSION, links, SITE, RELEASE_DATE, shots, heroShot, srcSetOf, routes, pathOf, diagrams, diagramWarnings,
   tm, installCommand, upgradeCommand,
-  CONVERT, convertFile, missingOf, scriptName, scriptProblems,
+  CONVERT, convertFile, missingOf, scriptName, scriptProblems, packageProblem,
   posts, postsIn, postPath, translationOf, newsCopy, newsBase, textOf,
 } = server;
 
@@ -76,6 +77,17 @@ if (CONVERT === 'closed') {
   if (problems.length) throw new Error(`public/${scriptName}: ${problems.join(', ')} not those of convertFile in src/convert-content.js; fill it again (make -C packages/caramos-convert web)`);
 } else if (CONVERT === 'open') {
   throw new Error(`src/convert-content.js: the page is open, but public/${scriptName} is missing`);
+}
+
+// The package itself, when the site gives it out (convertFile.folder is the site's own address): never while the page is
+// closed, else exactly the one file whose name and checksum the page and the script say.
+const packages = readdirSync(dist).filter((name) => /^caramos-convert_.*\.deb$/.test(name));
+if (CONVERT === 'closed') {
+  for (const name of packages) rmSync(join(dist, name));
+} else if (convertFile.folder === SITE) {
+  const sums = Object.fromEntries(packages.map((name) => [name, createHash('sha256').update(readFileSync(join(dist, name))).digest('hex')]));
+  const problem = packageProblem(sums, convertFile);
+  if (problem) throw new Error(`public/: ${problem} (convertFile in src/convert-content.js)`);
 }
 
 // The stylesheet (about 6 KB compressed) goes inline, so the first paint waits for no other request.

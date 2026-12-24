@@ -161,7 +161,7 @@ export const tm = {
       compare: 'So sánh hai bản',
       installed: 'Máy đang chạy CaramOS thì tự cập nhật, bạn không cần tải lại.',
       // Only while the page about Linux Mint is open (src/convert-content.js).
-      mint: ['Đang dùng Linux Mint?', 'Chuyển sang CaramOS mà không phải cài lại máy.'],
+      mint: ['Đang dùng Linux Mint?', 'Chuyển sang CaramOS mà không phải cài lại máy. Bạn mở Terminal rồi chạy dòng này:'],
       table: {
         head: ['', 'Bản Cinnamon', 'Bản Xfce'],
         rows: [
@@ -317,7 +317,7 @@ export const tm = {
       after: ['Write the ISO to a USB stick (4 GB or more).', 'Start the computer from it and pick «CaramOS (English)».', 'Open Driver Check to see that your hardware works.', 'Click «Install CaramOS».'],
       compare: 'Compare the two editions',
       installed: 'Already on CaramOS? It updates itself; no need to download again.',
-      mint: ['Already on Linux Mint?', 'Move it to CaramOS without a reinstall.'],
+      mint: ['Already on Linux Mint?', 'Move it to CaramOS without a reinstall. Open Terminal and run this line:'],
       table: {
         head: ['', 'Cinnamon', 'Xfce'],
         rows: [

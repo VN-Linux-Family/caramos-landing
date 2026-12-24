@@ -13,10 +13,12 @@ export const CONVERT = 'closed';
 
 // The published file. Everything about it that changes with a new file is here.
 export const convertFile = {
-  version: '', // '1.0.0', from packages/caramos-convert/debian/changelog
-  folder: '', // 'https://…', without a slash at the end; the address on the page is folder/caramos-convert_<version>_all.deb
+  version: '', // from packages/caramos-convert/debian/changelog
+  // The address without the file's name and without a slash at the end; on the page: folder/caramos-convert_<version>_all.deb.
+  // The site's own address: the file lies in public/, goes away with the page, and the build compares its checksum.
+  folder: '',
   sha256: '', // sha256sum of the very file that was tried on a Linux Mint computer
-  // Measured on virtual machines on 23/12/2026, with the trial run: 22.3 loads 41 to 72 MB and asks for 590 to 630 MB;
+  // Measured on virtual machines on 23 and 24/12/2026, with the trial run: 22.3 loads 41 to 72 MB and asks for 590 to 630 MB;
   // 22 loads 650 MB, 22.1 470 MB and 22.2 500 MB, and 22.1 asks for 2 GB. To be measured again with the published file.
   newDownload: '75 MB',
   newRoom: '1 GB',
@@ -48,6 +50,15 @@ export function scriptProblems(text, file = convertFile) {
   if (!text.endsWith('\nmain "$@"\n}\n') || text.includes('\r')) return ['script'];
   const wanted = { version: file.version, url: `${file.folder}/caramos-convert_${file.version}_all.deb`, sha256: file.sha256 };
   return Object.keys(wanted).filter((key) => found[key] !== wanted[key]);
+}
+
+// What is wrong with the packages in public/ ({ name: SHA-256 }) for this file, or null: there is one, the page's own.
+export function packageProblem(sums, file = convertFile) {
+  const name = `caramos-convert_${file.version}_all.deb`;
+  const names = Object.keys(sums);
+  if (!names.includes(name)) return `${name} is missing`;
+  if (names.length > 1) return `only ${name} belongs here, not ${names.filter((one) => one !== name).join(', ')}`;
+  return sums[name] === file.sha256 ? null : `${name} has the SHA-256 ${sums[name]}, not ${file.sha256}`;
 }
 
 // The words that go into the text. A preview without the values shows what will stand there.
