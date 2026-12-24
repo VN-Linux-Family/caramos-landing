@@ -281,7 +281,7 @@ export const copy = {
       // 1.7.0: OTA (tag v1.7.0) and new ISOs. Online only when caramos-ota 1.7.0 can be installed from the PPA. Before that,
       // look at the last item: "Sao chép đường dẫn…" stays only if the fix for copied paths is in the v1.7.0 ISO, "gõ được tiếng
       // Việt ở ô tên" only if the released ISO does it. The download button (server/release.js) changes last, on its own.
-      ['1.7.0', 'Cập nhật yên tâm hơn, màn hình của bạn vẫn như cũ', [
+      ['1.7.0', 'Cập nhật yên tâm hơn, menu Start tiện hơn', [
         'Màn hình của bạn vẫn như trước khi cập nhật, chỉ có menu Start thêm vài thứ nhiều bạn đã hỏi (xem bên dưới). Những gì bạn đã tự chỉnh vẫn giữ nguyên.',
         'Thay đổi nằm ở bên trong: giao diện và cài đặt có sẵn của CaramOS nay là các gói phần mềm, như mọi ứng dụng khác, thay cho hơn một trăm bước chỉnh máy nối tiếp nhau. Máy cài mới từ 1.7.0 đã dùng cách này. Làm vậy để kiểm tra từng bản cập nhật dễ hơn, và để máy cài mới với máy dùng đã lâu giống nhau.',
         'Máy tắt ngang lúc đang cập nhật thì tới lần kiểm tra sau, máy tự cài nốt. Bản nào cài lỗi thì máy báo một lần rồi chờ bạn bấm cập nhật lại, không tự cài đi cài lại.',
@@ -835,7 +835,7 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
-      ['1.7.0', 'Safer updates, and your desktop stays the same', [
+      ['1.7.0', 'Safer updates, and a handier Start menu', [
         'Your desktop looks the same after this update, apart from a few things in the Start menu that many of you asked for (see below). Every setting you changed is kept.',
         'The change is inside. The look, settings and defaults of CaramOS now come as ordinary Debian packages, not as more than a hundred update steps run one after another. New installs of 1.7.0 work this way. It makes each update easier to test, and the aim is that new and old computers are the same.',
         'If the power goes out during an update, the next check finishes the job. An update that fails is reported once and then waits for you, instead of trying again and again.',
