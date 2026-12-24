@@ -23,7 +23,7 @@ set -euo pipefail
 # Filled by `make -C packages/caramos-convert web` from the published .deb. The unfilled file stops at once.
 DEB_VERSION='1.0.1'
 DEB_URL='https://caramos.vietnamlinuxfamily.net/caramos-convert_1.0.1_all.deb'
-DEB_SHA256='384c02165fd3416545da81cb24acb67c838e388c5ee378285170c068e08100e7'
+DEB_SHA256='f9b293a37ea21794ae8cfcf15163f3ed0e8d755239b9600c1e68295310aaa230'
 
 SELF_URL='https://caramos.vietnamlinuxfamily.net/install-caramos-mint.sh'
 PAGE_URL='https://caramos.vietnamlinuxfamily.net/linux-mint/'
