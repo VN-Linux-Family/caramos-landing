@@ -10,6 +10,7 @@
 //
 // The hidden statistics page (functions/thong-ke/[key].js) reads these rows and the daily active-machine reports.
 import { EDITIONS, VERSION, r2Url, sourceforgeUrl } from './release.js';
+import { keptVersion } from './lines.js';
 
 const SITE_HOSTS = new Set(['caramos.vietnamlinuxfamily.net', 'localhost', '127.0.0.1']);
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|curl|wget|python-requests|httpclient|headless/i;
@@ -97,7 +98,7 @@ function clip(value, length = 64) {
 }
 
 // The row to write, or null for a request that is not counted.
-export function downloadRow(request, edition, { now = new Date(), cf = request.cf || {} } = {}) {
+export function downloadRow(request, edition, { now = new Date(), cf = request.cf || {}, version = VERSION } = {}) {
   if (!EDITIONS.includes(edition) || request.method !== 'GET') return null;
   const userAgent = request.headers.get('User-Agent') || '';
   if (isBot(userAgent)) return null;
@@ -106,7 +107,7 @@ export function downloadRow(request, edition, { now = new Date(), cf = request.c
     at: utcSecond(now),
     day: vietnamDay(now),
     edition,
-    version: VERSION,
+    version,
     mirror: url.searchParams.get('mirror') === 'sourceforge' ? 'sourceforge' : 'r2',
     country: clip(cf.country, 8),
     region: clip(cf.region),
@@ -144,8 +145,8 @@ export async function countRow(db, request, row, { now = new Date(), secret } = 
   }
 }
 
-export function targetOf(edition, mirror) {
-  return mirror === 'sourceforge' ? sourceforgeUrl(edition) : r2Url(edition);
+export function targetOf(edition, mirror, version = VERSION) {
+  return mirror === 'sourceforge' ? sourceforgeUrl(edition, version) : r2Url(edition, version);
 }
 
 function redirect(location) {
@@ -156,9 +157,9 @@ function redirect(location) {
 // release's CI uploads one edition, it asks /tai/<edition> which ISO that is and deletes the older ones. A version named
 // here before its ISO is there, or long after, goes to SourceForge. Asked at most once a minute per data centre (cacheTtl),
 // and taken as there when R2 does not answer.
-export async function onR2(edition, fetchImpl = fetch) {
+export async function onR2(edition, fetchImpl = fetch, version = VERSION) {
   try {
-    const response = await fetchImpl(r2Url(edition), {
+    const response = await fetchImpl(r2Url(edition, version), {
       method: 'HEAD',
       cf: { cacheTtl: 60, cacheEverything: true },
       signal: AbortSignal.timeout(3000),
@@ -176,7 +177,7 @@ export async function handleDownload(request, db, edition, options = {}) {
   }
   let mirror = new URL(request.url).searchParams.get('mirror') === 'sourceforge' ? 'sourceforge' : 'r2';
   // Not on R2 (yet, or any more): SourceForge keeps every release.
-  if (mirror === 'r2' && !(await onR2(edition, options.fetch))) mirror = 'sourceforge';
+  if (mirror === 'r2' && !(await onR2(edition, options.fetch, options.version))) mirror = 'sourceforge';
   const row = downloadRow(request, edition, options);
   if (row) row.mirror = mirror;
   if (row && db) {
@@ -186,5 +187,12 @@ export async function handleDownload(request, db, edition, options = {}) {
       // Counting is a bonus; the download goes on.
     }
   }
-  return redirect(targetOf(edition, mirror));
+  return redirect(targetOf(edition, mirror, options.version));
+}
+
+// /tai/<line>/<edition>: the same for a line kept beside the newest (server/lines.js); 404 while the line is closed.
+export async function handleKeptDownload(request, db, line, edition, options = {}) {
+  const version = keptVersion(line);
+  if (!version) return new Response('Not found', { status: 404 });
+  return handleDownload(request, db, edition, { ...options, version });
 }

@@ -15,6 +15,8 @@ import {
 import {
   deletePercent, getRollout, listRollout, parsePercent, recentChanges, setPercent, validRelease, withoutLeadingZeros,
 } from './rollout.js';
+import { AUDIENCES, LINES } from './notices.js';
+import { TARGETS, getOffer, offerChanges, offerOf, offerWords, parseOfferForm, setOffer, stateText } from './offer.js';
 
 export const COOKIE = 'caramos_admin';
 const SESSION_SECONDS = 12 * 3600;
@@ -27,6 +29,11 @@ export const LEVEL_LABEL = { info: 'Thông tin', warning: 'Cảnh báo', critica
 export const EDITION_LABEL = { all: 'Cả hai bản', cinnamon: 'Cinnamon', xfce: 'Xfce' };
 export const CONDITION_LABEL = { all: 'Mọi máy', 'update-waiting': 'Máy có bản cập nhật chưa cài',
   'update-failing': 'Máy cập nhật đang bị lỗi' };
+// The audiences of migration 0009: only computers that know them get such a notice (server/notices.js).
+export const AUDIENCE_LABEL = { '': 'Không chọn', 'up-ready': 'Máy 1.7 không có gì cản việc lên CaramOS 2 (từ 1.7.0.3)',
+  'up-blocked': 'Máy 1.7 có điều cản việc lên CaramOS 2 (từ 1.7.0.3)', 'up-byhand': 'Máy đã lên Linux Mint 27 bằng công cụ của Mint (từ 1.7.0.3)',
+  upgraded: 'Máy đã nâng lên CaramOS 2 (không phải cài mới)' };
+export const LINE_LABEL = { all: 'Mọi dòng', 1: 'Chỉ CaramOS 1.x (tới 1.999)', 2: 'Chỉ CaramOS 2.x (từ 2.0)' };
 
 function base64(bytes) {
   let binary = '';
@@ -178,11 +185,13 @@ function notFound() {
 const LOST = {
   'ty-le': 'Phiên đăng nhập đã hết, nên thay đổi tỷ lệ vừa rồi CHƯA được lưu.',
   'thong-bao': 'Phiên đăng nhập đã hết, nên thay đổi thông báo vừa rồi CHƯA được lưu.',
+  'nang-cap': 'Phiên đăng nhập đã hết, nên thay đổi lời mời lên CaramOS 2 vừa rồi CHƯA được lưu.',
 };
 const lostPart = (value) => (typeof value === 'string' && Object.hasOwn(LOST, value) ? value : '');
 
 function lostBy(path) {
   if (path.startsWith('ty-le/')) return 'ty-le';
+  if (path.startsWith('nang-cap/')) return 'nang-cap';
   return ['luu', 'xoa', 'bat-tat'].includes(path) ? 'thong-bao' : '';
 }
 
@@ -201,11 +210,14 @@ ${lost ? `<input type="hidden" name="chua-luu" value="${lost}">` : ''}
 
 function target(row) {
   const parts = [EDITION_LABEL[row.editions] || row.editions];
-  if (row.min_version && row.max_version) parts.push(`bản ${row.min_version} đến ${row.max_version}`);
+  // The bounds of a whole line (LINES) in its name.
+  if (!row.min_version && row.max_version === LINES[1].max) parts.push('mọi bản CaramOS 1.x');
+  else if (row.min_version === LINES[2].min && !row.max_version) parts.push('mọi bản CaramOS 2.x');
+  else if (row.min_version && row.max_version) parts.push(`bản ${row.min_version} đến ${row.max_version}`);
   else if (row.min_version) parts.push(`bản ${row.min_version} trở lên`);
   else if (row.max_version) parts.push(`bản ${row.max_version} trở về trước`);
   else parts.push('mọi phiên bản');
-  parts.push(CONDITION_LABEL[row.condition] || row.condition);
+  parts.push(row.audience ? AUDIENCE_LABEL[row.audience] || row.audience : CONDITION_LABEL[row.condition] || row.condition);
   return parts.join(' · ');
 }
 
@@ -261,6 +273,58 @@ ${changes ? `<div class="scroll"><table><thead><tr><th>Lúc (giờ Việt Nam)</
 </section>`;
 }
 
+// Lời mời lên CaramOS 2 (server/offer.js): what the row does now, one form, a button that turns everything off, the
+// latest changes. offer is {row, changes} or {failed: true}; form as in rolloutSection.
+function offerSection(offer, form = {}) {
+  const head = `<h2>Lời mời lên CaramOS 2</h2>
+${form.alert ? `<div class="card errors">${escapeHtml(form.alert)}</div>` : ''}
+${form.flash ? `<div class="card ok">${escapeHtml(form.flash)}</div>` : ''}
+<p class="dim">Máy CaramOS 1.7 (từ bản 1.7.0.3) hỏi trang này mỗi ngày một lần, và hỏi lại ngay trước khi hiện lời mời hay bắt đầu nâng cấp. Không có dòng nào là đang tắt: máy không xem gì, không ai thấy lời mời. Khác với tỷ lệ phát hành, ở đây trống là tắt.</p>`;
+  if (offer.failed) {
+    return `<section id="nang-cap">
+${head}<div class="card errors">Không đọc được lời mời từ cơ sở dữ liệu. Lúc này máy hỏi chỉ nhận được lỗi, và máy coi lỗi là đang tắt: không ai thấy lời mời.</div>
+</section>`;
+  }
+  const { row } = offer;
+  const now = offerOf(row) || { look: false, volunteers: false, percent: 0 };
+  const errors = form.errors || [];
+  const checked = (on) => (on ? ' checked' : '');
+  const changes = offer.changes.map((c) => `<tr><td>${escapeHtml(showTime(c.changed_at))}</td><td>${escapeHtml(stateWords(c.before))}</td>`
+    + `<td>${escapeHtml(stateWords(c.after))}</td><td>${escapeHtml(c.changed_by)}</td></tr>`).join('');
+  return `<section id="nang-cap">
+${head}
+<div class="card${now.look ? '' : ' stopped'}"><div class="rollout-head"><strong>Lên CaramOS 2</strong><span class="pct">${now.look ? `${escapeHtml(now.percent)}%` : 'Tắt'}</span></div>
+<p>${escapeHtml(offerWords(row))}</p>
+${row ? `<p class="meta">Đổi lần cuối: ${escapeHtml(row.changed_by)}, ${escapeHtml(showTime(row.changed_at))} (giờ Việt Nam)</p>` : ''}
+${now.look ? `<form class="inline" method="post" action="/quan-tri/nang-cap/luu"><input type="hidden" name="to" value="2"><input type="hidden" name="percent" value="0"><button class="danger" type="submit">Tắt hết: không ai thấy lời mời</button></form>` : ''}</div>
+${errors.length ? `<div class="card errors">${errors.map((e) => `<div>${escapeHtml(e)}</div>`).join('')}</div>` : ''}
+<form class="card" method="post" action="/quan-tri/nang-cap/luu"><input type="hidden" name="to" value="2"><input type="hidden" name="seen" value="${escapeHtml(stateText(row))}">
+<label><input type="checkbox" name="look" value="1"${checked(now.look)}> Máy 1.7 xem mỗi ngày có gì cản việc nâng cấp, và báo mã về trang thống kê. Chưa ai thấy lời mời.</label>
+<label><input type="checkbox" name="volunteers" value="1"${checked(now.volunteers)}> Máy tự nguyện thấy lời mời: máy thử nghiệm, phòng máy đã nhận lời, người đã tự bật trên máy mình.</label>
+<label for="offer-percent">Tỷ lệ máy thấy lời mời <small>(%, 0 đến 100; chỉ máy không có gì cản)</small></label><input class="narrow" type="text" inputmode="numeric" id="offer-percent" name="percent" value="${escapeHtml(form.percent ?? now.percent)}" autocomplete="off">
+<div class="row"><button class="primary" type="submit">Lưu lời mời</button></div>
+</form>
+<h3>Thay đổi gần đây</h3>
+${changes ? `<div class="scroll"><table><thead><tr><th>Lúc (giờ Việt Nam)</th><th>Trước</th><th>Sau</th><th>Ai</th></tr></thead><tbody>${changes}</tbody></table></div>` : '<p class="dim">Chưa có thay đổi nào.</p>'}
+</section>`;
+}
+
+// "1 1 5" of the list of changes, in words.
+function stateWords(text) {
+  if (!text) return 'không có dòng: tắt';
+  const [look, volunteers, percent] = text.split(' ').map(Number);
+  if (!look && !volunteers && !percent) return 'tắt';
+  return [look ? 'xem' : '', volunteers ? 'tự nguyện' : '', `${percent}%`].filter(Boolean).join(', ');
+}
+
+async function readOffer(db) {
+  try {
+    return { row: await getOffer(db, TARGETS[0]), changes: await offerChanges(db) };
+  } catch {
+    return { failed: true };
+  }
+}
+
 // What the section shows. The row of the release that the page speaks about comes first, also when the list is too long
 // for it.
 async function readRollout(db, release = null) {
@@ -313,7 +377,8 @@ ${row.percent === 0 ? '' : `<form class="inline" method="post" action="/quan-tri
 <a class="button" href="/quan-tri#ty-le">Quay lại</a></div>`);
 }
 
-function listPage(rows, flash = '', rollout = { rows: [], changes: [] }, rolloutForm = {}, status = 200, alert = '') {
+function listPage(rows, flash = '', rollout = { rows: [], changes: [] }, rolloutForm = {}, status = 200, alert = '',
+  offer = { row: null, changes: [] }, offerForm = {}) {
   const items = rows.map((row) => `<div class="card notice">
 <div><span class="tag ${escapeHtml(row.level)}">${escapeHtml(LEVEL_LABEL[row.level] || row.level)}</span>${row.active ? '' : '<span class="tag off">Đang tắt</span>'}<span class="dim">#${escapeHtml(row.id)}</span></div>
 <h3>${escapeHtml(row.title_vi)}</h3><p>${escapeHtml(row.body_vi)}</p>
@@ -328,6 +393,7 @@ ${row.link_url ? `<p class="meta">Liên kết: ${escapeHtml(row.link_label_vi)} 
 ${alert ? `<div class="card errors">${escapeHtml(alert)}</div>` : ''}
 ${flash ? `<div class="card ok">${escapeHtml(flash)}</div>` : ''}
 ${rolloutSection(rollout, rolloutForm)}
+${offerSection(offer, offerForm)}
 <section id="thong-bao"><h2>Thông báo tới máy CaramOS</h2>
 <p class="dim">Mỗi máy CaramOS đọc danh sách này vài phút sau khi đăng nhập và cứ 4 giờ một lần, rồi hiện mỗi thông báo một lần cho mỗi người dùng. Máy chỉ hiện chữ và một liên kết, không chạy gì cả.</p>
 <div class="row"><a class="button" href="/quan-tri/moi"><strong>Viết thông báo mới</strong></a></div>
@@ -357,6 +423,8 @@ ${id ? `<input type="hidden" name="id" value="${id}">` : ''}
 <h2>Gửi tới máy nào</h2>
 <div class="two"><div><label for="editions">Bản</label><select id="editions" name="editions">${EDITIONS.map((e) => option(e, EDITION_LABEL[e], row.editions || 'all')).join('')}</select></div>
 <div><label for="condition">Điều kiện</label><select id="condition" name="condition">${CONDITIONS.map((c) => option(c, CONDITION_LABEL[c], row.condition || 'all')).join('')}</select></div></div>
+<div class="two"><div><label for="line">Dòng CaramOS <small>(điền sẵn giới hạn phiên bản; máy nào cũng hiểu)</small></label><select id="line" name="line">${Object.keys(LINES).map((l) => option(l, LINE_LABEL[l], 'all')).join('')}</select></div>
+<div><label for="audience">Nhóm máy của CaramOS 2 <small>(máy cũ hơn 1.7.0.3 không nhận thông báo có nhóm)</small></label><select id="audience" name="audience">${AUDIENCES.map((a) => option(a, AUDIENCE_LABEL[a], row.audience || '')).join('')}</select></div></div>
 <div class="two"><div><label for="min_version">Phiên bản từ <small>(ví dụ 1.0.12; trống: không giới hạn)</small></label><input type="text" id="min_version" name="min_version" value="${value('min_version')}" placeholder="1.0.1"></div>
 <div><label for="max_version">Phiên bản đến <small>(trống: không giới hạn)</small></label><input type="text" id="max_version" name="max_version" value="${value('max_version')}" placeholder="1.5.1"></div></div>
 <h2>Liên kết <small class="dim">(không bắt buộc, chỉ trang trên vietnamlinuxfamily.net)</small></h2>
@@ -435,8 +503,10 @@ export async function handleAdmin(request, env, path, now = new Date()) {
       else if (validRelease(deleted) && !rowOf(deleted)) changed = `Đã xóa dòng của bản ${deleted}: mọi máy đều nhận bản này.`;
     }
     const alert = lost === 'ty-le' ? `${LOST[lost]} Xem số đang có ở dưới rồi làm lại.` : '';
+    const offerFlash = url.searchParams.get('loi-moi') === 'da-luu' ? 'Đã lưu lời mời. Máy nhận trong lần hỏi tới, chậm nhất sau một ngày.' : '';
     return listPage(await listNotices(db), flash, rollout, { flash: changed, alert }, 200,
-      lost === 'thong-bao' ? `${LOST[lost]} Xem danh sách ở dưới rồi làm lại.` : '');
+      lost === 'thong-bao' ? `${LOST[lost]} Xem danh sách ở dưới rồi làm lại.` : '', await readOffer(db),
+      { flash: offerFlash, alert: lost === 'nang-cap' ? `${LOST[lost]} Xem lời mời đang có ở dưới rồi làm lại.` : '' });
   }
   if (method === 'GET' && path === 'ty-le/xoa') {
     const release = url.searchParams.get('ban');
@@ -498,6 +568,27 @@ export async function handleAdmin(request, env, path, now = new Date()) {
       return listPage(await listNotices(db), '', await readRollout(db, release), { alert: notDeleted(release, seen, result.row) }, 409);
     }
     return redirect(`/quan-tri?da-xoa-ty-le=${encodeURIComponent(release)}#ty-le`);
+  }
+  if (method === 'POST' && path === 'nang-cap/luu') {
+    const form = await request.formData();
+    const { offer, errors } = parseOfferForm(form);
+    if (errors) {
+      return listPage(await listNotices(db), '', await readRollout(db), {}, 400, '', await readOffer(db),
+        { errors, percent: String(form.get('percent') ?? '') });
+    }
+    const seenValue = form.get('seen');
+    const seen = typeof seenValue === 'string' && /^(|[01] [01] \d{1,3})$/.test(seenValue) ? seenValue : undefined;
+    let result;
+    try {
+      result = await setOffer(db, offer, user, now, seen);
+    } catch {
+      return databaseFailed('Chưa lưu được', 'Chưa lưu được lời mời lên CaramOS 2');
+    }
+    if (!result.saved) {
+      return listPage(await listNotices(db), '', await readRollout(db), {}, 409, '', await readOffer(db),
+        { alert: `Chưa lưu gì, vì trang bạn mở đã cũ: lời mời đã đổi thành "${stateWords(stateText(result.row))}". Xem lại rồi làm lại.` });
+    }
+    return redirect('/quan-tri?loi-moi=da-luu#nang-cap');
   }
   if (method === 'GET' && path === 'moi') return formPage();
   if (method === 'GET' && path.startsWith('sua/')) {

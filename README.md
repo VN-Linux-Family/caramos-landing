@@ -107,6 +107,23 @@ yarn dev:api
 `ADMIN_PASSWORD_HASH` (`node scripts/admin-password.mjs`), `ADMIN_SESSION_SECRET` (at least 32 characters) and
 `ROLLOUT_TOKEN`; put the hash in single quotes, because it contains `$`.
 
+## CaramOS 2 beside CaramOS 1.7 (prepared, switched off)
+
+Everything here is off until it is switched on; plan-m27/site-report.md of the CaramOS 1.7 work has the order of the days.
+
+- `migrations/0009_notice_audience.sql`, `0010_two_lines.sql`: new columns and tables only. Apply them before the code
+  is deployed (see Database migrations). Without 0010 the daily count still counts every computer.
+- `POST /api/active` also takes `series`, `up` (the codes of the daily look before an upgrade) and `upgrade` (how an
+  upgrade ended), from caramos-ota 1.7.0.3 on. The statistics page shows them in "CaramOS 1.x và 2.x" once a computer
+  has sent one.
+- `GET /api/upgrade-offer?to=2` (`server/offer.js`), set at `/quan-tri`, section Lời mời lên CaramOS 2. **No row means
+  off**, the opposite of a rollout row.
+- Notices: the form fills the version bounds of one line (1.x up to 1.999, 2.x from 2.0), and an audience (`up-ready`,
+  `up-blocked`, `up-byhand`, `upgraded`) that older computers leave out. `server/old-computers.test.mjs` proves both with
+  what the caramos-ota of each release does (`scripts/old-computers.py` makes `server/fixtures/old-computers.json`).
+- `/tai/1.7/<edition>` (`server/lines.js`): 404 until `KEPT['1.7'].version` is set on the day of 2.0.
+- The guide `/huong-dan/len-caramos-2/` (`src/upgrade-content.js`, `src/guides/upgrade.*.md`): `UPGRADE = 'closed'`.
+
 ## Production build
 
 ```bash

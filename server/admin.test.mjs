@@ -10,7 +10,7 @@ const NOW = new Date('2026-11-27T02:00:00Z');
 const SECRET = 's'.repeat(40);
 const PASSWORD = 'mật khẩu thật dài 2026';
 
-async function environment(migrations = ['0004_notices.sql', '0008_rollout.sql']) {
+async function environment(migrations = ['0002_active_machines.sql', '0006_active_setting.sql', '0007_active_wait.sql', '0004_notices.sql', '0008_rollout.sql', '0009_notice_audience.sql', '0010_two_lines.sql']) {
   return {
     DB: sqliteD1(migrations),
     ADMIN_USER: 'caramos',
@@ -509,4 +509,52 @@ test('thousands of rows of a stolen token neither make the page heavy nor hide t
   assert.match(await refused.text(), /<strong>2\.3\.299</);
   assert.equal((await send(env, cookie, 'ty-le/luu', { release: '2.3.299', percent: '0', seen: '' })).status, 303);
   assert.match(await openPage(env, cookie, '?ty-le=2.3.299'), /Đã lưu: bản 2\.3\.299 ở 0%/);
+});
+
+test('the offer to move to CaramOS 2: off without a row, set, a stale page changes nothing, one button turns it off', async () => {
+  const env = await environment();
+  const cookie = await signIn(env);
+  const page = async (path = '') => (await handleAdmin(new Request(`${ORIGIN}/quan-tri${path}`, { headers: { Cookie: `${COOKIE}=${cookie}` } }), env, '', NOW)).text();
+  const save = (form) => handleAdmin(request('nang-cap/luu', { method: 'POST', cookie, form: { to: '2', ...form } }), env, 'nang-cap/luu', NOW);
+  const empty = await page();
+  assert.match(empty, /<section id="nang-cap">\s*<h2>Lời mời lên CaramOS 2<\/h2>/);
+  assert.match(empty, /Đang tắt: máy 1\.7 không xem gì và không thấy lời mời\./);
+  assert.match(empty, /ở đây trống là tắt/);
+  assert.doesNotMatch(empty, /Tắt hết/);
+  assert.equal((await save({ percent: '' })).status, 400);
+  const saved = await save({ look: '1', percent: '0', seen: '' });
+  assert.equal(saved.status, 303);
+  assert.equal(saved.headers.get('Location'), '/quan-tri?loi-moi=da-luu#nang-cap');
+  const on = await page('?loi-moi=da-luu');
+  assert.match(on, /Đã lưu lời mời\./);
+  assert.match(on, /Đang bật: máy 1\.7 xem mỗi ngày có gì cản việc nâng cấp và báo mã về trang thống kê; chưa máy nào khác thấy lời mời\./);
+  assert.match(on, /Tắt hết: không ai thấy lời mời/);
+  // A page that was opened while the offer was still off saves nothing.
+  const stale = await save({ volunteers: '1', percent: '5', seen: '' });
+  assert.equal(stale.status, 409);
+  assert.match(await stale.text(), /Chưa lưu gì, vì trang bạn mở đã cũ: lời mời đã đổi thành &quot;xem, 0%&quot;/);
+  assert.equal((await save({ volunteers: '1', percent: '5', seen: '1 0 0' })).status, 303);
+  assert.match(await page(), /máy tự nguyện thấy lời mời; 5% số máy không có gì cản thấy lời mời/);
+  // The button of the card: everything off, whatever the page saw.
+  assert.equal((await save({ percent: '0' })).status, 303);
+  assert.match(await page(), /Đang tắt/);
+  const changes = env.DB.sqlite.prepare('SELECT before, after, changed_by FROM upgrade_offer_changes ORDER BY id').all().map((r) => ({ ...r }));
+  assert.deepEqual(changes.map((c) => [c.before, c.after]), [['', '1 0 0'], ['1 0 0', '1 1 5'], ['1 1 5', '0 0 0']]);
+  assert.ok(changes.every((c) => c.changed_by === 'caramos'));
+  // Without a session nothing changes, and the page says so after signing in.
+  const lost = await handleAdmin(request('nang-cap/luu', { method: 'POST', form: { to: '2', look: '1', percent: '0' } }), env, 'nang-cap/luu', NOW);
+  assert.equal(lost.headers.get('Location'), '/quan-tri?chua-luu=nang-cap');
+});
+
+test('the notice form offers the line and the audience; the list says who gets a notice of an audience', async () => {
+  const env = await environment();
+  const cookie = await signIn(env);
+  const form = await (await handleAdmin(request('moi', { cookie }), env, 'moi', NOW)).text();
+  assert.match(form, /<select id="line" name="line">/);
+  assert.match(form, /<option value="2">Chỉ CaramOS 2\.x \(từ 2\.0\)<\/option>/);
+  assert.match(form, /<option value="up-byhand">/);
+  const saved = await handleAdmin(request('luu', { method: 'POST', cookie, form: { level: 'info', title_vi: 'T', body_vi: 'B', line: '1', audience: 'up-blocked', active: '1' } }), env, 'luu', NOW);
+  assert.equal(saved.status, 303);
+  const list = await (await handleAdmin(request('', { cookie }), env, '', NOW)).text();
+  assert.match(list, /Cả hai bản · mọi bản CaramOS 1\.x · Máy 1\.7 có điều cản việc lên CaramOS 2 \(từ 1\.7\.0\.3\)/);
 });

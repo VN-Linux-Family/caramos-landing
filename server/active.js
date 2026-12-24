@@ -12,6 +12,10 @@
 // "not-downloaded", "ppa-disabled", "held" or "boot-fat" (/boot is FAT); from
 // 1.7.0.2 on "half-installed" (another package is, and apt installs nothing until it is repaired) and "up-byhand" (Linux
 // Mint's own tool moved the computer to a newer Mint). An unknown code from a newer caramos-ota is kept as "other".
+// From caramos-ota 1.7.0.3 on (migrations/0010_two_lines.sql), three more fields, each only when it has something to say:
+// "series", the Ubuntu series ("noble", "resolute"); "up", the codes of the daily look before an upgrade to 2.x (a list,
+// [] when nothing stops it), sent only while the offer of server/offer.js asks for the look; "upgrade", how the last
+// upgrade to 2.x ended (one code of UPGRADES), for 30 days after it. Unknown values are kept as "other", as for "wait".
 // id is a SHA-256 made on the computer of its /etc/machine-id, the UTC day and a fixed word; from caramos-ota 1.7.0 on
 // also of the permanent address of one network card, so that computers installed from one disk image (one machine id)
 // count one by one. It changes every day, so the days of one computer cannot be linked and no computer can be
@@ -34,15 +38,29 @@ export const WAITS = new Set(['live', 'overlayroot', 'metered', 'battery', 'disk
   'rollout', 'rollout-unreachable', 'not-published', 'not-downloaded', 'ppa-disabled', 'held', 'boot-fat',
   'half-installed', 'up-byhand']);
 const WAIT = /^[a-z][a-z-]{0,31}$/;
-const FIELDS = new Set(['id', 'version', 'edition', 'setting', 'role', 'org', 'wait']);
+const FIELDS = new Set(['id', 'version', 'edition', 'setting', 'role', 'org', 'wait', 'series', 'up', 'upgrade']);
+// caramos_ota.series: the Ubuntu series of CaramOS 1.x and 2.x.
+export const SERIES = new Set(['noble', 'resolute']);
+const SERIES_WORD = /^[a-z]{1,16}$/;
+// What the daily look of caramos-ota 1.7.0.3 can find: the codes of caramos-upgrade's own look (finding.py, texts.py),
+// so that the probe on 1.7 and the look of the upgrade speak of one thing with one word.
+export const UPS = new Set(['handover', 'edition', 'live', 'file-system', 'cgroup1', 'veyon-lab', 'home', 'encrypted-home',
+  'unseen-home', 'efi', 'dpkg-broken', 'nvidia470', 'dkms', 'disk', 'boot', 'held', 'foreign-pkg', 'foreign-src', 'local-pkg',
+  'mixed', 'lists', 'solver', 'removes', 'missing', 'up-byhand']);
+const MAX_UPS = 16;
+// A code of the look or of an upgrade's end: like a wait code, digits allowed (nvidia470, cgroup1).
+const CODE = /^[a-z][a-z0-9-]{0,31}$/;
+// How an upgrade to 2.x ended: caramos_upgrade.endings, and "went-back" when the way back to 1.7 was taken.
+export const UPGRADES = new Set(['upgraded', 'armed', 'disarmed', 'half', 'changed', 'damaged', 'weak', 'interrupted',
+  'other-update', 'no-way-back', 'snapshot-failed', 'problems', 'other-offer', 'stopped', 'busy', 'internal', 'went-back']);
 
 // "YYYY-MM-DD" of a moment in UTC, the day the computer's id is made for.
 export function utcDay(now = new Date()) {
   return now.toISOString().slice(0, 10);
 }
 
-// The report, checked: {id, version, edition, setting, role, org, wait} (the last four null when not sent), or null
-// when anything is missing, extra, malformed or does not fit together.
+// The report, checked: {id, version, edition, setting, role, org, wait} (the last four null when not sent) and, only
+// when sent, series, up and upgrade; or null when anything is missing, extra, malformed or does not fit together.
 export function parseReport(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const keys = Object.keys(value);
@@ -55,6 +73,19 @@ export function parseReport(value) {
   if ('wait' in value) {
     if (typeof value.wait !== 'string' || !WAIT.test(value.wait)) return null;
     report.wait = WAITS.has(value.wait) ? value.wait : 'other';
+  }
+  if ('series' in value) {
+    if (typeof value.series !== 'string' || !SERIES_WORD.test(value.series)) return null;
+    report.series = SERIES.has(value.series) ? value.series : 'other';
+  }
+  if ('up' in value) {
+    const codes = value.up;
+    if (!Array.isArray(codes) || codes.length > MAX_UPS || codes.some((code) => typeof code !== 'string' || !CODE.test(code))) return null;
+    report.up = [...new Set(codes.map((code) => (UPS.has(code) ? code : 'other')))].sort().join(' ');
+  }
+  if ('upgrade' in value) {
+    if (typeof value.upgrade !== 'string' || !CODE.test(value.upgrade)) return null;
+    report.upgrade = UPGRADES.has(value.upgrade) ? value.upgrade : 'other';
   }
   if (!('setting' in value)) return ('role' in value || 'org' in value) ? null : report;
   const { setting } = value;
@@ -91,10 +122,22 @@ export async function handleReport(request, db, now = new Date()) {
   }
   const report = parseReport(value);
   if (!report) return reply(400, { error: 'bad report' });
-  await db.prepare('INSERT OR IGNORE INTO active_machines (day, id, version, edition, setting, role, org, wait) '
-    + 'VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
-    .bind(utcDay(now), report.id, report.version, report.edition, report.setting, report.role, report.org, report.wait)
-    .run();
+  // A report of before 1.7.0.3 is written as before. One with the later fields is written without them when the
+  // database does not have their columns yet (migration 0010 not applied): the computer is still counted.
+  const values = [utcDay(now), report.id, report.version, report.edition, report.setting, report.role, report.org, report.wait];
+  const insert = (columns, row) => db.prepare(`INSERT OR IGNORE INTO active_machines (${columns}) VALUES (${row.map(() => '?').join(', ')})`)
+    .bind(...row).run();
+  const before = 'day, id, version, edition, setting, role, org, wait';
+  const later = [report.series, report.up, report.upgrade].map((value) => value ?? null);
+  if (later.every((value) => value === null)) {
+    await insert(before, values);
+  } else {
+    try {
+      await insert(`${before}, series, up, upgrade`, [...values, ...later]);
+    } catch {
+      await insert(before, values);
+    }
+  }
   return reply(204);
 }
 
