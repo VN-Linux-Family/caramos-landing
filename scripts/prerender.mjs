@@ -72,7 +72,7 @@ if (CONVERT === 'closed') {
   rmSync(scriptFile, { force: true });
 } else if (existsSync(scriptFile)) {
   const problems = scriptProblems(readFileSync(scriptFile, 'utf8'), convertFile);
-  if (problems.includes('script')) throw new Error(`public/${scriptName} is no filled script (make -C packages/caramos-convert web in the CaramOS repository)`);
+  if (problems.includes('script')) throw new Error(`public/${scriptName} is no whole filled script (make -C packages/caramos-convert web in the CaramOS repository)`);
   if (problems.length) throw new Error(`public/${scriptName}: ${problems.join(', ')} not those of convertFile in src/convert-content.js; fill it again (make -C packages/caramos-convert web)`);
 } else if (CONVERT === 'open') {
   throw new Error(`src/convert-content.js: the page is open, but public/${scriptName} is missing`);

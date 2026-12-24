@@ -79,7 +79,7 @@ test('the one line comes before the mouse and the three lines', () => {
 
 const sha = 'b'.repeat(64);
 const file = { version: '1.0.0', folder: 'https://download.example/linux-mint', sha256: sha };
-const script = (version, url, sum) => `#!/usr/bin/env bash\nset -euo pipefail\n\nDEB_VERSION='${version}'\nDEB_URL='${url}'\nDEB_SHA256='${sum}'\n\nmain() { :; }\n`;
+const script = (version, url, sum) => `#!/usr/bin/env bash\n{\nset -euo pipefail\n\nDEB_VERSION='${version}'\nDEB_URL='${url}'\nDEB_SHA256='${sum}'\n\nmain() {\n    :\n}\n\nmain "$@"\n}\n`;
 const url = 'https://download.example/linux-mint/caramos-convert_1.0.0_all.deb';
 
 test('the script on the site is the one of the file that the page names', () => {
@@ -89,4 +89,14 @@ test('the script on the site is the one of the file that the page names', () => 
   assert.deepEqual(scriptProblems(script('1.0.0', url, 'c'.repeat(64)), file), ['sha256']);
   assert.deepEqual(scriptProblems(script('@VERSION@', '@URL@', '@SHA256@'), file), ['script']);
   assert.deepEqual(scriptProblems('<!doctype html><title>404</title>', file), ['script']);
+  const good = script('1.0.0', url, sha);
+  for (const cut of [good.slice(0, -2), good.slice(0, good.indexOf('main "$@"')), good.replaceAll('\n', '\r\n')]) {
+    assert.deepEqual(scriptProblems(cut, file), ['script'], 'cut, or with Windows line ends');
+  }
+});
+
+// "read this script first" on the page: the site sends .sh as application/x-sh with nosniff, which browsers save.
+test('the script opens in the browser as plain text', () => {
+  const rule = read('public/_headers').split(/\n(?=\S)/).find((block) => block.startsWith(`/${scriptName}\n`));
+  assert.deepEqual(rule?.trimEnd().split('\n').slice(1), ['  Content-Type: text/plain; charset=utf-8']);
 });

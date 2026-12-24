@@ -39,11 +39,13 @@ export function missingOf(file) {
 export const scriptName = 'install-caramos-mint.sh';
 export const oneLine = `curl -fsSL https://caramos.vietnamlinuxfamily.net/${scriptName} | sudo bash`;
 
-// What is wrong with the script for this file: names of the values that differ, or ['script'] when it is no filled one.
+// What is wrong with the script for this file: names of the values that differ, or ['script'] when it is no filled one,
+// was cut (its last lines are main and the closing brace), or has Windows line ends.
 export function scriptProblems(text, file = convertFile) {
   const value = (name) => text.match(new RegExp(`^${name}='([^'\\n]*)'$`, 'm'))?.[1];
   const found = { version: value('DEB_VERSION'), url: value('DEB_URL'), sha256: value('DEB_SHA256') };
   if (Object.values(found).some((one) => one === undefined || one.includes('@'))) return ['script'];
+  if (!text.endsWith('\nmain "$@"\n}\n') || text.includes('\r')) return ['script'];
   const wanted = { version: file.version, url: `${file.folder}/caramos-convert_${file.version}_all.deb`, sha256: file.sha256 };
   return Object.keys(wanted).filter((key) => found[key] !== wanted[key]);
 }
