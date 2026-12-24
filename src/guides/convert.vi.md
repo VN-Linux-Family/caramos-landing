@@ -70,11 +70,11 @@ Mã khác dù chỉ một chữ thì bạn xóa file và tải lại. Nếu bạ
 
 ## Máy chạy thử trước khi đổi thật
 
-1. **Xem máy.** Chương trình xem hệ thống, phần mềm và mọi tài khoản trên máy. Có gì cản thì chương trình nói rõ để bạn xử lý.
-2. **Hỏi bạn.** Bạn thấy những gì giữ nguyên, những gì sẽ đổi, và chọn có tạo bản sao lưu bằng Timeshift hay không. Bấm **Để sau** thì máy không đổi gì.
-3. **Chạy thử.** Tải xong, máy làm trọn việc chuyển trên một bản sao, với mọi tài khoản, rồi bỏ bản sao đó đi. Lần nào cũng vậy. Chưa ổn thì máy dừng ở đây, cho bạn biết vướng ở đâu, và vẫn là Linux Mint như cũ.
+1. **Xem máy.** Chương trình xem hệ thống, phần mềm và mọi tài khoản trên máy. Có gì cản thì chương trình nói rõ để bạn xử lý. Tài khoản nào không chạy thử trước được, vì thư mục riêng nằm trên ổ mạng hoặc đang mã hóa, thì cửa sổ ghi tên và lý do trước khi hỏi bạn. Không tài khoản nào chạy thử được thì máy không chuyển.
+2. **Hỏi bạn.** Bạn thấy những gì giữ nguyên, những gì sẽ đổi, tài khoản nào không chạy thử trước được, và chọn có tạo bản sao lưu bằng Timeshift hay không. Bấm **Để sau** thì máy không đổi gì.
+3. **Chạy thử.** Tải xong, máy làm trọn việc chuyển trên một bản sao, với mọi tài khoản trừ những tài khoản đã nêu tên ở bước 2, rồi bỏ bản sao đó đi. Lần nào cũng vậy. Chưa ổn thì máy dừng ở đây, cho bạn biết vướng ở đâu, và vẫn là Linux Mint như cũ.
 4. **Chuyển thật.** Chạy thử ổn thì máy tự chuyển thật, không hỏi lại. Mất điện giữa chừng thì lần bật máy sau, máy tự làm nốt.
-5. **Khởi động lại.** Mỗi tài khoản nhận giao diện CaramOS ở lần đăng nhập đầu tiên sau đó.
+5. **Khởi động lại.** Mỗi tài khoản nhận giao diện CaramOS ở lần đăng nhập đầu tiên sau đó. Tài khoản chưa chạy thử được kiểm ngay lúc ấy: có gì vướng thì cài đặt của tài khoản vẫn để nguyên.
 
 Tài liệu, ảnh, các ứng dụng đang có (kể cả Flatpak) và kho phần mềm bạn tự thêm vẫn giữ nguyên. Giao diện của mọi tài khoản, bộ gõ tiếng Việt và cách máy nhận bản cập nhật sẽ đổi. Cài đặt giao diện cũ được cất lại để sau này lấy ra được.
 

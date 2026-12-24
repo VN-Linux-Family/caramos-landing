@@ -70,11 +70,11 @@ If a single character differs, delete the file and download it again. Over ssh, 
 
 ## A trial run comes first
 
-1. **It looks at the computer:** the system, the software and every account. Anything in the way is named, so that you can fix it.
-2. **It asks you.** You read what stays and what changes, and choose whether to make a Timeshift backup. **Later** changes nothing.
-3. **It tries everything on a copy.** Once the download is done, the whole conversion runs on a throw-away copy of your system, for every account. There is no way to skip this. If something goes wrong, it ends there, tells you what it was, and you still have the same Linux Mint.
+1. **It looks at the computer:** the system, the software and every account. Anything in the way is named, so that you can fix it. Some accounts cannot be tried first, because their home folder is on a network drive or encrypted: the window gives their names and the reason before it asks you. If no account can be tried, the conversion does not start.
+2. **It asks you.** You read what stays, what changes and which accounts cannot be tried first, and choose whether to make a Timeshift backup. **Later** changes nothing.
+3. **It tries everything on a copy.** Once the download is done, the whole conversion runs on a throw-away copy of your system, for every account except those named in step 2. There is no way to skip this. If something goes wrong, it ends there, tells you what it was, and you still have the same Linux Mint.
 4. **Then the real one,** without another question. If the power goes out in the middle, the next start finishes the job.
-5. **Restart.** Each account gets the CaramOS look the first time it logs in after that.
+5. **Restart.** Each account gets the CaramOS look the first time it logs in after that. An account that was not tried is checked at that moment, and if something is in the way, its settings stay as they are.
 
 Your documents, your photos, the apps you have (Flatpaks too) and the software sources you added stay. The look of every account, Vietnamese typing and the way updates arrive change. The old look settings are put aside so that you can bring them back.
 
