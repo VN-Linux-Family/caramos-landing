@@ -279,7 +279,7 @@ export const copy = {
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
       // 1.7.0: OTA (tag v1.7.0) and new ISOs. Online only when caramos-ota 1.7.0 can be installed from the PPA. Before that,
-      // look at the last item: "Đường dẫn chép ra…" stays only if the fix for copied paths is in the v1.7.0 ISO, "gõ được tiếng
+      // look at the last item: "Sao chép đường dẫn…" stays only if the fix for copied paths is in the v1.7.0 ISO, "gõ được tiếng
       // Việt ở ô tên" only if the released ISO does it. The download button (server/release.js) changes last, on its own.
       ['1.7.0', 'Cập nhật yên tâm hơn, màn hình của bạn vẫn như cũ', [
         'Màn hình của bạn vẫn như trước khi cập nhật. Những gì bạn đã tự chỉnh vẫn giữ nguyên.',
@@ -287,8 +287,9 @@ export const copy = {
         'Máy tắt ngang lúc đang cập nhật thì tới lần kiểm tra sau, máy tự cài nốt. Bản nào cài lỗi thì máy báo một lần rồi chờ bạn bấm cập nhật lại, không tự cài đi cài lại.',
         'Mỗi ngày khi kiểm tra cập nhật, máy nâng cấp luôn những phần mềm mà CaramOS có bản riêng, như bộ gõ Fcitx 5 và Veyon, kể cả khi bạn tắt Tự động cập nhật.',
         'Mỗi ngày CaramOS đếm xem có bao nhiêu máy đang dùng. Mã số để đếm nay tính từ mã máy và địa chỉ card mạng, nên phòng máy cài từ một ổ mẫu không còn bị đếm thành một máy. Máy không gửi hai thứ đó đi. Muốn tắt thì chạy `sudo caramos-ota --stats off`.',
-        'Bản Xfce: lần đầu bấm Start sau khi đăng nhập, menu hiện nhanh hơn gấp đôi. Đổi độ phân giải hay đổi màn hình, thanh tác vụ vẫn vừa khít.',
-        'Cài mới từ ISO 1.7.0: trình cài đặt của bản Cinnamon gõ được tiếng Việt ở ô tên. Đường dẫn chép ra luôn đủ tên file.',
+        'Bản Cinnamon: mở app Lịch rồi đổi giao diện không còn làm màn hình rơi vào chế độ dự phòng.',
+        'Bản Xfce: lần đầu bấm Start sau khi đăng nhập, menu hiện nhanh hơn gấp đôi. Menu mở được cả những app hỏi mật khẩu quản trị, như Nguồn Phần mềm. Đổi độ phân giải hay đổi màn hình, thanh tác vụ vẫn vừa khít.',
+        'Cài mới từ ISO 1.7.0: trình cài đặt của bản Cinnamon gõ được tiếng Việt ở ô tên, và múi giờ chọn sẵn là Việt Nam, không còn là Bangkok. Sao chép đường dẫn thì luôn đủ tên file, chọn nhiều file cũng chép đủ.',
       ]],
       // 1.6.0.1: OTA only (tag ota-1.6.0.1); the ISO stays 1.6.0.
       ['1.6.0.1', 'Sửa lỗi thanh tác vụ và phím Windows trên bản Xfce', [
@@ -839,8 +840,9 @@ export const copy = {
         'If the power goes out during an update, the next check finishes the job. An update that fails is reported once and then waits for you, instead of trying again and again.',
         'The daily check also updates the programs CaramOS builds itself, such as the Fcitx 5 input method and Veyon, even with Automatic updates off.',
         'CaramOS counts the computers in use each day. The number now comes from the computer’s ID and a network card’s address, so a school lab cloned from one disk no longer counts as one computer. Neither is sent. To opt out, run `sudo caramos-ota --stats off`.',
-        'Xfce edition: the Start menu opens more than twice as fast the first time after you log in, and the taskbar still fits when you change the resolution or the screen.',
-        'New installs from the 1.7.0 ISO: on Cinnamon, the installer’s name field takes Vietnamese. Copied paths have every file name whole.',
+        'Cinnamon edition: changing the look after you have opened the Calendar app no longer sends the desktop into fallback mode.',
+        'Xfce edition: the Start menu opens more than twice as fast the first time after you log in, and it starts programs that ask for an administrator’s password, such as Software Sources. The taskbar still fits when you change the resolution or the screen.',
+        'New installs from the 1.7.0 ISO: on Cinnamon, the installer’s name field takes Vietnamese. In Vietnam, a Vietnamese installation picks Ho Chi Minh City and no longer Bangkok. Copy path gives every file name whole, for several files too.',
       ]],
       ['1.6.0.1', 'Taskbar and Windows key fixes for the Xfce edition', [
         'Xfce edition: the apps in the middle of the taskbar stay bright and clickable after you press Start. They used to fade and stop working.',
