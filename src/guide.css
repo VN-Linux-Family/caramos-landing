@@ -46,3 +46,6 @@
 .article-code pre.is-typed { white-space: pre-wrap; }
 .article-line { display: block; padding-left: 2ch; text-indent: -2ch; }
 @media (max-width: 760px) { .article-code pre.is-typed { padding: 12px; font-size: 12px; } }
+/* A command to copy on a guide wraps at its spaces too, so its end ("| sudo bash") is seen without scrolling. A
+   word longer than the box (an address) breaks anywhere; the copied text has no break in it. */
+.guide .article-code pre { white-space: pre-wrap; overflow-wrap: anywhere; }

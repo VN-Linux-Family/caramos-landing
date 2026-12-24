@@ -39,11 +39,21 @@ Máy Linux Mint 22, 22.1 và 22.2 phải lên Linux Mint 22.3 trước, theo đ�
 
 Cài gói này chưa đổi gì trên máy. Cài xong, chương trình **Chuyển sang CaramOS** mở ra và hỏi bạn.
 
+### Cách nhanh nhất
+
+Bạn mở Terminal (nhấn **Ctrl+Alt+T**), dán dòng dưới đây, nhấn Enter rồi nhập mật khẩu.
+
+```
+{oneLine}
+```
+
+Dòng lệnh này tải file về, tự kiểm tra mã của file, cài chương trình rồi mở lên. Máy không đổi gì cho tới khi bạn đồng ý. Muốn biết trước nó chạy những gì thì bạn [đọc file lệnh này]({script}).
+
 ### Bằng chuột
 
 Bạn tải [{file}]({url}) rồi mở file, bấm nút cài và nhập mật khẩu. Linux Mint 22.1, 22.2 và 22.3 mở file bằng Captain, Linux Mint 22 mở bằng GDebi.
 
-### Bằng Terminal
+### Từng lệnh trong Terminal
 
 ```
 wget {url}

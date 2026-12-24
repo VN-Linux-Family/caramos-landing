@@ -33,6 +33,21 @@ export function missingOf(file) {
   ].filter(Boolean);
 }
 
+// The script of the one line (public/install-caramos-mint.sh), made by `make -C packages/caramos-convert web` in the
+// CaramOS repository from the published file. The build leaves it out while the page is 'closed', and stops when the
+// version, the address or the checksum in it are not those of convertFile (scripts/prerender.mjs).
+export const scriptName = 'install-caramos-mint.sh';
+export const oneLine = `curl -fsSL https://caramos.vietnamlinuxfamily.net/${scriptName} | sudo bash`;
+
+// What is wrong with the script for this file: names of the values that differ, or ['script'] when it is no filled one.
+export function scriptProblems(text, file = convertFile) {
+  const value = (name) => text.match(new RegExp(`^${name}='([^'\\n]*)'$`, 'm'))?.[1];
+  const found = { version: value('DEB_VERSION'), url: value('DEB_URL'), sha256: value('DEB_SHA256') };
+  if (Object.values(found).some((one) => one === undefined || one.includes('@'))) return ['script'];
+  const wanted = { version: file.version, url: `${file.folder}/caramos-convert_${file.version}_all.deb`, sha256: file.sha256 };
+  return Object.keys(wanted).filter((key) => found[key] !== wanted[key]);
+}
+
 // The words that go into the text. A preview without the values shows what will stand there.
 export function convertValues(lang, file = convertFile) {
   const name = `caramos-convert_${file.version || '0.0.0'}_all.deb`;
@@ -41,6 +56,8 @@ export function convertValues(lang, file = convertFile) {
   return {
     file: name,
     url: `${file.folder || 'https://example.invalid'}/${name}`,
+    oneLine,
+    script: `/${scriptName}`,
     sha256: file.sha256 || '0'.repeat(64),
     iso: lang === 'en' ? '/en/#download' : '/#download',
     newDownload: size(file.newDownload),

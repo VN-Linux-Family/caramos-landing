@@ -39,11 +39,21 @@ Linux Mint 22, 22.1 and 22.2 first move up to 22.3, with the steps of Mint’s o
 
 Installing the package changes nothing yet. It opens **Convert to CaramOS**, which asks you first.
 
+### The quickest way
+
+Open a terminal (**Ctrl+Alt+T**), paste this line, press Enter and type your password.
+
+```
+{oneLine}
+```
+
+It downloads the file, makes sure its checksum is right, installs the program and opens it. Your computer stays as it is until you say yes. To know what it runs before you run it, [read the script]({script}).
+
 ### With the mouse
 
 Download [{file}]({url}), open it, click the install button and enter your password. Linux Mint 22.1, 22.2 and 22.3 open it with Captain, Linux Mint 22 with GDebi.
 
-### In a terminal
+### Step by step in a terminal
 
 ```
 wget {url}

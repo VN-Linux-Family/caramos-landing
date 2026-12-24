@@ -10,6 +10,7 @@ import { useStatus, percentOf, messageOf, qrUrl, DongHanhHero } from '../DongHan
 import { Khe } from './Khe.jsx';
 import { movedHash } from './moved.js';
 import { tm } from './tm-content.js';
+import { CONVERT, convertPaths } from '../convert-content.js';
 import { VietScene } from './Scenes.jsx';
 import { attachStage, attachDrum, attachLamp } from './motion.js';
 import './thuymac.css';
@@ -95,7 +96,7 @@ export function ThuyMacHome({ lang, copied, onCopy }) {
     <Viet w={w} />
     <News w={w} lang={lang} />
     <Faq w={w} copied={copied} onCopy={onCopy} />
-    <Download w={w} />
+    <Download w={w} lang={lang} />
     <Give w={w} lang={lang} />
   </main>;
 }
@@ -346,7 +347,7 @@ function Faq({ w, copied, onCopy }) {
 
 /* ---------- M15: download ---------- */
 
-function Download({ w }) {
+function Download({ w, lang }) {
   const d = w.download;
   return <section className="tm-band is-ink tm-download" id="download" aria-labelledby="download-title">
     <div className="tm-motif is-right tm-motif--trong" aria-hidden="true"><div className="tm-motif__y"><div className="tm-ring">
@@ -381,6 +382,7 @@ function Download({ w }) {
           </table><p className="tm-caption">{d.table.note}</p></div>
         </details>
         <p className="tm-installed">{d.installed}</p>
+        {CONVERT === 'open' && <p className="tm-installed"><a href={convertPaths[lang]}>{d.mint[0]}</a> {d.mint[1]}</p>}
       </div>
     </div>
   </section>;
