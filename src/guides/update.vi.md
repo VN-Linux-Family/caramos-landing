@@ -175,7 +175,7 @@ Có lúc bọn mình phải dừng một bản vì phát hiện lỗi. Khi đó 
 
 ## 7. Những thứ bạn từng tự sửa trong hệ thống
 
-**Bạn thấy:** máy đã lên CaramOS 1.7, trong thư mục `/etc` có thêm file tên kết thúc bằng `.dpkg-dist`. Hoặc biểu tượng, con trỏ chuột, font chữ bạn từng tự thay trong thư mục hệ thống đã về như của CaramOS.
+**Bạn thấy:** máy đã lên một bản mới hơn 1.7.0, trong thư mục `/etc` có thêm file tên kết thúc bằng `.dpkg-dist`. Hoặc biểu tượng, con trỏ chuột, font chữ bạn từng tự thay trong thư mục hệ thống đã về như của CaramOS.
 
 Ảnh, tài liệu và các ứng dụng bạn cài vẫn còn nguyên. Mục này chỉ nói về file hệ thống, dành cho ai từng tự sửa. Máy vẫn giữ những gì bạn đã sửa, mỗi loại một cách:
 
@@ -199,7 +199,7 @@ Lệnh thứ hai báo không có thư mục đó nghĩa là máy bạn không c�
 
 ## 8. File bạn đã xóa trong `/etc` lại xuất hiện
 
-**Bạn thấy:** một file bạn từng xóa trong `/etc` quay lại sau khi máy lên CaramOS 1.7. Chẳng hạn bạn đã xóa một chương trình tự chạy trong `/etc/xdg/autostart`, giờ chương trình đó lại chạy mỗi khi đăng nhập.
+**Bạn thấy:** một file bạn từng xóa trong `/etc` quay lại sau khi máy lên một bản mới hơn 1.7.0. Chẳng hạn bạn đã xóa một chương trình tự chạy trong `/etc/xdg/autostart`, giờ chương trình đó lại chạy mỗi khi đăng nhập.
 
 Chuyện này chỉ xảy ra một lần, vì đây là lần đầu CaramOS cài file đó bằng gói. Bạn xóa lần nữa, các bản sau sẽ không đưa file về.
 
