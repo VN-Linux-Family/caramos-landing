@@ -1544,7 +1544,7 @@ Object.assign(copy.vi, {
         id: 'auto-update', tab: 'Tự cập nhật',
         title: 'Tự cập nhật',
         lead: 'Máy tự cài bản CaramOS mới trong lúc bạn làm việc, xong thì báo. Dữ liệu và ứng dụng vẫn nguyên.',
-        media: { type: 'shot', main: shot('cap-nhat', 'Trung tâm cập nhật báo CaramOS đang ở bản mới nhất, 1.6.0, với công tắc Tự động cập nhật và Tự cài bản vá hệ thống') },
+        media: { type: 'shot', main: shot('cap-nhat', 'Trung tâm cập nhật báo CaramOS đang ở bản mới nhất, 1.7.0, với công tắc Tự động cập nhật và Tự cài bản vá hệ thống') },
         link: ['Xem trang Cập nhật tự động →', '/cap-nhat/'],
       },
       {
