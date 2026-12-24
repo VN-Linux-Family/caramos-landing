@@ -5,7 +5,7 @@ Open the Menu, type "Update Center" and start **CaramOS Update Center**. Give it
 | You see | What to do |
 |---|---|
 | A new version and an **Update** button | Click **Update**. That is all. |
-| **CaramOS is up to date**, version {current} or later | You already have it. Sections [7](#section-7) and [8](#section-8) explain what happened to system files you had changed or deleted. |
+| **CaramOS is up to date**, version {current} or later | You already have it. If you have questions about system files you once changed or deleted, see sections [7](#section-7) and [8](#section-8). |
 | **CaramOS is up to date**, but the version is older than {current} | [Section 1](#section-1), or [section 5](#section-5) for a lab computer that forgets every change when it restarts |
 | The CaramOS update source is turned off | Click **Turn the CaramOS update source on**. If there is no such button, [section 1](#section-1) |
 | **Could not check for updates** | [Section 2](#section-2) |
@@ -175,7 +175,7 @@ Sometimes we stop a version because we found a problem in it. In that case **Upd
 
 ## 7. System files you had changed
 
-**What you see:** the computer runs CaramOS 1.7, and `/etc` has new files ending in `.dpkg-dist`. Or icons, pointers or fonts that you had replaced in the system folders look like CaramOS again.
+**What you see:** the computer runs a version newer than 1.7.0, and `/etc` has new files ending in `.dpkg-dist`. Or icons, pointers or fonts that you had replaced in the system folders look like CaramOS again.
 
 Your pictures, your documents and the apps you installed are untouched. This section is only about system files, for people who edited them. Your changes are kept, in one of three ways:
 
@@ -199,7 +199,7 @@ If the second command says there is no such folder, nothing had to be put away. 
 
 ## 8. A file you had deleted from `/etc` is back
 
-**What you see:** a file you once deleted from `/etc` is there again after the update to CaramOS 1.7. For example, a program you had removed from `/etc/xdg/autostart` starts at login again.
+**What you see:** a file you once deleted from `/etc` is there again after the update to a version newer than 1.7.0. For example, a program you had removed from `/etc/xdg/autostart` starts at login again.
 
 This happens once, because it is the first time CaramOS installs that file from a package. Delete it again and later versions leave it alone.
 

@@ -102,7 +102,7 @@ export const copy = {
     heroTitle: 'CaramOS — bản phân phối Linux cho người dùng Việt Nam',
     heroLead: `Bản phát hành chính thức ${VERSION} trên nền Linux Mint 22.3 và Ubuntu 24.04 LTS, có hai bản: Cinnamon cho máy từ 4 GB RAM, và Xfce nhẹ hơn cho máy 2 GB và phòng máy ở trường. Tiếng Việt và bộ gõ Lotus có sẵn, App Center cài ứng dụng bằng một nút, Kiểm tra driver báo ngay máy còn thiếu gì, và cộng đồng Vietnam Linux Family ở ngay trên thanh tác vụ.`,
     downloadCinnamon: 'Tải bản Cinnamon',
-    downloadCinnamonNote: '3,0 GB, cho máy từ 4 GB RAM',
+    downloadCinnamonNote: '2,9 GB, cho máy từ 4 GB RAM',
     downloadXfce: 'Tải bản Xfce',
     downloadXfceNote: '2,9 GB, cho máy 2 GB và phòng máy',
     mirrorLead: 'Không tải được? Dùng link dự phòng trên SourceForge:',
@@ -233,7 +233,7 @@ export const copy = {
     statsTitle: 'Nhẹ hơn Linux Mint gốc, không đơ khi hết RAM',
     statsLead: 'Đo trên cùng một máy ảo (4 nhân, 6 GB RAM) với Linux Mint 22.3 Cinnamon gốc; RAM đo 5 phút sau khi khởi động.',
     stats: [
-      ['3,0 GB', 'ISO cài đặt', 'Linux Mint 22.3: 3,1 GB'],
+      ['2,9 GB', 'ISO cài đặt', 'Linux Mint 22.3: 3,1 GB'],
       ['865 MiB', 'RAM khi máy rảnh', 'Linux Mint 22.3: 941 MiB'],
       ['0 lần', 'đơ máy khi RAM cạn, nhờ earlyoom', 'Linux Mint 22.3 đơ hơn 30 phút (ổ cứng chậm)'],
       ['2029', 'hỗ trợ bảo mật', 'nền Ubuntu 24.04 LTS'],
@@ -278,18 +278,19 @@ export const copy = {
     releaseScrollHint: 'Cuộn để xem các bản trước ↓',
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
-      // 1.7.0: OTA (tag v1.7.0) and new ISOs. Online only when caramos-ota 1.7.0 can be installed from the PPA. Before that,
-      // look at the last item: "Sao chép đường dẫn…" stays only if the fix for copied paths is in the v1.7.0 ISO, "gõ được tiếng
-      // Việt ở ô tên" only if the released ISO does it. The download button (server/release.js) changes last, on its own.
-      ['1.7.0', 'Cập nhật yên tâm hơn, màn hình của bạn vẫn như cũ', [
-        'Màn hình của bạn vẫn như trước khi cập nhật. Những gì bạn đã tự chỉnh vẫn giữ nguyên.',
+      // 1.7.0: OTA (tag v1.7.0) and new ISOs. Online only when caramos-ota 1.7.0 can be installed from the PPA. The text
+      // is the release notes of the tag, but the line about the power button says which Start menu has it: the one of the
+      // CaramOS look. What it says about new installs was seen on the two released ISOs.
+      ['1.7.0', 'Cập nhật yên tâm hơn, menu Start tiện hơn', [
+        'Màn hình của bạn vẫn như trước khi cập nhật, chỉ có menu Start thêm vài thứ nhiều bạn đã hỏi (xem bên dưới). Những gì bạn đã tự chỉnh vẫn giữ nguyên.',
         'Thay đổi nằm ở bên trong: giao diện và cài đặt có sẵn của CaramOS nay là các gói phần mềm, như mọi ứng dụng khác, thay cho hơn một trăm bước chỉnh máy nối tiếp nhau. Máy cài mới từ 1.7.0 đã dùng cách này. Làm vậy để kiểm tra từng bản cập nhật dễ hơn, và để máy cài mới với máy dùng đã lâu giống nhau.',
         'Máy tắt ngang lúc đang cập nhật thì tới lần kiểm tra sau, máy tự cài nốt. Bản nào cài lỗi thì máy báo một lần rồi chờ bạn bấm cập nhật lại, không tự cài đi cài lại.',
         'Mỗi ngày khi kiểm tra cập nhật, máy nâng cấp luôn những phần mềm mà CaramOS có bản riêng, như bộ gõ Fcitx 5 và Veyon, kể cả khi bạn tắt Tự động cập nhật.',
         'Mỗi ngày CaramOS đếm xem có bao nhiêu máy đang dùng. Mã số để đếm nay tính từ mã máy và địa chỉ card mạng, nên phòng máy cài từ một ổ mẫu không còn bị đếm thành một máy. Máy không gửi hai thứ đó đi. Muốn tắt thì chạy `sudo caramos-ota --stats off`.',
-        'Bản Cinnamon: mở app Lịch rồi đổi giao diện không còn làm màn hình rơi vào chế độ dự phòng.',
-        'Bản Xfce: lần đầu bấm Start sau khi đăng nhập, menu hiện nhanh hơn gấp đôi. Menu mở được cả những app hỏi mật khẩu quản trị, như Nguồn Phần mềm. Đổi độ phân giải hay đổi màn hình, thanh tác vụ vẫn vừa khít.',
-        'Cài mới từ ISO 1.7.0: trình cài đặt của bản Cinnamon gõ được tiếng Việt ở ô tên, và múi giờ chọn sẵn là Việt Nam, không còn là Bangkok. Sao chép đường dẫn thì luôn đủ tên file, chọn nhiều file cũng chép đủ.',
+        'Ở giao diện CaramOS, menu Start có nút nguồn cạnh ô tìm kiếm: Ngủ, Khởi động lại, Tắt máy, Đăng xuất. Bấm chuột phải vào một app trong menu này thì có thêm Đưa ra màn hình nền và Gỡ cài đặt.',
+        'Bản Cinnamon: gõ tìm trong menu Start rồi bấm vào kết quả thì app hay file mở ngay. Trước đây, lúc menu còn đang tìm file, bấm hay bị trượt. Mở app Lịch rồi đổi giao diện cũng không còn làm màn hình rơi vào chế độ dự phòng.',
+        'Bản Xfce: lần đầu bấm Start sau khi đăng nhập, menu hiện nhanh hơn gấp đôi. Menu mở được cả những app hỏi mật khẩu quản trị, như Nguồn Phần mềm. Đổi độ phân giải hay đổi màn hình, thanh tác vụ vẫn vừa khít. Gõ tìm một file rồi bấm vào là mở, kể cả khi menu còn đang tìm.',
+        'Cài mới từ ISO 1.7.0: trình cài đặt của bản Cinnamon gõ được tiếng Việt ở ô tên, và múi giờ chọn sẵn là Việt Nam, không còn là Bangkok, cả khi cài bằng tiếng Anh. Muốn dừng cài đặt giữa chừng thì trình cài đặt hỏi lại rõ ràng rồi thoát, không còn báo lỗi. Sao chép đường dẫn thì luôn đủ tên file, chọn nhiều file cũng chép đủ.',
       ]],
       // 1.6.0.1: OTA only (tag ota-1.6.0.1); the ISO stays 1.6.0.
       ['1.6.0.1', 'Sửa lỗi thanh tác vụ và phím Windows trên bản Xfce', [
@@ -621,8 +622,8 @@ export const copy = {
     ],
     downloadTitle: `Tải CaramOS ${VERSION}`,
     downloadLead:
-      'Bản Cinnamon (3,0 GB) cho máy từ 4 GB RAM. Bản Xfce (2,9 GB) nhẹ hơn, cho máy 2 GB và phòng máy ở trường. Nút tải lấy tệp từ máy chủ của CaramOS trên Cloudflare; không tải được thì dùng link dự phòng trên SourceForge. Tải xong, bạn kiểm tra mã SHA256, ghi ISO ra USB và chạy thử để Kiểm tra driver báo máy có hợp không. Hợp thì bấm biểu tượng Cài đặt CaramOS trên Desktop.',
-    downloadButton: 'Bản Cinnamon (3,0 GB)',
+      'Bản Cinnamon (2,9 GB) cho máy từ 4 GB RAM. Bản Xfce (2,9 GB) nhẹ hơn, cho máy 2 GB và phòng máy ở trường. Nút tải lấy tệp từ máy chủ của CaramOS trên Cloudflare; không tải được thì dùng link dự phòng trên SourceForge. Tải xong, bạn kiểm tra mã SHA256, ghi ISO ra USB và chạy thử để Kiểm tra driver báo máy có hợp không. Hợp thì bấm biểu tượng Cài đặt CaramOS trên Desktop.',
+    downloadButton: 'Bản Cinnamon (2,9 GB)',
     downloadXfceButton: 'Bản Xfce cho máy 2 GB (2,9 GB)',
     checksumsXfce: 'SHA256 bản Xfce',
     requirements: ['Máy 64-bit, UEFI hoặc BIOS', 'RAM từ 2 GB (bản Xfce), khuyên dùng 4 GB', 'Ổ đĩa trống từ 20 GB', 'USB từ 4 GB'],
@@ -656,7 +657,7 @@ export const copy = {
     heroTitle: 'CaramOS — a Linux distribution for Vietnamese users',
     heroLead: `The official ${VERSION} release, built on Linux Mint 22.3 and Ubuntu 24.04 LTS, in two editions: Cinnamon for computers with 4 GB of RAM or more, and the lighter Xfce for 2 GB computers and school labs. Vietnamese and the Lotus input method out of the box, an App Center that installs apps with one click, Driver Check that tells you what the computer is missing, and the Vietnam Linux Family community right on the taskbar.`,
     downloadCinnamon: 'Download Cinnamon',
-    downloadCinnamonNote: '3.0 GB, for 4 GB of RAM or more',
+    downloadCinnamonNote: '2.9 GB, for 4 GB of RAM or more',
     downloadXfce: 'Download Xfce',
     downloadXfceNote: '2.9 GB, for 2 GB computers and school labs',
     mirrorLead: 'Download not working? Use the SourceForge mirror:',
@@ -787,7 +788,7 @@ export const copy = {
     statsTitle: 'Lighter than stock Linux Mint, no freeze when RAM runs out',
     statsLead: 'Measured on the same virtual machine (4 cores, 6 GB of RAM) as stock Linux Mint 22.3 Cinnamon; RAM 5 minutes after boot.',
     stats: [
-      ['3.0 GB', 'installer ISO', 'Linux Mint 22.3: 3.1 GB'],
+      ['2.9 GB', 'installer ISO', 'Linux Mint 22.3: 3.1 GB'],
       ['865 MiB', 'RAM at idle', 'Linux Mint 22.3: 941 MiB'],
       ['0 freezes', 'when RAM runs out, thanks to earlyoom', 'Linux Mint 22.3 froze for 30+ minutes (slow disk)'],
       ['2029', 'security support', 'Ubuntu 24.04 LTS base'],
@@ -834,15 +835,16 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
-      ['1.7.0', 'Safer updates, and your desktop stays the same', [
-        'Your desktop looks the same after this update, and every setting you changed is kept.',
+      ['1.7.0', 'Safer updates, and a handier Start menu', [
+        'Your desktop looks the same after this update, apart from a few things in the Start menu that many of you asked for (see below). Every setting you changed is kept.',
         'The change is inside. The look, settings and defaults of CaramOS now come as ordinary Debian packages, not as more than a hundred update steps run one after another. New installs of 1.7.0 work this way. It makes each update easier to test, and the aim is that new and old computers are the same.',
         'If the power goes out during an update, the next check finishes the job. An update that fails is reported once and then waits for you, instead of trying again and again.',
         'The daily check also updates the programs CaramOS builds itself, such as the Fcitx 5 input method and Veyon, even with Automatic updates off.',
         'CaramOS counts the computers in use each day. The number now comes from the computer’s ID and a network card’s address, so a school lab cloned from one disk no longer counts as one computer. Neither is sent. To opt out, run `sudo caramos-ota --stats off`.',
-        'Cinnamon edition: changing the look after you have opened the Calendar app no longer sends the desktop into fallback mode.',
-        'Xfce edition: the Start menu opens more than twice as fast the first time after you log in, and it starts programs that ask for an administrator’s password, such as Software Sources. The taskbar still fits when you change the resolution or the screen.',
-        'New installs from the 1.7.0 ISO: on Cinnamon, the installer’s name field takes Vietnamese. In Vietnam, a Vietnamese installation picks Ho Chi Minh City and no longer Bangkok. Copy path gives every file name whole, for several files too.',
+        'In the CaramOS look, the Start menu has a power button beside the search box: Sleep, Restart, Shut down and Log out. A right click on an app there also offers Add to the desktop and Uninstall.',
+        'Cinnamon edition: a click on a search result in the Start menu opens it at once. Before, clicks were often lost while the menu was still looking for files. Changing the look after you have opened the Calendar app no longer sends the desktop into fallback mode.',
+        'Xfce edition: the Start menu opens more than twice as fast the first time after you log in, and it starts programs that ask for an administrator’s password, such as Software Sources. The taskbar still fits when you change the resolution or the screen. A click on a file it found opens it, even while it is still looking.',
+        'New installs from the 1.7.0 ISO: on Cinnamon, the installer’s name field takes Vietnamese. In Vietnam, it picks Ho Chi Minh City and no longer Bangkok, in English too. Leaving the installer half way no longer ends in an error message. Copy path gives every file name whole, for several files too.',
       ]],
       ['1.6.0.1', 'Taskbar and Windows key fixes for the Xfce edition', [
         'Xfce edition: the apps in the middle of the taskbar stay bright and clickable after you press Start. They used to fade and stop working.',
@@ -1147,8 +1149,8 @@ export const copy = {
     ],
     downloadTitle: `Download CaramOS ${VERSION}`,
     downloadLead:
-      'The Cinnamon edition (3.0 GB) is for computers with 4 GB of RAM or more. The lighter Xfce edition (2.9 GB) is for 2 GB computers and school labs. The buttons download from CaramOS’s server on Cloudflare; if that fails, use the SourceForge mirror. After downloading, check the SHA256, write the ISO to a USB stick and try it, so Driver Check can tell whether the computer suits CaramOS. Then click the Install CaramOS icon on the Desktop.',
-    downloadButton: 'Cinnamon edition (3.0 GB)',
+      'The Cinnamon edition (2.9 GB) is for computers with 4 GB of RAM or more. The lighter Xfce edition (2.9 GB) is for 2 GB computers and school labs. The buttons download from CaramOS’s server on Cloudflare; if that fails, use the SourceForge mirror. After downloading, check the SHA256, write the ISO to a USB stick and try it, so Driver Check can tell whether the computer suits CaramOS. Then click the Install CaramOS icon on the Desktop.',
+    downloadButton: 'Cinnamon edition (2.9 GB)',
     downloadXfceButton: 'Xfce edition for 2 GB (2.9 GB)',
     checksumsXfce: 'Xfce SHA256',
     requirements: ['64-bit computer, UEFI or BIOS', '2 GB of RAM (Xfce edition), 4 GB recommended', '20 GB of free disk space', 'A USB stick of 4 GB or more'],
@@ -1181,7 +1183,7 @@ export const copy = {
 
 export const SITE = 'https://caramos.vietnamlinuxfamily.net';
 // The day VERSION is released: the JSON-LD's datePublished, llms.txt and the hero's last fact.
-export const RELEASE_DATE = '2026-12-23';
+export const RELEASE_DATE = '2026-12-25';
 const [releaseYear, releaseMonth, releaseDay] = RELEASE_DATE.split('-').map(Number);
 const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
   'November', 'December'];
@@ -1262,7 +1264,7 @@ Object.assign(copy.vi, {
       ['Dành cho', 'Máy từ 4 GB RAM', 'Máy 2 GB RAM, máy cũ, phòng máy ở trường'],
       ['RAM khi vừa bật máy*', 'Khoảng 780 MB', 'Khoảng 610 MB'],
       ['Giao diện', 'Tiếng Việt', 'Tiếng Anh, đúng chữ trong sách Tin học (New, Folder, Copy, Paste…). Chọn tiếng Việt lúc cài thì có giao diện tiếng Việt. Bộ gõ tiếng Việt chạy như bình thường.'],
-      ['Dung lượng ISO', '3,0 GB', '2,9 GB'],
+      ['Dung lượng ISO', '2,9 GB', '2,9 GB'],
     ],
     download: ['Tải bản Cinnamon', 'Tải bản Xfce'],
     checksum: 'Mã SHA256',
@@ -1315,7 +1317,7 @@ Object.assign(copy.vi, {
     lead: 'Bản Cinnamon của cả hai, đo trên cùng một máy ảo (4 nhân, 6 GB RAM), 5 phút sau khi khởi động.',
     head: ['', 'CaramOS', 'Linux Mint 22.3'],
     rows: [
-      ['ISO cài đặt', '3,0 GB', '3,1 GB'],
+      ['ISO cài đặt', '2,9 GB', '3,1 GB'],
       ['RAM khi máy rảnh', '865 MiB', '941 MiB'],
       ['Khi RAM cạn', 'Tự đóng ứng dụng tốn RAM nhất, máy không đơ', 'Đơ hơn 30 phút (ổ cứng chậm)'],
       ['Cập nhật bảo mật', 'Đến 2029, nền Ubuntu 24.04 LTS', 'Đến 2029, nền Ubuntu 24.04 LTS'],
@@ -1419,7 +1421,7 @@ Object.assign(copy.en, {
       ['For', 'Computers with 4 GB of RAM or more', '2 GB computers, older machines, school computer labs'],
       ['RAM right after boot*', 'About 780 MB', 'About 610 MB'],
       ['Interface', 'Vietnamese', 'English, with the same words as the Tin học textbooks (New, Folder, Copy, Paste…). Choosing Vietnamese at install gives a Vietnamese interface. Vietnamese typing works either way.'],
-      ['ISO size', '3.0 GB', '2.9 GB'],
+      ['ISO size', '2.9 GB', '2.9 GB'],
     ],
     download: ['Download Cinnamon', 'Download Xfce'],
     checksum: 'SHA256',
@@ -1471,7 +1473,7 @@ Object.assign(copy.en, {
     lead: 'CaramOS is based on Linux Mint 22.3. We measured the Cinnamon edition of both on the same virtual machine (4 cores, 6 GB of RAM), RAM 5 minutes after boot.',
     head: ['', 'CaramOS', 'Linux Mint 22.3'],
     rows: [
-      ['Installer ISO', '3.0 GB', '3.1 GB'],
+      ['Installer ISO', '2.9 GB', '3.1 GB'],
       ['RAM when idle', '865 MiB', '941 MiB'],
       ['When RAM runs out', 'No freeze: earlyoom closes the hungriest app', 'Froze for over 30 minutes (slow disk)'],
       ['Security updates', 'Until 2029, on Ubuntu 24.04 LTS', 'Until 2029, on Ubuntu 24.04 LTS'],
@@ -1542,7 +1544,7 @@ Object.assign(copy.vi, {
         id: 'auto-update', tab: 'Tự cập nhật',
         title: 'Tự cập nhật',
         lead: 'Máy tự cài bản CaramOS mới trong lúc bạn làm việc, xong thì báo. Dữ liệu và ứng dụng vẫn nguyên.',
-        media: { type: 'shot', main: shot('cap-nhat', 'Trung tâm cập nhật báo CaramOS đang ở bản mới nhất, 1.6.0, với công tắc Tự động cập nhật và Tự cài bản vá hệ thống') },
+        media: { type: 'shot', main: shot('cap-nhat', 'Trung tâm cập nhật báo CaramOS đang ở bản mới nhất, 1.7.0, với công tắc Tự động cập nhật và Tự cài bản vá hệ thống') },
         link: ['Xem trang Cập nhật tự động →', '/cap-nhat/'],
       },
       {
@@ -1737,7 +1739,7 @@ Object.assign(copy.vi, {
         ['Ghép máy học sinh', 'Mở Phòng máy, chọn Máy học sinh, chọn phòng rồi nhập mã.'],
         ['Cài phần mềm học tập', 'Mở App Center, chọn trong nhóm Giáo dục.'],
       ],
-      downloads: ['Tải bản Xfce (2,9 GB)', 'Tải bản Cinnamon (3,0 GB)'],
+      downloads: ['Tải bản Xfce (2,9 GB)', 'Tải bản Cinnamon (2,9 GB)'],
     },
     faq: {
       title: 'Câu hỏi thường gặp',
@@ -1991,7 +1993,7 @@ Object.assign(copy.en, {
         ['Pair the pupils’ computers', 'Open Computer Lab, choose Student’s computer, pick the room and type the code.'],
         ['Install the learning apps', 'Open the App Center and choose from the Education group.'],
       ],
-      downloads: ['Download Xfce (2.9 GB)', 'Download Cinnamon (3.0 GB)'],
+      downloads: ['Download Xfce (2.9 GB)', 'Download Cinnamon (2.9 GB)'],
     },
     faq: {
       title: 'Common questions',
