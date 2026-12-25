@@ -281,7 +281,7 @@ export const copy = {
       // 1.7.0.2: new ISOs (tag v1.7.0.2, ISO=1), because the installer of every earlier one stands still when the box for
       // an encrypted home folder is ticked, and the handover of computers from before 1.7.0 to the packages. Online once the
       // two ISOs have been tried. Computers in use get it days later and in stages (5 %, 25 %, 100 % on /quan-tri): the text
-      // says so, and so does download.installed in src/thuymac/tm-content.js. The notes are those of the tag; the last two,
+      // says so, and so does download.installed in src/thuymac/tm-content.js. The notes are those of the tag; the last three,
       // about the ISOs, are only here.
       ['1.7.0.2', 'CaramOS đổi cách cập nhật, màn hình vẫn như cũ', [
         'Bản này gần như không có gì mới để nhìn thấy. Giao diện, bộ gõ và những gì bạn đã tự chỉnh vẫn giữ nguyên.',
@@ -294,6 +294,7 @@ export const copy = {
         'Linux Mint có công cụ riêng để lên Mint 27. Chạy công cụ đó trên CaramOS thì máy mất bộ gõ Lotus và nhiều phần của CaramOS, nên từ bản này nó bị khóa.',
         'ISO mới 1.7.0.2: lúc cài, bạn đánh dấu được ô "Mã hóa thư mục chính của tôi". Với các ISO trước, chọn ô này thì trình cài đặt đứng mãi, không cài xong được.',
         'Cũng trong ISO mới: ở câu hỏi cuối trước khi cài, bấm Quay lại rồi vẫn cài tiếp được. Cài xong, rút USB rồi nhấn Enter, máy không còn thỉnh thoảng đứng luôn ở đó.',
+        'ISO này còn một lỗi: cài đè lên bản Linux cũ mà không định dạng lại phân vùng thì máy có thể khởi động nhầm nhân cũ, rất chậm hoặc dừng ở màn hình đen. Tài liệu vẫn còn nguyên. Bạn cần cài kiểu này thì đợi ISO bản sau, hoặc nhắn bọn mình để được chỉ cách gỡ.',
       ]],
       // 1.7.0.1: OTA and new ISOs (tag v1.7.0.1, ISO=1): the ISOs of 1.7.0 never were on the download buttons, because
       // their installer let Lotus change a shown password (Cinnamon). Online once the two ISOs have been tried; computers
@@ -876,6 +877,7 @@ export const copy = {
         'Linux Mint has its own tool for moving to Mint 27. On CaramOS it would remove the Lotus input method and many other parts, so it is now locked.',
         'New 1.7.0.2 ISOs: you can tick “Encrypt my home folder” when you install. In earlier ISOs the installer stopped there and never finished.',
         'Also in the new ISOs: you can go back from the last question and still carry on. When you take out the USB stick at the end and press Enter, the computer no longer hangs there now and then.',
+        'One fault is still in these ISOs: if you install over an older Linux without formatting its partition, the computer may start with the old kernel, run very slowly or stop at a black screen. Your files are safe. If you need this kind of installation, wait for the next ISOs or write to us and we will help you past it.',
       ]],
       ['1.7.0.1', 'Computers with VirtualBox update again, and more Start menus get a right click', [
         'VirtualBox, DisplayLink USB displays and certain Realtek USB Wi-Fi adapters: some computers with these recently got stuck, with every install failing, because the driver did not work with a new Linux kernel. They recover with their next system update, and the driver keeps working.',
@@ -1235,7 +1237,7 @@ export const copy = {
 
 export const SITE = 'https://caramos.vietnamlinuxfamily.net';
 // The day VERSION is released: the JSON-LD's datePublished, llms.txt and the hero's last fact.
-export const RELEASE_DATE = '2026-12-26';
+export const RELEASE_DATE = '2026-12-25';
 const [releaseYear, releaseMonth, releaseDay] = RELEASE_DATE.split('-').map(Number);
 const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
   'November', 'December'];
