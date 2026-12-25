@@ -9,14 +9,16 @@
 //   'open'     the page is public: in the menu, the sitemap and llms.txt. The build stops when a value below is missing
 // When a CaramOS version is withdrawn, close the page the same day: the package takes the newest version on the PPA
 // and does not ask how far it has been rolled out.
-export const CONVERT = 'closed';
+export const CONVERT = 'open';
 
 // The published file. Everything about it that changes with a new file is here.
 export const convertFile = {
-  version: '', // '1.0.0', from packages/caramos-convert/debian/changelog
-  folder: '', // 'https://…', without a slash at the end; the address on the page is folder/caramos-convert_<version>_all.deb
-  sha256: '', // sha256sum of the very file that was tried on a Linux Mint computer
-  // Measured on virtual machines on 23/12/2026, with the trial run: 22.3 loads 41 to 72 MB and asks for 590 to 630 MB;
+  version: '1.0.1', // from packages/caramos-convert/debian/changelog
+  // The address without the file's name and without a slash at the end; on the page: folder/caramos-convert_<version>_all.deb.
+  // The site's own address: the file lies in public/, goes away with the page, and the build compares its checksum.
+  folder: 'https://caramos.vietnamlinuxfamily.net',
+  sha256: 'cd7064a061b9ecc8a69f15c0a79712b6580836968de1ec2fc9c42dcd97efa4a4', // sha256sum of the very file that was tried on a Linux Mint computer
+  // Measured on virtual machines on 23 and 24/12/2026, with the trial run: 22.3 loads 41 to 72 MB and asks for 590 to 630 MB;
   // 22 loads 650 MB, 22.1 470 MB and 22.2 500 MB, and 22.1 asks for 2 GB. To be measured again with the published file.
   newDownload: '75 MB',
   newRoom: '1 GB',
@@ -33,6 +35,32 @@ export function missingOf(file) {
   ].filter(Boolean);
 }
 
+// The script of the one line (public/install-caramos-mint.sh), made by `make -C packages/caramos-convert web` in the
+// CaramOS repository from the published file. The build leaves it out while the page is 'closed', and stops when the
+// version, the address or the checksum in it are not those of convertFile (scripts/prerender.mjs).
+export const scriptName = 'install-caramos-mint.sh';
+export const oneLine = `curl -fsSL https://caramos.vietnamlinuxfamily.net/${scriptName} | sudo bash`;
+
+// What is wrong with the script for this file: names of the values that differ, or ['script'] when it is no filled one,
+// was cut (its last lines are main and the closing brace), or has Windows line ends.
+export function scriptProblems(text, file = convertFile) {
+  const value = (name) => text.match(new RegExp(`^${name}='([^'\\n]*)'$`, 'm'))?.[1];
+  const found = { version: value('DEB_VERSION'), url: value('DEB_URL'), sha256: value('DEB_SHA256') };
+  if (Object.values(found).some((one) => one === undefined || one.includes('@'))) return ['script'];
+  if (!text.endsWith('\nmain "$@"\n}\n') || text.includes('\r')) return ['script'];
+  const wanted = { version: file.version, url: `${file.folder}/caramos-convert_${file.version}_all.deb`, sha256: file.sha256 };
+  return Object.keys(wanted).filter((key) => found[key] !== wanted[key]);
+}
+
+// What is wrong with the packages in public/ ({ name: SHA-256 }) for this file, or null: there is one, the page's own.
+export function packageProblem(sums, file = convertFile) {
+  const name = `caramos-convert_${file.version}_all.deb`;
+  const names = Object.keys(sums);
+  if (!names.includes(name)) return `${name} is missing`;
+  if (names.length > 1) return `only ${name} belongs here, not ${names.filter((one) => one !== name).join(', ')}`;
+  return sums[name] === file.sha256 ? null : `${name} has the SHA-256 ${sums[name]}, not ${file.sha256}`;
+}
+
 // The words that go into the text. A preview without the values shows what will stand there.
 export function convertValues(lang, file = convertFile) {
   const name = `caramos-convert_${file.version || '0.0.0'}_all.deb`;
@@ -41,6 +69,8 @@ export function convertValues(lang, file = convertFile) {
   return {
     file: name,
     url: `${file.folder || 'https://example.invalid'}/${name}`,
+    oneLine,
+    script: `/${scriptName}`,
     sha256: file.sha256 || '0'.repeat(64),
     iso: lang === 'en' ? '/en/#download' : '/#download',
     newDownload: size(file.newDownload),
