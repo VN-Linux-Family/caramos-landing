@@ -158,6 +158,8 @@ export const tm = {
       release: `Xem bản phát hành ${VERSION} trên GitHub ↗`,
       afterLabel: 'Sau khi tải',
       after: ['Ghi tệp ISO ra USB (từ 4 GB).', 'Khởi động máy từ USB để chạy thử.', 'Mở Kiểm tra driver.', 'Bấm «Cài đặt CaramOS».'],
+      // Until the ISOs of 1.7.0.3: the installer of every ISO so far stands still there.
+      careful: ['Đừng đánh dấu ô «Mã hóa thư mục chính của tôi» lúc cài:', 'bộ cài bản này sẽ đứng mãi ở đó. Muốn mã hóa thì chọn mã hóa cả ổ đĩa.'],
       compare: 'So sánh hai bản',
       installed: 'Máy đang chạy CaramOS thì tự cập nhật, bạn không cần tải lại.',
       // Only while the page about Linux Mint is open (src/convert-content.js).
@@ -315,6 +317,7 @@ export const tm = {
       release: `See the ${VERSION} release on GitHub ↗`,
       afterLabel: 'After downloading',
       after: ['Write the ISO to a USB stick (4 GB or more).', 'Start the computer from it and pick «CaramOS (English)».', 'Open Driver Check to see that your hardware works.', 'Click «Install CaramOS».'],
+      careful: ['Leave «Encrypt my home folder» unticked:', 'in this version the installer stops there and never finishes. Encrypting the whole disk works.'],
       compare: 'Compare the two editions',
       installed: 'Already on CaramOS? It updates itself; no need to download again.',
       mint: ['Already on Linux Mint?', 'Move it to CaramOS without a reinstall. Open Terminal and run this line:'],
