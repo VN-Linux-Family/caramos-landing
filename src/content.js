@@ -278,6 +278,19 @@ export const copy = {
     releaseScrollHint: 'Cuộn để xem các bản trước ↓',
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
+      // 1.7.0.1: OTA and new ISOs (tag v1.7.0.1, ISO=1): the ISOs of 1.7.0 never were on the download buttons, because
+      // their installer let Lotus change a shown password (Cinnamon). Online once the two ISOs have been tried; computers
+      // get the update from the PPA the same evening. The text follows the release notes of the tag.
+      ['1.7.0.1', 'Gỡ kẹt cập nhật cho máy có VirtualBox, thêm chuột phải trong menu Start', [
+        'Máy có VirtualBox, màn hình cắm qua USB (DisplayLink) hay vài loại USB Wi-Fi Realtek: gần đây có máy cài gì cũng báo lỗi, vì driver chưa chạy được với nhân Linux mới. Máy đang bị như vậy sẽ tự hết sau lần cập nhật hệ thống tới, driver vẫn dùng được.',
+        'Máy khác có những driver này cũng không còn bị kẹt khi tự cập nhật: máy giữ nhân đang dùng cho tới khi driver chạy được với nhân mới, các bản vá khác vẫn cài bình thường. Trung tâm cập nhật cho bạn biết máy đang chờ driver nào.',
+        'Menu Start kiểu Windows và Launchpad kiểu macOS: bấm chuột phải vào một app là có Đưa ra màn hình nền và Gỡ cài đặt, giống menu Start của CaramOS.',
+        'Bản Xfce: mở menu Start của CaramOS bằng phím Windows rồi bấm một lần là app mở ngay. Gõ liền "maytinh" cũng tìm ra Máy tính. Chữ trên màn hình nền giờ là tiếng Việt hết, như Thùng rác thay cho Trash. Chỉnh thanh tác vụ xong, thanh không còn thỉnh thoảng biến mất tới lần đăng nhập sau.',
+        'Đổi giao diện: thử giao diện khác rồi bấm Hoàn tác thì hình nền riêng của bạn vẫn còn như trước. Vừa đổi xong bấm phím Windows là menu Start mở được ngay. Giao diện CaramOS cổ điển giờ chọn được Tối ngay trong CaramOS Looks. Tên biểu tượng trên hình nền sáng màu dễ đọc hơn. Trên bản Cinnamon, đổi giao diện không còn thỉnh thoảng hiện thông báo "Hệ thống vừa bị lỗi".',
+        'Trang Có gì mới trong Trung tâm cập nhật tách từng ý thành đoạn riêng cho dễ đọc.',
+        'ISO mới 1.7.0.1: trong trình cài đặt, bấm hình con mắt để xem mật khẩu thì chữ bạn gõ vẫn giữ nguyên, bộ gõ tiếng Việt không đổi thành chữ có dấu nữa.',
+        'Máy cài mới từ 1.7.0: khi bạn tắt Tự động cập nhật, máy chờ bạn bấm Cập nhật rồi mới lên phiên bản CaramOS mới. Trên bản Cinnamon, biểu tượng của LibreOffice rõ nét ở cả chế độ sáng và tối, biểu tượng trên thanh tác vụ không còn bị cắt khi phóng to 200%.',
+      ]],
       // 1.7.0: OTA (tag v1.7.0) and new ISOs. Online only when caramos-ota 1.7.0 can be installed from the PPA. The text
       // is the release notes of the tag, but the line about the power button says which Start menu has it: the one of the
       // CaramOS look. What it says about new installs was seen on the two released ISOs.
@@ -290,7 +303,7 @@ export const copy = {
         'Ở giao diện CaramOS, menu Start có nút nguồn cạnh ô tìm kiếm: Ngủ, Khởi động lại, Tắt máy, Đăng xuất. Bấm chuột phải vào một app trong menu này thì có thêm Đưa ra màn hình nền và Gỡ cài đặt.',
         'Bản Cinnamon: gõ tìm trong menu Start rồi bấm vào kết quả thì app hay file mở ngay. Trước đây, lúc menu còn đang tìm file, bấm hay bị trượt. Mở app Lịch rồi đổi giao diện cũng không còn làm màn hình rơi vào chế độ dự phòng.',
         'Bản Xfce: lần đầu bấm Start sau khi đăng nhập, menu hiện nhanh hơn gấp đôi. Menu mở được cả những app hỏi mật khẩu quản trị, như Nguồn Phần mềm. Đổi độ phân giải hay đổi màn hình, thanh tác vụ vẫn vừa khít. Gõ tìm một file rồi bấm vào là mở, kể cả khi menu còn đang tìm.',
-        'Nút tải sẽ chuyển sang ISO mới khi có bản 1.7.0.1, dự kiến trong ngày 25/12. Cài mới từ ISO đó, trình cài đặt của bản Cinnamon gõ được tiếng Việt ở ô tên, và múi giờ chọn sẵn là Việt Nam, không còn là Bangkok, cả khi cài bằng tiếng Anh. Muốn dừng cài đặt giữa chừng thì trình cài đặt hỏi lại rõ ràng rồi thoát, không còn báo lỗi. Sao chép đường dẫn thì luôn đủ tên file, chọn nhiều file cũng chép đủ.',
+        'Cài mới từ ISO 1.7.0.1: trình cài đặt của bản Cinnamon gõ được tiếng Việt ở ô tên, và múi giờ chọn sẵn là Việt Nam, không còn là Bangkok, cả khi cài bằng tiếng Anh. Muốn dừng cài đặt giữa chừng thì trình cài đặt hỏi lại rõ ràng rồi thoát, không còn báo lỗi. Sao chép đường dẫn thì luôn đủ tên file, chọn nhiều file cũng chép đủ.',
       ]],
       // 1.6.0.1: OTA only (tag ota-1.6.0.1); the ISO stays 1.6.0.
       ['1.6.0.1', 'Sửa lỗi thanh tác vụ và phím Windows trên bản Xfce', [
@@ -835,6 +848,16 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.7.0.1', 'Computers with VirtualBox update again, and more Start menus get a right click', [
+        'VirtualBox, DisplayLink USB displays and certain Realtek USB Wi-Fi adapters: some computers with these recently got stuck, with every install failing, because the driver did not work with a new Linux kernel. They recover with their next system update, and the driver keeps working.',
+        'Automatic updates no longer get other computers with these drivers stuck. They stay on the kernel they have until the driver is ready, and still get all other fixes. The Update Center names the driver it is waiting for.',
+        'The Windows-style Start and the macOS-style Launchpad: a right click on an app offers Add to the desktop and Uninstall, as in the CaramOS menu.',
+        'Xfce edition: after the Windows key, the first click in the CaramOS Start menu starts the app. A name typed without spaces is found. In a Vietnamese session nothing on the desktop is in English any more. The taskbar no longer goes missing now and then after you change its settings.',
+        'Changing the look: Undo brings your own wallpaper back just as it was. The Windows key opens the Start menu right after a change. The classic CaramOS look can be set to Dark in CaramOS Looks. Icon names are easier to read on a pale wallpaper. On Cinnamon, changing the look no longer crashes the desktop now and then.',
+        'What’s new in the Update Center gives every note a paragraph of its own.',
+        'New 1.7.0.1 ISOs: in the installer, a password shown with the eye button stays exactly as you type it. The Vietnamese input method no longer turns it into accented letters.',
+        'New installs from 1.7.0: with Automatic updates off, a new CaramOS version waits until you click Update. On the Cinnamon edition, LibreOffice’s icons are clear in light and dark mode, and taskbar icons are no longer cut off at 200%.',
+      ]],
       ['1.7.0', 'Safer updates, and a handier Start menu', [
         'Your desktop looks the same after this update, apart from a few things in the Start menu that many of you asked for (see below). Every setting you changed is kept.',
         'The change is inside. The look, settings and defaults of CaramOS now come as ordinary Debian packages, not as more than a hundred update steps run one after another. New installs of 1.7.0 work this way. It makes each update easier to test, and the aim is that new and old computers are the same.',
@@ -844,7 +867,7 @@ export const copy = {
         'In the CaramOS look, the Start menu has a power button beside the search box: Sleep, Restart, Shut down and Log out. A right click on an app there also offers Add to the desktop and Uninstall.',
         'Cinnamon edition: a click on a search result in the Start menu opens it at once. Before, clicks were often lost while the menu was still looking for files. Changing the look after you have opened the Calendar app no longer sends the desktop into fallback mode.',
         'Xfce edition: the Start menu opens more than twice as fast the first time after you log in, and it starts programs that ask for an administrator’s password, such as Software Sources. The taskbar still fits when you change the resolution or the screen. A click on a file it found opens it, even while it is still looking.',
-        'The download buttons move to new ISOs with 1.7.0.1, planned for later on 25 December. Installed from those, on Cinnamon the installer’s name field takes Vietnamese. In Vietnam, it picks Ho Chi Minh City and no longer Bangkok, in English too. Leaving the installer half way no longer ends in an error message. Copy path gives every file name whole, for several files too.',
+        'New installs from the 1.7.0.1 ISO: on Cinnamon, the installer’s name field takes Vietnamese. In Vietnam, it picks Ho Chi Minh City and no longer Bangkok, in English too. Leaving the installer half way no longer ends in an error message. Copy path gives every file name whole, for several files too.',
       ]],
       ['1.6.0.1', 'Taskbar and Windows key fixes for the Xfce edition', [
         'Xfce edition: the apps in the middle of the taskbar stay bright and clickable after you press Start. They used to fade and stop working.',
@@ -1183,7 +1206,7 @@ export const copy = {
 
 export const SITE = 'https://caramos.vietnamlinuxfamily.net';
 // The day VERSION is released: the JSON-LD's datePublished, llms.txt and the hero's last fact.
-export const RELEASE_DATE = '2026-12-23';
+export const RELEASE_DATE = '2026-12-25';
 const [releaseYear, releaseMonth, releaseDay] = RELEASE_DATE.split('-').map(Number);
 const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
   'November', 'December'];
@@ -1213,7 +1236,7 @@ Object.assign(copy.vi, {
     title: `Linux cho người Việt: CaramOS ${VERSION}, hệ điều hành miễn phí`,
     description: 'CaramOS là Linux cho người Việt, miễn phí và dựa trên Linux Mint. Cài xong là gõ tiếng Việt được, Zalo cài bằng một nút. Bản Xfce chạy cả trên máy cũ 2 GB RAM.',
     // The link preview (scripts/prerender.mjs ogImage) of every page.
-    ogAlt: 'Ảnh giới thiệu CaramOS 1.6.0, Linux cho người Việt: màn hình CaramOS mới, bên dưới là kiểu Windows, macOS và Hyprland trong CaramOS Looks.',
+    ogAlt: 'Ảnh giới thiệu CaramOS 1.7, Linux cho người Việt: màn hình CaramOS mới, bên dưới là kiểu Windows, macOS và Hyprland trong CaramOS Looks.',
   },
   skip: 'Bỏ qua, tới nội dung chính',
   // Anchors (#…) are sections of the home page; paths are pages of their own.
@@ -1373,7 +1396,7 @@ Object.assign(copy.en, {
   seo: {
     title: `CaramOS ${VERSION}: a free Linux desktop that feels familiar`,
     description: 'A free Linux desktop based on Linux Mint. Windows, macOS and Hyprland looks, one-click apps, a driver check and background updates. Runs on 2 GB of RAM.',
-    ogAlt: 'Banner for CaramOS 1.6.0: the new CaramOS desktop, with the Windows, macOS and Hyprland styles of CaramOS Looks below it, in Vietnamese.',
+    ogAlt: 'Banner for CaramOS 1.7: the new CaramOS desktop, with the Windows, macOS and Hyprland styles of CaramOS Looks below it, in Vietnamese.',
   },
   skip: 'Skip to the main content',
   menu: [
