@@ -278,6 +278,23 @@ export const copy = {
     releaseScrollHint: 'Cuộn để xem các bản trước ↓',
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
+      // 1.7.0.2: new ISOs (tag v1.7.0.2, ISO=1), because the installer of every earlier one stands still when the box for
+      // an encrypted home folder is ticked, and the handover of computers from before 1.7.0 to the packages. Online once the
+      // two ISOs have been tried. Computers in use get it days later and in stages (5 %, 25 %, 100 % on /quan-tri): the text
+      // says so, and so does download.installed in src/thuymac/tm-content.js. The notes are those of the tag; the last two,
+      // about the ISOs, are only here.
+      ['1.7.0.2', 'CaramOS đổi cách cập nhật, màn hình vẫn như cũ', [
+        'Bản này gần như không có gì mới để nhìn thấy. Giao diện, bộ gõ và những gì bạn đã tự chỉnh vẫn giữ nguyên.',
+        'Máy dùng CaramOS từ trước 1.7.0 nay chuyển sang cách cập nhật mới, giống máy cài mới từ 1.7.0. Máy tải sẵn, rồi thường làm nốt ở lần mở máy sau. Lần đó màn hình đăng nhập lên chậm hơn mọi khi, bạn cứ để máy chạy, đừng tắt ngang.',
+        'Các máy chuyển dần theo từng đợt, không cùng một ngày. Máy chưa tới lượt vẫn dùng bình thường, bạn không phải làm gì.',
+        'Máy cài mới từ 1.7.0 đã dùng cách này rồi, nên bản này chỉ sửa vài lỗi nhỏ.',
+        'Ổ đĩa không đủ chỗ để cập nhật thì Trung tâm cập nhật nói rõ cần xóa bớt khoảng bao nhiêu MB. Lỡ để ổ đầy hẳn thì giao diện và gõ tiếng Việt cũng không còn mất theo.',
+        'Đổi mật khẩu mà chọn hiện mật khẩu, hay bấm con mắt ở màn hình khóa, thì bộ gõ không còn tự bỏ dấu vào mật khẩu. Trước đây có người vì vậy mà không đăng nhập được.',
+        'Mật khẩu của bạn đang có chữ tiếng Việt, như "đương"? Bạn đổi sang mật khẩu không dấu trước khi khóa màn hình nhé. Tắt bộ gõ, mở Terminal, gõ passwd rồi nhấn Enter. Bật bộ gõ để gõ mật khẩu cũ, xong tắt đi rồi mới gõ mật khẩu mới hai lần.',
+        'Linux Mint có công cụ riêng để lên Mint 27. Chạy công cụ đó trên CaramOS thì máy mất bộ gõ Lotus và nhiều phần của CaramOS, nên từ bản này nó bị khóa.',
+        'ISO mới 1.7.0.2: lúc cài, bạn đánh dấu được ô "Mã hóa thư mục chính của tôi". Với các ISO trước, chọn ô này thì trình cài đặt đứng mãi, không cài xong được.',
+        'Cũng trong ISO mới: ở câu hỏi cuối trước khi cài, bấm Quay lại rồi vẫn cài tiếp được. Cài xong, rút USB rồi nhấn Enter, máy không còn thỉnh thoảng đứng luôn ở đó.',
+      ]],
       // 1.7.0.1: OTA and new ISOs (tag v1.7.0.1, ISO=1): the ISOs of 1.7.0 never were on the download buttons, because
       // their installer let Lotus change a shown password (Cinnamon). Online once the two ISOs have been tried; computers
       // get the update from the PPA the same evening. The text follows the release notes of the tag.
@@ -303,7 +320,7 @@ export const copy = {
         'Ở giao diện CaramOS, menu Start có nút nguồn cạnh ô tìm kiếm: Ngủ, Khởi động lại, Tắt máy, Đăng xuất. Bấm chuột phải vào một app trong menu này thì có thêm Đưa ra màn hình nền và Gỡ cài đặt.',
         'Bản Cinnamon: gõ tìm trong menu Start rồi bấm vào kết quả thì app hay file mở ngay. Trước đây, lúc menu còn đang tìm file, bấm hay bị trượt. Mở app Lịch rồi đổi giao diện cũng không còn làm màn hình rơi vào chế độ dự phòng.',
         'Bản Xfce: lần đầu bấm Start sau khi đăng nhập, menu hiện nhanh hơn gấp đôi. Menu mở được cả những app hỏi mật khẩu quản trị, như Nguồn Phần mềm. Đổi độ phân giải hay đổi màn hình, thanh tác vụ vẫn vừa khít. Gõ tìm một file rồi bấm vào là mở, kể cả khi menu còn đang tìm.',
-        'Cài mới từ ISO 1.7.0.1: trình cài đặt của bản Cinnamon gõ được tiếng Việt ở ô tên, và múi giờ chọn sẵn là Việt Nam, không còn là Bangkok, cả khi cài bằng tiếng Anh. Muốn dừng cài đặt giữa chừng thì trình cài đặt hỏi lại rõ ràng rồi thoát, không còn báo lỗi. Sao chép đường dẫn thì luôn đủ tên file, chọn nhiều file cũng chép đủ.',
+        'Cài mới từ ISO 1.7.0.1 trở đi: trình cài đặt của bản Cinnamon gõ được tiếng Việt ở ô tên, và múi giờ chọn sẵn là Việt Nam, không còn là Bangkok, cả khi cài bằng tiếng Anh. Muốn dừng cài đặt giữa chừng thì trình cài đặt hỏi lại rõ ràng rồi thoát, không còn báo lỗi. Sao chép đường dẫn thì luôn đủ tên file, chọn nhiều file cũng chép đủ.',
       ]],
       // 1.6.0.1: OTA only (tag ota-1.6.0.1); the ISO stays 1.6.0.
       ['1.6.0.1', 'Sửa lỗi thanh tác vụ và phím Windows trên bản Xfce', [
@@ -848,6 +865,18 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.7.0.2', 'A new way to update, the same desktop', [
+        'There is almost nothing new to see. Your desktop, Vietnamese typing and everything you changed yourself stay as they are.',
+        'If you had CaramOS before 1.7.0, your computer now moves to the way of updating that new installs of 1.7.0 already use. It downloads what it needs and usually finishes at the next start. The login screen takes longer that one time: let it run and do not switch the computer off.',
+        'Computers move in stages, not all on one day. Until yours has its turn it works as before, and there is nothing for you to do.',
+        'A computer installed from 1.7.0 works this way already and only gets a few small fixes.',
+        'When the drive is too full for an update, the Update Center says about how many MB to free. A drive that did fill up no longer costs you your desktop look or Vietnamese typing.',
+        'Vietnamese typing no longer changes a password while it is shown, neither when you set a new one nor on the lock screen. That could leave people unable to log in.',
+        'Does your password contain Vietnamese letters, such as "đương"? Change it before you lock the screen. Turn Vietnamese typing off, open a terminal, type passwd and press Enter. Turn typing on for the old password, then off again for the new one, which it asks for twice.',
+        'Linux Mint has its own tool for moving to Mint 27. On CaramOS it would remove the Lotus input method and many other parts, so it is now locked.',
+        'New 1.7.0.2 ISOs: you can tick “Encrypt my home folder” when you install. In earlier ISOs the installer stopped there and never finished.',
+        'Also in the new ISOs: you can go back from the last question and still carry on. When you take out the USB stick at the end and press Enter, the computer no longer hangs there now and then.',
+      ]],
       ['1.7.0.1', 'Computers with VirtualBox update again, and more Start menus get a right click', [
         'VirtualBox, DisplayLink USB displays and certain Realtek USB Wi-Fi adapters: some computers with these recently got stuck, with every install failing, because the driver did not work with a new Linux kernel. They recover with their next system update, and the driver keeps working.',
         'Automatic updates no longer get other computers with these drivers stuck. They stay on the kernel they have until the driver is ready, and still get all other fixes. The Update Center names the driver it is waiting for.',
@@ -867,7 +896,7 @@ export const copy = {
         'In the CaramOS look, the Start menu has a power button beside the search box: Sleep, Restart, Shut down and Log out. A right click on an app there also offers Add to the desktop and Uninstall.',
         'Cinnamon edition: a click on a search result in the Start menu opens it at once. Before, clicks were often lost while the menu was still looking for files. Changing the look after you have opened the Calendar app no longer sends the desktop into fallback mode.',
         'Xfce edition: the Start menu opens more than twice as fast the first time after you log in, and it starts programs that ask for an administrator’s password, such as Software Sources. The taskbar still fits when you change the resolution or the screen. A click on a file it found opens it, even while it is still looking.',
-        'New installs from the 1.7.0.1 ISO: on Cinnamon, the installer’s name field takes Vietnamese. In Vietnam, it picks Ho Chi Minh City and no longer Bangkok, in English too. Leaving the installer half way no longer ends in an error message. Copy path gives every file name whole, for several files too.',
+        'New installs from the 1.7.0.1 ISO or later: on Cinnamon, the installer’s name field takes Vietnamese. In Vietnam, it picks Ho Chi Minh City and no longer Bangkok, in English too. Leaving the installer half way no longer ends in an error message. Copy path gives every file name whole, for several files too.',
       ]],
       ['1.6.0.1', 'Taskbar and Windows key fixes for the Xfce edition', [
         'Xfce edition: the apps in the middle of the taskbar stay bright and clickable after you press Start. They used to fade and stop working.',
@@ -1206,7 +1235,7 @@ export const copy = {
 
 export const SITE = 'https://caramos.vietnamlinuxfamily.net';
 // The day VERSION is released: the JSON-LD's datePublished, llms.txt and the hero's last fact.
-export const RELEASE_DATE = '2026-12-25';
+export const RELEASE_DATE = '2026-12-26';
 const [releaseYear, releaseMonth, releaseDay] = RELEASE_DATE.split('-').map(Number);
 const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
   'November', 'December'];
