@@ -49,7 +49,7 @@
 .article-body ul, .article-body ol { margin-bottom: 0; padding-left: 1.35em; }
 .article-body li + li { margin-top: .55em; }
 .article-body li::marker { color: var(--green); font-weight: 700; }
-.article-body code { padding: .1em .38em; border-radius: 6px; background: var(--mist); font-size: .9em; }
+.article-body code { padding: .1em .38em; border-radius: 6px; background: var(--mist); font-size: .9em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 /* A command or a file, laid out like the upgrade commands on the home page (.command-row): the text on the left
    keeps its lines and scrolls sideways when one is long, the Copy button fills the right edge. */
 .article-code { display: flex; align-items: stretch; overflow: hidden; border-radius: 10px; background: var(--green-deep); color: #e8f0e9; }

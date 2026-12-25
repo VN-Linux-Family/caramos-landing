@@ -1,0 +1,48 @@
+/* The guides (GuidePage.jsx): the text of a news post (news.css) with the list of its sections beside it. This file
+   loads before styles.css, so a rule that changes a styles.css class needs two classes. */
+.guide-hero.page-hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy"; padding-bottom: 0; }
+.guide .guide-hero .page-title { max-width: 18em; }
+.guide .guide-hero .page-lead { max-width: 46em; }
+
+.guide-layout { display: grid; grid-template-columns: minmax(0, 1fr); width: var(--page); margin: clamp(32px, 4.5vw, 60px) auto 0; }
+.guide .guide-body { min-width: 0; margin-top: 0; }
+.guide-body > h2:first-child { margin-top: 0; }
+/* html has room for the header already (scroll-padding-top). */
+.guide .guide-body :is(h2, h3) { scroll-margin-top: 20px; }
+/* The list of sections only where it has room of its own; elsewhere the first table links to them. */
+.guide-toc { display: none; }
+@media (min-width: 1160px) {
+  .guide-layout { grid-template-columns: 250px minmax(0, 820px); column-gap: clamp(48px, 6vw, 96px); align-items: start; }
+  .guide-toc { position: sticky; top: 96px; display: block; max-height: calc(100vh - 120px); overflow-y: auto; }
+  .guide-toc ul { margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+  .guide-toc a { display: block; padding: 9px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: 15px; line-height: 1.4; text-decoration: none; }
+  .guide-toc a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+}
+
+/* What a step has under its first line: more steps, a command, a picture. */
+.article-item { margin-top: .7em; }
+.article-item > * + * { margin-top: .8em; }
+.article-item .article-inline-figure { margin-top: 1em; }
+.article-item .article-inline-figure img { margin: 0; }
+.article-body li:has(> .article-item) + li { margin-top: 1.1em; }
+
+/* Tables: the first column is what you see on the screen, in plain weight, so the words of the button or the message
+   (bold) stand out. */
+.article-body .settings-table.article-table { font-size: 16.5px; line-height: 1.55; }
+.article-body .article-table th, .article-body .article-table td { padding: 12px 20px 12px 0; }
+.article-body .article-table tbody th { width: 46%; font-weight: 400; }
+.article-body .article-table.is-named tbody th { width: 34%; }
+.article-body .article-table td:last-child { padding-right: 0; }
+@media (max-width: 760px) {
+  .article-body .article-table tr { padding: 12px 0; }
+  .article-body .article-table th, .article-body .article-table td { padding: 0; }
+  .article-body .article-table tbody th, .article-body .article-table.is-named tbody th { width: auto; }
+  .article-body .article-table.is-named td { margin-top: 6px; }
+  .article-body .article-table.is-named td::before { content: attr(data-label) ': '; color: var(--ink); font-weight: 600; }
+}
+/* A note already stands on this colour: its code needs no room around it. */
+.guide .article-note code { padding: 0; background: none; }
+/* Commands typed by hand on another computer (Blocks.jsx): one that is too long goes on over the next line. */
+.article-code pre.is-typed { white-space: pre-wrap; }
+.article-line { display: block; padding-left: 2ch; text-indent: -2ch; }
+@media (max-width: 760px) { .article-code pre.is-typed { padding: 12px; font-size: 12px; } }

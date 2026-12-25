@@ -20,6 +20,10 @@
 //   /kiem-tra-driver/ Driver Check         dist/kiem-tra-driver/index.html, dist/en/driver-check/index.html
 //   /gop-y-ho-tro/    Feedback & Help      dist/gop-y-ho-tro/index.html, dist/en/feedback-help/index.html
 //   /cap-nhat/        automatic updates    dist/cap-nhat/index.html, dist/en/updates/index.html
+//   /huong-dan/cap-nhat/  when a computer does not get the new version  dist/huong-dan/cap-nhat/index.html,
+//                     dist/en/guide/updates/index.html
+//   /linux-mint/      from Linux Mint to CaramOS  dist/linux-mint/index.html, dist/en/linux-mint/index.html; only when
+//                     src/convert-content.js says so, else both addresses are a 404
 //   /lien-he/         contact (vi)         dist/lien-he/index.html
 //   /en/contact/      contact (en)         dist/en/contact/index.html
 //   /hoi-dap/         FAQ (vi)             dist/hoi-dap/index.html
@@ -46,12 +50,18 @@ const server = await import(pathToFileURL(join(root, 'dist-ssr', 'entry-server.j
 const {
   render, copy, menuLinks, VERSION, links, SITE, RELEASE_DATE, shots, heroShot, srcSetOf, routes, pathOf, diagrams, diagramWarnings,
   tm, installCommand, upgradeCommand,
+  CONVERT, convertFile, missingOf,
   posts, postsIn, postPath, translationOf, newsCopy, newsBase, textOf,
 } = server;
 
 // A line that no longer fits its box in a diagram (src/diagrams.js) is worth a look before deploying.
 for (const [name, diagram] of Object.entries(diagrams)) {
   for (const warning of diagramWarnings(name, diagram)) console.warn(`warning: diagram ${warning}`);
+}
+
+// The page about Linux Mint may only open with the published file's own version, address and checksum.
+if (CONVERT === 'open' && missingOf(convertFile).length) {
+  throw new Error(`src/convert-content.js: the page is open, but convertFile has no ${missingOf(convertFile).join(', ')} yet`);
 }
 
 // The stylesheet (about 6 KB compressed) goes inline, so the first paint waits for no other request.
@@ -144,6 +154,14 @@ const keywordsOf = {
   updates: {
     vi: ['cập nhật CaramOS', 'Linux tự cập nhật', 'Trung tâm cập nhật CaramOS', 'nâng cấp CaramOS'],
     en: ['CaramOS updates', 'automatic Linux updates', 'CaramOS Update Center', 'upgrade CaramOS'],
+  },
+  guide: {
+    vi: ['CaramOS không cập nhật được', 'Trung tâm cập nhật CaramOS', 'nguồn cập nhật CaramOS', 'cập nhật phòng máy đóng băng'],
+    en: ['CaramOS does not update', 'CaramOS Update Center', 'CaramOS update source', 'update a frozen computer lab'],
+  },
+  convert: {
+    vi: ['chuyển Linux Mint sang CaramOS', 'Linux Mint tiếng Việt', 'Linux Mint 22.3', 'caramos-convert'],
+    en: ['Linux Mint to CaramOS', 'convert Linux Mint', 'Linux Mint 22.3', 'caramos-convert'],
   },
   contact: {
     vi: ['liên hệ CaramOS', 'Vietnam Linux Family', 'cộng đồng Linux Việt Nam'],
@@ -250,7 +268,7 @@ function landingGraph(lang, url) {
         publisher: { '@id': org['@id'] },
         author: { '@id': org['@id'] },
         hasPart: [
-          { '@type': 'SoftwareApplication', name: 'CaramOS Cinnamon', softwareVersion: VERSION, operatingSystem: 'Linux', applicationCategory: 'OperatingSystem', downloadUrl: links.isoCinnamon, fileSize: '3.0 GB', memoryRequirements: '4 GB RAM' },
+          { '@type': 'SoftwareApplication', name: 'CaramOS Cinnamon', softwareVersion: VERSION, operatingSystem: 'Linux', applicationCategory: 'OperatingSystem', downloadUrl: links.isoCinnamon, fileSize: '2.9 GB', memoryRequirements: '4 GB RAM' },
           { '@type': 'SoftwareApplication', name: 'CaramOS Xfce', softwareVersion: VERSION, operatingSystem: 'Linux', applicationCategory: 'OperatingSystem', downloadUrl: links.isoXfce, fileSize: '2.9 GB', memoryRequirements: '2 GB RAM' },
         ],
       },
@@ -399,7 +417,7 @@ const website = {
   inLanguage: ['vi-VN', 'en-US'],
   publisher: { '@id': org['@id'] },
 };
-const wordsIn = (post) => post.blocks.map((block) => (block.parts ? textOf(block.parts) : block.text ?? (block.items || []).map(textOf).join(' ')))
+const wordsIn = (post) => post.blocks.map((block) => (block.parts ? textOf(block.parts) : block.text ?? (block.items || []).map((item) => textOf(item.parts)).join(' ')))
   .join(' ').split(/\s+/).filter(Boolean).length;
 
 // The news page: a CollectionPage listing every post of its language.
@@ -518,7 +536,7 @@ function headFor(page) {
     `<meta name="description" content="${escape(page.description)}" />`,
     `<meta http-equiv="content-language" content="${page.lang}" />`,
     // Let search engines show a large picture and a full-length snippet of the page.
-    `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />`,
+    `<meta name="robots" content="${page.noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}" />`,
     `<link rel="canonical" href="${page.url}" />`,
   ];
   if (page.alternates) {
@@ -572,6 +590,8 @@ function build(page) {
     .replace(/<html lang="[^"]*">/, `<html lang="${page.lang}">`)
     .replace(/<!--head-start-->[\s\S]*?<!--head-end-->/, head.trimStart())
     .replace('<!--app-->', page.body);
+  // index.html has a robots line of its own, for every page but one that must not be found.
+  if (page.noindex) html = html.replace(/<meta name="robots" content="index[^>]*>/g, '<meta name="robots" content="noindex" />');
   if (html.includes('<!--app-->') || html.includes('head-start')) throw new Error(`template markers left in ${page.file}`);
   const out = join(dist, page.file);
   mkdirSync(dirname(out), { recursive: true });
@@ -605,6 +625,8 @@ const pagePreload = {
   drivers: [...fontsPreload, imagePreload(copy.vi.drivers.hero.image[0])],
   helpdesk: [...fontsPreload, imagePreload(copy.vi.helpdesk.hero.image[0])],
   updates: [...fontsPreload, imagePreload(copy.vi.updates.hero.image[0])],
+  guide: fontsPreload,
+  convert: fontsPreload,
   contact: fontsPreload,
 };
 
@@ -680,6 +702,7 @@ for (const { page, lang, path, slug } of routes) {
       ogAlt: seo.image ? seo.imageAlt : t.seo.ogAlt,
       image: seo.image ? { url: `${SITE}${seo.image}`, width: 1200, height: 630 } : undefined,
       preload: pagePreload[page],
+      noindex: page === 'convert' && CONVERT !== 'open',
       graph: pageGraph(lang, url, page),
       body: render(page, lang),
     });
@@ -729,7 +752,7 @@ const postAlternates = (post) => {
 };
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${['home', 'education', 'business', 'signing', 'typing', 'printing', 'appcenter', 'looks', 'drivers', 'helpdesk', 'updates', 'contact', 'questions', 'changes', 'tour', 'together'].flatMap((page) => ['vi', 'en'].map((lang) => urlEntry(urlOf(page, lang), alternatesOf(page)))).join('\n')}
+${['home', 'education', 'business', 'signing', 'typing', 'printing', 'appcenter', 'looks', 'drivers', 'helpdesk', 'updates', 'guide', ...(CONVERT === 'open' ? ['convert'] : []), 'contact', 'questions', 'changes', 'tour', 'together'].flatMap((page) => ['vi', 'en'].map((lang) => urlEntry(urlOf(page, lang), alternatesOf(page)))).join('\n')}
 ${['vi', 'en'].map((lang) => urlEntry(urlOf('news', lang), alternatesOf('news'), { lastmod: newsLastmod(lang) })).join('\n')}
 ${posts.map((post) => urlEntry(absolute(postPath(post)), postAlternates(post), { lastmod: post.updated, image: absolute(post.image.src) })).join('\n')}
 ${urlEntry(`${SITE}/wallpapers/`)}
@@ -790,13 +813,14 @@ const llms = `# CaramOS
 
 - Version: ${VERSION}, released ${RELEASE_DATE}. Website: ${SITE}/ (Vietnamese), ${SITE}/en/ (English).
 - For schools: ${urlOf('education', 'en')}. For companies: ${urlOf('business', 'en')}.
-- Download the Cinnamon edition (3.0 GB, computers with 4 GB of RAM or more): ${links.isoCinnamon}
+- Download the Cinnamon edition (2.9 GB, computers with 4 GB of RAM or more): ${links.isoCinnamon}
 - Download the Xfce edition (2.9 GB, 2 GB computers and school labs): ${links.isoXfce}
 - Checksums: ${links.checksums} and ${links.checksumsXfce}
 - Release notes: ${links.release}
 - Source code (GPL-3.0): ${links.repo}
 - Community: ${links.facebook}, ${links.telegram}, ${links.discord}
 - More pages: questions ${urlOf('questions', 'en')}, what's new and the notes of every release ${urlOf('changes', 'en')}, features ${urlOf('tour', 'en')}, community and source code ${urlOf('together', 'en')}. In Vietnamese: ${urlOf('questions', 'vi')}, ${urlOf('changes', 'vi')}, ${urlOf('tour', 'vi')}, ${urlOf('together', 'vi')}.
+- When a computer does not get the new version, step by step: ${urlOf('guide', 'en')} (English), ${urlOf('guide', 'vi')} (Vietnamese).${CONVERT === 'open' ? `\n- Turn a Linux Mint 22 computer into CaramOS without reinstalling: ${urlOf('convert', 'en')} (English), ${urlOf('convert', 'vi')} (Vietnamese).` : ''}
 
 ## Linux cho người Việt (Linux for Vietnamese users)
 

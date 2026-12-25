@@ -3,7 +3,8 @@
 export const VERSION = '1.6.0';
 export const EDITIONS = ['cinnamon', 'xfce'];
 
-// The ISO of an edition, on Cloudflare R2 (only the newest release is kept there) and on SourceForge (every release).
+// The ISO of an edition, on Cloudflare R2 (which keeps the one this site offers and those of the two newest releases) and
+// on SourceForge (every release).
 export function isoName(edition, version = VERSION) {
   return `CaramOS-${version}-${edition}-amd64.iso`;
 }

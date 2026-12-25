@@ -152,9 +152,10 @@ function redirect(location) {
   return new Response(null, { status: 302, headers: { Location: location, 'Cache-Control': 'no-store' } });
 }
 
-// Whether R2 has this edition's ISO. Only the newest release is kept there: when a release's CI uploads one edition,
-// it deletes that edition's older ISO, before this site names the new version (and the editions are built one after
-// the other). Asked at most once a minute per data centre (cacheTtl), and taken as there when R2 does not answer.
+// Whether R2 has this edition's ISO. It keeps the one this site offers and those of the two newest releases: when a
+// release's CI uploads one edition, it asks /tai/<edition> which ISO that is and deletes the older ones. A version named
+// here before its ISO is there, or long after, goes to SourceForge. Asked at most once a minute per data centre (cacheTtl),
+// and taken as there when R2 does not answer.
 export async function onR2(edition, fetchImpl = fetch) {
   try {
     const response = await fetchImpl(r2Url(edition), {
