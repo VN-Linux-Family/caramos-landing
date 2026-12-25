@@ -159,7 +159,8 @@ export const tm = {
       afterLabel: 'Sau khi tải',
       after: ['Ghi tệp ISO ra USB (từ 4 GB).', 'Khởi động máy từ USB để chạy thử.', 'Mở Kiểm tra driver.', 'Bấm «Cài đặt CaramOS».'],
       compare: 'So sánh hai bản',
-      installed: 'Máy đang chạy CaramOS thì tự cập nhật, bạn không cần tải lại.',
+      // While 1.7.0.2 goes out in stages; at 100 % back to: 'Máy đang chạy CaramOS thì tự cập nhật, bạn không cần tải lại.'
+      installed: 'Máy đang chạy CaramOS thì không cần tải lại. Bản 1.7.0.2 tự tới dần trong những ngày tới, máy trước máy sau, bạn không phải làm gì.',
       // Only while the page about Linux Mint is open (src/convert-content.js).
       mint: ['Đang dùng Linux Mint?', 'Chuyển sang CaramOS mà không phải cài lại máy. Bạn mở Terminal rồi chạy dòng này:'],
       table: {
@@ -316,7 +317,8 @@ export const tm = {
       afterLabel: 'After downloading',
       after: ['Write the ISO to a USB stick (4 GB or more).', 'Start the computer from it and pick «CaramOS (English)».', 'Open Driver Check to see that your hardware works.', 'Click «Install CaramOS».'],
       compare: 'Compare the two editions',
-      installed: 'Already on CaramOS? It updates itself; no need to download again.',
+      // While 1.7.0.2 goes out in stages; at 100 % back to: 'Already on CaramOS? It updates itself; no need to download again.'
+      installed: 'Already on CaramOS? No need to download again. 1.7.0.2 arrives by itself over the coming days, on some computers sooner than on others.',
       mint: ['Already on Linux Mint?', 'Move it to CaramOS without a reinstall. Open Terminal and run this line:'],
       table: {
         head: ['', 'Cinnamon', 'Xfce'],
