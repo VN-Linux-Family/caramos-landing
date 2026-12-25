@@ -116,6 +116,9 @@ const WAIT = {
   'ppa-disabled': 'Nguồn cập nhật của CaramOS đang bị tắt',
   held: 'Có gói đang bị giữ ở bản cũ (apt-mark hold)',
   'boot-fat': 'Phân vùng khởi động (/boot) có định dạng FAT',
+  // caramos-ota 1.7.0.2 on
+  'half-installed': 'Có gói phần mềm cài dở dang',
+  'up-byhand': 'Đã lên Linux Mint mới bằng công cụ của Mint',
   other: 'Lý do khác',
 };
 
