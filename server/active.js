@@ -9,7 +9,9 @@
 // not install it (migrations/0007_active_wait.sql): "wait": one of WAITS, e.g. "no-network" (the start had no network)
 // or "in-use" (someone was logged in), and from caramos-ota 1.7.0 on also why it has not taken the newer version yet:
 // "rollout" (not its turn yet, server/rollout.js), "rollout-unreachable" (it could not ask this site), "not-published",
-// "not-downloaded", "ppa-disabled", "held" or "boot-fat" (/boot is FAT). An unknown code from a newer caramos-ota is kept as "other".
+// "not-downloaded", "ppa-disabled", "held" or "boot-fat" (/boot is FAT); from
+// 1.7.0.2 on "half-installed" (another package is, and apt installs nothing until it is repaired) and "up-byhand" (Linux
+// Mint's own tool moved the computer to a newer Mint). An unknown code from a newer caramos-ota is kept as "other".
 // id is a SHA-256 made on the computer of its /etc/machine-id, the UTC day and a fixed word; from caramos-ota 1.7.0 on
 // also of the permanent address of one network card, so that computers installed from one disk image (one machine id)
 // count one by one. It changes every day, so the days of one computer cannot be linked and no computer can be
@@ -26,10 +28,11 @@ export const EDITIONS = new Set(['cinnamon', 'xfce']);
 // The roles of each setting; a computer at home has none.
 export const ROLES = { home: new Set(), school: new Set(['teacher', 'student']), business: new Set(['admin', 'employee']) };
 const ORG = /^[0-9a-f]{16}$/;
-// caramos_ota.auto_update.REASONS, "failed" (the try failed), and the codes of caramos-ota 1.7.0.
+// caramos_ota.auto_update.REASONS, "failed" (the try failed), and the codes of caramos-ota 1.7.0 and 1.7.0.2.
 export const WAITS = new Set(['live', 'overlayroot', 'metered', 'battery', 'disk', 'apt-busy', 'ota-busy', 'failed-before',
   'in-use', 'no-network', 'time-limit', 'gave-up', 'failed',
-  'rollout', 'rollout-unreachable', 'not-published', 'not-downloaded', 'ppa-disabled', 'held', 'boot-fat']);
+  'rollout', 'rollout-unreachable', 'not-published', 'not-downloaded', 'ppa-disabled', 'held', 'boot-fat',
+  'half-installed', 'up-byhand']);
 const WAIT = /^[a-z][a-z-]{0,31}$/;
 const FIELDS = new Set(['id', 'version', 'edition', 'setting', 'role', 'org', 'wait']);
 
