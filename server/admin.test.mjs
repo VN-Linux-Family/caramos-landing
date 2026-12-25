@@ -556,5 +556,5 @@ test('the notice form offers the line and the audience; the list says who gets a
   const saved = await handleAdmin(request('luu', { method: 'POST', cookie, form: { level: 'info', title_vi: 'T', body_vi: 'B', line: '1', audience: 'up-blocked', active: '1' } }), env, 'luu', NOW);
   assert.equal(saved.status, 303);
   const list = await (await handleAdmin(request('', { cookie }), env, '', NOW)).text();
-  assert.match(list, /Cả hai bản · mọi bản CaramOS 1\.x · Máy 1\.7 có điều cản việc lên CaramOS 2 \(từ 1\.7\.0\.3\)/);
+  assert.match(list, /Cả hai bản · mọi bản CaramOS 1\.x · Máy 1\.7 có điều cản việc lên CaramOS 2 \(bản 1\.x có lời mời\)/);
 });

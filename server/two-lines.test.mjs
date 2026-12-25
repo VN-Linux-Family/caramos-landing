@@ -15,7 +15,7 @@ const ALL = ['0002_active_machines.sql', '0006_active_setting.sql', '0007_active
 const NOW = new Date('2026-12-24T03:00:00Z');
 const post = (body) => new Request('https://caramos.example/api/active', { method: 'POST', body: JSON.stringify(body) });
 
-test('the fields of 1.7.0.3: series, the codes of the look, the end of an upgrade', () => {
+test('the fields of the 1.x release with the offer: series, the codes of the look, the end of an upgrade', () => {
   const base = { id: ID, version: '1.7.0.3', edition: 'xfce' };
   assert.deepEqual(parseReport({ ...base, series: 'noble', up: [] }),
     { ...base, setting: null, role: null, org: null, wait: null, series: 'noble', up: '' });
@@ -132,7 +132,7 @@ test('the statistics page shows the lines only when a computer has told somethin
   insert('4', '2.0.0', 'resolute', null, 'upgraded');
   const html = renderStats({ ...base, ...(await readLines(db)) }, NOW);
   assert.match(html, /CaramOS 1.x và 2.x/);
-  assert.match(html, /<td>CaramOS 1\.x<\/td><td>Chưa báo \(trước 1\.7\.0\.3\)<\/td><td class="num">1<\/td>/);
+  assert.match(html, /<td>CaramOS 1\.x<\/td><td>Chưa báo \(bản chưa có lời mời\)<\/td><td class="num">1<\/td>/);
   assert.match(html, /<td>CaramOS 2\.x<\/td><td>Ubuntu 26\.04 \(resolute\)<\/td><td class="num">1<\/td>/);
   assert.match(html, /<td>Không có gì cản<\/td><td><\/td><td class="num">1<\/td>/);
   assert.match(html, /<td>Card NVIDIA cần driver 470 trở về trước<\/td><td>nvidia470<\/td><td class="num">1<\/td>/);

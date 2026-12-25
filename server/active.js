@@ -12,7 +12,7 @@
 // "not-downloaded", "ppa-disabled", "held" or "boot-fat" (/boot is FAT); from
 // 1.7.0.2 on "half-installed" (another package is, and apt installs nothing until it is repaired) and "up-byhand" (Linux
 // Mint's own tool moved the computer to a newer Mint). An unknown code from a newer caramos-ota is kept as "other".
-// From caramos-ota 1.7.0.3 on (migrations/0010_two_lines.sql), three more fields, each only when it has something to say:
+// From the caramos-ota of 1.x that carries the offer to 2.x on (not 1.7.0.3; migrations/0010_two_lines.sql), three more fields, each only when it has something to say:
 // "series", the Ubuntu series ("noble", "resolute"); "up", the codes of the daily look before an upgrade to 2.x (a list,
 // [] when nothing stops it), sent only while the offer of server/offer.js asks for the look; "upgrade", how the last
 // upgrade to 2.x ended (one code of UPGRADES), for 30 days after it. Unknown values are kept as "other", as for "wait".
@@ -42,17 +42,34 @@ const FIELDS = new Set(['id', 'version', 'edition', 'setting', 'role', 'org', 'w
 // caramos_ota.series: the Ubuntu series of CaramOS 1.x and 2.x.
 export const SERIES = new Set(['noble', 'resolute']);
 const SERIES_WORD = /^[a-z]{1,16}$/;
-// What the daily look of caramos-ota 1.7.0.3 can find: the codes of caramos-upgrade's own look (finding.py, texts.py),
-// so that the probe on 1.7 and the look of the upgrade speak of one thing with one word.
-export const UPS = new Set(['handover', 'edition', 'live', 'file-system', 'cgroup1', 'veyon-lab', 'home', 'encrypted-home',
-  'unseen-home', 'efi', 'dpkg-broken', 'nvidia470', 'dkms', 'disk', 'boot', 'held', 'foreign-pkg', 'foreign-src', 'local-pkg',
-  'mixed', 'lists', 'solver', 'removes', 'missing', 'up-byhand']);
+// What the daily look of that caramos-ota can find, and every other code of caramos-upgrade's own look, so that the
+// probe on 1.7 and the look of the upgrade speak of one thing with one word. As of caramos-upgrade d643fdf52:
+// caramos_ota/upgrade_look.py (the codes it sends), caramos_upgrade/texts.py PROBLEMS (checks.py, packages.py, room.py,
+// stages.py) and REFUSALS (support.py), and "up-byhand" of caramos-ota. Some of them only tell (finding.NOTES); which
+// ones stop may change from one caramos-upgrade to the next ("veyon-lab" stops in d643fdf52 and becomes a note once a lab
+// on Veyon 4.11 may move one computer at a time), so the site stores and counts them alike and judges none.
+export const UPS = new Set([
+  // caramos_ota/upgrade_look.py
+  'handover', 'edition', 'live', 'file-system', 'cgroup1', 'veyon-lab', 'epoptes-lab', 'home', 'efi', 'dpkg-broken',
+  'nvidia470', 'dkms', 'disk', 'boot', 'held', 'mixed',
+  // caramos_upgrade/texts.py PROBLEMS, the rest
+  'untried', 'veyon-old', 'dkms-kernel', 'encrypted-home', 'unseen-home', 'offline', 'source', 'lists', 'foreign-src',
+  'old-address', 'new-address', 'behind', 'stays', 'dropped', 'foreign-pkg', 'local-pkg', 'missing', 'removes', 'solver',
+  'unmeasured', 'no-way', 'battery', 'metered', 'metered-unknown',
+  // caramos_upgrade/texts.py REFUSALS, the rest
+  'arch', 'not-caramos', 'done', 'byhand', 'converting', 'mint-older', 'base',
+  // caramos-ota: Linux Mint's own tool moved the computer
+  'up-byhand']);
 const MAX_UPS = 16;
 // A code of the look or of an upgrade's end: like a wait code, digits allowed (nvidia470, cgroup1).
 const CODE = /^[a-z][a-z0-9-]{0,31}$/;
-// How an upgrade to 2.x ended: caramos_upgrade.endings, and "went-back" when the way back to 1.7 was taken.
-export const UPGRADES = new Set(['upgraded', 'armed', 'disarmed', 'half', 'changed', 'damaged', 'weak', 'interrupted',
-  'other-update', 'no-way-back', 'snapshot-failed', 'problems', 'other-offer', 'stopped', 'busy', 'internal', 'went-back']);
+// How an upgrade to 2.x ended: the codes caramos-upgrade keeps in upgraded.json (endings.ENDS, "armed", "disarmed",
+// "problems", "rehearsal", "dpkg-broken", the fetch-* ends of fetch.py, a refusal of support.py), and "went-back" when the
+// way back to 1.7 was taken (caramos-ota renames caramos-upgrade's "returned").
+export const UPGRADES = new Set(['upgraded', 'armed', 'disarmed', 'half', 'changed', 'damaged', 'weak', 'room', 'interrupted',
+  'other-update', 'closed', 'no-way-back', 'snapshot-failed', 'problems', 'rehearsal', 'other-offer', 'stopped', 'busy',
+  'internal', 'dpkg-broken', 'fetch-metered', 'fetch-offline', 'fetch-room', 'fetch-renewed', 'fetch-damaged', 'fetch-failed',
+  'arch', 'not-caramos', 'done', 'byhand', 'converting', 'handover', 'edition', 'mint-older', 'base', 'went-back']);
 
 // "YYYY-MM-DD" of a moment in UTC, the day the computer's id is made for.
 export function utcDay(now = new Date()) {
@@ -122,7 +139,7 @@ export async function handleReport(request, db, now = new Date()) {
   }
   const report = parseReport(value);
   if (!report) return reply(400, { error: 'bad report' });
-  // A report of before 1.7.0.3 is written as before. One with the later fields is written without them when the
+  // A report without them (every release up to 1.7.0.3) is written as before. One with the later fields is written without them when the
   // database does not have their columns yet (migration 0010 not applied): the computer is still counted.
   const values = [utcDay(now), report.id, report.version, report.edition, report.setting, report.role, report.org, report.wait];
   const insert = (columns, row) => db.prepare(`INSERT OR IGNORE INTO active_machines (${columns}) VALUES (${row.map(() => '?').join(', ')})`)

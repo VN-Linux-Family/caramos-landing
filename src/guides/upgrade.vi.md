@@ -27,12 +27,14 @@ Trước khi bấm, bạn nên:
 
 - **Chép những file quan trọng ra một ổ khác.** Việc nâng cấp không đụng tới tài liệu, ảnh và các file khác trong thư mục cá nhân của bạn, nhưng một bản chép riêng thì không bao giờ thừa.
 - **Cắm sạc** nếu là laptop.
-- **Để dành thời gian.** Trên máy nhanh, bước nâng cấp thật mất khoảng nửa tiếng. Máy chậm, nhất là máy dùng ổ cứng cũ, có thể mất vài tiếng. Bước chạy thử cũng mất chừng ấy thời gian nhưng bạn vẫn dùng máy bình thường được.
-- **Xem chỗ trống.** Cửa sổ ghi máy cần bao nhiêu chỗ trống. Thiếu chỗ thì xem [mục 2](#muc-2).
+- **Để dành thời gian.** Lúc tải về và chạy thử, bạn vẫn dùng máy như thường. Bước nâng thật sau khi khởi động lại thì mất từ nửa tiếng tới hơn một tiếng, và lúc đó bạn chưa dùng máy được. Chạy thử xong, cửa sổ ghi số phút đo được trên chính máy bạn.
+- **Xem chỗ trống.** Cửa sổ ghi máy cần tải bao nhiêu và hệ thống sẽ chiếm thêm bao nhiêu. Để bạn hình dung: một máy CaramOS 1.7 Cinnamon tải khoảng 2,6 GB, và nâng xong hệ thống lớn thêm khoảng 3,1 GB. Ngoài ra ổ đĩa cần chỗ cho bản sao hệ thống làm đường quay về (gần bằng phần hệ thống đang chiếm), trừ khi Timeshift cất bản sao trên một ổ khác, và còn dư chừng 1 GB. Thiếu chỗ thì xem [mục 2](#muc-2).
 
-Trong lúc máy nâng cấp, đừng tắt máy. Nếu mất điện, lần bật sau máy tự làm tiếp. Ba lần bật mà chưa xong thì máy hỏi bạn muốn làm tiếp hay quay về CaramOS 1.7.
+Trong lúc máy nâng cấp, đừng tắt máy. Nếu mất điện, lần bật sau máy tự làm tiếp. Ba lần bật mà chưa xong thì màn hình khởi động hỏi bạn: nhấn **1** để làm tiếp, nhấn **2** để quay về CaramOS 1.7. Không ai bấm trong hai phút thì máy vào màn hình đăng nhập.
 
-Sau khi lên CaramOS 2, lần đăng nhập đầu tiên máy cho biết đã xong và có gì mới. Tài khoản, mật khẩu, cài đặt và phần mềm bạn đã cài vẫn còn. Máy trong phòng máy thì cả phòng lên cùng lúc, máy học sinh không nhận lời mời riêng.
+Sau khi lên CaramOS 2, lần đăng nhập đầu tiên máy cho biết đã xong và có gì mới. Tài khoản, mật khẩu, cài đặt và phần mềm bạn đã cài vẫn còn.
+
+**Phòng máy.** Phòng máy dùng Veyon 4.11 thì lên từng máy một được: trong lúc đó máy đã lên CaramOS 2 và máy còn CaramOS 1.7 vẫn dùng chung một phòng. Lời mời không hiện ở máy học sinh. Phòng máy còn dùng Veyon 4.7 hay Epoptes thì phải chuyển sang Veyon 4.11 trước, ngay trên CaramOS 1.7 (xem [mục 2](#muc-2)).
 
 ## 2. Những điều làm máy chưa nâng được
 
@@ -41,28 +43,36 @@ Máy luôn báo lý do bằng một câu. Có lý do bạn tự sửa được, 
 | Máy báo | Nghĩa là gì, bạn làm gì |
 |---|---|
 | Máy chưa lên đủ CaramOS 1.7 | Mở Trung tâm cập nhật, cài hết các bản cập nhật, khởi động lại rồi thử lại. Không được thì xem [trang Khi máy chưa nhận được CaramOS mới](/huong-dan/cap-nhat/). |
-| Thiếu chỗ trống trên ổ đĩa | Xóa bớt file không cần hoặc chép ra ổ khác, dọn thùng rác, rồi thử lại. Bật Timeshift với một ổ đĩa khác cũng giúp máy đỡ tốn chỗ. |
-| Phân vùng /boot thiếu chỗ | Phân vùng này giữ nhân Linux, phần lõi của hệ thống. Máy thường đã tự gỡ các nhân cũ; nếu vẫn thiếu, bạn bấm **Nhờ giúp đỡ** để bọn mình hướng dẫn. |
+| Thiếu chỗ trống trên ổ đĩa | Máy ghi ổ nào còn trống bao nhiêu và cần bao nhiêu. Xóa bớt file không cần hoặc chép ra ổ khác, dọn thùng rác, rồi thử lại. Bật Timeshift với một ổ đĩa khác cũng giúp máy đỡ tốn chỗ. |
+| Chưa có chỗ cất bản sao hệ thống | Không có đường quay về thì máy không nâng. Dọn bớt ổ đĩa, hoặc bật Timeshift với một ổ khác, rồi thử lại. |
+| Phân vùng /boot thiếu chỗ | Phân vùng này giữ nhân Linux, phần lõi của hệ thống. Bạn gỡ bớt nhân cũ rồi thử lại. |
+| Phân vùng khởi động /boot/efi thiếu chỗ | Trong đó có file khởi động của máy, có khi của cả Windows, nên bạn đừng tự xóa. Mở **Góp ý & hỗ trợ** và nhắn cho bọn mình. |
 | Card NVIDIA cần driver 470 trở về trước | Đây là các card đời cũ như GT 710, GT 730. CaramOS 2 không còn driver cho chúng, nên máy ở lại CaramOS 1.7. Máy vẫn được cập nhật bảo mật tới tháng 4/2029. |
-| Có driver được cài riêng mà CaramOS 2 chưa có | Ví dụ driver Wi-Fi hay card màn hình tự cài. Máy nêu tên driver. Bạn gỡ driver đó nếu không còn cần, hoặc chờ có bản mới. |
+| Có driver được cài riêng mà CaramOS 2 chưa có | Ví dụ driver Wi-Fi hay card màn hình tự cài. Máy nêu tên driver. Bạn gỡ driver đó nếu không còn cần, hoặc cài bản dành cho Ubuntu 26.04, rồi thử lại. |
+| Có driver chưa chạy được với nhân Linux của CaramOS 2 | Máy nêu tên driver. Đó là driver Wi-Fi hay màn hình bạn đang cần thì cứ dùng tiếp CaramOS 1.7. Không dùng tới nữa thì gỡ đi rồi thử lại. |
 | Các gói đang bị giữ ở bản cũ | Máy nêu tên gói và dòng lệnh để bỏ giữ. Bạn bỏ giữ rồi thử lại. |
 | Kho phần mềm ngoài chưa có bản cho CaramOS 2 | Kho đó sẽ tạm tắt trong lúc nâng, bạn bật lại khi kho có bản mới. Nếu có phần mềm từ kho đó mà CaramOS 2 không giữ được, máy nêu tên để bạn chọn gỡ đi hoặc chờ. |
-| Máy thuộc một phòng máy dùng Veyon | Máy giáo viên và máy học sinh phải lên cùng nhau. Người quản lý phòng máy làm việc này cho cả phòng. |
-| Máy khởi động theo kiểu cũ (cgroup v1) | CaramOS 2 không chạy được kiểu này. Bạn bấm **Nhờ giúp đỡ** để bọn mình hướng dẫn bỏ cài đặt đó. |
+| Nâng lúc này thì mất phần mềm đang dùng | Máy nêu tên phần mềm. Không cần nữa thì gỡ đi rồi thử lại, còn cần thì chờ phần mềm đó ra bản cho CaramOS 2. |
+| Có lần cài phần mềm còn dở | Máy nêu tên gói và dòng lệnh để cài nốt. Bạn chạy lệnh đó rồi thử lại. |
+| Máy giữ Veyon 4.7 (bản cũ) | CaramOS 2 không cài được bản này. Mở App Center và cài “Veyon 4.11 (bản mới)”: tên phòng, mã phòng và các máy đã ghép nối vẫn giữ nguyên. Dạy thử vài buổi thấy ổn thì thử lại. |
+| Phòng máy dùng Epoptes | CaramOS 2 không còn Epoptes. Cả phòng chuyển sang Veyon trước, ngay trên CaramOS 1.7: trên máy giáo viên, mở Phòng máy, chọn “Thôi làm máy giáo viên” rồi thiết lập lại với Veyon; trên từng máy học sinh, mở Phòng máy và chọn “Ghép nối lại”. |
+| Máy khởi động theo kiểu cũ (cgroup v1) | CaramOS 2 không chạy được kiểu này. Máy ghi tên cài đặt cần bỏ trong file /etc/default/grub. Bạn bỏ nó, chạy `sudo update-grub`, khởi động lại rồi thử lại. |
+| Máy đang chạy từ USB hay đĩa cài | Khởi động vào hệ thống đã cài trên ổ cứng rồi thử lại. |
 | Có thư mục cá nhân được mã hóa mà chủ tài khoản chưa đăng nhập | Không cản việc nâng cấp, nhưng máy không xem trước được thư mục đó. Chủ tài khoản đăng nhập một lần trước khi nâng là tốt nhất. |
 | Máy không dùng Cinnamon hay Xfce | CaramOS 2 chỉ có hai bản này. |
+| Hệ thống bên dưới không phải Linux Mint 22.3, hoặc máy chưa chuyển xong từ Linux Mint | Máy không nâng bằng cách này được. Máy đang chuyển dở thì mở “Chuyển sang CaramOS” trong menu để làm nốt; còn lại thì mở **Góp ý & hỗ trợ** và nhắn cho bọn mình. |
 
-Máy dùng VirtualBox hay màn hình cắm qua cổng USB (DisplayLink) tạm thời chưa nâng được, vì hai phần mềm này chưa chạy với nhân Linux của CaramOS 2.
+Máy dùng VirtualBox hay màn hình cắm qua cổng USB (DisplayLink) tạm thời chưa nâng được, vì driver của chúng chưa chạy với nhân Linux của CaramOS 2. Máy được báo điều này lúc xem máy, trước khi tải gì về.
 
 ## 3. Quay về CaramOS 1.7
 
-Máy giữ đường quay về trong 30 ngày sau khi nâng cấp. Quay về thì hệ thống trở lại đúng như lúc trước khi nâng. Các file trong thư mục cá nhân, kể cả file bạn tạo sau khi nâng cấp, vẫn giữ nguyên.
+Máy giữ đường quay về trong 30 ngày sau khi nâng cấp. Quay về thì hệ thống trở lại đúng như lúc trước khi nâng, mất khoảng 10 đến 30 phút. Tài liệu trong thư mục cá nhân (kể cả file bạn tạo sau khi nâng), tài khoản, mật khẩu và Wi-Fi vẫn còn. Ứng dụng, máy in và cài đặt chung của máy mà bạn thêm sau khi nâng thì không mang về: máy cất riêng chúng trong 30 ngày, cần lấy lại gì thì nhắn cho bọn mình.
 
 - **Máy vẫn dùng được:** mở Trung tâm cập nhật, bấm **Về lại CaramOS 1.7**, xác nhận, rồi để máy khởi động lại.
+- **CaramOS 2 không khởi động được:** trong danh sách lúc bật máy, chọn **Quay về CaramOS 1.7**.
 - **Máy nâng chưa xong sau ba lần bật:** trên màn hình lúc khởi động, nhấn phím **2** để quay về CaramOS 1.7.
-- **Bạn đã bật Timeshift trước khi nâng:** bạn cũng có thể quay về bằng Timeshift, chọn bản chụp được tạo ngay trước lúc nâng cấp.
 
-Sau 30 ngày, Trung tâm cập nhật hỏi bạn có muốn xóa bản sao đó để lấy lại chỗ trống không.
+Đường quay về là bản chụp Timeshift nếu bạn đã bật Timeshift, không thì là bản sao do máy tự cất. Cách quay về như nhau. Sau 30 ngày máy tự xóa bản sao đó để lấy lại chỗ trống.
 
 ## 4. Máy đã lên Linux Mint 27 bằng công cụ của Linux Mint
 

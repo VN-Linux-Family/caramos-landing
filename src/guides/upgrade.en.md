@@ -27,12 +27,14 @@ Before you click:
 
 - **Copy your important files to another drive.** The upgrade does not touch the documents, pictures and other files in your home folder, but a copy of your own never hurts.
 - **Plug in the charger** on a laptop.
-- **Allow time.** On a fast computer the upgrade itself takes about half an hour. A slow one, especially with an old hard disk, can take a few hours. The trial run takes about as long, but you can keep working while it runs.
-- **Check the free space.** The window says how much the computer needs. If it is short, see [section 2](#section-2).
+- **Allow time.** While it downloads and tries the upgrade, you can keep working. The real upgrade after the restart takes from half an hour to over an hour, and you cannot use the computer meanwhile. After the trial run, the window gives the minutes measured on your own computer.
+- **Check the free space.** The window says how much the computer has to download and how much more room the system will take. To give you an idea: a CaramOS 1.7 Cinnamon computer downloads about 2.6 GB, and the system grows by about 3.1 GB. Besides that, the drive needs room for the copy of the system that is the way back (about as much as the system takes now), unless Timeshift keeps it on another drive, and about 1 GB to spare. If it is short, see [section 2](#section-2).
 
-Do not switch the computer off while it upgrades. After a power cut it carries on at the next start. If three starts were not enough, it asks you whether to carry on or go back to CaramOS 1.7.
+Do not switch the computer off while it upgrades. After a power cut it carries on at the next start. If three starts were not enough, the start-up screen asks you: press **1** to carry on, **2** to go back to CaramOS 1.7. If nobody presses a key within two minutes, the computer goes on to the login screen.
 
-When you log in to CaramOS 2 for the first time, it tells you that it is done and what is new. Your accounts, passwords, settings and the apps you installed are still there. In a school lab, the whole lab is upgraded together, and student computers get no invitation of their own.
+When you log in to CaramOS 2 for the first time, it tells you that it is done and what is new. Your accounts, passwords, settings and the apps you installed are still there.
+
+**School labs.** A lab that runs Veyon 4.11 can move one computer at a time: meanwhile the computers on CaramOS 2 and those still on CaramOS 1.7 work together in one lab. Student computers get no invitation. A lab that still runs Veyon 4.7 or Epoptes moves to Veyon 4.11 first, on CaramOS 1.7 (see [section 2](#section-2)).
 
 ## 2. What stops an upgrade
 
@@ -41,28 +43,36 @@ The computer always gives the reason in one sentence. Some you can fix yourself;
 | The computer says | What it means, what to do |
 |---|---|
 | This computer does not have all of CaramOS 1.7 yet | Open the Update Center, install every update, restart and try again. If that does not help, see [When a computer does not get the new CaramOS](/en/guide/updates/). |
-| Not enough free space | Delete files you do not need or move them to another drive, empty the trash, and try again. Setting up Timeshift on another drive also saves space. |
-| Not enough space in /boot | This partition holds the Linux kernel, the core of the system. Old kernels are usually removed already; if it is still too small, click **Ask for help** and we will guide you. |
+| Not enough free space | The computer says which drive has how much free and how much it needs. Delete files you do not need or move them to another drive, empty the trash, and try again. Setting up Timeshift on another drive also saves space. |
+| No room for the copy of the system | Without a way back the computer does not upgrade. Free some space, or set up Timeshift with another drive, and try again. |
+| Not enough space in /boot | This partition holds the Linux kernel, the core of the system. Remove some old kernels and try again. |
+| Not enough space in the start-up partition /boot/efi | It holds the files that start the computer, sometimes Windows' as well, so do not delete anything there yourself. Open **Feedback & Help** and write to us. |
 | The NVIDIA card needs the driver 470 or older | These are older cards such as the GT 710 or GT 730. CaramOS 2 has no driver for them, so the computer stays on CaramOS 1.7, which gets security updates until April 2029. |
-| A driver was added separately and CaramOS 2 has no new version of it | For example a Wi-Fi or graphics driver installed by hand. The computer names it. Remove it if you no longer need it, or wait for a new version. |
+| A driver was added separately and CaramOS 2 has no new version of it | For example a Wi-Fi or graphics driver installed by hand. The computer names it. Remove it if you no longer need it, or install the version for Ubuntu 26.04, and try again. |
+| Drivers that do not work with the Linux kernel of CaramOS 2 yet | The computer names them. If it is a Wi-Fi or graphics driver you need, stay on CaramOS 1.7. If you no longer use it, remove it and try again. |
 | Packages are held at their old version | The computer names them and gives the command that releases them. Release them and try again. |
 | An outside software source has nothing for CaramOS 2 yet | The source is switched off during the upgrade; switch it back on when it has a new version. If apps from that source cannot be kept on CaramOS 2, the computer names them, and you choose between removing them and waiting. |
-| The computer belongs to a lab with Veyon | The teacher's and the students' computers have to move together. Whoever runs the lab does this for the whole lab. |
-| The computer starts with the old control groups (cgroup v1) | CaramOS 2 cannot run that way. Click **Ask for help** and we will show you how to remove that setting. |
+| Upgrading now would remove apps in use | The computer names them. Remove them if you no longer need them and try again, or wait until they have a version for CaramOS 2. |
+| An installation of software was left unfinished | The computer names the packages and gives the command that finishes it. Run it and try again. |
+| The computer holds Veyon 4.7 (the old version) | CaramOS 2 cannot install it. Open App Center and install “Veyon 4.11 (bản mới)”: the room's name, its code and the paired computers stay. Teach a few lessons with it, then try again. |
+| The lab uses Epoptes | CaramOS 2 no longer has Epoptes. The whole lab moves to Veyon first, on CaramOS 1.7: on the teacher's computer, open Computer Lab, choose “Stop being the teacher's computer” and set it up again with Veyon; on each student's computer, open Computer Lab and choose “Pair again”. |
+| The computer starts with the old control groups (cgroup v1) | CaramOS 2 cannot run that way. The computer names the setting to take out of /etc/default/grub. Take it out, run `sudo update-grub`, restart and try again. |
+| The computer runs from a USB stick or a disc | Start the system on its own drive and try again. |
 | An encrypted home folder whose owner has not logged in | This does not stop the upgrade, but the computer cannot look at that folder first. Ideally its owner logs in once before the upgrade. |
 | The computer uses neither Cinnamon nor Xfce | CaramOS 2 comes in these two editions only. |
+| The system below is not Linux Mint 22.3, or the change from Linux Mint is not finished | The computer cannot be upgraded this way. If the change is not finished, open “Convert to CaramOS” from the menu and let it finish; otherwise open **Feedback & Help** and write to us. |
 
-Computers that use VirtualBox, or a screen connected over USB (DisplayLink), cannot be upgraded for now: neither works with the Linux kernel of CaramOS 2 yet.
+Computers that use VirtualBox, or a screen connected over USB (DisplayLink), cannot be upgraded for now: their drivers do not work with the Linux kernel of CaramOS 2 yet. The computer says so when it looks, before it downloads anything.
 
 ## 3. Going back to CaramOS 1.7
 
-The way back is kept for 30 days after the upgrade. Going back puts the system back exactly as it was before. The files in your home folder stay as they are, including those you made after the upgrade.
+The way back is kept for 30 days after the upgrade. Going back puts the system back exactly as it was before, in about 10 to 30 minutes. The documents in your home folder (including those made after the upgrade), accounts, passwords and Wi-Fi stay. Apps, printers and computer-wide settings added after the upgrade do not come back: the computer keeps them aside for 30 days, so write to us if you need something from them.
 
-- **The computer works:** open the Update Center, click **Back to CaramOS 1.7**, confirm, and let the computer restart.
+- **The computer works:** open the Update Center, click **Go back to CaramOS 1.7**, confirm, and let the computer restart.
+- **CaramOS 2 does not start:** in the list shown when the computer starts, choose **Back to CaramOS 1.7**.
 - **The upgrade did not finish after three starts:** on the start-up screen, press **2** to go back to CaramOS 1.7.
-- **Timeshift was set up before the upgrade:** you can also go back with Timeshift, using the snapshot taken right before the upgrade.
 
-After 30 days, the Update Center asks whether to delete that copy and get the space back.
+The way back is a Timeshift snapshot if you had set up Timeshift, otherwise a copy that the computer keeps itself; you go back the same way. After 30 days the computer deletes it to get the space back.
 
 ## 4. Moved to Linux Mint 27 with Linux Mint's own tool
 

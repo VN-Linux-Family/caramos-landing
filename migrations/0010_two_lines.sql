@@ -2,12 +2,12 @@
 -- to 2.x. Only new columns and new tables: nothing that is there changes, and code of before this migration reads the
 -- database as before. Apply it before the code that reads it is deployed.
 
--- What a counted computer adds to its daily report (server/active.js), from caramos-ota 1.7.0.3 on; NULL for older
+-- What a counted computer adds to its daily report (server/active.js), from the caramos-ota of 1.x with the offer on; NULL for older
 -- computers and whenever it is not sent.
 --   series   the Ubuntu series the computer runs: 'noble' (CaramOS 1.x, Linux Mint 22.3), 'resolute' (CaramOS 2.x,
 --            Linux Mint 27), or 'other' for a name this site does not know yet. A 1.7 computer that Linux Mint's own
 --            tool moved reports 'resolute' with a 1.7 version.
---   up       what the daily look before an upgrade found (caramos-ota 1.7.0.3, only while the offer asks for it):
+--   up       what the daily look before an upgrade found (the caramos-ota of 1.x with the offer, only while the offer asks for it):
 --            the codes, sorted, one space between them, '' when it found nothing that speaks against the upgrade.
 --            Unknown codes are kept as 'other'.
 --   upgrade  how the last upgrade to 2.x ended, for 30 days after it: a result code of caramos-upgrade (endings.py),

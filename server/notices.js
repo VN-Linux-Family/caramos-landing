@@ -14,7 +14,7 @@ export const CONDITIONS = ['all', 'update-waiting', 'update-failing'];
 // Computers in one state of the move to CaramOS 2 (migrations/0009_notice_audience.sql). A computer gets the audience as the
 // notice's condition. caramos-ota from 1.5.2 to 1.7.0.2 leaves out every notice whose condition it does not know
 // (parse_notice in notices.py of each tag; server/old-computers.test.mjs), so such a notice reaches only the computers
-// that know what it means: up-ready, up-blocked and up-byhand from caramos-ota 1.7.0.3 on, upgraded from 2.x on.
+// that know what it means: up-ready, up-blocked and up-byhand from the caramos-ota of 1.x with the offer on, upgraded from 2.x on.
 export const AUDIENCES = ['', 'up-ready', 'up-blocked', 'up-byhand', 'upgraded'];
 // The lines of CaramOS, as version bounds that every caramos-ota since 1.5.2 compares: 1.x is up to 1.999, 2.x from 2.0.
 export const LINES = { all: {}, 1: { max: '1.999' }, 2: { min: '2.0' } };
@@ -163,18 +163,29 @@ export async function getNotice(db, id) {
   return db.prepare('SELECT * FROM notices WHERE id = ?1').bind(id).first();
 }
 
+// A notice for every computer is also saved on a database without migration 0009 (no column `audience`): the site
+// works the same before that migration and after it. One with an audience needs the column.
 export async function saveNotice(db, notice, id = null, now = new Date()) {
-  const values = COLUMNS.map((name) => notice[name]);
+  try {
+    return await writeNotice(db, COLUMNS, notice, id, now);
+  } catch (error) {
+    if (notice.audience) throw error;
+    return writeNotice(db, COLUMNS.filter((name) => name !== 'audience'), notice, id, now);
+  }
+}
+
+async function writeNotice(db, columns, notice, id, now) {
+  const values = columns.map((name) => notice[name]);
   const at = nowUtc(now);
   if (id) {
-    const set = COLUMNS.map((name, index) => `${name} = ?${index + 1}`).join(', ');
-    await db.prepare(`UPDATE notices SET ${set}, updated_at = ?${COLUMNS.length + 1} WHERE id = ?${COLUMNS.length + 2}`)
+    const set = columns.map((name, index) => `${name} = ?${index + 1}`).join(', ');
+    await db.prepare(`UPDATE notices SET ${set}, updated_at = ?${columns.length + 1} WHERE id = ?${columns.length + 2}`)
       .bind(...values, at, id).run();
     return id;
   }
-  const placeholders = COLUMNS.map((_, index) => `?${index + 1}`).join(', ');
-  const result = await db.prepare(`INSERT INTO notices (${COLUMNS.join(', ')}, created_at, updated_at) `
-    + `VALUES (${placeholders}, ?${COLUMNS.length + 1}, ?${COLUMNS.length + 1})`).bind(...values, at).run();
+  const placeholders = columns.map((_, index) => `?${index + 1}`).join(', ');
+  const result = await db.prepare(`INSERT INTO notices (${columns.join(', ')}, created_at, updated_at) `
+    + `VALUES (${placeholders}, ?${columns.length + 1}, ?${columns.length + 1})`).bind(...values, at).run();
   return result.meta?.last_row_id ?? null;
 }
 

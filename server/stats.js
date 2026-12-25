@@ -156,14 +156,17 @@ function codesSection(stats) {
 ${table(['Lý do', 'Mã', 'Máy'], rows)}</section>`;
 }
 
-// What the daily look before an upgrade to 2.x can find (server/active.js UPS), as the page says it.
-const UP = {
+// What the daily look before an upgrade to 2.x can find (server/active.js UPS), as the page says it. The words say what
+// was found, not whether it stops: that is caramos-upgrade's to decide, and it can change (veyon-lab).
+export const UP = {
   handover: 'Chưa lên đủ CaramOS 1.7 (chưa chuyển sang gói)',
   edition: 'Không dùng Cinnamon hay Xfce',
   live: 'Đang chạy thử từ USB',
   'file-system': 'Thư mục hệ thống trên phân vùng không chạy thử được',
   cgroup1: 'Khởi động theo kiểu cũ (cgroup v1)',
-  'veyon-lab': 'Thuộc phòng máy Veyon: cả phòng nâng cùng lúc',
+  'veyon-lab': 'Thuộc phòng máy dùng Veyon',
+  'epoptes-lab': 'Thuộc phòng máy dùng Epoptes',
+  'veyon-old': 'Còn giữ Veyon 4.7',
   home: 'Một tài khoản có điều cần xem trước',
   'encrypted-home': 'Có thư mục nhà mã hóa chưa mở',
   'unseen-home': 'Có thư mục nhà chưa xem được',
@@ -171,22 +174,43 @@ const UP = {
   'dpkg-broken': 'Có gói cài dở hoặc hỏng',
   nvidia470: 'Card NVIDIA cần driver 470 trở về trước',
   dkms: 'Có driver tự dựng (DKMS) chưa có cho nhân mới',
+  'dkms-kernel': 'Có driver chưa chạy với nhân của CaramOS 2',
   disk: 'Thiếu chỗ trống trên ổ đĩa',
   boot: 'Phân vùng /boot thiếu chỗ',
+  unmeasured: 'Chưa đo được chỗ cho bản sao hệ thống',
+  'no-way': 'Không có chỗ cho đường quay về',
   held: 'Có gói đang bị giữ ở bản cũ',
   'foreign-pkg': 'Có gói từ kho ngoài chưa có bản cho Ubuntu 26.04',
   'foreign-src': 'Có kho ngoài chưa có bản cho Ubuntu 26.04 (sẽ tắt)',
+  'old-address': 'Có kho ngoài ghi tên bản cũ trong địa chỉ',
+  'new-address': 'Có kho ngoài đổi địa chỉ cho bản mới (tự đổi)',
   'local-pkg': 'Có gói cài bằng file .deb',
+  behind: 'Có gói không lên được bản cho CaramOS 2',
+  stays: 'Có gói ở lại bản đang có',
+  dropped: 'Có gói CaramOS 2 không còn',
   mixed: 'Nguồn phần mềm lẫn nhiều bản Ubuntu',
+  offline: 'Chưa vào được mạng',
+  source: 'Chưa đọc được một kho cho CaramOS 2',
   lists: 'Không đọc được nguồn phần mềm mới',
   solver: 'apt không tìm được cách nâng',
   removes: 'Nâng thì mất phần mềm người dùng đã cài',
   missing: 'Thiếu gói CaramOS cho bản mới',
+  untried: 'Bản CaramOS này chưa được thử nâng',
+  battery: 'Pin yếu',
+  metered: 'Đang dùng mạng tính tiền theo dung lượng',
+  'metered-unknown': 'Chưa rõ mạng có tính tiền theo dung lượng không',
+  arch: 'Không phải bản 64 bit',
+  'not-caramos': 'Không chạy CaramOS',
+  done: 'Đã là CaramOS 2',
+  byhand: 'Đã chạy công cụ nâng cấp của Mint',
+  converting: 'Đang chuyển dở từ Linux Mint',
+  'mint-older': 'Linux Mint bên dưới cũ hơn 22.3',
+  base: 'Hệ thống bên dưới không phải Linux Mint 22.3',
   'up-byhand': 'Đã lên Linux Mint 27 bằng công cụ của Mint',
   other: 'Mã khác',
 };
 // How an upgrade to 2.x ended (server/active.js UPGRADES), as the page says it.
-const UPGRADE = {
+export const UPGRADE = {
   upgraded: 'Đã lên CaramOS 2',
   armed: 'Sẵn sàng, chờ khởi động lại',
   disarmed: 'Người dùng đã hủy trước khi khởi động lại',
@@ -194,21 +218,40 @@ const UPGRADE = {
   changed: 'Máy thay đổi sau lần chạy thử, chưa bắt đầu',
   damaged: 'Tệp tải về bị hỏng, chưa bắt đầu',
   weak: 'Pin yếu, chưa bắt đầu',
+  room: 'Ổ đĩa hết chỗ, chưa bắt đầu',
   interrupted: 'Mất điện trước khi bắt đầu',
   'other-update': 'Đang chờ một bản cập nhật khác',
+  closed: 'Chưa tới lượt máy này',
   'no-way-back': 'Không đủ chỗ cho đường quay về',
   'snapshot-failed': 'Không tạo được đường quay về',
   problems: 'Lần xem cuối thấy điều cản',
+  rehearsal: 'Chạy thử chưa ổn',
   'other-offer': 'Danh sách gỡ đã khác, hỏi lại',
   stopped: 'Người dùng dừng',
   busy: 'Chương trình khác đang cài phần mềm',
   internal: 'Lỗi của chương trình nâng cấp',
+  'dpkg-broken': 'Có gói cài dở, chưa bắt đầu',
+  'fetch-metered': 'Chưa tải: mạng tính tiền theo dung lượng',
+  'fetch-offline': 'Chưa tải xong: mất mạng',
+  'fetch-room': 'Chưa tải xong: hết chỗ',
+  'fetch-renewed': 'Chưa tải xong: kho vừa đổi',
+  'fetch-damaged': 'Chưa tải xong: tệp hỏng',
+  'fetch-failed': 'Chưa tải xong: lỗi khác',
+  arch: 'Từ chối: không phải bản 64 bit',
+  'not-caramos': 'Từ chối: không chạy CaramOS',
+  done: 'Đã là CaramOS 2',
+  byhand: 'Từ chối: đã chạy công cụ của Mint',
+  converting: 'Từ chối: đang chuyển dở từ Linux Mint',
+  handover: 'Từ chối: chưa lên đủ CaramOS 1.7',
+  edition: 'Từ chối: không dùng Cinnamon hay Xfce',
+  'mint-older': 'Từ chối: Linux Mint cũ hơn 22.3',
+  base: 'Từ chối: hệ thống bên dưới không phải Linux Mint 22.3',
   'went-back': 'Đã quay về CaramOS 1.7',
   other: 'Mã khác',
 };
-const SERIES = { noble: 'Ubuntu 24.04 (noble)', resolute: 'Ubuntu 26.04 (resolute)', other: 'Bản Ubuntu khác', '': 'Chưa báo (trước 1.7.0.3)' };
+const SERIES = { noble: 'Ubuntu 24.04 (noble)', resolute: 'Ubuntu 26.04 (resolute)', other: 'Bản Ubuntu khác', '': 'Chưa báo (bản chưa có lời mời)' };
 
-// CaramOS 1.x and 2.x: only on a page whose newest day has a computer of 2.x or one that sent a field of 1.7.0.3, so
+// CaramOS 1.x and 2.x: only on a page whose newest day has a computer of 2.x or one that sent a field of the 1.x release with the offer, so
 // that the page of today does not change before there is something to show.
 function linesSection(stats) {
   const lines = stats.lines || [];

@@ -112,9 +112,12 @@ yarn dev:api
 Everything here is off until it is switched on; plan-m27/site-report.md of the CaramOS 1.7 work has the order of the days.
 
 - `migrations/0009_notice_audience.sql`, `0010_two_lines.sql`: new columns and tables only. Apply them before the code
-  is deployed (see Database migrations). Without 0010 the daily count still counts every computer.
+  is deployed (see Database migrations). Either order works (`server/migration-order.test.mjs`): without them the daily
+  count still counts every computer and a notice for all computers is saved; only the offer answers 503, which every
+  caramos-ota takes as closed, and a notice with an audience cannot be saved. Today's code works on the migrated
+  database as before.
 - `POST /api/active` also takes `series`, `up` (the codes of the daily look before an upgrade) and `upgrade` (how an
-  upgrade ended), from caramos-ota 1.7.0.3 on. The statistics page shows them in "CaramOS 1.x và 2.x" once a computer
+  upgrade ended), from the caramos-ota of 1.x that brings the invitation to CaramOS 2 (not 1.7.0.3). The statistics page shows them in "CaramOS 1.x và 2.x" once a computer
   has sent one.
 - `GET /api/upgrade-offer?to=2` (`server/offer.js`), set at `/quan-tri`, section Lời mời lên CaramOS 2. **No row means
   off**, the opposite of a rollout row.

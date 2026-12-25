@@ -39,3 +39,23 @@ test('no date is promised, and nothing is said that the owner has not decided', 
     assert.doesNotMatch(text, /2031|dự kiến|sắp ra|sẽ ra mắt|coming soon|expected|will be released|tháng (?!4\/2029)\d+|ngày \d+\/\d+/i, lang);
   }
 });
+
+// What the page says is what caramos-upgrade does (d643fdf52): 30 days for the way back, which it then deletes by
+// itself (wayback.tidy); half an hour to over an hour for the real upgrade (pages.py "time"); the questions after three
+// starts (offline.py, keys 1 and 2); the boot entry "Quay về CaramOS 1.7" (data/42_caramos_before). A lab on Veyon 4.11
+// goes one computer at a time (batch 3, C-4 a); Veyon 4.7 and Epoptes are refused with their way out.
+test('the page says what the program does, and nothing it does not', () => {
+  const vi = read('src/guides/upgrade.vi.md');
+  const en = read('src/guides/upgrade.en.md');
+  for (const [text, says] of [[vi, ['30 ngày', 'từ nửa tiếng tới hơn một tiếng', 'nhấn **1**', 'nhấn **2**', 'Quay về CaramOS 1.7',
+    'Veyon 4.11 thì lên từng máy một được', 'Veyon 4.7', 'Epoptes', 'Lời mời không hiện ở máy học sinh', 'máy tự xóa bản sao',
+    '2,6 GB', '3,1 GB', 'Chưa có chỗ cất bản sao hệ thống', 'VirtualBox']],
+  [en, ['30 days', 'from half an hour to over an hour', 'press **1**', 'press **2**', 'Back to CaramOS 1.7',
+    'Veyon 4.11 can move one computer at a time', 'Veyon 4.7', 'Epoptes', 'Student computers get no invitation',
+    'the computer deletes it', '2.6 GB', '3.1 GB', 'No room for the copy of the system', 'VirtualBox']]]) {
+    for (const words of says) assert.ok(text.includes(words), words);
+  }
+  // Said before, and not what the program does.
+  assert.doesNotMatch(vi, /cả phòng lên cùng lúc|vài tiếng|Trung tâm cập nhật hỏi bạn có muốn xóa|sắp ra mắt/);
+  assert.doesNotMatch(en, /whole lab is upgraded together|a few hours|asks whether to delete|coming soon/i);
+});

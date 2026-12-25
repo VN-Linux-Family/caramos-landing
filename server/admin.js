@@ -30,8 +30,8 @@ export const EDITION_LABEL = { all: 'Cả hai bản', cinnamon: 'Cinnamon', xfce
 export const CONDITION_LABEL = { all: 'Mọi máy', 'update-waiting': 'Máy có bản cập nhật chưa cài',
   'update-failing': 'Máy cập nhật đang bị lỗi' };
 // The audiences of migration 0009: only computers that know them get such a notice (server/notices.js).
-export const AUDIENCE_LABEL = { '': 'Không chọn', 'up-ready': 'Máy 1.7 không có gì cản việc lên CaramOS 2 (từ 1.7.0.3)',
-  'up-blocked': 'Máy 1.7 có điều cản việc lên CaramOS 2 (từ 1.7.0.3)', 'up-byhand': 'Máy đã lên Linux Mint 27 bằng công cụ của Mint (từ 1.7.0.3)',
+export const AUDIENCE_LABEL = { '': 'Không chọn', 'up-ready': 'Máy 1.7 không có gì cản việc lên CaramOS 2 (bản 1.x có lời mời)',
+  'up-blocked': 'Máy 1.7 có điều cản việc lên CaramOS 2 (bản 1.x có lời mời)', 'up-byhand': 'Máy đã lên Linux Mint 27 bằng công cụ của Mint (bản 1.x có lời mời)',
   upgraded: 'Máy đã nâng lên CaramOS 2 (không phải cài mới)' };
 export const LINE_LABEL = { all: 'Mọi dòng', 1: 'Chỉ CaramOS 1.x (tới 1.999)', 2: 'Chỉ CaramOS 2.x (từ 2.0)' };
 
@@ -279,7 +279,7 @@ function offerSection(offer, form = {}) {
   const head = `<h2>Lời mời lên CaramOS 2</h2>
 ${form.alert ? `<div class="card errors">${escapeHtml(form.alert)}</div>` : ''}
 ${form.flash ? `<div class="card ok">${escapeHtml(form.flash)}</div>` : ''}
-<p class="dim">Máy CaramOS 1.7 (từ bản 1.7.0.3) hỏi trang này mỗi ngày một lần, và hỏi lại ngay trước khi hiện lời mời hay bắt đầu nâng cấp. Không có dòng nào là đang tắt: máy không xem gì, không ai thấy lời mời. Khác với tỷ lệ phát hành, ở đây trống là tắt.</p>`;
+<p class="dim">Máy CaramOS 1.7 (từ bản 1.x có lời mời lên CaramOS 2) hỏi trang này mỗi ngày một lần, và hỏi lại ngay trước khi hiện lời mời hay bắt đầu nâng cấp. Không có dòng nào là đang tắt: máy không xem gì, không ai thấy lời mời. Khác với tỷ lệ phát hành, ở đây trống là tắt.</p>`;
   if (offer.failed) {
     return `<section id="nang-cap">
 ${head}<div class="card errors">Không đọc được lời mời từ cơ sở dữ liệu. Lúc này máy hỏi chỉ nhận được lỗi, và máy coi lỗi là đang tắt: không ai thấy lời mời.</div>
@@ -424,7 +424,7 @@ ${id ? `<input type="hidden" name="id" value="${id}">` : ''}
 <div class="two"><div><label for="editions">Bản</label><select id="editions" name="editions">${EDITIONS.map((e) => option(e, EDITION_LABEL[e], row.editions || 'all')).join('')}</select></div>
 <div><label for="condition">Điều kiện</label><select id="condition" name="condition">${CONDITIONS.map((c) => option(c, CONDITION_LABEL[c], row.condition || 'all')).join('')}</select></div></div>
 <div class="two"><div><label for="line">Dòng CaramOS <small>(điền sẵn giới hạn phiên bản; máy nào cũng hiểu)</small></label><select id="line" name="line">${Object.keys(LINES).map((l) => option(l, LINE_LABEL[l], 'all')).join('')}</select></div>
-<div><label for="audience">Nhóm máy của CaramOS 2 <small>(máy cũ hơn 1.7.0.3 không nhận thông báo có nhóm)</small></label><select id="audience" name="audience">${AUDIENCES.map((a) => option(a, AUDIENCE_LABEL[a], row.audience || '')).join('')}</select></div></div>
+<div><label for="audience">Nhóm máy của CaramOS 2 <small>(máy chưa có bản 1.x có lời mời thì không nhận thông báo có nhóm)</small></label><select id="audience" name="audience">${AUDIENCES.map((a) => option(a, AUDIENCE_LABEL[a], row.audience || '')).join('')}</select></div></div>
 <div class="two"><div><label for="min_version">Phiên bản từ <small>(ví dụ 1.0.12; trống: không giới hạn)</small></label><input type="text" id="min_version" name="min_version" value="${value('min_version')}" placeholder="1.0.1"></div>
 <div><label for="max_version">Phiên bản đến <small>(trống: không giới hạn)</small></label><input type="text" id="max_version" name="max_version" value="${value('max_version')}" placeholder="1.5.1"></div></div>
 <h2>Liên kết <small class="dim">(không bắt buộc, chỉ trang trên vietnamlinuxfamily.net)</small></h2>

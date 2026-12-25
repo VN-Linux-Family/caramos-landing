@@ -2,7 +2,7 @@
 // the upgrade: the daily look first, then volunteers (a lab, the test computer), then 5, 25 and 100 % of the computers
 // whose look found nothing that stops.
 //
-// From caramos-ota 1.7.0.3 on, a computer asks once a day, and again right before it shows the offer or starts:
+// From the caramos-ota of 1.x that carries the offer on (not 1.7.0.3), a computer asks once a day, and again right before it shows the offer or starts:
 //   GET /api/upgrade-offer?to=2  ->  200 {"schema": 1, "to": "2", "look": false, "volunteers": false, "percent": 0}
 //   look        true: run the daily look and send its codes in the daily count ("up", server/active.js)
 //   volunteers  true: a computer whose owner has asked for the offer on that computer sees it
