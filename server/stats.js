@@ -165,6 +165,7 @@ export const UP = {
   'file-system': 'Thư mục hệ thống trên phân vùng không chạy thử được',
   cgroup1: 'Khởi động theo kiểu cũ (cgroup v1)',
   'veyon-lab': 'Thuộc phòng máy dùng Veyon',
+  'veyon-pupil': 'Máy học sinh trong phòng máy dùng Veyon',
   'epoptes-lab': 'Thuộc phòng máy dùng Epoptes',
   'veyon-old': 'Còn giữ Veyon 4.7',
   home: 'Một tài khoản có điều cần xem trước',
@@ -247,6 +248,7 @@ export const UPGRADE = {
   'mint-older': 'Từ chối: Linux Mint cũ hơn 22.3',
   base: 'Từ chối: hệ thống bên dưới không phải Linux Mint 22.3',
   'went-back': 'Đã quay về CaramOS 1.7',
+  'return-failed': 'Quay về CaramOS 1.7 không được, máy vẫn ở CaramOS 2',
   other: 'Mã khác',
 };
 const SERIES = { noble: 'Ubuntu 24.04 (noble)', resolute: 'Ubuntu 26.04 (resolute)', other: 'Bản Ubuntu khác', '': 'Chưa báo (bản chưa có lời mời)' };

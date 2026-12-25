@@ -34,7 +34,17 @@ Do not switch the computer off while it upgrades. After a power cut it carries o
 
 When you log in to CaramOS 2 for the first time, it tells you that it is done and what is new. Your accounts, passwords, settings and the apps you installed are still there.
 
-**School labs.** A lab that runs Veyon 4.11 can move one computer at a time: meanwhile the computers on CaramOS 2 and those still on CaramOS 1.7 work together in one lab. Student computers get no invitation. A lab that still runs Veyon 4.7 or Epoptes moves to Veyon 4.11 first, on CaramOS 1.7 (see [section 2](#section-2)).
+**School labs.** Computers on CaramOS 2 and on CaramOS 1.7 work together in one Veyon 4.11 lab, so a lab moves one computer at a time, and it does not matter whether the teacher's computer goes first or last. First, every computer of the lab needs “Veyon 4.11 (bản mới)” from App Center. A lab that still runs Veyon 4.7 or Epoptes moves to Veyon 4.11 first, on CaramOS 1.7 (see [section 2](#section-2)).
+
+A lab computer is invited only once it has been put on the list, never in the general turns. A student computer is never invited by itself: whoever has its administrator password upgrades the students' computers one by one, best outside lessons, with three commands in a Terminal:
+
+```bash
+sudo caramos-ota --upgrade-offer on
+sudo caramos-ota --get-upgrade
+caramos-upgrade --window
+```
+
+The first puts the computer on the list, the second installs the upgrade program (skip it if it is there already), the last opens the upgrade window, which asks for the administrator password. To do it all in the Terminal, use `sudo caramos-upgrade --upgrade` instead of the last one. Students cannot do it themselves: every command needs the administrator password. A student computer that nobody upgrades stays on CaramOS 1.7, and the lab keeps working as before.
 
 ## 2. What stops an upgrade
 
@@ -54,6 +64,7 @@ The computer always gives the reason in one sentence. Some you can fix yourself;
 | An outside software source has nothing for CaramOS 2 yet | The source is switched off during the upgrade; switch it back on when it has a new version. If apps from that source cannot be kept on CaramOS 2, the computer names them, and you choose between removing them and waiting. |
 | Upgrading now would remove apps in use | The computer names them. Remove them if you no longer need them and try again, or wait until they have a version for CaramOS 2. |
 | An installation of software was left unfinished | The computer names the packages and gives the command that finishes it. Run it and try again. |
+| A student computer of a lab with Veyon | This does not stop it. A student computer is never invited by itself; whoever has the administrator password upgrades it as in [section 1](#section-1), otherwise it stays on CaramOS 1.7. |
 | The computer holds Veyon 4.7 (the old version) | CaramOS 2 cannot install it. Open App Center and install “Veyon 4.11 (bản mới)”: the room's name, its code and the paired computers stay. Teach a few lessons with it, then try again. |
 | The lab uses Epoptes | CaramOS 2 no longer has Epoptes. The whole lab moves to Veyon first, on CaramOS 1.7: on the teacher's computer, open Computer Lab, choose “Stop being the teacher's computer” and set it up again with Veyon; on each student's computer, open Computer Lab and choose “Pair again”. |
 | The computer starts with the old control groups (cgroup v1) | CaramOS 2 cannot run that way. The computer names the setting to take out of /etc/default/grub. Take it out, run `sudo update-grub`, restart and try again. |
@@ -68,7 +79,7 @@ Computers that use VirtualBox, or a screen connected over USB (DisplayLink), can
 
 The way back is kept for 30 days after the upgrade. Going back puts the system back exactly as it was before, in about 10 to 30 minutes. The documents in your home folder (including those made after the upgrade), accounts, passwords and Wi-Fi stay. Apps, printers and computer-wide settings added after the upgrade do not come back: the computer keeps them aside for 30 days, so write to us if you need something from them.
 
-- **The computer works:** open the Update Center, click **Go back to CaramOS 1.7**, confirm, and let the computer restart.
+- **The computer works:** open the Update Center, click **View** next to **Go back to CaramOS 1.7**, then **Go back to CaramOS 1.7…** in the window that opens, confirm, and let the computer restart.
 - **CaramOS 2 does not start:** in the list shown when the computer starts, choose **Back to CaramOS 1.7**.
 - **The upgrade did not finish after three starts:** on the start-up screen, press **2** to go back to CaramOS 1.7.
 
@@ -78,7 +89,7 @@ The way back is a Timeshift snapshot if you had set up Timeshift, otherwise a co
 
 Linux Mint's own upgrade tool does not know about the parts of CaramOS. A computer moved with it usually loses Vietnamese typing and much of CaramOS. Since 1.7.0.2, CaramOS blocks that tool, but a computer that ran it before is still affected.
 
-On such a computer the Update Center says that it needs a repair before CaramOS 2. Please do not run any more upgrade commands, and click **Ask for help** so that we can help you.
+On such a computer the Update Center says that CaramOS does not update there any more. Please do not run any more upgrade commands. To get CaramOS back, open Timeshift and restore a snapshot from before the upgrade. If there is none, open **Feedback & Help** and write to us.
 
 ## 5. Installing CaramOS 2 instead of upgrading
 

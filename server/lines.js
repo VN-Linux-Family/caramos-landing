@@ -5,8 +5,9 @@
 //
 // THE SWITCH. `version: null` keeps the line closed: /tai/1.7/<edition> answers 404, and no page names it. On the day
 // of CaramOS 2.0 (plan-m27/site-report.md, "Ngày phát hành 2.0"): VERSION becomes '2.0.0' in server/release.js and the
-// version of 1.7 that people should install stands here, e.g. '1.7.0.3'. Its ISO must be on SourceForge; R2 keeps it
-// only while tools/release/r2_keep.py of CaramOS is told about /tai/1.7/<edition> too.
+// version of 1.7 that people should install stands here, e.g. '1.7.0.3'. Its ISO must be on SourceForge; R2 keeps
+// only the highest ISO of 1.x (tools/release/r2_keep.py of CaramOS), so the version here is that one, or /tai/1.7 goes to
+// SourceForge.
 import { VERSION } from './release.js';
 
 export const KEPT = {

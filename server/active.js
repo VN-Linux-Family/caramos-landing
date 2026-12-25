@@ -47,7 +47,7 @@ const SERIES_WORD = /^[a-z]{1,16}$/;
 // caramos_ota/upgrade_look.py (the codes it sends), caramos_upgrade/texts.py PROBLEMS (checks.py, packages.py, room.py,
 // stages.py) and REFUSALS (support.py), and "up-byhand" of caramos-ota. Some of them only tell (finding.NOTES); which
 // ones stop may change from one caramos-upgrade to the next ("veyon-lab" stops in d643fdf52 and becomes a note once a lab
-// on Veyon 4.11 may move one computer at a time), so the site stores and counts them alike and judges none.
+// on Veyon 4.11 may move one computer at a time; veyon-pupil is a note), so the site stores and counts them alike and judges none.
 export const UPS = new Set([
   // caramos_ota/upgrade_look.py
   'handover', 'edition', 'live', 'file-system', 'cgroup1', 'veyon-lab', 'epoptes-lab', 'home', 'efi', 'dpkg-broken',
@@ -59,7 +59,10 @@ export const UPS = new Set([
   // caramos_upgrade/texts.py REFUSALS, the rest
   'arch', 'not-caramos', 'done', 'byhand', 'converting', 'mint-older', 'base',
   // caramos-ota: Linux Mint's own tool moved the computer
-  'up-byhand']);
+  'up-byhand',
+  // caramos-upgrade of code-2.0-up3-u (27c58c4c3): a student computer of a Veyon lab, which goes up only when its
+  // administrator starts it; a note. Its 1.x look sends nothing for a lab on Veyon 4.11 and veyon-old for one on 4.7.
+  'veyon-pupil']);
 const MAX_UPS = 16;
 // A code of the look or of an upgrade's end: like a wait code, digits allowed (nvidia470, cgroup1).
 const CODE = /^[a-z][a-z0-9-]{0,31}$/;
@@ -69,7 +72,9 @@ const CODE = /^[a-z][a-z0-9-]{0,31}$/;
 export const UPGRADES = new Set(['upgraded', 'armed', 'disarmed', 'half', 'changed', 'damaged', 'weak', 'room', 'interrupted',
   'other-update', 'closed', 'no-way-back', 'snapshot-failed', 'problems', 'rehearsal', 'other-offer', 'stopped', 'busy',
   'internal', 'dpkg-broken', 'fetch-metered', 'fetch-offline', 'fetch-room', 'fetch-renewed', 'fetch-damaged', 'fetch-failed',
-  'arch', 'not-caramos', 'done', 'byhand', 'converting', 'handover', 'edition', 'mint-older', 'base', 'went-back']);
+  'arch', 'not-caramos', 'done', 'byhand', 'converting', 'handover', 'edition', 'mint-older', 'base', 'went-back',
+  // back.py of caramos-upgrade: the way back failed before it changed anything, so the computer is still on 2.x.
+  'return-failed']);
 
 // "YYYY-MM-DD" of a moment in UTC, the day the computer's id is made for.
 export function utcDay(now = new Date()) {

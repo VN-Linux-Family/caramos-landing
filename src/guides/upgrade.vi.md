@@ -34,7 +34,17 @@ Trong lúc máy nâng cấp, đừng tắt máy. Nếu mất điện, lần bậ
 
 Sau khi lên CaramOS 2, lần đăng nhập đầu tiên máy cho biết đã xong và có gì mới. Tài khoản, mật khẩu, cài đặt và phần mềm bạn đã cài vẫn còn.
 
-**Phòng máy.** Phòng máy dùng Veyon 4.11 thì lên từng máy một được: trong lúc đó máy đã lên CaramOS 2 và máy còn CaramOS 1.7 vẫn dùng chung một phòng. Lời mời không hiện ở máy học sinh. Phòng máy còn dùng Veyon 4.7 hay Epoptes thì phải chuyển sang Veyon 4.11 trước, ngay trên CaramOS 1.7 (xem [mục 2](#muc-2)).
+**Phòng máy.** Máy CaramOS 2 và máy CaramOS 1.7 dùng chung một phòng Veyon 4.11 được, nên phòng máy lên từng máy một, và máy giáo viên lên trước hay sau cũng được. Trước hết mọi máy trong phòng cần “Veyon 4.11 (bản mới)” từ App Center. Phòng còn dùng Veyon 4.7 hay Epoptes thì chuyển sang Veyon 4.11 trước, ngay trên CaramOS 1.7 (xem [mục 2](#muc-2)).
+
+Máy trong phòng máy chỉ được mời khi đã được ghi tên, không bao giờ theo lượt chung. Máy học sinh không bao giờ tự nhận lời mời: người có mật khẩu quản trị của máy đó nâng từng máy một, nên làm ngoài giờ học, bằng ba lệnh trong Terminal:
+
+```bash
+sudo caramos-ota --upgrade-offer on
+sudo caramos-ota --get-upgrade
+caramos-upgrade --window
+```
+
+Lệnh đầu ghi tên máy vào danh sách, lệnh thứ hai cài chương trình nâng cấp (máy đã có thì bỏ qua), lệnh cuối mở cửa sổ nâng cấp và hỏi mật khẩu quản trị. Muốn làm hẳn trong Terminal thì thay lệnh cuối bằng `sudo caramos-upgrade --upgrade`. Học sinh không tự nâng được, vì lệnh nào cũng cần mật khẩu quản trị. Máy học sinh không ai nâng thì cứ ở CaramOS 1.7, và cả phòng vẫn học như thường.
 
 ## 2. Những điều làm máy chưa nâng được
 
@@ -54,6 +64,7 @@ Máy luôn báo lý do bằng một câu. Có lý do bạn tự sửa được, 
 | Kho phần mềm ngoài chưa có bản cho CaramOS 2 | Kho đó sẽ tạm tắt trong lúc nâng, bạn bật lại khi kho có bản mới. Nếu có phần mềm từ kho đó mà CaramOS 2 không giữ được, máy nêu tên để bạn chọn gỡ đi hoặc chờ. |
 | Nâng lúc này thì mất phần mềm đang dùng | Máy nêu tên phần mềm. Không cần nữa thì gỡ đi rồi thử lại, còn cần thì chờ phần mềm đó ra bản cho CaramOS 2. |
 | Có lần cài phần mềm còn dở | Máy nêu tên gói và dòng lệnh để cài nốt. Bạn chạy lệnh đó rồi thử lại. |
+| Máy học sinh trong phòng máy dùng Veyon | Không cản. Máy học sinh không tự nhận lời mời; người có mật khẩu quản trị nâng từng máy theo [mục 1](#muc-1), không thì máy ở lại CaramOS 1.7. |
 | Máy giữ Veyon 4.7 (bản cũ) | CaramOS 2 không cài được bản này. Mở App Center và cài “Veyon 4.11 (bản mới)”: tên phòng, mã phòng và các máy đã ghép nối vẫn giữ nguyên. Dạy thử vài buổi thấy ổn thì thử lại. |
 | Phòng máy dùng Epoptes | CaramOS 2 không còn Epoptes. Cả phòng chuyển sang Veyon trước, ngay trên CaramOS 1.7: trên máy giáo viên, mở Phòng máy, chọn “Thôi làm máy giáo viên” rồi thiết lập lại với Veyon; trên từng máy học sinh, mở Phòng máy và chọn “Ghép nối lại”. |
 | Máy khởi động theo kiểu cũ (cgroup v1) | CaramOS 2 không chạy được kiểu này. Máy ghi tên cài đặt cần bỏ trong file /etc/default/grub. Bạn bỏ nó, chạy `sudo update-grub`, khởi động lại rồi thử lại. |
@@ -68,7 +79,7 @@ Máy dùng VirtualBox hay màn hình cắm qua cổng USB (DisplayLink) tạm th
 
 Máy giữ đường quay về trong 30 ngày sau khi nâng cấp. Quay về thì hệ thống trở lại đúng như lúc trước khi nâng, mất khoảng 10 đến 30 phút. Tài liệu trong thư mục cá nhân (kể cả file bạn tạo sau khi nâng), tài khoản, mật khẩu và Wi-Fi vẫn còn. Ứng dụng, máy in và cài đặt chung của máy mà bạn thêm sau khi nâng thì không mang về: máy cất riêng chúng trong 30 ngày, cần lấy lại gì thì nhắn cho bọn mình.
 
-- **Máy vẫn dùng được:** mở Trung tâm cập nhật, bấm **Về lại CaramOS 1.7**, xác nhận, rồi để máy khởi động lại.
+- **Máy vẫn dùng được:** mở Trung tâm cập nhật, ở dòng **Quay về CaramOS 1.7** bấm **Xem**, rồi bấm **Về lại CaramOS 1.7**, xác nhận và để máy khởi động lại.
 - **CaramOS 2 không khởi động được:** trong danh sách lúc bật máy, chọn **Quay về CaramOS 1.7**.
 - **Máy nâng chưa xong sau ba lần bật:** trên màn hình lúc khởi động, nhấn phím **2** để quay về CaramOS 1.7.
 
@@ -78,7 +89,7 @@ Máy giữ đường quay về trong 30 ngày sau khi nâng cấp. Quay về th�
 
 Công cụ nâng cấp riêng của Linux Mint không biết các phần của CaramOS. Máy lên bằng công cụ đó thường mất bộ gõ tiếng Việt và nhiều phần của CaramOS. Từ bản 1.7.0.2, CaramOS chặn công cụ này, nhưng máy đã chạy nó từ trước thì vẫn bị ảnh hưởng.
 
-Trên máy như vậy, Trung tâm cập nhật ghi rằng máy cần sửa để lên CaramOS 2. Bạn đừng chạy thêm lệnh nâng cấp nào, và bấm **Nhờ giúp đỡ** để bọn mình hỗ trợ.
+Trên máy như vậy, Trung tâm cập nhật báo máy không lên bản CaramOS mới nữa. Bạn đừng chạy thêm lệnh nâng cấp nào. Muốn dùng lại CaramOS như trước, bạn mở Timeshift và khôi phục bản sao lưu có từ trước lúc nâng cấp. Không có bản sao lưu nào thì bạn mở **Góp ý & hỗ trợ** và nhắn cho bọn mình.
 
 ## 5. Cài mới CaramOS 2 thay vì nâng cấp
 

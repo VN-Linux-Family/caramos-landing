@@ -43,15 +43,16 @@ test('no date is promised, and nothing is said that the owner has not decided', 
 // What the page says is what caramos-upgrade does (d643fdf52): 30 days for the way back, which it then deletes by
 // itself (wayback.tidy); half an hour to over an hour for the real upgrade (pages.py "time"); the questions after three
 // starts (offline.py, keys 1 and 2); the boot entry "Quay về CaramOS 1.7" (data/42_caramos_before). A lab on Veyon 4.11
-// goes one computer at a time (batch 3, C-4 a); Veyon 4.7 and Epoptes are refused with their way out.
+// goes one computer at a time (batch 3, C-4 a), a student's computer only by its administrator, with the commands of
+// caramos-upgrade's README (code-2.0-up3-u 27c58c4c3); Veyon 4.7 and Epoptes are refused with their way out.
 test('the page says what the program does, and nothing it does not', () => {
   const vi = read('src/guides/upgrade.vi.md');
   const en = read('src/guides/upgrade.en.md');
   for (const [text, says] of [[vi, ['30 ngày', 'từ nửa tiếng tới hơn một tiếng', 'nhấn **1**', 'nhấn **2**', 'Quay về CaramOS 1.7',
-    'Veyon 4.11 thì lên từng máy một được', 'Veyon 4.7', 'Epoptes', 'Lời mời không hiện ở máy học sinh', 'máy tự xóa bản sao',
+    'phòng máy lên từng máy một', 'máy giáo viên lên trước hay sau cũng được', 'Veyon 4.7', 'Epoptes', 'Máy học sinh không bao giờ tự nhận lời mời', 'sudo caramos-ota --upgrade-offer on', 'sudo caramos-ota --get-upgrade', 'caramos-upgrade --window', 'cứ ở CaramOS 1.7, và cả phòng vẫn học như thường', 'máy tự xóa bản sao',
     '2,6 GB', '3,1 GB', 'Chưa có chỗ cất bản sao hệ thống', 'VirtualBox']],
   [en, ['30 days', 'from half an hour to over an hour', 'press **1**', 'press **2**', 'Back to CaramOS 1.7',
-    'Veyon 4.11 can move one computer at a time', 'Veyon 4.7', 'Epoptes', 'Student computers get no invitation',
+    'a lab moves one computer at a time', 'teacher\'s computer goes first or last', 'Veyon 4.7', 'Epoptes', 'A student computer is never invited by itself', 'sudo caramos-ota --upgrade-offer on', 'sudo caramos-ota --get-upgrade', 'caramos-upgrade --window', 'stays on CaramOS 1.7, and the lab keeps working',
     'the computer deletes it', '2.6 GB', '3.1 GB', 'No room for the copy of the system', 'VirtualBox']]]) {
     for (const words of says) assert.ok(text.includes(words), words);
   }
