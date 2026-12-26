@@ -1,0 +1,3557 @@
+{
+ "version": "1.4.5",
+ "groups": {
+  "familiar": {
+   "vi": [
+    "zalo-full",
+    "google-chrome",
+    "coccoc",
+    "telegram",
+    "zoom",
+    "teams",
+    "onlyoffice",
+    "wps-office",
+    "chitup-office",
+    "libreoffice",
+    "gimp",
+    "vlc",
+    "spotify",
+    "obs-studio",
+    "discord",
+    "line",
+    "chatgpt",
+    "vscode",
+    "geogebra",
+    "gcompris",
+    "turbowarp",
+    "notion",
+    "dropbox",
+    "teamviewer"
+   ],
+   "en": [
+    "google-chrome",
+    "firefox",
+    "telegram",
+    "discord",
+    "signal",
+    "slack",
+    "zoom",
+    "teams",
+    "onlyoffice",
+    "libreoffice",
+    "thunderbird",
+    "obsidian",
+    "gimp",
+    "inkscape",
+    "kdenlive",
+    "obs-studio",
+    "vlc",
+    "spotify",
+    "vscode",
+    "zed",
+    "chatgpt",
+    "claude-desktop",
+    "dropbox",
+    "teamviewer"
+   ]
+  },
+  "office": [
+   "onlyoffice",
+   "wps-office",
+   "chitup-office",
+   "libreoffice",
+   "ms-fonts",
+   "notion",
+   "obsidian",
+   "affine",
+   "clickup",
+   "drawio",
+   "thunderbird"
+  ],
+  "browser": [
+   "google-chrome",
+   "coccoc",
+   "microsoft-edge",
+   "brave",
+   "firefox"
+  ],
+  "chat": [
+   "zalo-full",
+   "telegram",
+   "zoom",
+   "teams",
+   "line",
+   "discord",
+   "slack",
+   "signal",
+   "element",
+   "mattermost",
+   "rocketchat",
+   "wechat",
+   "webex"
+  ],
+  "education": [
+   "gcompris",
+   "turbowarp",
+   "geogebra",
+   "tuxpaint",
+   "kolourpaint",
+   "ktouch",
+   "klavaro",
+   "tuxtype",
+   "minimouse",
+   "klickety",
+   "thecolor",
+   "polypad-tangram",
+   "kturtle",
+   "thonny",
+   "stellarium",
+   "leocad",
+   "exelearning",
+   "veyon-4-11",
+   "veyon-4-7"
+  ],
+  "media": [
+   "vlc",
+   "spotify",
+   "obs-studio",
+   "kdenlive",
+   "gimp",
+   "inkscape",
+   "vibe"
+  ],
+  "ai": [
+   "chatgpt",
+   "claude-desktop",
+   "lm-studio",
+   "anythingllm",
+   "ollama",
+   "cherry-studio",
+   "chatbox",
+   "open-webui",
+   "msty-studio",
+   "pinokio",
+   "stability-matrix"
+  ],
+  "dev": [
+   "vscode",
+   "zed",
+   "cursor",
+   "devin-desktop",
+   "kiro",
+   "antigravity-ide",
+   "android-studio",
+   "sublime-text",
+   "sublime-merge",
+   "gitkraken",
+   "warp",
+   "claude-code",
+   "codex",
+   "copilot-cli",
+   "antigravity-cli",
+   "devin-cli",
+   "kilo",
+   "cline",
+   "goose",
+   "crush",
+   "opencode",
+   "opencode-desktop",
+   "docker",
+   "postman",
+   "hoppscotch",
+   "insomnia",
+   "tabby",
+   "termius",
+   "dbeaver",
+   "beekeeper-studio",
+   "pgadmin4",
+   "mongodb-compass",
+   "heidisql",
+   "navicat-premium-lite",
+   "tableplus"
+  ],
+  "tools": [
+   "teamviewer",
+   "anydesk",
+   "rustdesk",
+   "remmina",
+   "dropbox",
+   "mega",
+   "seafile",
+   "onedrive",
+   "ventoy",
+   "waydroid",
+   "openconnect",
+   "chinese-input"
+  ],
+  "work": [
+   "caramos-business",
+   "caramos-ky-so",
+   "ky-so-da-nang",
+   "vgca-xeonline"
+  ]
+ },
+ "apps": {
+  "onlyoffice": {
+   "icon": "onlyoffice-1b933bad.webp",
+   "size": 1300,
+   "source": "flathub",
+   "vi": {
+    "name": "ONLYOFFICE",
+    "line": "Văn bản, bảng tính, trình chiếu theo kiểu tab",
+    "pros": [
+     "Mở và lưu .docx, .xlsx, .pptx giữ định dạng rất tốt",
+     "Giao diện ribbon quen thuộc như Microsoft Office"
+    ],
+    "cons": [
+     "Tốn dung lượng và RAM hơn",
+     "Macro VBA của Excel chạy hạn chế"
+    ]
+   },
+   "en": {
+    "name": "ONLYOFFICE",
+    "line": "Documents, spreadsheets and slides in tabs",
+    "pros": [
+     "Keeps .docx, .xlsx and .pptx formatting very well",
+     "Familiar ribbon interface like Microsoft Office"
+    ],
+    "cons": [
+     "Uses more disk space and memory",
+     "Limited support for Excel VBA macros"
+    ]
+   }
+  },
+  "wps-office": {
+   "icon": "wps-office-7bf09e9a.webp",
+   "size": 1100,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "WPS Office",
+    "line": "Bộ văn phòng gọn nhẹ, giống Microsoft Office",
+    "pros": [
+     "Giao diện gần giống Microsoft Office nhất",
+     "Nhẹ, mở nhanh trên máy cấu hình thấp"
+    ],
+    "cons": [
+     "Mã nguồn đóng",
+     "Bản dành cho Linux không tự cập nhật"
+    ]
+   },
+   "en": {
+    "name": "WPS Office",
+    "line": "Lightweight suite that looks like Microsoft Office",
+    "pros": [
+     "Closest look to Microsoft Office",
+     "Light and quick on low-end machines"
+    ],
+    "cons": [
+     "Closed source",
+     "The Linux build does not update itself"
+    ]
+   }
+  },
+  "chitup-office": {
+   "icon": "chitup-office-e9259dbe.webp",
+   "size": 180,
+   "source": "vendor-appimage",
+   "vi": {
+    "name": "CHITUP Office",
+    "line": "Bộ văn phòng của người Việt: văn bản, bảng tính, trình chiếu và PDF",
+    "pros": [
+     "Của người Việt làm, chạy không cần mạng, không cần tài khoản",
+     "Văn bản, bảng tính, trình chiếu và PDF trong một ứng dụng"
+    ],
+    "cons": [
+     "Còn mới: bản cho Linux 0.8.0 ra ngày 27/11/2026",
+     "Mã nguồn đóng; mỗi máy kích hoạt miễn phí cho cá nhân"
+    ]
+   },
+   "en": {
+    "name": "CHITUP Office",
+    "line": "An office suite made in Vietnam: documents, spreadsheets, slides and PDF",
+    "pros": [
+     "Made in Vietnam, works offline, no account needed",
+     "Documents, spreadsheets, slides and PDF in one app"
+    ],
+    "cons": [
+     "New: the Linux version 0.8.0 came out on 27/11/2026",
+     "Closed source; free activation for personal use, per computer"
+    ]
+   }
+  },
+  "libreoffice": {
+   "icon": "libreoffice-929cfa76.webp",
+   "size": 800,
+   "source": "flathub",
+   "vi": {
+    "name": "LibreOffice",
+    "line": "Bộ văn phòng mã nguồn mở đầy đủ nhất",
+    "pros": [
+     "Đủ Writer, Calc, Impress, Draw, Base, Math",
+     "Kiểm tra chính tả tiếng Việt"
+    ],
+    "cons": [
+     "Giao diện khác Microsoft Office",
+     "File .docx phức tạp có thể lệch định dạng"
+    ]
+   },
+   "en": {
+    "name": "LibreOffice",
+    "line": "The most complete open source office suite",
+    "pros": [
+     "Writer, Calc, Impress, Draw, Base and Math",
+     "Vietnamese spell checking"
+    ],
+    "cons": [
+     "Looks different from Microsoft Office",
+     "Complex .docx files can lose some layout"
+    ]
+   }
+  },
+  "ms-fonts": {
+   "icon": "ms-fonts-4b6a661e.webp",
+   "size": 10,
+   "source": "ubuntu",
+   "vi": {
+    "name": "Microsoft Core Fonts",
+    "line": "Times New Roman, Arial, Verdana...",
+    "pros": [
+     "File Word, Excel gửi từ Windows hiển thị đúng phông",
+     "Dùng cho mọi bộ văn phòng và trình duyệt"
+    ],
+    "cons": [
+     "Không có Calibri, Cambria (phông của Office mới)"
+    ]
+   },
+   "en": {
+    "name": "Microsoft Core Fonts",
+    "line": "Times New Roman, Arial, Verdana...",
+    "pros": [
+     "Word and Excel files from Windows show the right fonts",
+     "Works for every office suite and browser"
+    ],
+    "cons": [
+     "Does not include Calibri or Cambria (newer Office fonts)"
+    ]
+   }
+  },
+  "notion": {
+   "icon": "notion-1407ff44.webp",
+   "size": 390,
+   "source": "vendor-flatpak",
+   "vi": {
+    "name": "Notion",
+    "line": "Ghi chú, tài liệu và quản lý công việc cho cá nhân và nhóm",
+    "pros": [
+     "Ghi chú, wiki, bảng công việc ở một chỗ, đồng bộ với điện thoại và trình duyệt",
+     "Bản chính thức của Notion, từ kho Flatpak riêng của Notion, không phải Flathub"
+    ],
+    "cons": [
+     "Dữ liệu nằm trên máy chủ của Notion: cần mạng và tài khoản",
+     "Bản cho Linux mới ra (7.46.0, cuối tháng 11/2026), trang tải của Notion chưa nhắc tới"
+    ]
+   },
+   "en": {
+    "name": "Notion",
+    "line": "Notes, documents and task boards for you and your team",
+    "pros": [
+     "Notes, wikis and task boards in one place, in sync with your phone and browser",
+     "Notion's own app, from Notion's own Flatpak repository, not Flathub"
+    ],
+    "cons": [
+     "Your data is on Notion's servers: needs the internet and an account",
+     "The Linux app is new (7.46.0, end of November 2026) and Notion's download page does not mention it yet"
+    ]
+   }
+  },
+  "obsidian": {
+   "icon": "obsidian-c2aa3def.webp",
+   "size": 670,
+   "source": "flathub",
+   "vi": {
+    "name": "Obsidian",
+    "line": "Ghi chú cá nhân, lưu thành tệp trên máy",
+    "pros": [
+     "Ghi chú lưu thành tệp trên máy, dùng được cả khi không có mạng",
+     "Liên kết các ghi chú với nhau, tìm lại nhanh"
+    ],
+    "cons": [
+     "Mã nguồn đóng",
+     "Đồng bộ giữa các máy phải trả phí hoặc tự cài"
+    ]
+   },
+   "en": {
+    "name": "Obsidian",
+    "line": "Personal notes, kept as files on your computer",
+    "pros": [
+     "Notes are plain files on your computer and work offline",
+     "Links notes together and finds them quickly"
+    ],
+    "cons": [
+     "Closed source",
+     "Sync between devices is paid or self-hosted"
+    ]
+   }
+  },
+  "affine": {
+   "icon": "affine-1c00f405.webp",
+   "size": 430,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "AFFiNE",
+    "line": "Ghi chú, tài liệu và bảng trắng trong một app, dữ liệu lưu trên máy",
+    "pros": [
+     "Viết tài liệu, vẽ bảng trắng và lập bảng dữ liệu ở một chỗ, giống Notion kết hợp Miro",
+     "Dùng không cần tài khoản: dữ liệu lưu trên máy, không giới hạn"
+    ],
+    "cons": [
+     "Đồng bộ và làm việc chung cần tài khoản AFFiNE: miễn phí 10 GB và 3 người mỗi không gian; gói Pro khoảng 6,75 USD/tháng, Team 10 USD/người/tháng; trợ lý AI trong app phải trả thêm",
+     "Không có tiếng Việt"
+    ]
+   },
+   "en": {
+    "name": "AFFiNE",
+    "line": "Notes, documents and whiteboards in one app, with your data on your computer",
+    "pros": [
+     "Documents, whiteboards and tables in one place, like Notion and Miro together",
+     "No account needed: your data stays on your computer, without limits"
+    ],
+    "cons": [
+     "Sync and teamwork need an AFFiNE account: free for 10 GB and 3 people per workspace; Pro is about 6.75 USD a month, Team 10 USD per person a month; the AI assistant inside costs extra",
+     "No Vietnamese translation"
+    ]
+   }
+  },
+  "clickup": {
+   "icon": "clickup-352696e1.webp",
+   "size": 170,
+   "source": "vendor-appimage",
+   "vi": {
+    "name": "ClickUp",
+    "line": "Quản lý công việc và dự án của nhóm",
+    "pros": [
+     "Giao việc, theo dõi tiến độ, bảng Kanban, lịch, tài liệu và trò chuyện nhóm trong một app",
+     "Gói miễn phí không giới hạn số người và số việc"
+    ],
+    "cons": [
+     "Phải có tài khoản ClickUp; dữ liệu nằm trên máy chủ của ClickUp, cần mạng",
+     "Gói miễn phí chỉ có 60 MB cho tệp đính kèm và giới hạn nhiều tính năng; gói trả phí từ khoảng 9 USD/người/tháng (trả theo năm)"
+    ]
+   },
+   "en": {
+    "name": "ClickUp",
+    "line": "Tasks and projects for your team",
+    "pros": [
+     "Assign tasks, follow progress, Kanban boards, calendars, docs and team chat in one app",
+     "The free plan has no limit on people or tasks"
+    ],
+    "cons": [
+     "Needs a ClickUp account; your data is on ClickUp's servers, so it needs the internet",
+     "The free plan has only 60 MB for attachments and limits many features; paid plans start at about 9 USD per person a month (paid yearly)"
+    ]
+   }
+  },
+  "drawio": {
+   "icon": "drawio-2c8ad24c.webp",
+   "size": 370,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "draw.io",
+    "line": "Vẽ sơ đồ, lưu đồ, sơ đồ mạng và tổ chức, không cần mạng",
+    "pros": [
+     "Vẽ được gần như mọi loại sơ đồ: lưu đồ, sơ đồ mạng, tổ chức, UML, mặt bằng",
+     "Dùng không cần tài khoản, sơ đồ lưu thành tệp trên máy; mở được tệp .vsdx của Visio"
+    ],
+    "cons": [
+     "Khoảng 370 MB sau khi cài, nặng hơn một app vẽ sơ đồ thông thường",
+     "Không làm việc chung theo thời gian thực như bản web"
+    ]
+   },
+   "en": {
+    "name": "draw.io",
+    "line": "Draw diagrams, flowcharts, network and org charts, offline",
+    "pros": [
+     "Draws almost any diagram: flowcharts, networks, org charts, UML, floor plans",
+     "No account needed, diagrams are files on your computer; opens Visio .vsdx files"
+    ],
+    "cons": [
+     "About 370 MB installed, heavier than you might expect for a diagram app",
+     "No real-time teamwork like the web version"
+    ]
+   }
+  },
+  "thunderbird": {
+   "icon": "thunderbird-6c031017.webp",
+   "size": 300,
+   "source": "flathub",
+   "vi": {
+    "name": "Thunderbird",
+    "line": "Đọc thư Gmail, Outlook trên máy",
+    "pros": [
+     "Gom nhiều hộp thư vào một chỗ",
+     "Có lịch và danh bạ"
+    ],
+    "cons": [
+     "Thừa nếu bạn chỉ đọc thư trên web"
+    ]
+   },
+   "en": {
+    "name": "Thunderbird",
+    "line": "Gmail and Outlook mail on your computer",
+    "pros": [
+     "Brings several mailboxes together",
+     "Calendar and contacts included"
+    ],
+    "cons": [
+     "Not needed if you only use webmail"
+    ]
+   }
+  },
+  "google-chrome": {
+   "icon": "google-chrome-c0309594.webp",
+   "size": 380,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "Google Chrome",
+    "line": "Trình duyệt phổ biến nhất của Google",
+    "pros": [
+     "Đồng bộ dấu trang, mật khẩu với tài khoản Google",
+     "Hầu hết trang web được làm cho Chrome trước"
+    ],
+    "cons": [
+     "Tốn RAM khi mở nhiều tab",
+     "Gửi nhiều dữ liệu sử dụng về Google"
+    ]
+   },
+   "en": {
+    "name": "Google Chrome",
+    "line": "Google's widely used browser",
+    "pros": [
+     "Syncs bookmarks and passwords with your Google account",
+     "Most websites target Chrome first"
+    ],
+    "cons": [
+     "Uses a lot of memory with many tabs",
+     "Sends a lot of usage data to Google"
+    ]
+   }
+  },
+  "coccoc": {
+   "icon": "coccoc-a43a82f7.webp",
+   "size": 450,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "Cốc Cốc",
+    "line": "Trình duyệt Việt Nam",
+    "pros": [
+     "Tải video, nhạc từ trang web chỉ một cú bấm",
+     "Chặn quảng cáo có sẵn"
+    ],
+    "cons": [
+     "Bản Linux còn đang thử nghiệm",
+     "Mã nguồn đóng"
+    ]
+   },
+   "en": {
+    "name": "Cốc Cốc",
+    "line": "Vietnamese web browser",
+    "pros": [
+     "Downloads video and music from web pages in one click",
+     "Built-in ad blocker"
+    ],
+    "cons": [
+     "The Linux build is still experimental",
+     "Closed source"
+    ]
+   }
+  },
+  "microsoft-edge": {
+   "icon": "microsoft-edge-4b181a33.webp",
+   "size": 520,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "Microsoft Edge",
+    "line": "Trình duyệt của Microsoft",
+    "pros": [
+     "Đồng bộ với tài khoản Microsoft, Outlook, OneDrive",
+     "Có chế độ đọc và dịch trang tích hợp"
+    ],
+    "cons": [
+     "Nhiều quảng cáo, gợi ý dịch vụ Microsoft",
+     "Mã nguồn đóng"
+    ]
+   },
+   "en": {
+    "name": "Microsoft Edge",
+    "line": "Microsoft's browser",
+    "pros": [
+     "Syncs with your Microsoft account, Outlook and OneDrive",
+     "Built-in reading mode and page translation"
+    ],
+    "cons": [
+     "Many ads and Microsoft service prompts",
+     "Closed source"
+    ]
+   }
+  },
+  "brave": {
+   "icon": "brave-c39f6919.webp",
+   "size": 420,
+   "source": "flathub",
+   "vi": {
+    "name": "Brave",
+    "line": "Trình duyệt chặn quảng cáo và theo dõi",
+    "pros": [
+     "Chặn quảng cáo, trình theo dõi ngay khi cài",
+     "Dùng được tiện ích của Chrome"
+    ],
+    "cons": [
+     "Một số trang lỗi khi bị chặn quảng cáo",
+     "Có ví tiền mã hóa, tin tài trợ bật sẵn"
+    ]
+   },
+   "en": {
+    "name": "Brave",
+    "line": "Browser that blocks ads and trackers",
+    "pros": [
+     "Blocks ads and trackers out of the box",
+     "Works with Chrome extensions"
+    ],
+    "cons": [
+     "Some sites break when ads are blocked",
+     "Crypto wallet and sponsored content are on by default"
+    ]
+   }
+  },
+  "firefox": {
+   "icon": "firefox-5b26af69.webp",
+   "size": 250,
+   "source": "caramos",
+   "vi": {
+    "name": "Firefox",
+    "line": "Trình duyệt mã nguồn mở của Mozilla",
+    "pros": [
+     "Có sẵn trong CaramOS, cập nhật cùng hệ thống",
+     "Tôn trọng quyền riêng tư"
+    ],
+    "cons": [
+     "Vài trang Việt Nam chỉ làm cho Chrome"
+    ]
+   },
+   "en": {
+    "name": "Firefox",
+    "line": "Mozilla's open source browser",
+    "pros": [
+     "Comes with CaramOS and updates with the system",
+     "Respects your privacy"
+    ],
+    "cons": [
+     "A few Vietnamese sites only target Chrome"
+    ]
+   }
+  },
+  "zalo-full": {
+   "icon": "zalo-full-fdc7ceb3.webp",
+   "size": 170,
+   "source": "community",
+   "vi": {
+    "name": "Zalo",
+    "line": "Nhắn tin, gọi thoại, gọi video",
+    "pros": [
+     "Gọi thoại, gọi video, chia sẻ màn hình, không cần Wine",
+     "Máy đã có Zalo thì thay bằng bản mới, giữ nguyên tin nhắn"
+    ],
+    "cons": [
+     "Bản cho Linux do cộng đồng đóng gói, không phải của Zalo",
+     "Gọi điện cần mạng cho phép kết nối trực tiếp"
+    ]
+   },
+   "en": {
+    "name": "Zalo",
+    "line": "Messages, voice and video calls",
+    "pros": [
+     "Voice and video calls and screen sharing, without Wine",
+     "Replaces an installed Zalo and keeps your messages"
+    ],
+    "cons": [
+     "Linux build packaged by the community, not by Zalo",
+     "Calls need a network that allows direct connections"
+    ]
+   }
+  },
+  "telegram": {
+   "icon": "telegram-d5f22bcc.webp",
+   "size": 200,
+   "source": "flathub",
+   "vi": {
+    "name": "Telegram",
+    "line": "Nhắn tin nhanh, nhóm và kênh lớn",
+    "pros": [
+     "Nhẹ, đồng bộ tức thì giữa máy tính và điện thoại",
+     "Gửi file lớn tới 2 GB"
+    ],
+    "cons": [
+     "Tin nhắn thường không mã hóa đầu cuối"
+    ]
+   },
+   "en": {
+    "name": "Telegram",
+    "line": "Fast messaging, big groups and channels",
+    "pros": [
+     "Light, syncs instantly between computer and phone",
+     "Sends files up to 2 GB"
+    ],
+    "cons": [
+     "Regular chats are not end-to-end encrypted"
+    ]
+   }
+  },
+  "zoom": {
+   "icon": "zoom-ff48b278.webp",
+   "size": 800,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "Zoom",
+    "line": "Họp và học trực tuyến",
+    "pros": [
+     "Trường học, công ty dùng nhiều",
+     "Bản chính hãng của Zoom, có chia sẻ màn hình"
+    ],
+    "cons": [
+     "Mã nguồn đóng",
+     "Tải khá nặng"
+    ]
+   },
+   "en": {
+    "name": "Zoom",
+    "line": "Online meetings and classes",
+    "pros": [
+     "Widely used by schools and companies",
+     "Official Zoom build with screen sharing"
+    ],
+    "cons": [
+     "Closed source",
+     "Fairly large download"
+    ]
+   }
+  },
+  "teams": {
+   "icon": "teams-72e2fd6e.webp",
+   "size": 300,
+   "source": "flathub",
+   "vi": {
+    "name": "Teams for Linux",
+    "line": "Dùng Microsoft Teams trên Linux",
+    "pros": [
+     "Họp, nhắn tin Teams của công ty, trường học",
+     "Có thông báo và chia sẻ màn hình"
+    ],
+    "cons": [
+     "Ứng dụng cộng đồng, không phải của Microsoft"
+    ]
+   },
+   "en": {
+    "name": "Teams for Linux",
+    "line": "Use Microsoft Teams on Linux",
+    "pros": [
+     "Teams meetings and chat for work or school",
+     "Notifications and screen sharing"
+    ],
+    "cons": [
+     "Community app, not made by Microsoft"
+    ]
+   }
+  },
+  "line": {
+   "icon": "line-fd6e36ad.webp",
+   "size": 1500,
+   "source": "wine",
+   "vi": {
+    "name": "LINE",
+    "line": "Nhắn tin LINE bằng bản cho Windows của LINE, chạy qua Wine",
+    "pros": [
+     "Bản LINE chính hãng cho Windows, tải thẳng từ máy chủ của LINE",
+     "Vẫn dùng được sau khi LINE ngừng bản cho Chrome ngày 26/1/2027"
+    ],
+    "cons": [
+     "Không chính thức: LINE không hỗ trợ Linux hay Wine, một bản cập nhật của LINE có thể làm nó ngừng chạy",
+     "Mỗi tài khoản chỉ đăng nhập trên một máy tính cùng lúc"
+    ]
+   },
+   "en": {
+    "name": "LINE",
+    "line": "LINE messaging with LINE's own Windows app, through Wine",
+    "pros": [
+     "LINE's own Windows app, downloaded from LINE's server",
+     "Keeps working after LINE ends LINE for Chrome on 26/1/2027"
+    ],
+    "cons": [
+     "Unofficial: LINE does not support Linux or Wine, and a LINE update may stop it from working",
+     "An account can be logged in on one computer at a time"
+    ]
+   }
+  },
+  "discord": {
+   "icon": "discord-29cf4eae.webp",
+   "size": 300,
+   "source": "flathub",
+   "vi": {
+    "name": "Discord",
+    "line": "Trò chuyện thoại, cộng đồng game",
+    "pros": [
+     "Kênh thoại chất lượng tốt",
+     "Nhiều cộng đồng học tập, công nghệ"
+    ],
+    "cons": [
+     "Tốn RAM",
+     "Mã nguồn đóng"
+    ]
+   },
+   "en": {
+    "name": "Discord",
+    "line": "Voice chat and gaming communities",
+    "pros": [
+     "Good quality voice channels",
+     "Many study and tech communities"
+    ],
+    "cons": [
+     "Uses a lot of memory",
+     "Closed source"
+    ]
+   }
+  },
+  "slack": {
+   "icon": "slack-8c9bb17d.webp",
+   "size": 142,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "Slack",
+    "line": "Chat công việc theo kênh, gọi nhóm, nối với nhiều ứng dụng khác",
+    "pros": [
+     "Nhiều công ty phần mềm và khởi nghiệp dùng",
+     "Bản chính hãng từ kho phần mềm của Slack, cập nhật cùng hệ thống"
+    ],
+    "cons": [
+     "Slack vẫn gọi bản cho Linux là bản thử (beta)",
+     "Gói miễn phí chỉ giữ tin nhắn 90 ngày gần nhất; công ty muốn hơn thì trả phí"
+    ]
+   },
+   "en": {
+    "name": "Slack",
+    "line": "Work chat in channels, group calls, many connected apps",
+    "pros": [
+     "Used by many software companies and start-ups",
+     "The official build from Slack's software archive, updated with the system"
+    ],
+    "cons": [
+     "Slack still calls its Linux app a beta",
+     "The free plan keeps only the last 90 days of messages; companies pay for more"
+    ]
+   }
+  },
+  "signal": {
+   "icon": "signal-4e787935.webp",
+   "size": 352,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "Signal",
+    "line": "Nhắn tin, gọi thoại, gọi video, mã hóa đầu cuối",
+    "pros": [
+     "Tin nhắn và cuộc gọi được mã hóa đầu cuối: chỉ người gửi và người nhận đọc được",
+     "Dùng chung tài khoản với Signal trên điện thoại"
+    ],
+    "cons": [
+     "Phải cài Signal trên điện thoại trước, rồi quét mã để nối máy tính",
+     "Ở Việt Nam ít người dùng hơn Zalo hay Messenger"
+    ]
+   },
+   "en": {
+    "name": "Signal",
+    "line": "Messages, voice and video calls, end-to-end encrypted",
+    "pros": [
+     "Messages and calls are end-to-end encrypted: only the sender and the receiver can read them",
+     "Uses the same account as Signal on your phone"
+    ],
+    "cons": [
+     "You need Signal on your phone first, then scan a code to link this computer",
+     "Fewer people use it in Vietnam than Zalo or Messenger"
+    ]
+   }
+  },
+  "element": {
+   "icon": "element-21054a25.webp",
+   "size": 536,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "Element",
+    "line": "Chat nhóm và gọi video qua Matrix, công ty tự dựng máy chủ được",
+    "pros": [
+     "Chat với người dùng Matrix ở bất kỳ máy chủ nào: matrix.org, hay máy chủ riêng của công ty, trường học",
+     "Tin nhắn được mã hóa đầu cuối"
+    ],
+    "cons": [
+     "Ở Việt Nam ít người dùng; hợp với nhóm, công ty muốn tự giữ máy chủ chat",
+     "Cài xong chiếm khoảng 536 MB"
+    ]
+   },
+   "en": {
+    "name": "Element",
+    "line": "Group chat and video calls over Matrix; a company can run its own server",
+    "pros": [
+     "Chat with Matrix users on any server: matrix.org, or your company's or school's own",
+     "Messages are end-to-end encrypted"
+    ],
+    "cons": [
+     "Few people use it in Vietnam; it suits teams and companies that want their own chat server",
+     "Takes about 536 MB once installed"
+    ]
+   }
+  },
+  "mattermost": {
+   "icon": "mattermost-e880100d.webp",
+   "size": 288,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "Mattermost",
+    "line": "Chat công ty kiểu Slack, chạy trên máy chủ của công ty bạn",
+    "pros": [
+     "Kênh chat, tin nhắn riêng, gửi tệp cho cả công ty",
+     "Dữ liệu nằm trên máy chủ của công ty"
+    ],
+    "cons": [
+     "Chỉ là app để vào: công ty phải có máy chủ Mattermost (tự dựng, hoặc thuê của Mattermost)",
+     "Mở lần đầu là app tự bật cùng máy; muốn tắt thì vào Cài đặt của app"
+    ]
+   },
+   "en": {
+    "name": "Mattermost",
+    "line": "Slack-style team chat on your company's own server",
+    "pros": [
+     "Channels, direct messages and file sharing for the whole company",
+     "Your data stays on your company's server"
+    ],
+    "cons": [
+     "It is only the app: your company needs a Mattermost server (its own, or one rented from Mattermost)",
+     "After the first start it opens with the computer; turn that off in its settings"
+    ]
+   }
+  },
+  "rocketchat": {
+   "icon": "rocketchat-de845f7d.webp",
+   "size": 420,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "Rocket.Chat",
+    "line": "App để vào Rocket.Chat của công ty hay cộng đồng",
+    "pros": [
+     "Chat, gọi video, gửi tệp trên máy chủ Rocket.Chat mà công ty tự dựng",
+     "Mã nguồn mở (MIT), miễn phí"
+    ],
+    "cons": [
+     "Chỉ là app để vào: phải có địa chỉ máy chủ Rocket.Chat của công ty hay cộng đồng",
+     "Cài xong chiếm khoảng 420 MB"
+    ]
+   },
+   "en": {
+    "name": "Rocket.Chat",
+    "line": "The app for your company's or community's Rocket.Chat",
+    "pros": [
+     "Chat, video calls and file sharing on a Rocket.Chat server your company runs",
+     "Open source (MIT), free"
+    ],
+    "cons": [
+     "It is only the app: you need the address of your company's or community's Rocket.Chat server",
+     "Takes about 420 MB once installed"
+    ]
+   }
+  },
+  "wechat": {
+   "icon": "wechat-fdcbafde.webp",
+   "size": 754,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "WeChat",
+    "line": "Nhắn tin, gọi thoại, gọi video với người dùng WeChat (Weixin)",
+    "pros": [
+     "Bản chính thức cho Linux của Tencent",
+     "Tiện liên lạc với đối tác, khách hàng ở Trung Quốc"
+    ],
+    "cons": [
+     "Đăng nhập bằng cách quét mã QR bằng WeChat trên điện thoại",
+     "Cài xong chiếm khoảng 754 MB"
+    ]
+   },
+   "en": {
+    "name": "WeChat",
+    "line": "Messages, voice and video calls with WeChat (Weixin) users",
+    "pros": [
+     "Tencent's own Linux app",
+     "Handy for partners and customers in China"
+    ],
+    "cons": [
+     "You sign in by scanning a QR code with WeChat on your phone",
+     "Takes about 754 MB once installed"
+    ]
+   }
+  },
+  "webex": {
+   "icon": "webex-ede10bcf.webp",
+   "size": 1030,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "Webex",
+    "line": "Họp video và nhắn tin của Cisco, cho công ty dùng Webex",
+    "pros": [
+     "Vào cuộc họp Webex của công ty, đối tác bằng app, chia sẻ màn hình, nhắn tin",
+     "Gói miễn phí cho họp không giới hạn số lần"
+    ],
+    "cons": [
+     "Gói miễn phí: mỗi cuộc họp tối đa 40 phút và 100 người",
+     "Bản Linux không cho người khác điều khiển máy từ xa"
+    ]
+   },
+   "en": {
+    "name": "Webex",
+    "line": "Cisco's video meetings and messaging, for companies on Webex",
+    "pros": [
+     "Join your company's or partners' Webex meetings in the app, share your screen, send messages",
+     "The free plan has unlimited meetings"
+    ],
+    "cons": [
+     "Free plan: up to 40 minutes and 100 people per meeting",
+     "The Linux app does not let others control your computer"
+    ]
+   }
+  },
+  "gcompris": {
+   "icon": "gcompris-9c6d8373.webp",
+   "size": 98,
+   "source": "ubuntu",
+   "vi": {
+    "name": "GCompris",
+    "line": "Hơn 180 trò chơi học tập cho bé từ 2 đến 10 tuổi",
+    "pros": [
+     "Tập dùng chuột, bàn phím: hợp các tiết Tin học tiểu học",
+     "Toán, đọc, khoa học, địa lý qua trò chơi"
+    ],
+    "cons": [
+     "Một số hoạt động dùng tiếng Anh"
+    ]
+   },
+   "en": {
+    "name": "GCompris",
+    "line": "Over 180 learning games for ages 2 to 10",
+    "pros": [
+     "Mouse and keyboard practice for primary school computer lessons",
+     "Maths, reading, science and geography as games"
+    ],
+    "cons": [
+     "Some activities are in English"
+    ]
+   }
+  },
+  "turbowarp": {
+   "icon": "turbowarp-013402d5.webp",
+   "size": 400,
+   "source": "flathub",
+   "vi": {
+    "name": "Scratch 3 (TurboWarp)",
+    "line": "Lập trình kéo thả Scratch 3, chạy không cần mạng",
+    "pros": [
+     "Mở và lưu dự án .sb3 như Scratch trên web",
+     "Có tiếng Việt"
+    ],
+    "cons": [
+     "Lần đầu tải thêm bộ chạy Flatpak"
+    ]
+   },
+   "en": {
+    "name": "Scratch 3 (TurboWarp)",
+    "line": "Scratch 3 block programming that works offline",
+    "pros": [
+     "Opens and saves .sb3 projects like Scratch on the web",
+     "Vietnamese interface"
+    ],
+    "cons": [
+     "Downloads a Flatpak runtime the first time"
+    ]
+   }
+  },
+  "geogebra": {
+   "icon": "geogebra-b25ea0cd.webp",
+   "size": 350,
+   "source": "flathub",
+   "vi": {
+    "name": "GeoGebra",
+    "line": "Hình học, đồ thị hàm số, đại số động cho môn Toán",
+    "pros": [
+     "Vẽ hình, đồ thị kéo thả được",
+     "Có tiếng Việt"
+    ],
+    "cons": [
+     "Miễn phí cho học tập nhưng không phải mã nguồn mở",
+     "Lần đầu tải thêm bộ chạy Flatpak"
+    ]
+   },
+   "en": {
+    "name": "GeoGebra",
+    "line": "Interactive geometry, graphs and algebra for maths",
+    "pros": [
+     "Drag-and-drop shapes and graphs",
+     "Vietnamese interface"
+    ],
+    "cons": [
+     "Free for learning but not open source",
+     "Downloads a Flatpak runtime the first time"
+    ]
+   }
+  },
+  "tuxpaint": {
+   "icon": "tuxpaint-81e2ee4b.webp",
+   "size": 276,
+   "source": "ubuntu",
+   "vi": {
+    "name": "Tux Paint",
+    "line": "Vẽ tranh cho trẻ em, có con dấu và âm thanh vui",
+    "pros": [
+     "Dễ dùng hơn Paint, hợp học sinh tiểu học",
+     "Giao diện tiếng Việt"
+    ],
+    "cons": [
+     "Dành cho trẻ nhỏ, không có lớp vẽ (layer)"
+    ]
+   },
+   "en": {
+    "name": "Tux Paint",
+    "line": "Drawing for children, with stamps and fun sounds",
+    "pros": [
+     "Easier than Paint, made for primary school pupils",
+     "Vietnamese interface"
+    ],
+    "cons": [
+     "Made for young children: no layers"
+    ]
+   }
+  },
+  "kolourpaint": {
+   "icon": "kolourpaint-6b658bd3.webp",
+   "size": 82,
+   "source": "ubuntu",
+   "vi": {
+    "name": "KolourPaint",
+    "line": "Vẽ và sửa ảnh đơn giản, giống Paint của Windows",
+    "pros": [
+     "Công cụ quen thuộc như Paint: bút chì, cọ, đổ màu, hình, chữ",
+     "Hợp các bài vẽ ở tiết Tin học"
+    ],
+    "cons": [
+     "Không có lớp vẽ (layer) như các phần mềm chỉnh ảnh lớn",
+     "Cài thêm vài thư viện của KDE"
+    ]
+   },
+   "en": {
+    "name": "KolourPaint",
+    "line": "Simple drawing and image editing, like Paint on Windows",
+    "pros": [
+     "Familiar Paint tools: pencil, brush, fill, shapes, text",
+     "Fits the drawing lessons of computer classes"
+    ],
+    "cons": [
+     "No layers, unlike bigger image editors",
+     "Installs some KDE libraries"
+    ]
+   }
+  },
+  "ktouch": {
+   "icon": "ktouch-12a78203.webp",
+   "size": 90,
+   "source": "ubuntu",
+   "vi": {
+    "name": "KTouch",
+    "line": "Luyện gõ 10 ngón theo từng bài, như Rapid Typing",
+    "pros": [
+     "Bàn phím trên màn hình chỉ ngón nào gõ phím nào",
+     "Bài học đi từ hàng phím cơ sở đến cả bàn phím"
+    ],
+    "cons": [
+     "Giao diện và bài học tiếng Anh",
+     "Cài thêm vài thư viện của KDE"
+    ]
+   },
+   "en": {
+    "name": "KTouch",
+    "line": "Touch typing lessons step by step, like Rapid Typing",
+    "pros": [
+     "An on-screen keyboard shows which finger types each key",
+     "Lessons go from the home row to the whole keyboard"
+    ],
+    "cons": [
+     "English interface and lessons",
+     "Installs some KDE libraries"
+    ]
+   }
+  },
+  "klavaro": {
+   "icon": "klavaro-b50089ed.webp",
+   "size": 4,
+   "source": "ubuntu",
+   "vi": {
+    "name": "Klavaro",
+    "line": "Luyện gõ bàn phím bằng 10 ngón",
+    "pros": [
+     "Luyện từ hàng phím cơ sở đến gõ nhanh",
+     "Có bài luyện bằng chữ tiếng Việt"
+    ],
+    "cons": [
+     "Giao diện tiếng Anh"
+    ]
+   },
+   "en": {
+    "name": "Klavaro",
+    "line": "Touch typing tutor",
+    "pros": [
+     "From the home row to typing fast",
+     "Has exercises with Vietnamese text"
+    ],
+    "cons": [
+     "English interface"
+    ]
+   }
+  },
+  "tuxtype": {
+   "icon": "tuxtype-14b70838.webp",
+   "size": 57,
+   "source": "ubuntu",
+   "vi": {
+    "name": "Tux Typing",
+    "line": "Trò chơi luyện gõ phím với chim cánh cụt Tux, cho học sinh tiểu học",
+    "pros": [
+     "Gõ đúng chữ để Tux bắt cá rơi: các em vừa chơi vừa nhớ vị trí phím",
+     "Có bài học chỉ vị trí từng phím"
+    ],
+    "cons": [
+     "Giao diện và từ luyện bằng tiếng Anh",
+     "Đồ hoạ đơn giản, kiểu cũ"
+    ]
+   },
+   "en": {
+    "name": "Tux Typing",
+    "line": "A typing game with Tux the penguin, for primary school pupils",
+    "pros": [
+     "Type the right letters so Tux catches the falling fish: pupils learn the keys as they play",
+     "Lessons that show where each key is"
+    ],
+    "cons": [
+     "English interface and words",
+     "Plain, old-style graphics"
+    ]
+   }
+  },
+  "minimouse": {
+   "icon": "minimouse-15c9e581.webp",
+   "size": 1,
+   "source": "website",
+   "vi": {
+    "name": "MiniMouse",
+    "line": "Trò chơi tập dùng chuột cho trẻ nhỏ, trên trang minimouse.us",
+    "pros": [
+     "Các trò chơi ngắn tập di chuột, bấm và kéo thả",
+     "Mở trong cửa sổ riêng, không có quảng cáo của trang"
+    ],
+    "cons": [
+     "Cần mạng Internet",
+     "Trang tiếng Anh"
+    ]
+   },
+   "en": {
+    "name": "MiniMouse",
+    "line": "Mouse practice games for young children, on minimouse.us",
+    "pros": [
+     "Short games to practise moving, clicking and dragging",
+     "Opens in its own window, without the site's ads"
+    ],
+    "cons": [
+     "Needs the Internet",
+     "The site is in English"
+    ]
+   }
+  },
+  "klickety": {
+   "icon": "klickety-7c7839be.webp",
+   "size": 170,
+   "source": "ubuntu",
+   "vi": {
+    "name": "Klickety",
+    "line": "Bấm chuột xóa các nhóm ô cùng màu, như trò Clickomania",
+    "pros": [
+     "Thay cho Clickomania trong các bài tập dùng chuột ở tiết Tin học tiểu học",
+     "Luật chơi đơn giản, mỗi ván chỉ vài phút"
+    ],
+    "cons": [
+     "Giao diện tiếng Anh",
+     "Cài thêm vài thư viện của KDE"
+    ]
+   },
+   "en": {
+    "name": "Klickety",
+    "line": "Click away groups of blocks of one colour, like Clickomania",
+    "pros": [
+     "Replaces Clickomania in the mouse exercises of primary school computer lessons",
+     "Simple rules, a game takes a few minutes"
+    ],
+    "cons": [
+     "English interface",
+     "Installs some KDE libraries"
+    ]
+   }
+  },
+  "thecolor": {
+   "icon": "thecolor-59723433.webp",
+   "size": 1,
+   "source": "website",
+   "vi": {
+    "name": "TheColor.com",
+    "line": "Tô màu tranh trên mạng: con vật, lễ hội, nhân vật hoạt hình",
+    "pros": [
+     "Hàng nghìn tranh tô màu, chỉ cần bấm chuột để tô",
+     "Mở trong cửa sổ riêng, không có quảng cáo của trang"
+    ],
+    "cons": [
+     "Cần mạng Internet",
+     "Trang tiếng Anh"
+    ]
+   },
+   "en": {
+    "name": "TheColor.com",
+    "line": "Colour pictures online: animals, holidays, cartoon characters",
+    "pros": [
+     "Thousands of pictures, coloured with mouse clicks",
+     "Opens in its own window, without the site's ads"
+    ],
+    "cons": [
+     "Needs the Internet",
+     "The site is in English"
+    ]
+   }
+  },
+  "polypad-tangram": {
+   "icon": "polypad-tangram-64da63c7.webp",
+   "size": 1,
+   "source": "website",
+   "vi": {
+    "name": "Tangram (Polypad)",
+    "line": "Xếp hình tangram trên trang Polypad của Amplify, mở bằng trình duyệt",
+    "pros": [
+     "Ghép bảy mảnh thành con vật, đồ vật theo hình mẫu; xoay, lật mảnh bằng chuột",
+     "Rèn tư duy hình học và không gian"
+    ],
+    "cons": [
+     "Cần mạng Internet",
+     "Trang tiếng Anh"
+    ]
+   },
+   "en": {
+    "name": "Tangram (Polypad)",
+    "line": "Tangram puzzles on Amplify's Polypad website, in your web browser",
+    "pros": [
+     "Put seven pieces together into animals and objects; turn and flip them with the mouse",
+     "Builds geometry and spatial thinking"
+    ],
+    "cons": [
+     "Needs the Internet",
+     "The site is in English"
+    ]
+   }
+  },
+  "kturtle": {
+   "icon": "kturtle-eccad7e1.webp",
+   "size": 82,
+   "source": "ubuntu",
+   "vi": {
+    "name": "KTurtle",
+    "line": "Lập trình đầu tiên: ra lệnh cho chú rùa vẽ hình",
+    "pros": [
+     "Câu lệnh đơn giản kiểu Logo, thấy ngay kết quả",
+     "Hợp làm quen với câu lệnh, vòng lặp"
+    ],
+    "cons": [
+     "Giao diện tiếng Anh",
+     "Cài thêm vài thư viện của KDE"
+    ]
+   },
+   "en": {
+    "name": "KTurtle",
+    "line": "First programming: give orders to a turtle that draws",
+    "pros": [
+     "Simple Logo-like commands with instant results",
+     "A gentle start with commands and loops"
+    ],
+    "cons": [
+     "English interface",
+     "Installs some KDE libraries"
+    ]
+   }
+  },
+  "thonny": {
+   "icon": "thonny-ad83df58.webp",
+   "size": 88,
+   "source": "ubuntu",
+   "vi": {
+    "name": "Thonny",
+    "line": "Viết Python cho người mới học",
+    "pros": [
+     "Có sẵn Python, mở là viết được",
+     "Chạy từng dòng để xem biến thay đổi"
+    ],
+    "cons": [
+     "Giao diện tiếng Anh"
+    ]
+   },
+   "en": {
+    "name": "Thonny",
+    "line": "Python for beginners",
+    "pros": [
+     "Python included: open it and start writing",
+     "Run line by line and watch the variables"
+    ],
+    "cons": [
+     "English interface"
+    ]
+   }
+  },
+  "stellarium": {
+   "icon": "stellarium-5803154e.webp",
+   "size": 575,
+   "source": "ubuntu",
+   "vi": {
+    "name": "Stellarium",
+    "line": "Bầu trời sao 3D: hành tinh, chòm sao, nhật thực",
+    "pros": [
+     "Giao diện tiếng Việt",
+     "Hợp môn Khoa học tự nhiên, Địa lý"
+    ],
+    "cons": [
+     "Cần card đồ hoạ khá, tải khoảng 300 MB"
+    ]
+   },
+   "en": {
+    "name": "Stellarium",
+    "line": "A 3D planetarium: planets, constellations, eclipses",
+    "pros": [
+     "Vietnamese interface",
+     "Fits science and geography lessons"
+    ],
+    "cons": [
+     "Needs decent graphics, about 300 MB to download"
+    ]
+   }
+  },
+  "leocad": {
+   "icon": "leocad-eeea6d35.webp",
+   "size": 1000,
+   "source": "flathub",
+   "vi": {
+    "name": "LeoCAD",
+    "line": "Lắp mô hình LEGO ảo cho tiết STEM và Robotics",
+    "pros": [
+     "Thư viện hàng nghìn chi tiết LEGO, kể cả Technic",
+     "Lắp và xoay mô hình 3D trước khi lắp thật, chia thành từng bước lắp"
+    ],
+    "cons": [
+     "Giao diện tiếng Anh",
+     "Lần đầu tải thêm bộ chạy Flatpak của KDE"
+    ]
+   },
+   "en": {
+    "name": "LeoCAD",
+    "line": "Build virtual LEGO models for STEM and robotics lessons",
+    "pros": [
+     "A library of thousands of LEGO parts, Technic included",
+     "Build and turn the 3D model before the real one, split into building steps"
+    ],
+    "cons": [
+     "English interface",
+     "Downloads KDE's Flatpak runtime the first time"
+    ]
+   }
+  },
+  "exelearning": {
+   "icon": "exelearning-490cd7ef.webp",
+   "size": 340,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "eXeLearning",
+    "line": "Soạn bài giảng điện tử và xuất ra SCORM, như iSpring",
+    "pros": [
+     "Soạn trang nội dung, câu hỏi trắc nghiệm, bài tập kéo thả, chèn video mà không cần lập trình",
+     "Xuất gói SCORM để đưa lên Moodle và các hệ thống học trực tuyến, hoặc thành trang web mở trên mọi máy"
+    ],
+    "cons": [
+     "Giao diện tiếng Anh, chưa có tiếng Việt",
+     "Không chuyển được bài PowerPoint như iSpring"
+    ]
+   },
+   "en": {
+    "name": "eXeLearning",
+    "line": "Make e-lessons and export them as SCORM, like iSpring",
+    "pros": [
+     "Content pages, quizzes, drag-and-drop exercises and videos, without programming",
+     "Exports SCORM packages for Moodle and other learning platforms, or a website that opens anywhere"
+    ],
+    "cons": [
+     "English interface, no Vietnamese yet",
+     "Cannot turn PowerPoint slides into lessons like iSpring"
+    ]
+   }
+  },
+  "veyon-4-11": {
+   "icon": "veyon-4-11-696c0cc7.webp",
+   "size": 15,
+   "source": "caramos-package",
+   "vi": {
+    "name": "Veyon 4.11 (bản mới)",
+    "line": "Bản Veyon mới cho Phòng máy, dùng từ CaramOS 1.5.2: xem, khóa, chiếu màn hình máy học sinh",
+    "pros": [
+     "Có các sửa lỗi của Veyon 4.11: chiếu màn hình toàn màn hình (Demo) chạy được, hỏi lại trước khi tắt cả phòng",
+     "Máy giáo viên có nối máy chiếu thì mặc định chiếu màn hình chính"
+    ],
+    "cons": [
+     "Veyon trên máy đó khởi động lại vài giây khi đổi bản, nên làm lúc không có tiết",
+     "Máy chưa có Veyon thì được cài đủ bộ, cả Veyon Master. Thiết lập phòng vẫn làm trong Phòng máy"
+    ]
+   },
+   "en": {
+    "name": "Veyon 4.11 (new)",
+    "line": "The new Veyon for Computer Lab, used since CaramOS 1.5.2: watch, lock and show screens on students' computers",
+    "pros": [
+     "The fixes of Veyon 4.11: full-screen Demo works, and powering down the whole room asks first",
+     "On a teacher's computer with a projector, Demo shows the main screen by default"
+    ],
+    "cons": [
+     "Veyon on that computer restarts for a few seconds when the version changes, so do it between lessons",
+     "A computer without Veyon gets all of it, Veyon Master too. The room is still set up in Computer Lab"
+    ]
+   }
+  },
+  "veyon-4-7": {
+   "icon": "veyon-4-7-696c0cc7.webp",
+   "size": 10,
+   "source": "ubuntu",
+   "vi": {
+    "name": "Veyon 4.7 (bản cũ)",
+    "line": "Bản Veyon của CaramOS 1.4, cho phòng máy nào chạy ổn hơn với bản này",
+    "pros": [
+     "Là bản Veyon mà Phòng máy dùng tới CaramOS 1.5.1, lấy từ kho phần mềm của Ubuntu",
+     "Đổi riêng máy giáo viên hay cả phòng đều được: bản cũ và bản mới vẫn kết nối được với nhau"
+    ],
+    "cons": [
+     "Không có các sửa lỗi của bản 4.11. Ở một phòng máy, chiếu màn hình toàn màn hình (Demo) từng không chạy với bản này",
+     "Veyon trên máy đó khởi động lại vài giây khi đổi bản, nên làm lúc không có tiết"
+    ]
+   },
+   "en": {
+    "name": "Veyon 4.7 (older)",
+    "line": "The Veyon of CaramOS 1.4, for a computer lab that runs better with it",
+    "pros": [
+     "The Veyon that Computer Lab used up to CaramOS 1.5.1, from Ubuntu's software archive",
+     "Change only the teacher's computer or the whole room: the old and new versions still connect to each other"
+    ],
+    "cons": [
+     "None of the fixes of 4.11. In one school's lab, full-screen Demo did not work with this version",
+     "Veyon on that computer restarts for a few seconds when the version changes, so do it between lessons"
+    ]
+   }
+  },
+  "vlc": {
+   "icon": "vlc-097989b9.webp",
+   "size": 80,
+   "source": "ubuntu",
+   "vi": {
+    "name": "VLC",
+    "line": "Xem phim, nghe nhạc mọi định dạng",
+    "pros": [
+     "Mở được gần như mọi file phim, nhạc",
+     "Tải phụ đề, chỉnh tốc độ phát"
+    ],
+    "cons": [
+     "Giao diện đơn giản, hơi cũ"
+    ]
+   },
+   "en": {
+    "name": "VLC",
+    "line": "Plays any video or music format",
+    "pros": [
+     "Plays nearly every video and audio file",
+     "Subtitles and playback speed control"
+    ],
+    "cons": [
+     "Plain, dated interface"
+    ]
+   }
+  },
+  "spotify": {
+   "icon": "spotify-a415b4e6.webp",
+   "size": 390,
+   "source": "flathub",
+   "vi": {
+    "name": "Spotify",
+    "line": "Nghe nhạc và podcast trực tuyến",
+    "pros": [
+     "Hàng triệu bài hát và podcast, có cả nhạc Việt",
+     "Danh sách nhạc dùng chung với Spotify trên điện thoại"
+    ],
+    "cons": [
+     "Cần tài khoản Spotify; gói miễn phí có quảng cáo, nghe không cần mạng phải trả phí",
+     "Cần mạng Internet"
+    ]
+   },
+   "en": {
+    "name": "Spotify",
+    "line": "Stream music and podcasts",
+    "pros": [
+     "Millions of songs and podcasts, Vietnamese music included",
+     "Shares your playlists with Spotify on your phone"
+    ],
+    "cons": [
+     "Needs a Spotify account; the free plan has ads, and offline listening is paid",
+     "Needs the Internet"
+    ]
+   }
+  },
+  "obs-studio": {
+   "icon": "obs-studio-69a7b2b3.webp",
+   "size": 450,
+   "source": "flathub",
+   "vi": {
+    "name": "OBS Studio",
+    "line": "Quay màn hình và phát trực tiếp",
+    "pros": [
+     "Quay bài giảng, hướng dẫn chất lượng cao",
+     "Livestream lên YouTube, Facebook"
+    ],
+    "cons": [
+     "Nhiều tùy chỉnh, cần làm quen"
+    ]
+   },
+   "en": {
+    "name": "OBS Studio",
+    "line": "Screen recording and live streaming",
+    "pros": [
+     "High quality lessons and tutorials",
+     "Streams to YouTube and Facebook"
+    ],
+    "cons": [
+     "Many settings to learn"
+    ]
+   }
+  },
+  "kdenlive": {
+   "icon": "kdenlive-b7234ea8.webp",
+   "size": 1100,
+   "source": "flathub",
+   "vi": {
+    "name": "Kdenlive",
+    "line": "Dựng video: cắt ghép, thêm chữ và nhạc",
+    "pros": [
+     "Cắt ghép nhiều đoạn, thêm chữ, nhạc nền, hiệu ứng chuyển cảnh",
+     "Làm video bài giảng từ những đoạn quay bằng OBS Studio"
+    ],
+    "cons": [
+     "Cần máy khá mạnh khi xuất video dài",
+     "Lần đầu tải thêm bộ chạy Flatpak"
+    ]
+   },
+   "en": {
+    "name": "Kdenlive",
+    "line": "Video editing: cut, add titles and music",
+    "pros": [
+     "Cuts and joins clips, adds titles, music and transitions",
+     "Turns clips recorded with OBS Studio into a lesson video"
+    ],
+    "cons": [
+     "Needs a fairly strong computer for long exports",
+     "Downloads a Flatpak runtime the first time"
+    ]
+   }
+  },
+  "gimp": {
+   "icon": "gimp-099c9784.webp",
+   "size": 450,
+   "source": "flathub",
+   "vi": {
+    "name": "GIMP",
+    "line": "Chỉnh sửa ảnh",
+    "pros": [
+     "Đủ công cụ chỉnh ảnh như Photoshop",
+     "Miễn phí, mã nguồn mở"
+    ],
+    "cons": [
+     "Cách dùng khác Photoshop, cần làm quen"
+    ]
+   },
+   "en": {
+    "name": "GIMP",
+    "line": "Photo editing",
+    "pros": [
+     "Photoshop-class editing tools",
+     "Free and open source"
+    ],
+    "cons": [
+     "Works differently from Photoshop"
+    ]
+   }
+  },
+  "inkscape": {
+   "icon": "inkscape-fa99041b.webp",
+   "size": 840,
+   "source": "flathub",
+   "vi": {
+    "name": "Inkscape",
+    "line": "Vẽ hình vector: logo, áp phích, sơ đồ",
+    "pros": [
+     "Vẽ logo, áp phích, sơ đồ cho bài giảng như Illustrator",
+     "Xuất PDF, PNG, SVG để in hay chèn vào bài trình chiếu"
+    ],
+    "cons": [
+     "Tệp .ai phức tạp có thể mở chưa chuẩn",
+     "Lần đầu tải thêm bộ chạy Flatpak"
+    ]
+   },
+   "en": {
+    "name": "Inkscape",
+    "line": "Vector drawing: logos, posters, diagrams",
+    "pros": [
+     "Logos, posters and lesson diagrams, like Illustrator",
+     "Exports PDF, PNG and SVG for printing or slides"
+    ],
+    "cons": [
+     "Complex .ai files may not open correctly",
+     "Downloads a Flatpak runtime the first time"
+    ]
+   }
+  },
+  "vibe": {
+   "icon": "vibe-ee250ce7.webp",
+   "size": 100,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "Vibe",
+    "line": "Chép lời ghi âm và video thành chữ, chạy ngay trên máy",
+    "pros": [
+     "Chép lời bằng Whisper chạy trên máy: âm thanh không gửi lên mạng",
+     "Chép tiếng Việt tốt (đã thử) và nhiều thứ tiếng khác; xuất phụ đề SRT, VTT, văn bản, DOCX"
+    ],
+    "cons": [
+     "Lần đầu mở, app tự tải mô hình chép lời khoảng 1,6 GB",
+     "Cần khoảng 2 GB RAM trống. Máy yếu chép lời chậm: 20 giây ghi âm mất 4 phút trên máy thử 2 nhân, 2 phút trên máy 4 nhân"
+    ]
+   },
+   "en": {
+    "name": "Vibe",
+    "line": "Turn recordings and videos into text, right on this computer",
+    "pros": [
+     "Transcribes with Whisper on this computer: no audio goes online",
+     "Transcribes Vietnamese well (tried) and many other languages; exports SRT, VTT subtitles, text, DOCX"
+    ],
+    "cons": [
+     "The first time, it downloads a speech model of about 1.6 GB on its own",
+     "Needs about 2 GB of free memory. Slow on a weak computer: 20 seconds of speech took 4 minutes on our 2-core test machine, 2 minutes on a 4-core one"
+    ]
+   }
+  },
+  "chatgpt": {
+   "icon": "chatgpt-68f3ce4c.webp",
+   "size": 1557,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "ChatGPT",
+    "line": "App ChatGPT của OpenAI cho Linux: trò chuyện, làm việc với tệp và Codex",
+    "pros": [
+     "Bản chính hãng: tệp .deb của OpenAI, cài xong tự thêm kho apt của OpenAI để cập nhật cùng hệ thống",
+     "Trò chuyện, dự án, tệp trên máy và Codex trong một app"
+    ],
+    "cons": [
+     "Bản Linux còn là bản xem trước (preview, từ 11/8/2026)",
+     "Trang hướng dẫn không nói gói Free dùng được những gì trên Linux"
+    ]
+   },
+   "en": {
+    "name": "ChatGPT",
+    "line": "OpenAI's ChatGPT app for Linux: chat, work with files, and Codex",
+    "pros": [
+     "OpenAI's own .deb; it adds OpenAI's apt repository, so it updates with the system",
+     "Chat, projects, local files and Codex in one app"
+    ],
+    "cons": [
+     "The Linux app is a preview (since 11 August 2026)",
+     "The guide does not say what the Free plan can do on Linux"
+    ]
+   }
+  },
+  "claude-desktop": {
+   "icon": "claude-desktop-2be80dfb.webp",
+   "size": 780,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "Claude Desktop",
+    "line": "App Claude của Anthropic: trò chuyện với AI, làm việc với tệp và lập trình",
+    "pros": [
+     "Bản chính hãng từ kho apt của Anthropic, cập nhật cùng hệ thống",
+     "Gói Free dùng được phần trò chuyện"
+    ],
+    "cons": [
+     "Bản Linux còn thử nghiệm (beta)",
+     "Claude Code và Cowork trong app cần gói Pro trở lên (trả phí)"
+    ]
+   },
+   "en": {
+    "name": "Claude Desktop",
+    "line": "Anthropic's Claude app: chat with AI, work with files and code",
+    "pros": [
+     "Anthropic's own build from its apt repository, updated with the system",
+     "Chat works on the Free plan"
+    ],
+    "cons": [
+     "The Linux app is still in beta",
+     "Claude Code and Cowork in the app need Pro or higher (paid)"
+    ]
+   }
+  },
+  "lm-studio": {
+   "icon": "lm-studio-2559670d.webp",
+   "size": 2530,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "LM Studio",
+    "line": "Tải mô hình AI về và trò chuyện với nó ngay trên máy, không cần mạng",
+    "pros": [
+     "Chọn mô hình mở như Llama, Qwen, Gemma ngay trong app, tải về rồi trò chuyện không cần mạng",
+     "Cuộc trò chuyện nằm trên máy bạn, không gửi đi đâu"
+    ],
+    "cons": [
+     "Cần máy mạnh: nên có từ 16 GB RAM, máy yếu chạy rất chậm",
+     "Mỗi mô hình nặng vài GB"
+    ]
+   },
+   "en": {
+    "name": "LM Studio",
+    "line": "Download AI models and chat with them on this computer, offline",
+    "pros": [
+     "Pick open models such as Llama, Qwen or Gemma in the app, download them and chat offline",
+     "Your chats stay on your computer"
+    ],
+    "cons": [
+     "Needs a strong computer: 16 GB of RAM or more; slow on weaker ones",
+     "Each model takes a few GB"
+    ]
+   }
+  },
+  "anythingllm": {
+   "icon": "anythingllm-9e9b53c4.webp",
+   "size": 920,
+   "source": "vendor-appimage",
+   "vi": {
+    "name": "AnythingLLM",
+    "line": "Hỏi đáp với tài liệu của bạn bằng AI chạy trên máy hoặc dịch vụ AI trên mạng",
+    "pros": [
+     "Đưa PDF, Word, trang web vào rồi hỏi về nội dung của chúng",
+     "Dùng AI chạy trên máy (không cần mạng) hoặc API key của OpenAI, Anthropic và nhiều hãng khác"
+    ],
+    "cons": [
+     "Chạy AI trên máy cần máy mạnh: hãng gợi ý 16 GB RAM và CPU 8 nhân",
+     "Lần đầu chạy AI trên máy, app còn tải thêm phần chạy mô hình và mô hình, nặng vài GB"
+    ]
+   },
+   "en": {
+    "name": "AnythingLLM",
+    "line": "Ask questions about your documents, with AI on this computer or an online AI service",
+    "pros": [
+     "Add PDFs, Word files or web pages, then ask about what they say",
+     "Uses AI on this computer (offline) or an API key from OpenAI, Anthropic and many others"
+    ],
+    "cons": [
+     "AI on this computer needs a strong one: the developer suggests 16 GB of RAM and an 8-core CPU",
+     "The first time you use AI on this computer, the app also downloads the model runner and a model, a few GB"
+    ]
+   }
+  },
+  "ollama": {
+   "icon": "ollama-c1032f14.webp",
+   "size": 2700,
+   "source": "cli",
+   "vi": {
+    "name": "Ollama",
+    "line": "Chạy mô hình AI ngay trên máy, không cần gửi dữ liệu lên mạng",
+    "pros": [
+     "Mã nguồn mở (MIT), bản chính hãng từ trang GitHub của Ollama, cài như hướng dẫn cài tay của hãng; App Center báo khi có bản mới",
+     "Chạy mô hình AI trên máy: dữ liệu không rời máy, không cần tài khoản"
+    ],
+    "cons": [
+     "Nặng: tải về 1,7 GB, cài xong khoảng 2,7 GB; mỗi mô hình tải thêm từ vài trăm MB tới vài chục GB",
+     "Mô hình lớn cần nhiều RAM và card đồ họa NVIDIA; không có thì chỉ chạy được mô hình nhỏ, chậm. Card AMD cần thêm phần ROCm, App Center chưa cài được"
+    ]
+   },
+   "en": {
+    "name": "Ollama",
+    "line": "Run AI models on your own computer, without sending your data online",
+    "pros": [
+     "Open source (MIT), Ollama's own build from its GitHub page, set up as the developer's manual install says; the App Center tells you about new versions",
+     "Runs AI models on your computer: your data stays on it, no account needed"
+    ],
+    "cons": [
+     "Heavy: a 1.7 GB download, about 2.7 GB installed; each model adds from a few hundred MB to tens of GB",
+     "Big models need a lot of RAM and an NVIDIA graphics card; without one only small models run, slowly. AMD cards also need ROCm, which the App Center cannot install yet"
+    ]
+   }
+  },
+  "cherry-studio": {
+   "icon": "cherry-studio-8605b5e0.webp",
+   "size": 1049,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "Cherry Studio",
+    "line": "Trò chuyện với nhiều mô hình AI trong một app, có kho tài liệu riêng",
+    "pros": [
+     "Dùng ChatGPT, Claude, Gemini và nhiều dịch vụ khác bằng khóa API của bạn, hoặc mô hình chạy trên máy qua Ollama, LM Studio",
+     "Hỏi đáp trên tệp, thư mục của bạn; dịch văn bản; có trợ lý làm việc với tệp"
+    ],
+    "cons": [
+     "Các dịch vụ AI tính tiền theo khóa API của bạn",
+     "Cài xong chiếm khoảng 1 GB"
+    ]
+   },
+   "en": {
+    "name": "Cherry Studio",
+    "line": "Chat with many AI models in one app, with your own document library",
+    "pros": [
+     "Use ChatGPT, Claude, Gemini and many other services with your API keys, or models on this computer through Ollama or LM Studio",
+     "Ask questions about your files and folders; translate text; agents that work with files"
+    ],
+    "cons": [
+     "AI services charge you through your API keys",
+     "Takes about 1 GB once installed"
+    ]
+   }
+  },
+  "chatbox": {
+   "icon": "chatbox-f6cc6203.webp",
+   "size": 200,
+   "source": "vendor-appimage",
+   "vi": {
+    "name": "Chatbox",
+    "line": "Trò chuyện với ChatGPT, Claude, Gemini và mô hình trên máy bằng khóa API của bạn",
+    "pros": [
+     "Một cửa sổ cho nhiều dịch vụ AI và mô hình chạy trên máy qua Ollama",
+     "Lịch sử trò chuyện nằm trên máy"
+    ],
+    "cons": [
+     "Bản tải từ trang Chatbox là bản chính, mã nguồn đóng; bản cộng đồng mã nguồn mở trên GitHub không có bản dựng sẵn cho Linux",
+     "Các dịch vụ AI tính tiền theo khóa API của bạn; dịch vụ Chatbox AI có sẵn trong app phải trả phí"
+    ]
+   },
+   "en": {
+    "name": "Chatbox",
+    "line": "Chat with ChatGPT, Claude, Gemini and local models using your own API keys",
+    "pros": [
+     "One window for many AI services and local models through Ollama",
+     "Chat history stays on this computer"
+    ],
+    "cons": [
+     "The download from Chatbox's site is the main build, closed source; the open-source community edition on GitHub has no ready-made Linux build",
+     "AI services charge you through your API keys; the built-in Chatbox AI service is paid"
+    ]
+   }
+  },
+  "open-webui": {
+   "icon": "open-webui-14054cd0.webp",
+   "size": 333,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "Open WebUI",
+    "line": "Chạy Open WebUI ngay trên máy bạn, giao diện trò chuyện AI giống ChatGPT",
+    "pros": [
+     "Bấm Get Started là app tự cài Open WebUI trên máy và mở nó; Open WebUI có giao diện tiếng Việt",
+     "Dùng với mô hình trên máy qua Ollama hoặc dịch vụ AI bằng khóa API; có kho tài liệu để hỏi đáp"
+    ],
+    "cons": [
+     "Bấm Get Started là app tải Open WebUI về thư mục nhà, khoảng 7,5 GB, mất 5 đến 10 phút",
+     "Open WebUI chạy nền chiếm khoảng 1,2 GB RAM: máy 4 GB chạy được, máy thử 2 GB thì không mở nổi"
+    ]
+   },
+   "en": {
+    "name": "Open WebUI",
+    "line": "Install and run Open WebUI on this computer, a ChatGPT-like AI chat interface",
+    "pros": [
+     "Click Get Started and the app installs Open WebUI on this computer and opens it; Open WebUI has a Vietnamese interface",
+     "Works with local models through Ollama or AI services with API keys; has a document library to ask questions about"
+    ],
+    "cons": [
+     "Get Started downloads Open WebUI into your home folder: about 7.5 GB, 5 to 10 minutes",
+     "Open WebUI takes about 1.2 GB of memory while it runs: fine with 4 GB, our 2 GB test machine could not start it"
+    ]
+   }
+  },
+  "msty-studio": {
+   "icon": "msty-studio-1637ba99.webp",
+   "size": 1061,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "Msty Studio",
+    "line": "Trò chuyện với mô hình AI trên máy và trên mạng trong một app",
+    "pros": [
+     "Chạy mô hình trên máy (Ollama, llama.cpp đi kèm) hoặc dùng dịch vụ AI bằng khóa API",
+     "Kho tài liệu để hỏi đáp, so sánh câu trả lời của nhiều mô hình"
+    ],
+    "cons": [
+     "Bản Free chỉ có các tính năng chính cho làm việc cá nhân; Aurum 149 USD một năm hoặc 349 USD trọn đời",
+     "Mã nguồn đóng; cài xong chiếm khoảng 1,1 GB, chưa kể mô hình"
+    ]
+   },
+   "en": {
+    "name": "Msty Studio",
+    "line": "Chat with local and online AI models in one app",
+    "pros": [
+     "Runs models on this computer (Ollama, llama.cpp included) or uses AI services with API keys",
+     "Document libraries to ask questions about, compare answers from several models"
+    ],
+    "cons": [
+     "The Free plan has only the core features for individual work; Aurum is 149 USD a year or 349 USD for life",
+     "Closed source; takes about 1.1 GB once installed, not counting models"
+    ]
+   }
+  },
+  "pinokio": {
+   "icon": "pinokio-613a19f1.webp",
+   "size": 445,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "Pinokio",
+    "line": "Cài và chạy app AI mã nguồn mở bằng một cú bấm",
+    "pros": [
+     "Có sẵn danh sách app AI (tạo ảnh, giọng nói, chat) để cài một chạm",
+     "Mỗi app nằm trong thư mục riêng, gỡ dễ"
+    ],
+    "cons": [
+     "Nhiều app trong đó cần card đồ họa NVIDIA mạnh và hàng chục GB ổ đĩa",
+     "Các script cài app trong Pinokio do cộng đồng viết; Pinokio và CaramOS không kiểm chúng"
+    ]
+   },
+   "en": {
+    "name": "Pinokio",
+    "line": "Install and run open-source AI apps in one click",
+    "pros": [
+     "A list of AI apps (images, voice, chat) to install in one click",
+     "Each app lives in its own folder and is easy to delete"
+    ],
+    "cons": [
+     "Many of its apps need a strong NVIDIA graphics card and tens of GB of disk",
+     "The install scripts in Pinokio are written by its community; neither Pinokio nor CaramOS checks them"
+    ]
+   }
+  },
+  "stability-matrix": {
+   "icon": "stability-matrix-c4e439a6.webp",
+   "size": 110,
+   "source": "vendor-archive",
+   "vi": {
+    "name": "Stability Matrix",
+    "line": "Cài và chạy ComfyUI, Forge và các công cụ tạo ảnh AI khác trên máy",
+    "pros": [
+     "Cài ComfyUI, Forge, Fooocus, InvokeAI, SwarmUI và nhiều công cụ khác bằng vài cú bấm, không phải tự cài Python hay Git",
+     "Một kho mô hình dùng chung cho mọi công cụ; tìm và tải mô hình từ CivitAI, Hugging Face ngay trong app"
+    ],
+    "cons": [
+     "Cần card đồ họa rời, tốt nhất là NVIDIA, từ 12 GB bộ nhớ đồ họa cho các mô hình hiện nay, và 16 GB RAM; máy không có card rời thì tạo ảnh rất chậm",
+     "Mỗi công cụ tải về vài GB, mỗi mô hình vài GB tới hàng chục GB; kho mô hình dễ lên hàng trăm GB"
+    ]
+   },
+   "en": {
+    "name": "Stability Matrix",
+    "line": "Install and run ComfyUI, Forge and other AI image tools on your computer",
+    "pros": [
+     "Installs ComfyUI, Forge, Fooocus, InvokeAI, SwarmUI and many other tools in a few clicks, without setting up Python or Git yourself",
+     "One model library shared by every tool; find and download models from CivitAI and Hugging Face inside the app"
+    ],
+    "cons": [
+     "Needs a dedicated graphics card, ideally NVIDIA, with 12 GB of video memory for current models, and 16 GB of RAM; without one, making images is very slow",
+     "Each tool downloads several GB and each model several GB to tens of GB; a model library easily reaches hundreds of GB"
+    ]
+   }
+  },
+  "vscode": {
+   "icon": "vscode-49b9539e.webp",
+   "size": 955,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "Visual Studio Code",
+    "line": "Trình soạn mã của Microsoft, dùng cho hầu hết ngôn ngữ lập trình",
+    "pros": [
+     "Bản chính hãng từ kho phần mềm của Microsoft, tự cập nhật cùng hệ thống",
+     "Kho tiện ích mở rộng rất lớn: thêm ngôn ngữ, giao diện, trợ lý AI"
+    ],
+    "cons": [
+     "Bản của Microsoft không phải mã nguồn mở; bản mở hoàn toàn là VSCodium",
+     "Cài xong chiếm khoảng 955 MB ổ đĩa"
+    ]
+   },
+   "en": {
+    "name": "Visual Studio Code",
+    "line": "Microsoft's code editor, for almost every programming language",
+    "pros": [
+     "The official build from Microsoft's software archive, updated with the system",
+     "A very large set of extensions: languages, themes, AI assistants"
+    ],
+    "cons": [
+     "Microsoft's build is not open source; VSCodium is the fully open one",
+     "Takes about 955 MB of disk space"
+    ]
+   }
+  },
+  "zed": {
+   "icon": "zed-1953ba94.webp",
+   "size": 250,
+   "source": "vendor-archive",
+   "vi": {
+    "name": "Zed",
+    "line": "Trình soạn mã nhanh, mã nguồn mở, có trợ lý AI",
+    "pros": [
+     "Vẽ giao diện bằng card đồ họa, không chạy trên nền trình duyệt như VS Code",
+     "Có trợ lý AI; dùng được tài khoản Zed hoặc API key của các hãng AI"
+    ],
+    "cons": [
+     "Cần card đồ họa hỗ trợ Vulkan; trên máy không có, Zed chạy chậm",
+     "Ít tiện ích mở rộng hơn VS Code"
+    ]
+   },
+   "en": {
+    "name": "Zed",
+    "line": "A fast open-source code editor with an AI assistant",
+    "pros": [
+     "Draws its window with the graphics card, not on top of a browser like VS Code",
+     "Has an AI assistant; works with a Zed account or an API key from AI companies"
+    ],
+    "cons": [
+     "Needs a graphics card with Vulkan; without one, Zed is slow",
+     "Fewer extensions than VS Code"
+    ]
+   }
+  },
+  "cursor": {
+   "icon": "cursor-82687aaa.webp",
+   "size": 724,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "Grok Build (Cursor)",
+    "line": "Trình soạn mã có AI viết và sửa mã, trước đây tên là Cursor",
+    "pros": [
+     "Bản chính hãng từ kho apt của hãng, cập nhật cùng hệ thống",
+     "Dựa trên VS Code: quen tay, dùng được phần lớn tiện ích mở rộng của VS Code"
+    ],
+    "cons": [
+     "Cần tài khoản; gói miễn phí giới hạn và giá các gói trả phí: chưa rõ (trang giá của hãng không mở được khi kiểm tra ngày 12/12/2026)",
+     "Năm 2026 đổi tên thành Grok Build và đổi chủ (SpaceX); trong menu app có tên Grok Build"
+    ]
+   },
+   "en": {
+    "name": "Grok Build (Cursor)",
+    "line": "A code editor where AI writes and edits code, formerly called Cursor",
+    "pros": [
+     "The developer's own build from its apt repository, updated with the system",
+     "Based on VS Code: familiar, and most VS Code extensions work"
+    ],
+    "cons": [
+     "Needs an account; the free plan's limits and the paid prices are unclear (the developer's pricing page would not open when checked on 12 December 2026)",
+     "Renamed Grok Build in 2026, under a new owner (SpaceX); the menu calls it Grok Build"
+    ]
+   }
+  },
+  "devin-desktop": {
+   "icon": "devin-desktop-8e84d10a.webp",
+   "size": 1243,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "Devin Desktop (Windsurf)",
+    "line": "Trình soạn mã có AI viết và sửa mã, trước đây tên là Windsurf",
+    "pros": [
+     "Bản chính hãng từ kho apt của hãng, cập nhật cùng hệ thống",
+     "Dựa trên VS Code: quen tay, dùng được phần lớn tiện ích mở rộng của VS Code"
+    ],
+    "cons": [
+     "Cần tài khoản; dùng AI nhiều cần gói Pro 20 USD/tháng",
+     "Mã nguồn đóng, cài xong chiếm khoảng 1,2 GB"
+    ]
+   },
+   "en": {
+    "name": "Devin Desktop (Windsurf)",
+    "line": "A code editor where AI writes and edits code, formerly called Windsurf",
+    "pros": [
+     "The developer's own build from its apt repository, updated with the system",
+     "Based on VS Code: familiar, and most VS Code extensions work"
+    ],
+    "cons": [
+     "Needs an account; heavier AI use needs Pro at 20 USD a month",
+     "Closed source, takes about 1.2 GB"
+    ]
+   }
+  },
+  "kiro": {
+   "icon": "kiro-d8fb4e07.webp",
+   "size": 1026,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "Kiro",
+    "line": "Trình soạn mã có AI của AWS, lên kế hoạch trước rồi mới viết mã",
+    "pros": [
+     "Bản .deb chính hãng của AWS; App Center báo khi có bản mới",
+     "Viết yêu cầu, thiết kế và danh sách việc trước khi sửa mã, dễ theo dõi"
+    ],
+    "cons": [
+     "Cần tài khoản; dùng nhiều cần gói Pro từ 20 USD/tháng",
+     "Mã nguồn đóng, cài xong chiếm khoảng 1 GB"
+    ]
+   },
+   "en": {
+    "name": "Kiro",
+    "line": "AWS's AI code editor: it plans the work first, then writes the code",
+    "pros": [
+     "AWS's own .deb; the App Center tells you about new versions",
+     "Writes requirements, a design and a task list before it edits code, so the work is easy to follow"
+    ],
+    "cons": [
+     "Needs an account; heavier use needs Pro, from 20 USD a month",
+     "Closed source, takes about 1 GB"
+    ]
+   }
+  },
+  "antigravity-ide": {
+   "icon": "antigravity-ide-70f4681e.webp",
+   "size": 625,
+   "source": "vendor-archive",
+   "vi": {
+    "name": "Antigravity IDE",
+    "line": "Trình soạn mã có AI của Google, dựa trên VS Code",
+    "pros": [
+     "Bản 2.x chính hãng từ máy chủ của Google, có kiểm tra sha256; App Center báo khi có bản mới",
+     "Dựa trên VS Code: quen tay, có trợ lý AI tự lên kế hoạch và sửa mã"
+    ],
+    "cons": [
+     "Tài khoản Google của trường, công ty (Workspace) không mua được gói Pro, Ultra: dùng tài khoản cá nhân, trả theo mức dùng qua Google Cloud hoặc mua gói Gemini Enterprise",
+     "Mã nguồn đóng, cài xong chiếm khoảng 625 MB"
+    ]
+   },
+   "en": {
+    "name": "Antigravity IDE",
+    "line": "Google's AI code editor, based on VS Code",
+    "pros": [
+     "Google's own 2.x build from Google's server, sha256 checked; the App Center tells you about new versions",
+     "Based on VS Code: familiar, with an AI agent that plans and edits code"
+    ],
+    "cons": [
+     "Work and school Google accounts (Workspace) cannot get Pro or Ultra: use a personal account, pay as you go through Google Cloud, or Gemini Enterprise",
+     "Closed source, takes about 625 MB"
+    ]
+   }
+  },
+  "android-studio": {
+   "icon": "android-studio-cc27ab61.webp",
+   "size": 3600,
+   "source": "vendor-archive",
+   "vi": {
+    "name": "Android Studio",
+    "line": "Công cụ chính thức của Google để làm app Android",
+    "pros": [
+     "Bản chính hãng từ trang của Google, có kiểm tra sha256; App Center báo khi có bản mới",
+     "Đủ bộ: soạn mã Kotlin, Java, thiết kế giao diện, máy ảo Android để chạy thử"
+    ],
+    "cons": [
+     "Nặng: tải về 1,6 GB, cài xong khoảng 3,6 GB, lần mở đầu tải thêm Android SDK vài GB; cần máy 8 GB RAM, chạy máy ảo Android nên có 16 GB",
+     "Máy ảo Android cần CPU hỗ trợ ảo hóa (KVM)"
+    ]
+   },
+   "en": {
+    "name": "Android Studio",
+    "line": "Google's official tool for building Android apps",
+    "pros": [
+     "Google's own build from Google's page, sha256 checked; the App Center tells you about new versions",
+     "Everything in one: Kotlin and Java code, UI design, an Android emulator to try your app"
+    ],
+    "cons": [
+     "Heavy: a 1.6 GB download, about 3.6 GB installed, and the Android SDK adds a few GB on first start; needs 8 GB of RAM, 16 GB for the emulator",
+     "The Android emulator needs a CPU with virtualization (KVM)"
+    ]
+   }
+  },
+  "sublime-text": {
+   "icon": "sublime-text-444b9c77.webp",
+   "size": 68,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "Sublime Text",
+    "line": "Trình soạn mã nhẹ và nhanh, mở tệp lớn không bị đơ",
+    "pros": [
+     "Bản chính hãng từ kho apt của Sublime HQ, cập nhật cùng hệ thống",
+     "Nhẹ, mở ngay, chạy tốt cả trên máy yếu"
+    ],
+    "cons": [
+     "Dùng lâu dài phải mua giấy phép: 99 USD cho cá nhân; doanh nghiệp từ 65 USD/người/năm",
+     "Mã nguồn đóng, giao diện tiếng Anh"
+    ]
+   },
+   "en": {
+    "name": "Sublime Text",
+    "line": "A light, fast code editor that opens big files without stalling",
+    "pros": [
+     "Sublime HQ's own build from its apt repository, updated with the system",
+     "Light, opens at once, runs well on weak computers"
+    ],
+    "cons": [
+     "Continued use needs a licence: 99 USD personal; business from 65 USD per seat per year",
+     "Closed source, English interface"
+    ]
+   }
+  },
+  "sublime-merge": {
+   "icon": "sublime-merge-65b6f187.webp",
+   "size": 28,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "Sublime Merge",
+    "line": "App quản lý Git có giao diện, xem lịch sử và gộp nhánh dễ dàng",
+    "pros": [
+     "Bản chính hãng, chung kho apt của Sublime HQ với Sublime Text, cập nhật cùng hệ thống",
+     "Nhẹ, nhanh, xem thay đổi rõ ràng"
+    ],
+    "cons": [
+     "Dùng lâu dài phải mua giấy phép",
+     "Mã nguồn đóng, giao diện tiếng Anh"
+    ]
+   },
+   "en": {
+    "name": "Sublime Merge",
+    "line": "A Git app with a window: browse history and merge branches easily",
+    "pros": [
+     "Sublime HQ's own build, from the same apt repository as Sublime Text, updated with the system",
+     "Light and fast, with clear diffs"
+    ],
+    "cons": [
+     "Continued use needs a licence",
+     "Closed source, English interface"
+    ]
+   }
+  },
+  "gitkraken": {
+   "icon": "gitkraken-ccaec196.webp",
+   "size": 695,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "GitKraken",
+    "line": "App quản lý Git có giao diện: xem nhánh, lịch sử, gộp và giải xung đột",
+    "pros": [
+     "Bản .deb chính hãng; App Center báo khi có bản mới",
+     "Vẽ nhánh và lịch sử rõ ràng, kéo thả để gộp nhánh"
+    ],
+    "cons": [
+     "Gói miễn phí (Community) chỉ dùng được với kho công khai; kho riêng tư cần gói Pro trả phí",
+     "Cần tài khoản GitKraken"
+    ]
+   },
+   "en": {
+    "name": "GitKraken",
+    "line": "A Git app with a window: branches, history, merges and conflicts",
+    "pros": [
+     "GitKraken's own .deb; the App Center tells you about new versions",
+     "Clear branch and history graph; drag and drop to merge"
+    ],
+    "cons": [
+     "The free Community plan works with public repositories only; private ones need the paid Pro plan",
+     "Needs a GitKraken account"
+    ]
+   }
+  },
+  "warp": {
+   "icon": "warp-66f454a8.webp",
+   "size": 355,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "Warp",
+    "line": "Cửa sổ dòng lệnh hiện đại, có trợ lý AI giúp gõ và sửa lệnh",
+    "pros": [
+     "Bản chính hãng từ kho apt của Warp, cập nhật cùng hệ thống",
+     "Mã nguồn mở (AGPL-3.0); dùng terminal không cần đăng nhập"
+    ],
+    "cons": [
+     "Hãng ghi cần card đồ họa hỗ trợ OpenGL ES 3.0 hoặc Vulkan; máy quá cũ có thể không mở được, máy không có card rời thì chạy chậm hơn",
+     "Lần đầu mở cần mạng"
+    ]
+   },
+   "en": {
+    "name": "Warp",
+    "line": "A modern terminal with an AI agent that helps write and fix commands",
+    "pros": [
+     "Warp's own build from its apt repository, updated with the system",
+     "Open source (AGPL-3.0); the terminal works without signing in"
+    ],
+    "cons": [
+     "The developer says it needs OpenGL ES 3.0 or Vulkan graphics; very old computers may not open it, and it is slower without a real graphics card",
+     "Needs the internet the first time"
+    ]
+   }
+  },
+  "claude-code": {
+   "icon": "claude-code-6e956ed9.webp",
+   "size": 385,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "Claude Code",
+    "line": "Trợ lý lập trình AI của Anthropic, chạy trong cửa sổ dòng lệnh",
+    "pros": [
+     "Đọc, sửa mã và chạy lệnh trong thư mục dự án khi bạn nhờ",
+     "Bản chính hãng từ kho phần mềm của Anthropic, cập nhật cùng hệ thống"
+    ],
+    "cons": [
+     "Phải có gói Claude trả phí (Pro, Max, Team, Enterprise) hoặc API key; gói miễn phí không dùng được",
+     "Mở từ menu thì nó làm việc trong thư mục nhà; với một dự án, mở Terminal ở thư mục dự án rồi gõ claude"
+    ]
+   },
+   "en": {
+    "name": "Claude Code",
+    "line": "Anthropic's AI coding assistant, in a terminal window",
+    "pros": [
+     "Reads and edits code and runs commands in your project folder when you ask",
+     "The official build from Anthropic's software archive, updated with the system"
+    ],
+    "cons": [
+     "Needs a paid Claude plan (Pro, Max, Team, Enterprise) or an API key; the free plan does not work",
+     "Opened from the menu it works in your home folder; for a project, open a terminal in the project folder and type claude"
+    ]
+   }
+  },
+  "codex": {
+   "icon": "codex-8ec31a2e.webp",
+   "size": 480,
+   "source": "cli",
+   "vi": {
+    "name": "Codex CLI",
+    "line": "Trợ lý lập trình AI của OpenAI, chạy trong cửa sổ dòng lệnh",
+    "pros": [
+     "Đọc, sửa mã và chạy lệnh trong thư mục dự án khi bạn nhờ",
+     "Mã nguồn mở, tải thẳng từ trang GitHub của OpenAI; App Center báo khi có bản mới"
+    ],
+    "cons": [
+     "Phải có gói ChatGPT Plus trở lên hoặc API key của OpenAI; gói Free và Go không dùng được",
+     "Mở từ menu thì nó làm việc trong thư mục nhà; với một dự án, mở Terminal ở thư mục dự án rồi gõ codex"
+    ]
+   },
+   "en": {
+    "name": "Codex CLI",
+    "line": "OpenAI's AI coding assistant, in a terminal window",
+    "pros": [
+     "Reads and edits code and runs commands in your project folder when you ask",
+     "Open source, downloaded from OpenAI's GitHub page; the App Center tells you about new versions"
+    ],
+    "cons": [
+     "Needs ChatGPT Plus or higher, or an OpenAI API key; the Free and Go plans do not work",
+     "Opened from the menu it works in your home folder; for a project, open a terminal in the project folder and type codex"
+    ]
+   }
+  },
+  "copilot-cli": {
+   "icon": "copilot-cli-490ae244.webp",
+   "size": 238,
+   "source": "cli",
+   "vi": {
+    "name": "GitHub Copilot CLI",
+    "line": "Trợ lý lập trình AI GitHub Copilot, chạy trong cửa sổ dòng lệnh",
+    "pros": [
+     "Bản chính hãng, tải thẳng từ trang GitHub của hãng; App Center báo khi có bản mới",
+     "Gói Copilot Free 0 đồng dùng được, có hạn mức"
+    ],
+    "cons": [
+     "Cần tài khoản GitHub; dùng nhiều cần gói Copilot Pro 10 USD/tháng trở lên",
+     "Mở từ menu thì nó làm việc trong thư mục nhà; với một dự án, mở Terminal ở thư mục dự án rồi gõ copilot"
+    ]
+   },
+   "en": {
+    "name": "GitHub Copilot CLI",
+    "line": "The GitHub Copilot AI coding agent, in a terminal window",
+    "pros": [
+     "The developer's own build, downloaded from GitHub's release page; the App Center tells you about new versions",
+     "Works with the $0 Copilot Free plan, within its limits"
+    ],
+    "cons": [
+     "Needs a GitHub account; heavier use needs Copilot Pro, from 10 USD a month",
+     "Opened from the menu it works in your home folder; for a project, open a terminal in the project folder and type copilot"
+    ]
+   }
+  },
+  "antigravity-cli": {
+   "icon": "antigravity-cli-70f4681e.webp",
+   "size": 329,
+   "source": "cli",
+   "vi": {
+    "name": "Antigravity CLI",
+    "line": "Trợ lý lập trình AI Antigravity của Google, chạy trong cửa sổ dòng lệnh",
+    "pros": [
+     "Bản chính hãng của Google, tải từ đúng nơi bộ cài của Google tải về, có kiểm tra sha512; App Center báo khi có bản mới",
+     "Dùng tài khoản Google cá nhân, gói miễn phí có hạn mức"
+    ],
+    "cons": [
+     "Tài khoản Google của trường, công ty (Workspace) không mua được gói Pro, Ultra: dùng tài khoản cá nhân, trả theo mức dùng qua Google Cloud hoặc mua gói Gemini Enterprise",
+     "Mở từ menu thì nó làm việc trong thư mục nhà; với một dự án, mở Terminal ở thư mục dự án rồi gõ agy"
+    ]
+   },
+   "en": {
+    "name": "Antigravity CLI",
+    "line": "Google's Antigravity AI coding agent, in a terminal window",
+    "pros": [
+     "Google's own build, downloaded from where Google's installer gets it, sha512 checked; the App Center tells you about new versions",
+     "Uses a personal Google account; the free plan has limits"
+    ],
+    "cons": [
+     "Work and school Google accounts (Workspace) cannot get Pro or Ultra: use a personal account, pay as you go through Google Cloud, or Gemini Enterprise",
+     "Opened from the menu it works in your home folder; for a project, open a terminal in the project folder and type agy"
+    ]
+   }
+  },
+  "devin-cli": {
+   "icon": "devin-cli-8e84d10a.webp",
+   "size": 264,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "Devin CLI",
+    "line": "Trợ lý lập trình AI Devin, chạy trong cửa sổ dòng lệnh",
+    "pros": [
+     "Bản chính hãng, chung kho apt với Devin Desktop, cập nhật cùng hệ thống",
+     "Đọc, sửa mã và chạy lệnh trong thư mục dự án khi bạn nhờ"
+    ],
+    "cons": [
+     "Cần tài khoản Devin; dùng nhiều cần gói trả phí",
+     "Mở từ menu thì nó làm việc trong thư mục nhà; với một dự án, mở Terminal ở thư mục dự án rồi gõ devin"
+    ]
+   },
+   "en": {
+    "name": "Devin CLI",
+    "line": "The Devin AI coding agent, in a terminal window",
+    "pros": [
+     "The developer's own build, from the same apt repository as Devin Desktop, updated with the system",
+     "Reads and edits code and runs commands in your project folder when you ask"
+    ],
+    "cons": [
+     "Needs a Devin account; heavier use needs a paid plan",
+     "Opened from the menu it works in your home folder; for a project, open a terminal in the project folder and type devin"
+    ]
+   }
+  },
+  "kilo": {
+   "icon": "kilo-72eecd65.webp",
+   "size": 318,
+   "source": "cli",
+   "vi": {
+    "name": "Kilo Code CLI",
+    "line": "Trợ lý lập trình AI mã nguồn mở Kilo Code, chạy trong cửa sổ dòng lệnh",
+    "pros": [
+     "Mã nguồn mở (MIT), tải thẳng từ trang GitHub của hãng; App Center báo khi có bản mới",
+     "Dùng được rất nhiều hãng AI qua API key, hoặc tài khoản Kilo"
+    ],
+    "cons": [
+     "Cần API key của một hãng AI hoặc tài khoản Kilo; chi phí AI tính theo hãng",
+     "Mở từ menu thì nó làm việc trong thư mục nhà; với một dự án, mở Terminal ở thư mục dự án rồi gõ kilo"
+    ]
+   },
+   "en": {
+    "name": "Kilo Code CLI",
+    "line": "The open-source Kilo Code AI coding agent, in a terminal window",
+    "pros": [
+     "Open source (MIT), downloaded from the developer's GitHub page; the App Center tells you about new versions",
+     "Works with many AI providers through an API key, or a Kilo account"
+    ],
+    "cons": [
+     "Needs an AI provider's API key or a Kilo account; AI costs are what the provider charges",
+     "Opened from the menu it works in your home folder; for a project, open a terminal in the project folder and type kilo"
+    ]
+   }
+  },
+  "cline": {
+   "icon": "cline-4d4ef0a3.webp",
+   "size": 415,
+   "source": "cli",
+   "vi": {
+    "name": "Cline CLI",
+    "line": "Trợ lý lập trình AI mã nguồn mở Cline, chạy trong cửa sổ dòng lệnh",
+    "pros": [
+     "Mã nguồn mở (Apache-2.0), cài từ npm, nơi Cline phát hành chính thức; App Center báo khi có bản mới",
+     "Dùng được tài khoản Cline hoặc API key của nhiều hãng AI"
+    ],
+    "cons": [
+     "Cần tài khoản Cline hoặc API key của một hãng AI; chi phí AI tính theo hãng",
+     "Mở từ menu thì nó làm việc trong thư mục nhà; với một dự án, mở Terminal ở thư mục dự án rồi gõ cline"
+    ]
+   },
+   "en": {
+    "name": "Cline CLI",
+    "line": "The open-source Cline AI coding agent, in a terminal window",
+    "pros": [
+     "Open source (Apache-2.0), installed from npm, where Cline publishes it; the App Center tells you about new versions",
+     "Works with a Cline account or an API key from many AI providers"
+    ],
+    "cons": [
+     "Needs a Cline account or an AI provider's API key; AI costs are what the provider charges",
+     "Opened from the menu it works in your home folder; for a project, open a terminal in the project folder and type cline"
+    ]
+   }
+  },
+  "goose": {
+   "icon": "goose-f32d65a2.webp",
+   "size": 489,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "Goose",
+    "line": "Trợ lý AI mã nguồn mở làm việc trên máy: lập trình, chạy lệnh, tự động hóa việc",
+    "pros": [
+     "Mã nguồn mở (Apache-2.0), miễn phí; bản .deb chính hãng, App Center báo khi có bản mới",
+     "Dùng được nhiều hãng AI hoặc mô hình chạy trên máy như Ollama"
+    ],
+    "cons": [
+     "Cần API key hoặc tài khoản của một hãng AI, hoặc máy đủ mạnh để chạy mô hình trên máy",
+     "Cài xong chiếm khoảng 489 MB"
+    ]
+   },
+   "en": {
+    "name": "Goose",
+    "line": "An open-source AI agent on your computer: coding, running commands, automating tasks",
+    "pros": [
+     "Open source (Apache-2.0) and free; the developer's own .deb, the App Center tells you about new versions",
+     "Works with many AI providers or local models such as Ollama"
+    ],
+    "cons": [
+     "Needs an API key or account of an AI provider, or a computer strong enough for local models",
+     "Takes about 489 MB"
+    ]
+   }
+  },
+  "crush": {
+   "icon": "crush-f12f43d4.webp",
+   "size": 105,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "Crush",
+    "line": "Trợ lý lập trình AI của Charm, chạy trong cửa sổ dòng lệnh",
+    "pros": [
+     "Bản chính hãng từ kho apt của Charm, cập nhật cùng hệ thống",
+     "Dùng được nhiều hãng AI (OpenAI, Anthropic, Google...) hoặc mô hình chạy trên máy như Ollama"
+    ],
+    "cons": [
+     "Cần API key hoặc tài khoản của một hãng AI; dùng nhiều thì tốn tiền theo hãng đó",
+     "Mở từ menu thì nó làm việc trong thư mục nhà; với một dự án, mở Terminal ở thư mục dự án rồi gõ crush"
+    ]
+   },
+   "en": {
+    "name": "Crush",
+    "line": "Charm's AI coding assistant, in a terminal window",
+    "pros": [
+     "Charm's own build from its apt repository, updated with the system",
+     "Works with many AI providers (OpenAI, Anthropic, Google...) or local models such as Ollama"
+    ],
+    "cons": [
+     "Needs an API key or an account of an AI provider; heavy use costs what that provider charges",
+     "Opened from the menu it works in your home folder; for a project, open a terminal in the project folder and type crush"
+    ]
+   }
+  },
+  "opencode": {
+   "icon": "opencode-2ebe6b51.webp",
+   "size": 262,
+   "source": "cli",
+   "vi": {
+    "name": "OpenCode",
+    "line": "Trợ lý lập trình AI mã nguồn mở, chạy trong cửa sổ dòng lệnh",
+    "pros": [
+     "Mã nguồn mở (MIT), tải thẳng từ trang GitHub của hãng; App Center báo khi có bản mới",
+     "Dùng được rất nhiều hãng AI, cả gói Claude, ChatGPT, Copilot sẵn có, hoặc mô hình chạy trên máy"
+    ],
+    "cons": [
+     "Cần API key hoặc tài khoản của một hãng AI",
+     "Mở từ menu thì nó làm việc trong thư mục nhà; với một dự án, mở Terminal ở thư mục dự án rồi gõ opencode"
+    ]
+   },
+   "en": {
+    "name": "OpenCode",
+    "line": "An open-source AI coding agent, in a terminal window",
+    "pros": [
+     "Open source (MIT), downloaded from the developer's GitHub page; the App Center tells you about new versions",
+     "Works with many AI providers, existing Claude, ChatGPT or Copilot plans, or local models"
+    ],
+    "cons": [
+     "Needs an API key or account of an AI provider",
+     "Opened from the menu it works in your home folder; for a project, open a terminal in the project folder and type opencode"
+    ]
+   }
+  },
+  "opencode-desktop": {
+   "icon": "opencode-desktop-2ebe6b51.webp",
+   "size": 789,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "OpenCode Desktop",
+    "line": "Trợ lý lập trình AI mã nguồn mở OpenCode, bản có cửa sổ",
+    "pros": [
+     "Mã nguồn mở (MIT); bản .deb chính hãng trên trang GitHub của hãng, tự cập nhật (hỏi mật khẩu), App Center cũng báo bản mới",
+     "Dùng được rất nhiều hãng AI hoặc mô hình chạy trên máy"
+    ],
+    "cons": [
+     "Cần API key hoặc tài khoản của một hãng AI",
+     "Cài xong chiếm khoảng 789 MB"
+    ]
+   },
+   "en": {
+    "name": "OpenCode Desktop",
+    "line": "The open-source OpenCode AI coding agent, as a desktop app",
+    "pros": [
+     "Open source (MIT); the developer's own .deb from its GitHub page; it updates itself (asks for your password), and the App Center tells you about new versions too",
+     "Works with many AI providers or local models"
+    ],
+    "cons": [
+     "Needs an API key or account of an AI provider",
+     "Takes about 789 MB"
+    ]
+   }
+  },
+  "docker": {
+   "icon": "docker-fbd1570d.webp",
+   "size": 365,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "Docker Engine",
+    "line": "Chạy phần mềm trong container: Docker Engine, lệnh docker và Docker Compose",
+    "pros": [
+     "Bản chính thức từ kho phần mềm của Docker cho Ubuntu 24.04, cập nhật cùng hệ thống",
+     "Có sẵn docker compose và docker buildx: đúng những phần hướng dẫn của Docker cài"
+    ],
+    "cons": [
+     "Chỉ có lệnh trong Terminal, không có cửa sổ hay biểu tượng trong menu",
+     "Lúc đầu phải gõ sudo trước lệnh docker. Muốn bỏ sudo: mở Terminal, gõ sudo usermod -aG docker $USER, rồi đăng xuất và đăng nhập lại. Người trong nhóm docker có quyền ngang root trên máy"
+    ]
+   },
+   "en": {
+    "name": "Docker Engine",
+    "line": "Run software in containers: Docker Engine, the docker command and Docker Compose",
+    "pros": [
+     "Docker's official build from its software archive for Ubuntu 24.04, updated with the system",
+     "Comes with docker compose and docker buildx: what Docker's install guide installs"
+    ],
+    "cons": [
+     "Terminal commands only: no window and no menu icon",
+     "At first docker needs sudo. To drop sudo: open a terminal, type sudo usermod -aG docker $USER, then log out and back in. Members of the docker group have root-level power on this computer"
+    ]
+   }
+  },
+  "postman": {
+   "icon": "postman-6233e2fe.webp",
+   "size": 550,
+   "source": "vendor-archive",
+   "vi": {
+    "name": "Postman",
+    "line": "Gửi thử yêu cầu tới API, lưu thành bộ sưu tập và chạy kiểm thử",
+    "pros": [
+     "Công cụ thử API được dùng nhiều nhất; dễ tìm hướng dẫn",
+     "Thử REST, GraphQL, gRPC và WebSocket; viết kiểm thử bằng JavaScript"
+    ],
+    "cons": [
+     "Không đăng nhập thì chỉ gửi thử yêu cầu và xem kết quả; lưu bộ sưu tập, môi trường và kiểm thử cần tài khoản Postman, dữ liệu nằm trên máy chủ của Postman",
+     "Gói miễn phí giới hạn làm việc nhóm; gói Solo khoảng 9 USD/tháng, Team 19 USD/người/tháng"
+    ]
+   },
+   "en": {
+    "name": "Postman",
+    "line": "Send test requests to APIs, save them in collections and run tests",
+    "pros": [
+     "The most used API testing tool; guides are easy to find",
+     "Tests REST, GraphQL, gRPC and WebSocket; write tests in JavaScript"
+    ],
+    "cons": [
+     "Without signing in it only sends requests and shows the answers; collections, environments and tests need a Postman account, with your data on Postman's servers",
+     "The free plan limits teamwork; Solo is about 9 USD a month, Team 19 USD per person a month"
+    ]
+   }
+  },
+  "hoppscotch": {
+   "icon": "hoppscotch-20fed70b.webp",
+   "size": 76,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "Hoppscotch",
+    "line": "Thử API gọn nhẹ, mã nguồn mở, thay cho Postman",
+    "pros": [
+     "Nhẹ: cài xong khoảng 76 MB",
+     "Có tiếng Việt; dùng được không cần tài khoản, bộ sưu tập lưu trên máy"
+    ],
+    "cons": [
+     "Đồng bộ giữa các máy và làm việc nhóm cần tài khoản Hoppscotch; gói Business khoảng 6 USD/người/tháng",
+     "Lần mở đầu tiên cửa sổ trắng khoảng nửa phút trong lúc app chuẩn bị giao diện"
+    ]
+   },
+   "en": {
+    "name": "Hoppscotch",
+    "line": "Light open-source API testing, an alternative to Postman",
+    "pros": [
+     "Light: about 76 MB installed",
+     "Has a Vietnamese interface; works without an account, collections stay on this computer"
+    ],
+    "cons": [
+     "Sync between computers and teamwork need a Hoppscotch account; the Business plan is about 6 USD per person a month",
+     "The first time, the window stays blank for about half a minute while the app sets up its interface"
+    ]
+   }
+  },
+  "insomnia": {
+   "icon": "insomnia-7e17a14b.webp",
+   "size": 1652,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "Insomnia",
+    "line": "Thử và thiết kế API: REST, GraphQL, gRPC, WebSocket",
+    "pros": [
+     "Không cần tài khoản vẫn thử API được: chế độ Scratch Pad lưu trên máy, ít tính năng hơn",
+     "Có tài khoản miễn phí thì có nhiều bộ sưu tập, lưu dự án vào Git, soạn tài liệu OpenAPI và giả lập API"
+    ],
+    "cons": [
+     "Rất nặng: cài xong khoảng 1,7 GB",
+     "Đồng bộ qua mạng và nhóm trên 3 người cần gói trả phí, từ 12 USD/người/tháng"
+    ]
+   },
+   "en": {
+    "name": "Insomnia",
+    "line": "Test and design APIs: REST, GraphQL, gRPC, WebSocket",
+    "pros": [
+     "Test APIs without an account: Scratch Pad keeps things on this computer, with fewer features",
+     "With a free account: many collections, projects in Git, OpenAPI documents and mock APIs"
+    ],
+    "cons": [
+     "Very heavy: about 1.7 GB installed",
+     "Cloud sync and teams over 3 people need a paid plan, from 12 USD per person a month"
+    ]
+   }
+  },
+  "tabby": {
+   "icon": "tabby-7fb73789.webp",
+   "size": 160,
+   "source": "vendor-appimage",
+   "vi": {
+    "name": "Tabby",
+    "line": "Cửa sổ dòng lệnh có tab, kết nối SSH, SFTP và cổng nối tiếp, giống MobaXterm",
+    "pros": [
+     "Lưu danh sách máy chủ SSH, mật khẩu và khóa trong kho có mật khẩu chủ",
+     "Kéo thả tệp qua SFTP, chia đôi cửa sổ, nhiều giao diện màu"
+    ],
+    "cons": [
+     "Lần đầu mở, Tabby bật sẵn phím Ctrl+Space cho cả máy (ẩn hiện cửa sổ Tabby) và gửi số liệu dùng ẩn danh; tắt được ngay ở màn hình chào",
+     "Nặng hơn Terminal có sẵn: khoảng 160 MB, mở chậm hơn"
+    ]
+   },
+   "en": {
+    "name": "Tabby",
+    "line": "A terminal with tabs, SSH, SFTP and serial connections, like MobaXterm",
+    "pros": [
+     "Keeps your SSH servers, passwords and keys in a vault with a master password",
+     "Drag-and-drop file transfer over SFTP, split panes, many colour themes"
+    ],
+    "cons": [
+     "The first time, Tabby turns on Ctrl+Space for the whole computer (shows and hides Tabby) and anonymous usage statistics; switch them off on its welcome screen",
+     "Heavier than the built-in Terminal: about 160 MB, slower to open"
+    ]
+   }
+  },
+  "termius": {
+   "icon": "termius-cacb8bfa.webp",
+   "size": 530,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "Termius",
+    "line": "Kết nối SSH và SFTP tới máy chủ, đồng bộ danh sách máy chủ giữa máy tính và điện thoại",
+    "pros": [
+     "Gói miễn phí đủ dùng: SSH, SFTP, chuyển tiếp cổng, kể cả cho công việc",
+     "Có app cho Windows, macOS, Android, iPhone; gói trả phí đồng bộ máy chủ và khóa giữa các máy"
+    ],
+    "cons": [
+     "Phải có tài khoản Termius (tạo miễn phí) mới dùng được",
+     "Đồng bộ và chia sẻ trong nhóm cần gói trả phí, từ khoảng 10 USD/tháng"
+    ]
+   },
+   "en": {
+    "name": "Termius",
+    "line": "SSH and SFTP to your servers, with the server list synced between computer and phone",
+    "pros": [
+     "The free plan does a lot: SSH, SFTP, port forwarding, also for work",
+     "Has apps for Windows, macOS, Android and iPhone; paid plans sync servers and keys between them"
+    ],
+    "cons": [
+     "Needs a Termius account (free to make) before anything else",
+     "Sync and team sharing need a paid plan, from about 10 USD a month"
+    ]
+   }
+  },
+  "dbeaver": {
+   "icon": "dbeaver-711111ad.webp",
+   "size": 206,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "DBeaver Community",
+    "line": "Một app cho nhiều loại cơ sở dữ liệu: MySQL, PostgreSQL, SQL Server, Oracle, SQLite",
+    "pros": [
+     "Viết và chạy câu lệnh SQL, xem và sửa bảng, vẽ sơ đồ quan hệ giữa các bảng",
+     "Mã nguồn mở, miễn phí, kể cả trong công ty"
+    ],
+    "cons": [
+     "Lần đầu kết nối tới một loại cơ sở dữ liệu, app tải driver của nó từ mạng về",
+     "MongoDB, Redis và một số tính năng chỉ có ở bản trả phí DBeaver PRO"
+    ]
+   },
+   "en": {
+    "name": "DBeaver Community",
+    "line": "One app for many databases: MySQL, PostgreSQL, SQL Server, Oracle, SQLite",
+    "pros": [
+     "Write and run SQL, view and edit tables, draw diagrams of how tables relate",
+     "Free and open source, also in companies"
+    ],
+    "cons": [
+     "The first time you connect to a kind of database, the app downloads its driver from the internet",
+     "MongoDB, Redis and some features are only in the paid DBeaver PRO"
+    ]
+   }
+  },
+  "beekeeper-studio": {
+   "icon": "beekeeper-studio-aa244486.webp",
+   "size": 1131,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "Beekeeper Studio",
+    "line": "Xem, sửa dữ liệu và chạy câu lệnh SQL với MySQL, PostgreSQL, SQLite, SQL Server",
+    "pros": [
+     "Giao diện gọn, dễ làm quen; sửa dữ liệu ngay trong bảng như bảng tính",
+     "Bản Community miễn phí, mã nguồn mở, không giới hạn số kết nối, có đường hầm SSH"
+    ],
+    "cons": [
+     "Bản miễn phí không có nhập, xuất, sao lưu và phục hồi dữ liệu; Oracle và MongoDB chỉ có ở bản trả phí (từ 9 USD một tháng, trả theo năm)",
+     "Cài xong chiếm khoảng 1,1 GB ổ đĩa"
+    ]
+   },
+   "en": {
+    "name": "Beekeeper Studio",
+    "line": "View and edit data and run SQL with MySQL, PostgreSQL, SQLite and SQL Server",
+    "pros": [
+     "A tidy interface that is easy to learn; edit data right in the table, like a spreadsheet",
+     "The Community edition is free and open source, with unlimited connections and SSH tunnels"
+    ],
+    "cons": [
+     "The free edition has no import, export, backup or restore; Oracle and MongoDB need a paid plan (from 9 USD a month, paid yearly)",
+     "Takes about 1.1 GB of disk space"
+    ]
+   }
+  },
+  "pgadmin4": {
+   "icon": "pgadmin4-c927402e.webp",
+   "size": 640,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "pgAdmin 4",
+    "line": "Quản lý cơ sở dữ liệu PostgreSQL: bảng, người dùng, câu lệnh SQL, sao lưu",
+    "pros": [
+     "Công cụ quản trị chính thức của PostgreSQL, đủ việc: tạo bảng, phân quyền, theo dõi máy chủ, sao lưu",
+     "Mã nguồn mở, miễn phí, kể cả trong công ty"
+    ],
+    "cons": [
+     "Chỉ dùng cho PostgreSQL; lần mở đầu tiên phải chờ khoảng một phút",
+     "Sao lưu và phục hồi cần cài thêm postgresql-client"
+    ]
+   },
+   "en": {
+    "name": "pgAdmin 4",
+    "line": "Manage PostgreSQL databases: tables, users, SQL queries, backups",
+    "pros": [
+     "PostgreSQL's official admin tool, for the whole job: tables, permissions, server monitoring, backups",
+     "Free and open source, also in companies"
+    ],
+    "cons": [
+     "For PostgreSQL only; the first start takes about a minute",
+     "Backup and restore also need postgresql-client installed"
+    ]
+   }
+  },
+  "mongodb-compass": {
+   "icon": "mongodb-compass-a9c45628.webp",
+   "size": 482,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "MongoDB Compass",
+    "line": "Xem, tìm và sửa dữ liệu trong MongoDB bằng giao diện đồ họa",
+    "pros": [
+     "App chính thức của MongoDB: xem cấu trúc dữ liệu, chạy truy vấn và aggregation, tạo chỉ mục",
+     "Miễn phí; tải thẳng từ trang GitHub của MongoDB, có kiểm tra mã sha256"
+    ],
+    "cons": [
+     "Chỉ dùng cho MongoDB",
+     "Với một số card NVIDIA, cửa sổ có thể lỗi; khi đó mở bằng lệnh mongodb-compass --disable-gpu"
+    ]
+   },
+   "en": {
+    "name": "MongoDB Compass",
+    "line": "View, query and edit MongoDB data in a graphical app",
+    "pros": [
+     "MongoDB's own app: see how your data is shaped, run queries and aggregations, create indexes",
+     "Free; downloaded from MongoDB's GitHub page and checked against its sha256"
+    ],
+    "cons": [
+     "For MongoDB only",
+     "With some NVIDIA cards the window can break; then open it with mongodb-compass --disable-gpu"
+    ]
+   }
+  },
+  "heidisql": {
+   "icon": "heidisql-a32ccc02.webp",
+   "size": 40,
+   "source": "vendor-archive",
+   "vi": {
+    "name": "HeidiSQL",
+    "line": "App nhẹ để làm việc với MySQL, MariaDB, PostgreSQL, SQL Server và SQLite",
+    "pros": [
+     "Nhẹ: cài xong khoảng 40 MB, mở nhanh cả trên máy yếu",
+     "Quen thuộc với người từng dùng HeidiSQL trên Windows; có tiếng Việt"
+    ],
+    "cons": [
+     "Bản cho Linux mới có từ năm 2025, hãng vẫn đang chuyển dần tính năng từ bản Windows sang",
+     "Bản cài thông thường của hãng không chạy được trên CaramOS, nên App Center cài bản nén, cũng của hãng; dùng như nhau"
+    ]
+   },
+   "en": {
+    "name": "HeidiSQL",
+    "line": "A light app for MySQL, MariaDB, PostgreSQL, SQL Server and SQLite",
+    "pros": [
+     "Light: about 40 MB installed, opens fast even on slow computers",
+     "Familiar if you used HeidiSQL on Windows; has a Vietnamese translation"
+    ],
+    "cons": [
+     "The Linux version is new since 2025; the developer is still moving features over from the Windows version",
+     "The developer's usual installer does not run on CaramOS, so the App Center installs the developer's archive instead; it works the same"
+    ]
+   }
+  },
+  "navicat-premium-lite": {
+   "icon": "navicat-premium-lite-a48a49b7.webp",
+   "size": 750,
+   "source": "vendor-flatpak",
+   "vi": {
+    "name": "Navicat Premium Lite",
+    "line": "Bản miễn phí của Navicat: kết nối MySQL, PostgreSQL, SQL Server, Oracle, MongoDB, Redis",
+    "pros": [
+     "Quen thuộc với người từng dùng Navicat trên Windows hay macOS",
+     "Nhiều loại cơ sở dữ liệu trong một app, cả MongoDB và Redis"
+    ],
+    "cons": [
+     "Phải tạo tài khoản Navicat ID và đăng nhập thì mới dùng được",
+     "Dùng cho công việc thì tối đa 5 người trong một tổ chức, Navicat ghi vậy trong app"
+    ]
+   },
+   "en": {
+    "name": "Navicat Premium Lite",
+    "line": "The free edition of Navicat: connect to MySQL, PostgreSQL, SQL Server, Oracle, MongoDB, Redis",
+    "pros": [
+     "Familiar if you used Navicat on Windows or macOS",
+     "Many kinds of databases in one app, MongoDB and Redis too"
+    ],
+    "cons": [
+     "You need a Navicat ID account and must sign in before you can use it",
+     "For work use, at most 5 users per organization, as Navicat says in the app"
+    ]
+   }
+  },
+  "tableplus": {
+   "icon": "tableplus-ad40413a.webp",
+   "size": 260,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "TablePlus",
+    "line": "App nhanh, gọn để làm việc với MySQL, PostgreSQL, SQLite, SQL Server, Redis",
+    "pros": [
+     "Viết bằng mã máy, không chạy trên nền trình duyệt, nên mở nhanh và nhẹ",
+     "Kết nối qua SSH, sửa dữ liệu ngay trong bảng"
+    ],
+    "cons": [
+     "Phần mềm trả phí: chưa mua thì chỉ mở được 2 tab, 2 cửa sổ và 2 bộ lọc một lúc; giấy phép từ 99 USD, mua một lần",
+     "Mã nguồn đóng, giao diện tiếng Anh"
+    ]
+   },
+   "en": {
+    "name": "TablePlus",
+    "line": "A fast, tidy app for MySQL, PostgreSQL, SQLite, SQL Server and Redis",
+    "pros": [
+     "Native code, not built on a browser engine, so it opens fast and stays light",
+     "Connects over SSH; edit data right in the table"
+    ],
+    "cons": [
+     "Paid software: until you buy it, only 2 tabs, 2 windows and 2 filters at a time; licences from 99 USD, bought once",
+     "Closed source, English interface"
+    ]
+   }
+  },
+  "teamviewer": {
+   "icon": "teamviewer-52d1ddb6.webp",
+   "size": 550,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "TeamViewer",
+    "line": "Điều khiển máy tính từ xa, dùng chung với TeamViewer trên Windows",
+    "pros": [
+     "Người giúp bạn dùng TeamViewer trên Windows, macOS hay điện thoại kết nối được",
+     "Bản .deb của hãng; khi cài, TeamViewer tự thêm kho phần mềm của nó và cập nhật cùng hệ thống"
+    ],
+    "cons": [
+     "Chỉ miễn phí khi dùng cá nhân; dùng cho công việc ở công ty phải mua giấy phép",
+     "Luôn chạy nền từ khi bật máy để chờ kết nối, kể cả khi đã đóng cửa sổ"
+    ]
+   },
+   "en": {
+    "name": "TeamViewer",
+    "line": "Remote desktop that works with TeamViewer on Windows",
+    "pros": [
+     "Whoever helps you can connect from TeamViewer on Windows, macOS or a phone",
+     "The developer's .deb; it adds TeamViewer's software archive and is updated with the system"
+    ],
+    "cons": [
+     "Free for personal use only; work use in a company needs a licence",
+     "Runs in the background from start-up to wait for connections, also when its window is closed"
+    ]
+   }
+  },
+  "anydesk": {
+   "icon": "anydesk-3a33e1b9.webp",
+   "size": 60,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "AnyDesk",
+    "line": "Điều khiển máy tính từ xa, dùng chung với AnyDesk trên Windows",
+    "pros": [
+     "Người giúp bạn dùng AnyDesk trên Windows, macOS hay điện thoại kết nối được ngay, không phải cài thêm gì",
+     "Bản chính hãng từ kho phần mềm của AnyDesk, tự cập nhật cùng hệ thống"
+    ],
+    "cons": [
+     "Miễn phí cho cá nhân; dùng cho công việc ở công ty, trường học cần mua giấy phép, bản miễn phí có thể bị chặn",
+     "Luôn chạy nền từ khi bật máy để chờ kết nối, kể cả khi đã đóng cửa sổ"
+    ]
+   },
+   "en": {
+    "name": "AnyDesk",
+    "line": "Remote desktop that works with AnyDesk on Windows",
+    "pros": [
+     "Whoever helps you can connect from AnyDesk on Windows, macOS or a phone, with nothing else to install",
+     "The official build from AnyDesk's software archive, updated with the system"
+    ],
+    "cons": [
+     "Free for personal use; work use in a company or school needs a licence, and the free version may get blocked",
+     "Runs in the background from start-up to wait for connections, also when its window is closed"
+    ]
+   }
+  },
+  "rustdesk": {
+   "icon": "rustdesk-f5396e60.webp",
+   "size": 70,
+   "source": "flathub",
+   "vi": {
+    "name": "RustDesk",
+    "line": "Điều khiển máy tính từ xa",
+    "pros": [
+     "Nhờ người khác hỗ trợ từ xa, giống UltraViewer",
+     "Miễn phí, mã nguồn mở"
+    ],
+    "cons": [
+     "Người hỗ trợ cũng phải cài RustDesk"
+    ]
+   },
+   "en": {
+    "name": "RustDesk",
+    "line": "Remote desktop control",
+    "pros": [
+     "Get remote help, like UltraViewer",
+     "Free and open source"
+    ],
+    "cons": [
+     "The helper also needs RustDesk"
+    ]
+   }
+  },
+  "remmina": {
+   "icon": "remmina-c033d35c.webp",
+   "size": 12,
+   "source": "ubuntu",
+   "vi": {
+    "name": "Remmina",
+    "line": "Dùng máy Windows trong công ty ngay trên CaramOS",
+    "pros": [
+     "Mở màn hình của một máy Windows hay máy chủ Windows trong công ty qua Remote Desktop (RDP)",
+     "Chạy phần mềm chỉ có cho Windows như MISA SME, HTKK trên máy đó, ngồi ở máy CaramOS"
+    ],
+    "cons": [
+     "Cần một máy Windows luôn bật, bản Pro hoặc Windows Server (bản Home không nhận kết nối)",
+     "Nhiều người cùng dùng một máy chủ Windows cần thêm giấy phép Remote Desktop của Microsoft"
+    ]
+   },
+   "en": {
+    "name": "Remmina",
+    "line": "Use a Windows computer in the office from CaramOS",
+    "pros": [
+     "Opens the screen of a Windows computer or Windows server in the office over Remote Desktop (RDP)",
+     "Run Windows-only software such as MISA SME and HTKK on that computer, from your CaramOS computer"
+    ],
+    "cons": [
+     "Needs a Windows computer that stays on, Pro or Windows Server (Home does not accept connections)",
+     "Several people on one Windows server need Microsoft's Remote Desktop licences"
+    ]
+   }
+  },
+  "dropbox": {
+   "icon": "dropbox-62daffd9.webp",
+   "size": 300,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "Dropbox",
+    "line": "Đồng bộ tệp với Dropbox, có biểu tượng trạng thái trong Nemo",
+    "pros": [
+     "Thư mục Dropbox trên máy tự đồng bộ với tài khoản và các máy khác",
+     "Trong Nemo: biểu tượng trạng thái, bấm chuột phải để chia sẻ link"
+    ],
+    "cons": [
+     "Gói miễn phí chỉ có 2 GB và tối đa 3 thiết bị",
+     "Lần đầu mở, Dropbox tải thêm phần đồng bộ của nó vào thư mục nhà"
+    ]
+   },
+   "en": {
+    "name": "Dropbox",
+    "line": "Sync files with Dropbox, with status icons in Nemo",
+    "pros": [
+     "The Dropbox folder on this computer syncs with your account and your other devices",
+     "In Nemo: status icons, right-click to share a link"
+    ],
+    "cons": [
+     "The free plan has only 2 GB and up to 3 devices",
+     "The first time, Dropbox downloads its sync part into your home folder"
+    ]
+   }
+  },
+  "mega": {
+   "icon": "mega-a604b107.webp",
+   "size": 198,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "MEGA",
+    "line": "Đồng bộ và sao lưu tệp với MEGA, mã hóa trên máy",
+    "pros": [
+     "Tệp được mã hóa ngay trên máy trước khi tải lên",
+     "Đồng bộ thư mục, sao lưu máy, tải lên và tải xuống; có giao diện tiếng Việt"
+    ],
+    "cons": [
+     "Gói miễn phí có giới hạn dung lượng; muốn nhiều hơn phải trả phí",
+     "Chưa có biểu tượng trạng thái trong Nemo hay Thunar"
+    ]
+   },
+   "en": {
+    "name": "MEGA",
+    "line": "Sync and back up files with MEGA, encrypted on your computer",
+    "pros": [
+     "Files are encrypted on your computer before they are uploaded",
+     "Folder sync, computer backup, uploads and downloads; has a Vietnamese interface"
+    ],
+    "cons": [
+     "The free plan has limited space; more is paid",
+     "No status icons in Nemo or Thunar"
+    ]
+   }
+  },
+  "seafile": {
+   "icon": "seafile-b595e48d.webp",
+   "size": 185,
+   "source": "vendor-appimage",
+   "vi": {
+    "name": "Seafile",
+    "line": "Đồng bộ thư mục với máy chủ Seafile của công ty",
+    "pros": [
+     "Công ty tự giữ máy chủ và dữ liệu",
+     "Đồng bộ thư mục, chia sẻ thư viện tệp với đồng nghiệp"
+    ],
+    "cons": [
+     "Chỉ là app để vào: công ty phải có máy chủ Seafile",
+     "Cài xong chiếm khoảng 185 MB"
+    ]
+   },
+   "en": {
+    "name": "Seafile",
+    "line": "Sync folders with your company's Seafile server",
+    "pros": [
+     "Your company keeps the server and the data",
+     "Folder sync, file libraries shared with colleagues"
+    ],
+    "cons": [
+     "It is only the app: your company needs a Seafile server",
+     "Takes about 185 MB once installed"
+    ]
+   }
+  },
+  "onedrive": {
+   "icon": "onedrive-66c61471.webp",
+   "size": 15,
+   "source": "community",
+   "vi": {
+    "name": "OneDrive Client for Linux",
+    "line": "Đồng bộ OneDrive bằng app dòng lệnh do cộng đồng làm",
+    "pros": [
+     "Đồng bộ thư mục ~/OneDrive với OneDrive cá nhân hoặc OneDrive công ty (Microsoft 365)",
+     "Chạy nền, đồng bộ ngay khi tệp đổi"
+    ],
+    "cons": [
+     "Không có cửa sổ riêng: đăng nhập qua trình duyệt, bật tự đồng bộ bằng một lệnh",
+     "Microsoft không làm và không hỗ trợ app này"
+    ]
+   },
+   "en": {
+    "name": "OneDrive Client for Linux",
+    "line": "Sync OneDrive with a community-made command-line client",
+    "pros": [
+     "Syncs the ~/OneDrive folder with personal OneDrive or work OneDrive (Microsoft 365)",
+     "Runs in the background and syncs as soon as files change"
+    ],
+    "cons": [
+     "No window of its own: you sign in through the web browser and turn on syncing with one command",
+     "Microsoft does not make or support this app"
+    ]
+   }
+  },
+  "ventoy": {
+   "icon": "ventoy-5326cb72.webp",
+   "size": 60,
+   "source": "vendor-archive",
+   "vi": {
+    "name": "Ventoy",
+    "line": "Tạo USB cài Windows, Linux: chép file ISO vào USB là khởi động được, như Rufus",
+    "pros": [
+     "Một USB chứa được nhiều file ISO, lúc bật máy chọn file muốn dùng",
+     "Thêm hay bớt ISO chỉ cần chép hoặc xóa file, không phải tạo lại USB"
+    ],
+    "cons": [
+     "Lần tạo đầu xóa sạch dữ liệu đang có trên USB",
+     "Cửa sổ tiếng Anh, hỏi mật khẩu quản trị mỗi lần mở"
+    ]
+   },
+   "en": {
+    "name": "Ventoy",
+    "line": "Makes a USB stick that installs Windows or Linux: copy ISO files onto it and boot, like Rufus",
+    "pros": [
+     "One USB stick holds many ISO files; pick one when the computer starts",
+     "Add or remove an ISO by copying or deleting the file, without making the stick again"
+    ],
+    "cons": [
+     "Making the stick the first time erases everything on it",
+     "English window; asks for the administrator password every time it opens"
+    ]
+   }
+  },
+  "waydroid": {
+   "icon": "waydroid-9034544d.webp",
+   "size": 2600,
+   "source": "vendor-apt",
+   "vi": {
+    "name": "Waydroid",
+    "line": "Chạy Android trong một cửa sổ, để dùng app và chơi game Android trên máy tính",
+    "pros": [
+     "Android (bản LineageOS) chạy thẳng trên máy, không qua máy ảo, nên nhẹ hơn các trình giả lập kiểu máy ảo",
+     "Bấm Waydroid trong menu là Android hiện ra trong một cửa sổ; đóng cửa sổ là tắt Android"
+    ],
+    "cons": [
+     "Không có Google Play và các dịch vụ của Google: app cần chúng, như nhiều game online và app ngân hàng, không chạy",
+     "Nhiều game không chạy: game chỉ làm cho chip ARM của điện thoại, game có chống gian lận"
+    ]
+   },
+   "en": {
+    "name": "Waydroid",
+    "line": "Android in a window, for Android apps and games on the computer",
+    "pros": [
+     "Android (LineageOS) runs right on the computer, not in a virtual machine, so it is lighter than emulators that are virtual machines",
+     "Click Waydroid in the menu and Android shows in a window; closing the window stops Android"
+    ],
+    "cons": [
+     "No Google Play or Google services: apps that need them, like many online games and banking apps, do not run",
+     "Many games do not run: games made only for phones' ARM chips, games with anti-cheat"
+    ]
+   }
+  },
+  "openconnect": {
+   "icon": "openconnect-ee8d724b.webp",
+   "size": 11,
+   "source": "ubuntu",
+   "vi": {
+    "name": "OpenConnect",
+    "line": "Kết nối VPN Cisco AnyConnect của cơ quan, trường học",
+    "pros": [
+     "Thêm VPN Cisco AnyConnect (nay là Cisco Secure Client) ngay trong phần cài đặt mạng, không cần phần mềm của Cisco",
+     "Vào được các trang chỉ mở trong mạng của cơ quan, như cổng thông tin cho cán bộ, công chức"
+    ],
+    "cons": [
+     "Cần địa chỉ máy chủ VPN và tài khoản do cơ quan cấp",
+     "VPN bắt máy cài phần mềm kiểm tra của Cisco (HostScan) có thể không vào được"
+    ]
+   },
+   "en": {
+    "name": "OpenConnect",
+    "line": "Connects to Cisco AnyConnect VPNs at work or school",
+    "pros": [
+     "Adds a Cisco AnyConnect VPN (now Cisco Secure Client) right in the network settings, without Cisco's software",
+     "Reaches pages that only open inside your workplace's network, such as portals for civil servants"
+    ],
+    "cons": [
+     "Needs the VPN server's address and an account from your workplace",
+     "A VPN that requires Cisco's HostScan check on the computer may not let it in"
+    ]
+   }
+  },
+  "chinese-input": {
+   "icon": "chinese-input-22cb55ac.webp",
+   "size": 46,
+   "source": "ubuntu",
+   "vi": {
+    "name": "Bộ gõ tiếng Trung",
+    "line": "Gõ chữ Hán bằng phiên âm Pinyin",
+    "pros": [
+     "Gõ phiên âm Pinyin rồi chọn chữ Hán trong danh sách gợi ý",
+     "Có cả chữ giản thể và phồn thể: Ctrl+Shift+F để chuyển"
+    ],
+    "cons": [
+     "Cài xong phải tự thêm Pinyin: đăng xuất rồi đăng nhập lại, mở Cấu hình Fcitx 5, bỏ chọn ô “Only Show Current Language” (cửa sổ này chưa có tiếng Việt), tìm Pinyin rồi thêm vào danh sách bên trái"
+    ]
+   },
+   "en": {
+    "name": "Chinese input",
+    "line": "Type Chinese characters with Pinyin",
+    "pros": [
+     "Type the Pinyin, then pick the characters from the suggestions",
+     "Simplified and traditional characters: Ctrl+Shift+F switches between them"
+    ],
+    "cons": [
+     "After installing, add Pinyin yourself: log out and back in, open Fcitx 5 Configuration, untick “Only Show Current Language”, find Pinyin and add it to the list on the left"
+    ]
+   }
+  },
+  "caramos-business": {
+   "icon": "caramos-business-d9081193.webp",
+   "size": 5,
+   "source": "caramos-package",
+   "vi": {
+    "name": "CaramOS Doanh nghiệp",
+    "line": "Quản lý máy nhân viên từ một máy, trong mạng của công ty",
+    "pros": [
+     "Đặt hình nền, trình duyệt, máy in, Wi-Fi và USB cho cả công ty hoặc từng phòng ban",
+     "Tự kiểm kê máy và phần mềm; nhân viên bấm Nhờ IT hỗ trợ, IT giúp từ xa khi nhân viên đồng ý"
+    ],
+    "cons": [
+     "Cần một máy CaramOS làm máy quản lý, bật trong giờ làm việc",
+     "Chỉ quản lý máy chạy CaramOS, cùng mạng nội bộ của công ty"
+    ]
+   },
+   "en": {
+    "name": "CaramOS Business",
+    "line": "Manage staff computers from one computer on the office network",
+    "pros": [
+     "Sets the wallpaper, browsers, printers, Wi-Fi and USB rules for the whole company or each department",
+     "Takes stock of computers and software; staff ask IT for help, and IT helps remotely once they accept"
+    ],
+    "cons": [
+     "Needs one CaramOS computer as the admin computer, on during office hours",
+     "Manages only computers running CaramOS on the company's network"
+    ]
+   }
+  },
+  "caramos-ky-so": {
+   "icon": "caramos-ky-so-8eb697c3.webp",
+   "size": 12,
+   "source": "caramos-package",
+   "vi": {
+    "name": "Ký số CaramOS",
+    "line": "Ký file PDF bằng USB token và kiểm tra chữ ký số trong file PDF",
+    "pros": [
+     "Kiểm tra chữ ký PDF: ai ký, còn nguyên vẹn không, có dấu thời gian không, có dẫn về chứng thư gốc của Việt Nam không",
+     "Ký PDF bằng USB token, có dấu thời gian, giữ nguyên chữ ký của người ký trước; file gốc không bị ghi đè"
+    ],
+    "cons": [
+     "Không ký được trên cổng thuế, BHXH, hải quan hay hóa đơn: các cổng đó cần chương trình ký riêng",
+     "Token Longmai, Bit4id (của Ban Cơ yếu) và SafeNet vẫn cần driver của hãng"
+    ]
+   },
+   "en": {
+    "name": "CaramOS Digital Signatures",
+    "line": "Sign PDF files with a USB token and check the digital signatures in PDF files",
+    "pros": [
+     "Check PDF signatures: who signed, whether the file is intact, whether it has a timestamp, whether the certificate leads to a Vietnamese root",
+     "Sign PDF files with a USB token, with a timestamp, keeping earlier signatures intact; the original is never overwritten"
+    ],
+    "cons": [
+     "It cannot sign on the tax, social insurance, customs or e-invoice portals: they need their own signing programs",
+     "Longmai, Bit4id (from the Government Cipher Committee) and SafeNet tokens still need the maker's driver"
+    ]
+   }
+  },
+  "ky-so-da-nang": {
+   "icon": "ky-so-da-nang-f21154b6.webp",
+   "size": 30,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "Ký số đa năng",
+    "line": "Phần mềm của Công ty FlyGo để ký trên cổng thuế, hóa đơn, BHXH và hải quan bằng USB token",
+    "pros": [
+     "Theo FlyGo: thay chương trình ký chỉ có trên Windows của cổng thuế, hóa đơn điện tử, kê khai BHXH (EFY, VNPT), nộp thuế hải quan 24/7, MISA meInvoice và M-Invoice",
+     "Nói chuyện thẳng với token qua pcscd, không cần driver của hãng token"
+    ],
+    "cons": [
+     "Chỉ nhận USB token ePass2003 của MISA-CA, FPT-CA và VNPT-CA",
+     "Bản beta theo trang của FlyGo, mã nguồn đóng; bọn mình chưa thấy điều khoản sử dụng. Bọn mình chưa thử với token và tài khoản thật"
+    ]
+   },
+   "en": {
+    "name": "Ký số đa năng",
+    "line": "FlyGo's software for signing on the tax, e-invoice, social insurance and customs portals with a USB token",
+    "pros": [
+     "According to FlyGo: it replaces the Windows-only signing programs of the tax portals, e-invoices, social insurance filing (EFY, VNPT), customs payments (24/7), MISA meInvoice and M-Invoice",
+     "Talks to the token directly through pcscd, without the token maker's driver"
+    ],
+    "cons": [
+     "Takes only ePass2003 USB tokens from MISA-CA, FPT-CA and VNPT-CA",
+     "A beta, FlyGo's page says, closed source; we found no terms of use. We have not tried it with a real token and real accounts"
+    ]
+   }
+  },
+  "vgca-xeonline": {
+   "icon": "vgca-xeonline-7275267e.webp",
+   "size": 170,
+   "source": "vendor-deb",
+   "vi": {
+    "name": "VGCA_XeOnline",
+    "line": "Ký file PDF bằng USB token, một dự án cá nhân trên GitHub",
+    "pros": [
+     "Ký file PDF bằng token cắm vào máy, có hình con dấu trên trang",
+     "Ký được nhiều file một lần"
+    ],
+    "cons": [
+     "Không phải phần mềm của Ban Cơ yếu Chính phủ, dù tên có chữ VGCA. Trong menu, nó có tên VGCA Token Signing Tool",
+     "Chưa ký được trên các cổng hay trong hệ thống quản lý văn bản. Chữ ký không có dấu thời gian"
+    ]
+   },
+   "en": {
+    "name": "VGCA_XeOnline",
+    "line": "Signs PDF files with a USB token; a personal project on GitHub",
+    "pros": [
+     "Signs PDF files with a token plugged into this computer, with a seal image on the page",
+     "Signs several files at once"
+    ],
+    "cons": [
+     "Not software from the Government Cipher Committee (Ban Cơ yếu Chính phủ), though its name says VGCA. In the menu it is called VGCA Token Signing Tool",
+     "It cannot sign on portals or in document management systems yet. Signatures have no timestamp"
+    ]
+   }
+  }
+ }
+}

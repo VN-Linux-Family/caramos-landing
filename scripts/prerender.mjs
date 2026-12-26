@@ -833,6 +833,22 @@ const en = copy.en;
 const news = en.whatsNew;
 // Keys and commands on the typing page are written {{like this}} (src/typing-content.js); plain text drops the marks.
 const plain = (text) => text.replace(/\{\{|\}\}/g, '');
+// The App Center page: its parts, and the names of the apps on its shelf (src/app-shelf-data.json).
+const shelfData = JSON.parse(readFileSync(join(root, 'src', 'app-shelf-data.json'), 'utf8'));
+function appCenterText({ shelf, find, manage, ask, safe }) {
+  const item = ({ title, lead, points = [] }) => `- **${title}.** ${[lead, ...points].join(' ')}`;
+  const names = (group) => shelfData.groups[group].map((id) => shelfData.apps[id].en.name).join(', ');
+  return [
+    `### ${shelf.title}\n\n${shelf.lead}`,
+    Object.entries(shelf.groups).filter(([group]) => group !== 'familiar').map(([group, name]) => `- **${name}**: ${names(group)}`).join('\n'),
+    `${shelf.more.map((part) => (typeof part === 'string' ? part : `${part[0]} (${part[1]})`)).join('')} ${shelf.note}`,
+    ...[find, manage, ask].map((part) => `### ${part.title}\n\n${part.lead}\n\n${[
+      ...(part.steps || []).map(([title, text], index) => `${index + 1}. **${title}.** ${text}`),
+      ...[...(part.items || []), ...(part.more || [])].map(item),
+    ].join('\n')}`),
+    `### ${safe.title}\n\n${safe.lead}\n\n${safe.facts.map(([title, text]) => `- **${title}.** ${text}`).join('\n')}`,
+  ].join('\n\n');
+}
 const llms = `# CaramOS
 
 > ${en.faq.items[0][1]}
@@ -966,9 +982,7 @@ ${urlOf('appcenter', 'en')} (English), ${urlOf('appcenter', 'vi')} (Vietnamese).
 
 ${en.appcenter.hero.lead}
 
-${en.appcenter.sections.map(({ title, lead }) => `- **${title}.** ${lead}`).join('\n')}
-
-${en.appcenter.apps.title}: ${en.appcenter.apps.lead} ${en.appcenter.apps.groups.map(([group, apps]) => `${group}: ${apps}.`).join(' ')} ${en.appcenter.apps.note}
+${appCenterText(en.appcenter)}
 
 ### ${en.appcenter.compare.title}
 

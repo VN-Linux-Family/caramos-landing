@@ -17,6 +17,7 @@ is `src/routes.js`, which both sides read:
 | `/giao-duc/`, `/en/education/` | schools (Education) |
 | `/doanh-nghiep/`, `/en/business/` | companies (Business, in testing) |
 | `/may-in/`, `/en/printers/` | printers (Canon CAPT drivers in Driver Check, other printers, Print Queue); words in `src/printers-content.js` |
+| `/app-center/`, `/en/app-center/` | the App Center; words in `src/appcenter-content.js`. The apps on its shelf (`src/app-shelf-data.json`, `public/assets/apps/`) are made by `python3 scripts/app-shelf.py` from an App Center checkout: run it again after an App Center release |
 | `/huong-dan/cap-nhat/`, `/en/guide/updates/` | when a computer does not get the new CaramOS; the text is Markdown in `src/guides/` |
 | `/linux-mint/`, `/en/linux-mint/` | turning a Linux Mint 22 computer into CaramOS. Closed (404) until `CONVERT` in `src/convert-content.js` is `'open'`; the version, address and SHA-256 of the file are in the same place |
 | `/support/` | donations |

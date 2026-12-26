@@ -1,74 +1,137 @@
-/* The App Center page (AppCenterPage.jsx). Everything else comes from styles.css, which loads after this file, so
-   a rule that overrides one of its classes needs two classes. */
+/* The App Center page (AppCenterPage.jsx, AppShelf.jsx). Everything else comes from styles.css, which loads after this
+   file, so a rule that overrides one of its classes needs two classes. */
 
-.appcenter .hero-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* The app shelf: icons on the left, the app you picked on the right. The markup is a plain list, each app with its own
+   text right after its icon. On a wide screen the text of the open one is lifted out to the right; on a phone it stays
+   in the grid, takes a whole row, and `dense` lets the icons after it fill the row above, so it opens under the row
+   that was tapped. */
+.shelf .shelf-bar { margin-bottom: clamp(24px, 3vw, 36px); }
+.shelf .tab[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--amber); }
+.shelf-body { position: relative; }
+.shelf-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); grid-auto-flow: dense; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.shelf-list > li { display: contents; }
+.shelf-list > li[hidden] { display: none; }
+.shelf-app { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 0 12px; border: 0; border-radius: 10px; background: none; color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; line-height: 1.3; text-align: center; text-wrap: balance; overflow-wrap: anywhere; cursor: pointer; }
+.shelf-app img { width: 60px; height: 60px; }
+.shelf-app:hover { background: rgb(21 41 29 / .05); }
+.shelf-app[aria-expanded="true"] { background: rgb(21 41 29 / .08); }
+.shelf-about[hidden] { display: none; }
+.shelf-about-head { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 18px; align-items: center; }
+.shelf-about-head p { color: var(--ink-2); font-size: 16px; line-height: 1.45; }
+.shelf-about-head .shelf-name { margin-bottom: 2px; color: var(--ink); font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.shelf-about dl { margin-top: 20px; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.45; }
+.shelf-about dl > div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.shelf-about dt { color: var(--ink-2); }
+.shelf-list-title { margin-top: 18px; font-size: 15.5px; font-weight: 600; }
+.shelf-about ul { display: grid; gap: 6px; margin: 6px 0 0; padding: 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.5; list-style: none; }
+.shelf-about li { position: relative; padding-left: 18px; }
+.shelf-about li::before { content: ''; position: absolute; top: .72em; left: 1px; width: 7px; height: 1.5px; background: currentColor; opacity: .55; }
+.shelf-more { max-width: 40em; margin-top: clamp(28px, 3vw, 40px); font-size: 17.5px; }
+.shelf-more + .footnote { margin-top: 8px; }
 
-/* Two screenshots side by side under a split section. */
-.ac-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); align-items: start; margin-top: clamp(40px, 5vw, 56px); }
-.ac-shots img, .appcenter .feature .screen img { width: 100%; height: auto; }
+@media (min-width: 961px) {
+  .shelf .shelf-bar { flex-wrap: wrap; gap: 0 26px; }
+  .shelf-body { min-height: 480px; padding-right: calc(41.67% + var(--gap) / 2); }
+  .shelf-about { position: absolute; top: 0; right: 0; bottom: 0; width: calc(41.67% - var(--gap) / 2); padding-left: clamp(24px, 3vw, 44px); border-left: 1px solid var(--line); }
+  .shelf-about-inner { position: sticky; top: 104px; }
+}
+@media (max-width: 960px) {
+  .shelf-list { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 4px; }
+  .shelf-app { gap: 8px; padding: 10px 0; font-size: 13px; letter-spacing: -.01em; }
+  .shelf-app img { width: 52px; height: 52px; }
+  .shelf-about { grid-column: 1 / -1; margin: 4px 0 12px; padding: 18px 0 20px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+  .shelf-about.is-first { display: none; }
+}
 
-/* The developers' apps, one line per group. */
-.ac-list-title { margin: clamp(44px, 5vw, 60px) 0 14px; font-size: 20px; font-weight: 600; line-height: 1.3; }
-.ac-groups { display: grid; margin: 0; border-top: 1px solid var(--line); }
-.ac-groups > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.ac-groups dt { font-weight: 600; }
-.ac-groups dd { color: var(--ink-2); }
+@media (max-width: 380px) { .shelf-app { font-size: 12px; } }
 
-/* Startup, Cleanup, History, Back up: text above its screenshot, two by two. */
-.ac-manage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) clamp(24px, 4vw, 48px); align-items: start; }
-.ac-manage article { padding-top: 18px; border-top: 2px solid var(--ink); }
-.ac-manage h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
-.ac-manage p { margin-top: 8px; color: var(--ink-2); font-size: 16px; }
-.ac-manage .screen { margin-top: 20px; }
-.ac-manage img { width: 100%; height: auto; }
+/* "You type / the App Center finds". */
+.ac-search { width: 100%; margin-top: 22px; border-collapse: collapse; font-size: 16px; line-height: 1.45; text-align: left; }
+.ac-search th, .ac-search td { padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ac-search thead th { padding-top: 0; color: var(--ink-2); font-size: 14.5px; font-weight: 400; }
+.ac-search tbody th { width: 40%; padding-right: 16px; font-weight: 600; }
+
+/* The parts of a group: the first one follows its heading, so it needs no line above it. */
+.appcenter .section-head + .feature { padding-top: 0; border-top: 0; }
+
+/* Two screenshots side by side, and the smaller parts two by two: text over its picture. The pictures of a row start at
+   the same height. */
+.ac-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); align-items: start; margin-top: clamp(32px, 4vw, 48px); }
+.ac-manage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 5vw, 72px) clamp(24px, 3vw, 40px); margin-top: clamp(24px, 3vw, 40px); }
+.ac-shots + .ac-manage { margin-top: clamp(48px, 5vw, 72px); }
+.ac-manage article { display: flex; flex-direction: column; padding-top: 18px; border-top: 2px solid var(--ink); }
+.ac-manage h3 { font-size: clamp(20px, 1.9vw, 24px); font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
+.ac-manage p { margin-top: 10px; color: var(--ink-2); font-size: 16.5px; }
+.ac-manage .shot { margin-top: auto; padding-top: 24px; }
+
+/* Asking for an app, in three steps. */
+.ac-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.ac-steps li { display: grid; align-content: start; gap: 8px; padding-top: 16px; border-top: 2px solid var(--ink); counter-increment: step; }
+.ac-steps strong { font-size: 19px; font-weight: 600; line-height: 1.3; }
+.ac-steps strong::before { content: counter(step) '. '; font-variant-numeric: tabular-nums; }
+.ac-steps span { color: var(--ink-2); font-size: 16.5px; }
+
+/* What keeps the computer safe, on the deep paper band. */
+.ac-safe { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap); align-items: center; }
+.ac-safe .section-head { margin-bottom: 0; }
+.ac-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 40px); margin-top: clamp(40px, 5vw, 64px); }
+.ac-facts > div { padding-top: 16px; border-top: 1px solid var(--line-strong); }
+.ac-facts dt { font-size: 18px; font-weight: 600; line-height: 1.35; }
+.ac-facts dd { margin-top: 8px; color: var(--ink-2); font-size: 16px; line-height: 1.6; }
 
 /* The comparison: the App Center's column on a light green ground, words instead of ticks. */
+.ac-versus { display: none; align-items: center; gap: 12px; margin-bottom: 16px; }
+.ac-versus label { flex: none; font-weight: 600; }
+.ac-versus select { flex: 1 1 auto; min-width: 0; min-height: 46px; padding: 8px 12px; border: 1px solid rgb(21 41 29 / .45); border-radius: 10px; background: rgb(255 255 255 / .55); color: var(--ink); font: inherit; font-size: 16px; font-weight: 600; }
 .ac-table-wrap { margin-top: 8px; }
-.settings-table.ac-compare { font-size: 14.5px; line-height: 1.5; }
-.settings-table.ac-compare th, .settings-table.ac-compare td { padding: 14px 14px 14px 0; }
+.settings-table.ac-compare { font-size: 15px; line-height: 1.5; }
+.settings-table.ac-compare th, .settings-table.ac-compare td { padding: 11px 14px 11px 0; }
 .settings-table.ac-compare thead th { color: var(--ink); font-size: 14.5px; line-height: 1.35; vertical-align: bottom; }
 .settings-table.ac-compare tbody th { width: 16%; color: var(--ink); }
 .settings-table.ac-compare td { width: 16.8%; }
 .settings-table.ac-compare thead th:first-of-type,
-.settings-table.ac-compare tbody td:first-of-type { padding-left: 14px; background: #eef4ef; color: var(--ink); }
+.settings-table.ac-compare tbody td:first-of-type { padding-left: 14px; background: rgb(31 81 53 / .07); color: var(--ink); }
 .settings-table.ac-compare thead th:first-of-type { border-radius: 10px 10px 0 0; color: var(--green); }
-/* A few words per cell (the Vietnamese page): lower rows. */
-.settings-table.ac-compare.is-short { font-size: 15px; }
-.settings-table.ac-compare.is-short th, .settings-table.ac-compare.is-short td { padding-top: 11px; padding-bottom: 11px; }
-.settings-table.ac-compare.is-short tr > :nth-child(3) { padding-left: 14px; }
+.settings-table.ac-compare tr > :nth-child(3) { padding-left: 14px; }
 .ac-note { max-width: 62em; margin-top: 18px; color: var(--ink-2); font-size: 14.5px; }
-.ac-weaker { margin-top: clamp(40px, 5vw, 56px); }
-.ac-weaker .ac-list-title { margin: 0; }
-.ac-plain { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.ac-plain li { position: relative; padding-left: 22px; }
-.ac-plain li::before { content: ''; position: absolute; top: .78em; left: 1px; width: 10px; height: 2px; background: var(--ink-2); }
 .ac-sources { max-width: 62em; margin-top: clamp(32px, 4vw, 44px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 14.5px; }
 .ac-sources summary { padding: 14px 0; font-weight: 600; cursor: pointer; }
 .ac-sources ul { display: grid; gap: 8px; margin: 0; padding: 0 0 16px 18px; color: var(--ink-2); }
 .ac-sources strong { color: var(--ink); font-weight: 600; }
 .ac-sources a { overflow-wrap: anywhere; }
 
-/* Below 1024 px the table turns into one block per row: the row's name, then each store's answer under its name. */
+/* Below 1024 px: the App Center next to the one store the reader picked. */
 @media (max-width: 1023.98px) {
-  .appcenter .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .settings-table.ac-compare thead { display: none; }
-  .settings-table.ac-compare, .settings-table.ac-compare tbody, .settings-table.ac-compare tr,
-  .settings-table.ac-compare th, .settings-table.ac-compare td { display: block; width: auto; }
-  .settings-table.ac-compare tr { padding: 18px 0; border-top: 1px solid var(--line); }
-  .settings-table.ac-compare th, .settings-table.ac-compare td { padding: 0; border: 0; }
-  .settings-table.ac-compare tbody th { width: auto; margin-bottom: 8px; font-size: 17px; }
-  .settings-table.ac-compare.is-short tr > :nth-child(3) { padding-left: 0; }
-  .settings-table.ac-compare.is-short td, .settings-table.ac-compare.is-short tbody th { padding-top: 0; padding-bottom: 0; }
-  .settings-table.ac-compare td { margin-top: 6px; }
-  .settings-table.ac-compare td::before { content: attr(data-label) ': '; color: var(--ink); font-weight: 600; }
-  .settings-table.ac-compare tbody td:first-of-type, .settings-table.ac-compare.is-short tbody td:first-of-type { padding: 8px 12px; border-radius: 8px; }
+  .ac-versus { display: flex; }
+  .ac-versus select { max-width: 420px; }
+  .settings-table.ac-compare thead { display: table-header-group; }
+  .settings-table.ac-compare { display: table; }
+  .settings-table.ac-compare tbody { display: table-row-group; }
+  .settings-table.ac-compare tr { display: table-row; padding: 0; border: 0; }
+  .settings-table.ac-compare :is(th, td) { display: table-cell; width: 33.3%; padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line); }
+  .settings-table.ac-compare tr > :nth-child(n + 3):not(.is-on) { display: none; }
+  .settings-table.ac-compare tr > :nth-child(n + 3) { padding-left: 14px; }
+}
+
+@media (max-width: 960px) {
+  .ac-safe { grid-template-columns: minmax(0, 1fr); }
+  .ac-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
-  .ac-shots, .ac-manage { grid-template-columns: minmax(0, 1fr); }
-  .ac-groups > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .ac-shots, .ac-manage, .ac-steps { grid-template-columns: minmax(0, 1fr); }
+  .ac-steps { gap: 24px; }
 }
 
+/* A phone: the name of the row on its own line, the two answers side by side under it. */
 @media (max-width: 560px) {
-  .appcenter .hero-facts { grid-template-columns: minmax(0, 1fr); }
+  .ac-facts { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .settings-table.ac-compare, .settings-table.ac-compare :is(thead, tbody) { display: block; }
+  .settings-table.ac-compare tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px 0; border-top: 1px solid var(--line); }
+  .settings-table.ac-compare :is(th, td) { display: block; width: auto; padding: 0 10px 0 0; border: 0; }
+  .settings-table.ac-compare tbody th { grid-column: 1 / -1; width: auto; margin-bottom: 8px; font-size: 16px; }
+  .settings-table.ac-compare thead td { display: none; }
+  .settings-table.ac-compare thead tr { border-top: 0; }
+  .settings-table.ac-compare thead th:first-of-type, .settings-table.ac-compare tbody td:first-of-type { padding: 6px 10px; border-radius: 8px; }
+  .settings-table.ac-compare tr > :nth-child(n + 3) { padding: 6px 0 6px 14px; }
 }
