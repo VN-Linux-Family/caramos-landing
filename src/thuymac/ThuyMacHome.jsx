@@ -370,6 +370,7 @@ function Download({ w, lang, copied, onCopy }) {
       </p>
       <p className="tm-eyebrow">{d.afterLabel}</p>
       <ol className="tm-after">{d.after.map((x) => <li key={x}>{x}</li>)}</ol>
+      <p className="tm-beside"><strong>{d.besideWindows[0]}</strong> {d.besideWindows[1]}</p>
       <div className="tm-download-foot">
         <details className="tm-compare">
           <summary className="tm-btn is-small is-line">{d.compare} <span aria-hidden="true">▾</span></summary>

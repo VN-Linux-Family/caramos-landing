@@ -158,6 +158,8 @@ export const tm = {
       release: `Xem bản phát hành ${VERSION} trên GitHub ↗`,
       afterLabel: 'Sau khi tải',
       after: ['Ghi tệp ISO ra USB (từ 4 GB).', 'Khởi động máy từ USB để chạy thử.', 'Mở Kiểm tra driver.', 'Bấm «Cài đặt CaramOS».'],
+      // Windows' "Shut down" leaves it hibernated (fast startup); its partition must not be made smaller then.
+      besideWindows: ['Cài cạnh Windows?', 'Sao lưu dữ liệu quan trọng trước. Rồi trong Windows, bấm Khởi động lại, đừng bấm Tắt máy, và khởi động từ USB ngay sau đó. Bấm Tắt máy thì Windows thường chỉ ngủ, cài cạnh lúc đó có thể mất dữ liệu.'],
       compare: 'So sánh hai bản',
       // While 1.7.0.2 goes out in stages; at 100 % back to: 'Máy đang chạy CaramOS thì tự cập nhật, bạn không cần tải lại.'
       installed: 'Máy đang chạy CaramOS thì không cần tải lại. Bản 1.7.0.2 tự tới dần trong những ngày tới, máy trước máy sau, bạn không phải làm gì.',
@@ -316,6 +318,7 @@ export const tm = {
       release: `See the ${VERSION} release on GitHub ↗`,
       afterLabel: 'After downloading',
       after: ['Write the ISO to a USB stick (4 GB or more).', 'Start the computer from it and pick «CaramOS (English)».', 'Open Driver Check to see that your hardware works.', 'Click «Install CaramOS».'],
+      besideWindows: ['Installing next to Windows?', 'Back up what matters first. Then choose Restart in Windows, not Shut down, and start from the USB stick right away. After Shut down, Windows is often only asleep, and installing next to it then can lose data.'],
       compare: 'Compare the two editions',
       // While 1.7.0.2 goes out in stages; at 100 % back to: 'Already on CaramOS? It updates itself; no need to download again.'
       installed: 'Already on CaramOS? No need to download again. 1.7.0.2 arrives by itself over the coming days, on some computers sooner than on others.',
