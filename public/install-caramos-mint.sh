@@ -15,15 +15,23 @@
 #   4. apt-get update, then apt-get install of the file, without questions; waits while another installer runs
 #   5. opens the window "Chuyển sang CaramOS" for the person who typed sudo, or asks in this terminal without a screen
 # It never converts by itself, never adds a software source and never writes into /etc/apt or /etc/caramos-release.
+# `curl … | sudo sh`: the shell of that name cannot read what follows, and would end with words of its own. No
+# `if`: a download that is cut after its first letter would run a program called `i`.
+[ -n "${BASH_VERSION:-}" ] || {
+    echo "Dòng lệnh này cần bash, máy chưa đổi gì. Bạn chạy lại với chữ bash ở cuối:" >&2
+    echo "This needs bash, and nothing was changed. Run it again with bash at the end:" >&2
+    echo "    curl -fsSL https://caramos.vietnamlinuxfamily.net/install-caramos-mint.sh | sudo bash" >&2
+    exit 1
+}
 # Everything from here to the last line is in braces: bash runs nothing before it has read the closing one, so a download
 # that was cut runs nothing, wherever the cut is.
 {
 set -euo pipefail
 
 # Filled by `make -C packages/caramos-convert web` from the published .deb. The unfilled file stops at once.
-DEB_VERSION='1.0.1'
-DEB_URL='https://caramos.vietnamlinuxfamily.net/caramos-convert_1.0.1_all.deb'
-DEB_SHA256='cd7064a061b9ecc8a69f15c0a79712b6580836968de1ec2fc9c42dcd97efa4a4'
+DEB_VERSION='1.0.2'
+DEB_URL='https://caramos.vietnamlinuxfamily.net/caramos-convert_1.0.2_all.deb'
+DEB_SHA256='7d76613b904536d1b2c11cfb742770909866e2584f252bf6133b694ccc221219'
 
 SELF_URL='https://caramos.vietnamlinuxfamily.net/install-caramos-mint.sh'
 PAGE_URL='https://caramos.vietnamlinuxfamily.net/linux-mint/'
