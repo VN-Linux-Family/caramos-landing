@@ -278,6 +278,18 @@ export const copy = {
     releaseScrollHint: 'Cuộn để xem các bản trước ↓',
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
+      // 1.7.0.3 (tag v1.7.0.3 with its own ISOs, or ota-1.7.0.3): no stages, every computer. Online only when
+      // caramos-ota 1.7.0.3 can be installed from the PPA.
+      ['1.7.0.3', 'Cài driver yên tâm hơn, sửa nhiều lỗi nhỏ', [
+        'Cài driver không được thì máy tự gỡ lại sạch sẽ, không còn kẹt làm app khác cũng không cài được. Cài driver NVIDIA cũng không còn làm hỏng driver khác trên máy, như của VirtualBox hay màn hình DisplayLink.',
+        'Ổ đĩa gần đầy vẫn nhận được các bản vá nhỏ. Nếu ổ đã đầy hẳn hay nguồn cập nhật đang tắt thì Trung tâm cập nhật nói rõ, kèm nút bật lại nguồn.',
+        'Bản Xfce: gõ tìm trong menu Start mà lỡ dính dấu, như "tẻm", vẫn ra Terminal, và gõ nhanh rồi nhấn Enter là mở đúng app. Bấm xem thư mục của file vừa tải trong trình duyệt thì Files mở ra. Đăng nhập xong máy không còn báo đã kết nối mạng.',
+        'Bản Cinnamon: đổi giao diện xong, biểu tượng trên màn hình nền vẫn còn đó. Phóng to màn hình lên 200% rồi trở lại, thanh tác vụ không bị méo.',
+        'Màn hình thấp như 1280x800 hay 1366x768: menu nguồn trong Control Center hiện đủ, không bị khuất phần dưới.',
+        'Ổ đĩa mã hóa: lúc mở máy có ô để gõ mật khẩu, gõ tới đâu hiện dấu chấm tới đó.',
+        'Máy có bộ Office thì file .csv mở bằng bộ Office đó, không còn mở bằng trình soạn thảo văn bản.',
+        'ISO mới 1.7.0.3: cài cạnh Windows an toàn hơn. Trình cài đặt xem Windows đã tắt hẳn chưa rồi mới chia lại ổ đĩa, chưa thì nó chỉ bạn cách làm. Chọn xóa sạch ổ đĩa và bật mã hóa thì trình cài đặt hỏi lại trước khi xóa, bấm Quay lại là mọi thứ còn nguyên. Cài đè lên CaramOS cũ mà không định dạng thì máy vẫn khởi động bình thường, không còn chạy nhầm kernel cũ. Trang chọn Wi-Fi và phần khóa khôi phục ổ đĩa giờ là tiếng Việt.',
+      ]],
       // 1.7.0.2: new ISOs (tag v1.7.0.2, ISO=1), because the installer of every earlier one stands still when the box for
       // an encrypted home folder is ticked, and the handover of computers from before 1.7.0 to the packages. Online once the
       // two ISOs have been tried. Computers in use get it days later and in stages (5 %, 25 %, 100 % on /quan-tri): the text
@@ -866,6 +878,16 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.7.0.3', 'Safer driver installs, and many small fixes', [
+        'A driver that cannot be installed is now removed cleanly and no longer blocks other installs. Installing the NVIDIA driver no longer breaks other drivers either, such as VirtualBox’s or DisplayLink’s.',
+        'A nearly full drive still gets the small fixes. If the drive is full or the update source is switched off, the Update Center says so, and a button turns the source back on.',
+        'Xfce edition: Start search copes with Vietnamese typing, so "tẻm" still finds Terminal, and pressing Enter right after typing opens the app you meant. Showing a download in its folder opens Files. No more "connected" message each time you log in.',
+        'Cinnamon edition: desktop icons stay put after you change the look. The taskbar keeps its shape when you scale the screen to 200% and back.',
+        'Low screens such as 1280x800 and 1366x768: the power menu in Control Center fits, with nothing cut off at the bottom.',
+        'Encrypted drives: the password prompt at startup now has a box, with a dot for each character.',
+        'If you have an office suite, .csv files open in it and no longer in the text editor.',
+        'New 1.7.0.3 ISOs: installing next to Windows is safer. The installer checks that Windows is fully shut down before it changes the drive, and if not, tells you what to do. If you erase the drive and turn on encryption, the installer now asks before it wipes anything, and Go Back leaves your files as they were. A computer installed over an older CaramOS without formatting now starts normally, no longer with the old kernel. The Wi-Fi page and recovery key page are now in Vietnamese when you install in Vietnamese.',
+      ]],
       ['1.7.0.2', 'A new way to update, the same desktop', [
         'There is almost nothing new to see. Your desktop, Vietnamese typing and everything you changed yourself stay as they are.',
         'If you had CaramOS before 1.7.0, your computer now moves to the way of updating that new installs of 1.7.0 already use. It downloads what it needs and usually finishes at the next start. The login screen takes longer that one time: let it run and do not switch the computer off.',
@@ -1237,7 +1259,7 @@ export const copy = {
 
 export const SITE = 'https://caramos.vietnamlinuxfamily.net';
 // The day VERSION is released: the JSON-LD's datePublished, llms.txt and the hero's last fact.
-export const RELEASE_DATE = '2026-12-25';
+export const RELEASE_DATE = '2026-12-27';
 const [releaseYear, releaseMonth, releaseDay] = RELEASE_DATE.split('-').map(Number);
 const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
   'November', 'December'];
