@@ -13,11 +13,11 @@ export const CONVERT = 'open';
 
 // The published file. Everything about it that changes with a new file is here.
 export const convertFile = {
-  version: '1.0.1', // from packages/caramos-convert/debian/changelog
+  version: '1.0.2', // from packages/caramos-convert/debian/changelog
   // The address without the file's name and without a slash at the end; on the page: folder/caramos-convert_<version>_all.deb.
   // The site's own address: the file lies in public/, goes away with the page, and the build compares its checksum.
   folder: 'https://caramos.vietnamlinuxfamily.net',
-  sha256: 'cd7064a061b9ecc8a69f15c0a79712b6580836968de1ec2fc9c42dcd97efa4a4', // sha256sum of the very file that was tried on a Linux Mint computer
+  sha256: '7d76613b904536d1b2c11cfb742770909866e2584f252bf6133b694ccc221219', // sha256sum of the very file that was tried on a Linux Mint computer
   // Measured on virtual machines on 23 and 24/12/2026, with the trial run: 22.3 loads 41 to 72 MB and asks for 590 to 630 MB;
   // 22 loads 650 MB, 22.1 470 MB and 22.2 500 MB, and 22.1 asks for 2 GB. To be measured again with the published file.
   newDownload: '75 MB',
