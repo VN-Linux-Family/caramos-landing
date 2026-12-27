@@ -104,14 +104,14 @@ test('the kept line 1.7 is closed until its version is set, then counted and sen
   try {
     KEPT['1.7'].version = VERSION;
     assert.equal(keptVersion('1.7'), VERSION.startsWith('1.7') ? null : VERSION, 'never the newest line itself');
-    KEPT['1.7'].version = '1.7.0.3';
-    assert.equal(keptVersion('1.7'), '1.7.0.3');
+    KEPT['1.7'].version = '1.7.99.1'; // never the number that the site offers itself
+    assert.equal(keptVersion('1.7'), '1.7.99.1');
     const db = sqliteD1(['0003_downloads.sql', '0005_download_kinds.sql']);
     const fetch = async () => new Response(null, { status: 404 });
     const response = await handleKeptDownload(get('/tai/1.7/xfce'), db, '1.7', 'xfce', { fetch, secret: 'x'.repeat(32) });
     assert.equal(response.status, 302);
-    assert.equal(response.headers.get('Location'), 'https://sourceforge.net/projects/caramos/files/v1.7.0.3/CaramOS-1.7.0.3-xfce-amd64.iso/download');
-    assert.equal(db.sqlite.prepare('SELECT version FROM downloads').get().version, '1.7.0.3');
+    assert.equal(response.headers.get('Location'), 'https://sourceforge.net/projects/caramos/files/v1.7.99.1/CaramOS-1.7.99.1-xfce-amd64.iso/download');
+    assert.equal(db.sqlite.prepare('SELECT version FROM downloads').get().version, '1.7.99.1');
     assert.equal((await handleKeptDownload(get('/tai/1.7/gnome'), db, '1.7', 'gnome', { fetch })).status, 404);
   } finally {
     KEPT['1.7'].version = saved;
