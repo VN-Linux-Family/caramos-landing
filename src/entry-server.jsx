@@ -7,6 +7,7 @@ export { tm } from './thuymac/tm-content.js';
 export { routes, pathOf } from './routes.js';
 export { diagrams, diagramWarnings } from './diagrams.js';
 export { CONVERT, convertFile, missingOf, scriptName, scriptProblems, packageProblem } from './convert-content.js';
+export { UPGRADE } from './upgrade-content.js';
 
 export { posts, postsIn, postPath, translationOf, newsCopy, newsBase } from './news.js';
 export { textOf } from './markdown.js';

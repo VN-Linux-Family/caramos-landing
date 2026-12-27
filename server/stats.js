@@ -90,7 +90,28 @@ export async function readStats(db, now = new Date()) {
   const names = Object.keys(queries);
   const results = await db.batch(names.map((name) => queries[name]));
   const data = Object.fromEntries(names.map((name, index) => [name, results[index].results || []]));
-  return { today, from30, ...data, totals: data.totals[0] || { total: 0, today: 0, week: 0, month: 0 } };
+  return { today, from30, ...data, totals: data.totals[0] || { total: 0, today: 0, week: 0, month: 0 }, ...(await readLines(db)) };
+}
+
+// CaramOS 1.x and 2.x on the newest day (migrations/0010_two_lines.sql): computers per line and Ubuntu series, the codes
+// of the daily look before an upgrade, how upgrades ended. Read apart, so that the page still opens on a database
+// without those columns: then these are empty.
+export async function readLines(db) {
+  const newest = 'day = (SELECT MAX(day) FROM active_machines)';
+  const queries = {
+    lines: db.prepare("SELECT CASE WHEN version GLOB '1.*' THEN '1' WHEN version GLOB '2.*' THEN '2' ELSE '' END AS line, "
+      + `COALESCE(series, '') AS series, COUNT(*) AS n FROM active_machines WHERE ${newest} GROUP BY line, series ORDER BY line, series`),
+    ups: db.prepare(`SELECT up, COUNT(*) AS n FROM active_machines WHERE ${newest} AND up IS NOT NULL GROUP BY up ORDER BY n DESC LIMIT 500`),
+    upgrades: db.prepare(`SELECT upgrade, COUNT(*) AS n FROM active_machines WHERE ${newest} AND upgrade IS NOT NULL `
+      + 'GROUP BY upgrade ORDER BY n DESC, upgrade'),
+  };
+  const names = Object.keys(queries);
+  try {
+    const results = await db.batch(names.map((name) => queries[name]));
+    return Object.fromEntries(names.map((name, index) => [name, results[index].results || []]));
+  } catch {
+    return { lines: [], ups: [], upgrades: [] };
+  }
 }
 
 // The reasons of caramos_ota.auto_update, as the stats page says them.
@@ -133,6 +154,132 @@ function codesSection(stats) {
   return `<section id="ly-do"><h2>Máy theo lý do chờ${when}</h2>
 <p class="dim">Mỗi lý do một dòng, máy chạy phiên bản nào cũng tính. Ngày phát hành bản mới, theo dõi hai dòng Cập nhật bị lỗi và Chưa hỏi được trang CaramOS.</p>
 ${table(['Lý do', 'Mã', 'Máy'], rows)}</section>`;
+}
+
+// What the daily look before an upgrade to 2.x can find (server/active.js UPS), as the page says it. The words say what
+// was found, not whether it stops: that is caramos-upgrade's to decide, and it can change (veyon-lab).
+export const UP = {
+  handover: 'Chưa lên đủ CaramOS 1.7 (chưa chuyển sang gói)',
+  edition: 'Không dùng Cinnamon hay Xfce',
+  live: 'Đang chạy thử từ USB',
+  'file-system': 'Thư mục hệ thống trên phân vùng không chạy thử được',
+  cgroup1: 'Khởi động theo kiểu cũ (cgroup v1)',
+  'veyon-lab': 'Thuộc phòng máy dùng Veyon',
+  'veyon-pupil': 'Máy học sinh trong phòng máy dùng Veyon',
+  'epoptes-lab': 'Thuộc phòng máy dùng Epoptes',
+  'veyon-old': 'Còn giữ Veyon 4.7',
+  home: 'Một tài khoản có điều cần xem trước',
+  'encrypted-home': 'Có thư mục nhà mã hóa chưa mở',
+  'unseen-home': 'Có thư mục nhà chưa xem được',
+  efi: 'Phân vùng /boot/efi thiếu chỗ hoặc không ghi được',
+  'dpkg-broken': 'Có gói cài dở hoặc hỏng',
+  nvidia470: 'Card NVIDIA cần driver 470 trở về trước',
+  dkms: 'Có driver tự dựng (DKMS) chưa có cho nhân mới',
+  'dkms-kernel': 'Có driver chưa chạy với nhân của CaramOS 2',
+  disk: 'Thiếu chỗ trống trên ổ đĩa',
+  boot: 'Phân vùng /boot thiếu chỗ',
+  unmeasured: 'Chưa đo được chỗ cho bản sao hệ thống',
+  'no-way': 'Không có chỗ cho đường quay về',
+  held: 'Có gói đang bị giữ ở bản cũ',
+  'foreign-pkg': 'Có gói từ kho ngoài chưa có bản cho Ubuntu 26.04',
+  'foreign-src': 'Có kho ngoài chưa có bản cho Ubuntu 26.04 (sẽ tắt)',
+  'old-address': 'Có kho ngoài ghi tên bản cũ trong địa chỉ',
+  'new-address': 'Có kho ngoài đổi địa chỉ cho bản mới (tự đổi)',
+  'local-pkg': 'Có gói cài bằng file .deb',
+  behind: 'Có gói không lên được bản cho CaramOS 2',
+  stays: 'Có gói ở lại bản đang có',
+  dropped: 'Có gói CaramOS 2 không còn',
+  mixed: 'Nguồn phần mềm lẫn nhiều bản Ubuntu',
+  offline: 'Chưa vào được mạng',
+  source: 'Chưa đọc được một kho cho CaramOS 2',
+  lists: 'Không đọc được nguồn phần mềm mới',
+  solver: 'apt không tìm được cách nâng',
+  removes: 'Nâng thì mất phần mềm người dùng đã cài',
+  missing: 'Thiếu gói CaramOS cho bản mới',
+  untried: 'Bản CaramOS này chưa được thử nâng',
+  battery: 'Pin yếu',
+  metered: 'Đang dùng mạng tính tiền theo dung lượng',
+  'metered-unknown': 'Chưa rõ mạng có tính tiền theo dung lượng không',
+  arch: 'Không phải bản 64 bit',
+  'not-caramos': 'Không chạy CaramOS',
+  done: 'Đã là CaramOS 2',
+  byhand: 'Đã chạy công cụ nâng cấp của Mint',
+  converting: 'Đang chuyển dở từ Linux Mint',
+  'mint-older': 'Linux Mint bên dưới cũ hơn 22.3',
+  base: 'Hệ thống bên dưới không phải Linux Mint 22.3',
+  'up-byhand': 'Đã lên Linux Mint 27 bằng công cụ của Mint',
+  other: 'Mã khác',
+};
+// How an upgrade to 2.x ended (server/active.js UPGRADES), as the page says it.
+export const UPGRADE = {
+  upgraded: 'Đã lên CaramOS 2',
+  armed: 'Sẵn sàng, chờ khởi động lại',
+  disarmed: 'Người dùng đã hủy trước khi khởi động lại',
+  half: 'Nâng dở, máy làm tiếp ở lần khởi động sau',
+  changed: 'Máy thay đổi sau lần chạy thử, chưa bắt đầu',
+  damaged: 'Tệp tải về bị hỏng, chưa bắt đầu',
+  weak: 'Pin yếu, chưa bắt đầu',
+  room: 'Ổ đĩa hết chỗ, chưa bắt đầu',
+  interrupted: 'Mất điện trước khi bắt đầu',
+  'other-update': 'Đang chờ một bản cập nhật khác',
+  closed: 'Chưa tới lượt máy này',
+  'no-way-back': 'Không đủ chỗ cho đường quay về',
+  'snapshot-failed': 'Không tạo được đường quay về',
+  problems: 'Lần xem cuối thấy điều cản',
+  rehearsal: 'Chạy thử chưa ổn',
+  'other-offer': 'Danh sách gỡ đã khác, hỏi lại',
+  stopped: 'Người dùng dừng',
+  busy: 'Chương trình khác đang cài phần mềm',
+  internal: 'Lỗi của chương trình nâng cấp',
+  'dpkg-broken': 'Có gói cài dở, chưa bắt đầu',
+  'fetch-metered': 'Chưa tải: mạng tính tiền theo dung lượng',
+  'fetch-offline': 'Chưa tải xong: mất mạng',
+  'fetch-room': 'Chưa tải xong: hết chỗ',
+  'fetch-renewed': 'Chưa tải xong: kho vừa đổi',
+  'fetch-damaged': 'Chưa tải xong: tệp hỏng',
+  'fetch-failed': 'Chưa tải xong: lỗi khác',
+  arch: 'Từ chối: không phải bản 64 bit',
+  'not-caramos': 'Từ chối: không chạy CaramOS',
+  done: 'Đã là CaramOS 2',
+  byhand: 'Từ chối: đã chạy công cụ của Mint',
+  converting: 'Từ chối: đang chuyển dở từ Linux Mint',
+  handover: 'Từ chối: chưa lên đủ CaramOS 1.7',
+  edition: 'Từ chối: không dùng Cinnamon hay Xfce',
+  'mint-older': 'Từ chối: Linux Mint cũ hơn 22.3',
+  base: 'Từ chối: hệ thống bên dưới không phải Linux Mint 22.3',
+  'went-back': 'Đã quay về CaramOS 1.7',
+  'return-failed': 'Quay về CaramOS 1.7 không được, máy vẫn ở CaramOS 2',
+  other: 'Mã khác',
+};
+const SERIES = { noble: 'Ubuntu 24.04 (noble)', resolute: 'Ubuntu 26.04 (resolute)', other: 'Bản Ubuntu khác', '': 'Chưa báo (bản chưa có lời mời)' };
+
+// CaramOS 1.x and 2.x: only on a page whose newest day has a computer of 2.x or one that sent a field of the 1.x release with the offer, so
+// that the page of today does not change before there is something to show.
+function linesSection(stats) {
+  const lines = stats.lines || [];
+  const ups = stats.ups || [];
+  const upgrades = stats.upgrades || [];
+  if (!lines.some((row) => row.line === '2' || row.series) && !ups.length && !upgrades.length) return '';
+  const day = stats.active[0];
+  const when = day ? ` (ngày ${escapeHtml(`${day.day.slice(8)}/${day.day.slice(5, 7)}`)})` : '';
+  const lineRows = lines.map((row) => [row.line ? `CaramOS ${row.line}.x` : 'Không rõ', SERIES[row.series] || row.series, row.n]);
+  // One computer can have several codes: each code counts the computers that have it.
+  const counts = new Map();
+  let looked = 0;
+  let ready = 0;
+  for (const row of ups) {
+    looked += row.n;
+    if (!row.up) ready += row.n;
+    for (const code of row.up ? row.up.split(' ') : []) counts.set(code, (counts.get(code) || 0) + row.n);
+  }
+  const codes = [...Object.keys(UP).filter((code) => counts.has(code)), ...[...counts.keys()].filter((code) => !Object.hasOwn(UP, code))];
+  const upRows = [['Không có gì cản', '', ready], ...codes.map((code) => [UP[code] || code, code, counts.get(code)])];
+  return `<h2>CaramOS 1.x và 2.x${when}</h2>
+<div class="grid">
+<section><h2>Máy theo dòng và bản Ubuntu</h2>${table(['Dòng', 'Nền', 'Máy'], lineRows)}</section>
+<section id="xem-truoc"><h2>Xem trước khi lên CaramOS 2</h2><p class="dim">${escapeHtml(looked)} máy 1.7 đã xem. Một máy có thể có nhiều mã.</p>${looked ? table(['Điều thấy', 'Mã', 'Máy'], upRows) : '<p class="empty">Chưa có số liệu.</p>'}</section>
+<section id="ket-qua"><h2>Kết quả lần nâng cấp gần nhất</h2><p class="dim">Máy báo kết quả trong 30 ngày sau lần nâng.</p>${table(['Kết quả', 'Mã', 'Máy'], upgrades.map((row) => [UPGRADE[row.upgrade] || row.upgrade, row.upgrade, row.n]))}</section>
+</div>`;
 }
 
 function place(row) {
@@ -260,6 +407,7 @@ ${settingsSection(stats)}
 ${codesSection(stats)}
 <section><h2>Máy có bản mới đang chờ, vì sao (ngày gần nhất)</h2><p class="dim">Từ caramos-ota 1.5.4.2: lý do lần tự cập nhật gần nhất chưa cài được bản mới.</p>${table(['Phiên bản', 'Lý do', 'Máy'], (stats.activeWaits || []).map((r) => [r.version, WAIT[r.wait] || r.wait, r.n]))}</section>
 </div>
+${linesSection(stats)}
 </main></body></html>`;
 }
 

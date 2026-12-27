@@ -52,7 +52,7 @@ const server = await import(pathToFileURL(join(root, 'dist-ssr', 'entry-server.j
 const {
   render, copy, menuLinks, VERSION, links, SITE, RELEASE_DATE, shots, heroShot, srcSetOf, routes, pathOf, diagrams, diagramWarnings,
   tm, installCommand, upgradeCommand,
-  CONVERT, convertFile, missingOf, scriptName, scriptProblems, packageProblem,
+  CONVERT, convertFile, missingOf, scriptName, scriptProblems, packageProblem, UPGRADE,
   posts, postsIn, postPath, translationOf, newsCopy, newsBase, textOf,
 } = server;
 
@@ -188,6 +188,10 @@ const keywordsOf = {
   convert: {
     vi: ['chuyển Linux Mint sang CaramOS', 'Linux Mint tiếng Việt', 'Linux Mint 22.3', 'caramos-convert'],
     en: ['Linux Mint to CaramOS', 'convert Linux Mint', 'Linux Mint 22.3', 'caramos-convert'],
+  },
+  upgrade: {
+    vi: ['lên CaramOS 2', 'nâng cấp CaramOS 1.7', 'Linux Mint 27', 'quay về CaramOS 1.7'],
+    en: ['upgrade to CaramOS 2', 'upgrade CaramOS 1.7', 'Linux Mint 27', 'go back to CaramOS 1.7'],
   },
   contact: {
     vi: ['liên hệ CaramOS', 'Vietnam Linux Family', 'cộng đồng Linux Việt Nam'],
@@ -653,6 +657,7 @@ const pagePreload = {
   updates: [...fontsPreload, imagePreload(copy.vi.updates.hero.image[0])],
   guide: fontsPreload,
   convert: fontsPreload,
+  upgrade: fontsPreload,
   contact: fontsPreload,
 };
 
@@ -728,7 +733,7 @@ for (const { page, lang, path, slug } of routes) {
       ogAlt: seo.image ? seo.imageAlt : t.seo.ogAlt,
       image: seo.image ? { url: `${SITE}${seo.image}`, width: 1200, height: 630 } : undefined,
       preload: pagePreload[page],
-      noindex: page === 'convert' && CONVERT !== 'open',
+      noindex: (page === 'convert' && CONVERT !== 'open') || (page === 'upgrade' && UPGRADE !== 'open'),
       graph: pageGraph(lang, url, page),
       body: render(page, lang),
     });
@@ -778,7 +783,7 @@ const postAlternates = (post) => {
 };
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${['home', 'education', 'business', 'signing', 'typing', 'printing', 'appcenter', 'looks', 'drivers', 'helpdesk', 'updates', 'guide', ...(CONVERT === 'open' ? ['convert'] : []), 'contact', 'questions', 'changes', 'tour', 'together'].flatMap((page) => ['vi', 'en'].map((lang) => urlEntry(urlOf(page, lang), alternatesOf(page)))).join('\n')}
+${['home', 'education', 'business', 'signing', 'typing', 'printing', 'appcenter', 'looks', 'drivers', 'helpdesk', 'updates', 'guide', ...(CONVERT === 'open' ? ['convert'] : []), ...(UPGRADE === 'open' ? ['upgrade'] : []), 'contact', 'questions', 'changes', 'tour', 'together'].flatMap((page) => ['vi', 'en'].map((lang) => urlEntry(urlOf(page, lang), alternatesOf(page)))).join('\n')}
 ${['vi', 'en'].map((lang) => urlEntry(urlOf('news', lang), alternatesOf('news'), { lastmod: newsLastmod(lang) })).join('\n')}
 ${posts.map((post) => urlEntry(absolute(postPath(post)), postAlternates(post), { lastmod: post.updated, image: absolute(post.image.src) })).join('\n')}
 ${urlEntry(`${SITE}/wallpapers/`)}
@@ -862,7 +867,7 @@ const llms = `# CaramOS
 - Source code (GPL-3.0): ${links.repo}
 - Community: ${links.facebook}, ${links.telegram}, ${links.discord}
 - More pages: questions ${urlOf('questions', 'en')}, what's new and the notes of every release ${urlOf('changes', 'en')}, features ${urlOf('tour', 'en')}, community and source code ${urlOf('together', 'en')}. In Vietnamese: ${urlOf('questions', 'vi')}, ${urlOf('changes', 'vi')}, ${urlOf('tour', 'vi')}, ${urlOf('together', 'vi')}.
-- When a computer does not get the new version, step by step: ${urlOf('guide', 'en')} (English), ${urlOf('guide', 'vi')} (Vietnamese).${CONVERT === 'open' ? `\n- Turn a Linux Mint 22 computer into CaramOS without reinstalling: ${urlOf('convert', 'en')} (English), ${urlOf('convert', 'vi')} (Vietnamese).` : ''}
+- When a computer does not get the new version, step by step: ${urlOf('guide', 'en')} (English), ${urlOf('guide', 'vi')} (Vietnamese).${CONVERT === 'open' ? `\n- Turn a Linux Mint 22 computer into CaramOS without reinstalling: ${urlOf('convert', 'en')} (English), ${urlOf('convert', 'vi')} (Vietnamese).` : ''}${UPGRADE === 'open' ? `\n- Upgrade a CaramOS 1.7 computer to CaramOS 2, what can stop it, and the way back: ${urlOf('upgrade', 'en')} (English), ${urlOf('upgrade', 'vi')} (Vietnamese).` : ''}
 
 ## Linux cho người Việt (Linux for Vietnamese users)
 

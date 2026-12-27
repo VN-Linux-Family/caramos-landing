@@ -80,7 +80,7 @@ test('the form says what is wrong', () => {
 });
 
 test('the computers get the notices that are on, started and not ended', async () => {
-  const db = sqliteD1(['0004_notices.sql']);
+  const db = sqliteD1(['0004_notices.sql', '0009_notice_audience.sql']);
   const base = parseForm(form(MINIMAL), NOW).notice;
   const now = await saveNotice(db, base, null, NOW);
   await saveNotice(db, { ...base, title_vi: 'Đã tắt', active: 0 }, null, NOW);
@@ -103,7 +103,7 @@ test('the computers get the notices that are on, started and not ended', async (
 });
 
 test('GET /api/thong-bao: a short cache, nothing about the asker', async () => {
-  const db = sqliteD1(['0004_notices.sql']);
+  const db = sqliteD1(['0004_notices.sql', '0009_notice_audience.sql']);
   await saveNotice(db, parseForm(form(MINIMAL), NOW).notice, null, NOW);
   const response = await handlePublic(db, NOW);
   assert.equal(response.status, 200);
