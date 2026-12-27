@@ -1,0 +1,2329 @@
+{
+ "document": {
+  "schema": 1,
+  "notices": [
+   {
+    "id": 1,
+    "level": "info",
+    "title": {
+     "vi": "Tiêu đề",
+     "en": ""
+    },
+    "body": {
+     "vi": "Nội dung",
+     "en": ""
+    },
+    "editions": "all",
+    "min_version": "",
+    "max_version": "",
+    "condition": "all",
+    "link": null,
+    "starts_at": "2026-12-01T00:00:00Z",
+    "ends_at": ""
+   },
+   {
+    "id": 2,
+    "level": "info",
+    "title": {
+     "vi": "Tiêu đề",
+     "en": ""
+    },
+    "body": {
+     "vi": "Nội dung",
+     "en": ""
+    },
+    "editions": "all",
+    "min_version": "",
+    "max_version": "1.999",
+    "condition": "all",
+    "link": null,
+    "starts_at": "2026-12-01T00:00:00Z",
+    "ends_at": ""
+   },
+   {
+    "id": 3,
+    "level": "info",
+    "title": {
+     "vi": "Tiêu đề",
+     "en": ""
+    },
+    "body": {
+     "vi": "Nội dung",
+     "en": ""
+    },
+    "editions": "all",
+    "min_version": "2.0",
+    "max_version": "",
+    "condition": "all",
+    "link": null,
+    "starts_at": "2026-12-01T00:00:00Z",
+    "ends_at": ""
+   },
+   {
+    "id": 4,
+    "level": "info",
+    "title": {
+     "vi": "Tiêu đề",
+     "en": ""
+    },
+    "body": {
+     "vi": "Nội dung",
+     "en": ""
+    },
+    "editions": "all",
+    "min_version": "",
+    "max_version": "1.999",
+    "condition": "up-ready",
+    "link": null,
+    "starts_at": "2026-12-01T00:00:00Z",
+    "ends_at": ""
+   },
+   {
+    "id": 5,
+    "level": "info",
+    "title": {
+     "vi": "Tiêu đề",
+     "en": ""
+    },
+    "body": {
+     "vi": "Nội dung",
+     "en": ""
+    },
+    "editions": "all",
+    "min_version": "",
+    "max_version": "1.999",
+    "condition": "up-blocked",
+    "link": null,
+    "starts_at": "2026-12-01T00:00:00Z",
+    "ends_at": ""
+   },
+   {
+    "id": 6,
+    "level": "info",
+    "title": {
+     "vi": "Tiêu đề",
+     "en": ""
+    },
+    "body": {
+     "vi": "Nội dung",
+     "en": ""
+    },
+    "editions": "all",
+    "min_version": "",
+    "max_version": "",
+    "condition": "up-byhand",
+    "link": null,
+    "starts_at": "2026-12-01T00:00:00Z",
+    "ends_at": ""
+   },
+   {
+    "id": 7,
+    "level": "info",
+    "title": {
+     "vi": "Tiêu đề",
+     "en": ""
+    },
+    "body": {
+     "vi": "Nội dung",
+     "en": ""
+    },
+    "editions": "all",
+    "min_version": "2.0",
+    "max_version": "",
+    "condition": "upgraded",
+    "link": null,
+    "starts_at": "2026-12-01T00:00:00Z",
+    "ends_at": ""
+   },
+   {
+    "id": 8,
+    "level": "info",
+    "title": {
+     "vi": "Tiêu đề",
+     "en": ""
+    },
+    "body": {
+     "vi": "Nội dung",
+     "en": ""
+    },
+    "editions": "all",
+    "min_version": "",
+    "max_version": "1.999",
+    "condition": "update-waiting",
+    "link": null,
+    "starts_at": "2026-12-01T00:00:00Z",
+    "ends_at": ""
+   },
+   {
+    "id": 9,
+    "level": "info",
+    "title": {
+     "vi": "Tiêu đề",
+     "en": ""
+    },
+    "body": {
+     "vi": "Nội dung",
+     "en": ""
+    },
+    "editions": "xfce",
+    "min_version": "1.7",
+    "max_version": "1.999",
+    "condition": "all",
+    "link": null,
+    "starts_at": "2026-12-01T00:00:00Z",
+    "ends_at": ""
+   }
+  ]
+ },
+ "refs": {
+  "ota-1.5.2.1": {
+   "commit": "c4318d36dcad",
+   "parsed": [
+    1,
+    2,
+    3,
+    8,
+    9
+   ],
+   "bodies": [
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "cinnamon"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "xfce"
+    }
+   ],
+   "shown": {
+    "1.5.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.5.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.5.2 xfce idle": [
+     1,
+     2
+    ],
+    "1.5.2 xfce waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.7.0.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 xfce idle": [
+     1,
+     2,
+     9
+    ],
+    "1.7.0.2 xfce waiting": [
+     1,
+     2,
+     8,
+     9
+    ],
+    "2.0.0 cinnamon idle": [
+     1,
+     3
+    ],
+    "2.0.0 cinnamon waiting": [
+     1,
+     3
+    ],
+    "2.0.0 xfce idle": [
+     1,
+     3
+    ],
+    "2.0.0 xfce waiting": [
+     1,
+     3
+    ]
+   },
+   "reasons": [
+    "apt-busy",
+    "battery",
+    "disk",
+    "failed-before",
+    "gave-up",
+    "in-use",
+    "live",
+    "metered",
+    "no-network",
+    "ota-busy",
+    "overlayroot",
+    "time-limit"
+   ]
+  },
+  "ota-1.5.2.10": {
+   "commit": "b082dc9d5b26",
+   "parsed": [
+    1,
+    2,
+    3,
+    8,
+    9
+   ],
+   "bodies": [
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "cinnamon"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "xfce"
+    }
+   ],
+   "shown": {
+    "1.5.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.5.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.5.2 xfce idle": [
+     1,
+     2
+    ],
+    "1.5.2 xfce waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.7.0.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 xfce idle": [
+     1,
+     2,
+     9
+    ],
+    "1.7.0.2 xfce waiting": [
+     1,
+     2,
+     8,
+     9
+    ],
+    "2.0.0 cinnamon idle": [
+     1,
+     3
+    ],
+    "2.0.0 cinnamon waiting": [
+     1,
+     3
+    ],
+    "2.0.0 xfce idle": [
+     1,
+     3
+    ],
+    "2.0.0 xfce waiting": [
+     1,
+     3
+    ]
+   },
+   "reasons": [
+    "apt-busy",
+    "battery",
+    "disk",
+    "failed-before",
+    "gave-up",
+    "in-use",
+    "live",
+    "metered",
+    "no-network",
+    "ota-busy",
+    "overlayroot",
+    "time-limit"
+   ]
+  },
+  "ota-1.5.3.1": {
+   "commit": "b63a8811236e",
+   "parsed": [
+    1,
+    2,
+    3,
+    8,
+    9
+   ],
+   "bodies": [
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "cinnamon"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "xfce"
+    }
+   ],
+   "shown": {
+    "1.5.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.5.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.5.2 xfce idle": [
+     1,
+     2
+    ],
+    "1.5.2 xfce waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.7.0.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 xfce idle": [
+     1,
+     2,
+     9
+    ],
+    "1.7.0.2 xfce waiting": [
+     1,
+     2,
+     8,
+     9
+    ],
+    "2.0.0 cinnamon idle": [
+     1,
+     3
+    ],
+    "2.0.0 cinnamon waiting": [
+     1,
+     3
+    ],
+    "2.0.0 xfce idle": [
+     1,
+     3
+    ],
+    "2.0.0 xfce waiting": [
+     1,
+     3
+    ]
+   },
+   "reasons": [
+    "apt-busy",
+    "battery",
+    "disk",
+    "failed-before",
+    "gave-up",
+    "in-use",
+    "live",
+    "metered",
+    "no-network",
+    "ota-busy",
+    "overlayroot",
+    "time-limit"
+   ]
+  },
+  "ota-1.5.4": {
+   "commit": "bfb5e41f3d24",
+   "parsed": [
+    1,
+    2,
+    3,
+    8,
+    9
+   ],
+   "bodies": [
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "cinnamon"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "xfce"
+    }
+   ],
+   "shown": {
+    "1.5.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.5.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.5.2 xfce idle": [
+     1,
+     2
+    ],
+    "1.5.2 xfce waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.7.0.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 xfce idle": [
+     1,
+     2,
+     9
+    ],
+    "1.7.0.2 xfce waiting": [
+     1,
+     2,
+     8,
+     9
+    ],
+    "2.0.0 cinnamon idle": [
+     1,
+     3
+    ],
+    "2.0.0 cinnamon waiting": [
+     1,
+     3
+    ],
+    "2.0.0 xfce idle": [
+     1,
+     3
+    ],
+    "2.0.0 xfce waiting": [
+     1,
+     3
+    ]
+   },
+   "reasons": [
+    "apt-busy",
+    "battery",
+    "disk",
+    "failed-before",
+    "gave-up",
+    "in-use",
+    "live",
+    "metered",
+    "no-network",
+    "ota-busy",
+    "overlayroot",
+    "time-limit"
+   ]
+  },
+  "ota-1.5.4.1": {
+   "commit": "ced5ecd0adcd",
+   "parsed": [
+    1,
+    2,
+    3,
+    8,
+    9
+   ],
+   "bodies": [
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "cinnamon"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "xfce"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "cinnamon",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "xfce",
+     "setting": "school",
+     "role": "teacher",
+     "org": "33c7a63bc3604041"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "xfce",
+     "setting": "school",
+     "role": "student"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "cinnamon",
+     "setting": "business",
+     "role": "employee",
+     "org": "f1a4d6dacd516fa3"
+    }
+   ],
+   "shown": {
+    "1.5.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.5.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.5.2 xfce idle": [
+     1,
+     2
+    ],
+    "1.5.2 xfce waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.7.0.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 xfce idle": [
+     1,
+     2,
+     9
+    ],
+    "1.7.0.2 xfce waiting": [
+     1,
+     2,
+     8,
+     9
+    ],
+    "2.0.0 cinnamon idle": [
+     1,
+     3
+    ],
+    "2.0.0 cinnamon waiting": [
+     1,
+     3
+    ],
+    "2.0.0 xfce idle": [
+     1,
+     3
+    ],
+    "2.0.0 xfce waiting": [
+     1,
+     3
+    ]
+   },
+   "reasons": [
+    "apt-busy",
+    "battery",
+    "disk",
+    "failed-before",
+    "gave-up",
+    "in-use",
+    "live",
+    "metered",
+    "no-network",
+    "ota-busy",
+    "overlayroot",
+    "time-limit"
+   ]
+  },
+  "ota-1.5.4.2": {
+   "commit": "a8e056a9e4bb",
+   "parsed": [
+    1,
+    2,
+    3,
+    8,
+    9
+   ],
+   "bodies": [
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "cinnamon"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "xfce"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "cinnamon",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "xfce",
+     "setting": "school",
+     "role": "teacher",
+     "org": "33c7a63bc3604041"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "xfce",
+     "setting": "school",
+     "role": "student"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "cinnamon",
+     "setting": "business",
+     "role": "employee",
+     "org": "f1a4d6dacd516fa3"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "apt-busy",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "battery",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "disk",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "failed-before",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "gave-up",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "in-use",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "live",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "metered",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "no-network",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "ota-busy",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "overlayroot",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "time-limit",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "failed",
+     "setting": "home"
+    }
+   ],
+   "shown": {
+    "1.5.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.5.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.5.2 xfce idle": [
+     1,
+     2
+    ],
+    "1.5.2 xfce waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.7.0.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 xfce idle": [
+     1,
+     2,
+     9
+    ],
+    "1.7.0.2 xfce waiting": [
+     1,
+     2,
+     8,
+     9
+    ],
+    "2.0.0 cinnamon idle": [
+     1,
+     3
+    ],
+    "2.0.0 cinnamon waiting": [
+     1,
+     3
+    ],
+    "2.0.0 xfce idle": [
+     1,
+     3
+    ],
+    "2.0.0 xfce waiting": [
+     1,
+     3
+    ]
+   },
+   "reasons": [
+    "apt-busy",
+    "battery",
+    "disk",
+    "failed-before",
+    "gave-up",
+    "in-use",
+    "live",
+    "metered",
+    "no-network",
+    "ota-busy",
+    "overlayroot",
+    "time-limit"
+   ]
+  },
+  "ota-1.5.4.12": {
+   "commit": "f5e0838e5118",
+   "parsed": [
+    1,
+    2,
+    3,
+    8,
+    9
+   ],
+   "bodies": [
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "cinnamon"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "xfce"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "cinnamon",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "xfce",
+     "setting": "school",
+     "role": "teacher",
+     "org": "33c7a63bc3604041"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "xfce",
+     "setting": "school",
+     "role": "student"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "cinnamon",
+     "setting": "business",
+     "role": "employee",
+     "org": "f1a4d6dacd516fa3"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "apt-busy",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "battery",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "disk",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "failed-before",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "gave-up",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "in-use",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "live",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "metered",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "no-network",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "ota-busy",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "overlayroot",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "time-limit",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "failed",
+     "setting": "home"
+    }
+   ],
+   "shown": {
+    "1.5.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.5.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.5.2 xfce idle": [
+     1,
+     2
+    ],
+    "1.5.2 xfce waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.7.0.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 xfce idle": [
+     1,
+     2,
+     9
+    ],
+    "1.7.0.2 xfce waiting": [
+     1,
+     2,
+     8,
+     9
+    ],
+    "2.0.0 cinnamon idle": [
+     1,
+     3
+    ],
+    "2.0.0 cinnamon waiting": [
+     1,
+     3
+    ],
+    "2.0.0 xfce idle": [
+     1,
+     3
+    ],
+    "2.0.0 xfce waiting": [
+     1,
+     3
+    ]
+   },
+   "reasons": [
+    "apt-busy",
+    "battery",
+    "disk",
+    "failed-before",
+    "gave-up",
+    "in-use",
+    "live",
+    "metered",
+    "no-network",
+    "ota-busy",
+    "overlayroot",
+    "time-limit"
+   ]
+  },
+  "v1.6.0": {
+   "commit": "aa7465f0da43",
+   "parsed": [
+    1,
+    2,
+    3,
+    8,
+    9
+   ],
+   "bodies": [
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "cinnamon"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "xfce"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "cinnamon",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "xfce",
+     "setting": "school",
+     "role": "teacher",
+     "org": "33c7a63bc3604041"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "xfce",
+     "setting": "school",
+     "role": "student"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "cinnamon",
+     "setting": "business",
+     "role": "employee",
+     "org": "f1a4d6dacd516fa3"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "apt-busy",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "battery",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "disk",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "failed-before",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "gave-up",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "in-use",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "live",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "metered",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "no-network",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "ota-busy",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "overlayroot",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "time-limit",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "failed",
+     "setting": "home"
+    }
+   ],
+   "shown": {
+    "1.5.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.5.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.5.2 xfce idle": [
+     1,
+     2
+    ],
+    "1.5.2 xfce waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.7.0.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 xfce idle": [
+     1,
+     2,
+     9
+    ],
+    "1.7.0.2 xfce waiting": [
+     1,
+     2,
+     8,
+     9
+    ],
+    "2.0.0 cinnamon idle": [
+     1,
+     3
+    ],
+    "2.0.0 cinnamon waiting": [
+     1,
+     3
+    ],
+    "2.0.0 xfce idle": [
+     1,
+     3
+    ],
+    "2.0.0 xfce waiting": [
+     1,
+     3
+    ]
+   },
+   "reasons": [
+    "apt-busy",
+    "battery",
+    "disk",
+    "failed-before",
+    "gave-up",
+    "in-use",
+    "live",
+    "metered",
+    "no-network",
+    "ota-busy",
+    "overlayroot",
+    "time-limit"
+   ]
+  },
+  "ota-1.6.0.1": {
+   "commit": "cdba1d4f5cd4",
+   "parsed": [
+    1,
+    2,
+    3,
+    8,
+    9
+   ],
+   "bodies": [
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "cinnamon"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "xfce"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "cinnamon",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "xfce",
+     "setting": "school",
+     "role": "teacher",
+     "org": "33c7a63bc3604041"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "xfce",
+     "setting": "school",
+     "role": "student"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "cinnamon",
+     "setting": "business",
+     "role": "employee",
+     "org": "f1a4d6dacd516fa3"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "apt-busy",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "battery",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "disk",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "failed-before",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "gave-up",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "in-use",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "live",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "metered",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "no-network",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "ota-busy",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "overlayroot",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "time-limit",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "failed",
+     "setting": "home"
+    }
+   ],
+   "shown": {
+    "1.5.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.5.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.5.2 xfce idle": [
+     1,
+     2
+    ],
+    "1.5.2 xfce waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.7.0.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 xfce idle": [
+     1,
+     2,
+     9
+    ],
+    "1.7.0.2 xfce waiting": [
+     1,
+     2,
+     8,
+     9
+    ],
+    "2.0.0 cinnamon idle": [
+     1,
+     3
+    ],
+    "2.0.0 cinnamon waiting": [
+     1,
+     3
+    ],
+    "2.0.0 xfce idle": [
+     1,
+     3
+    ],
+    "2.0.0 xfce waiting": [
+     1,
+     3
+    ]
+   },
+   "reasons": [
+    "apt-busy",
+    "battery",
+    "disk",
+    "failed-before",
+    "gave-up",
+    "in-use",
+    "live",
+    "metered",
+    "no-network",
+    "ota-busy",
+    "overlayroot",
+    "time-limit"
+   ]
+  },
+  "v1.7.0": {
+   "commit": "762649a01b42",
+   "parsed": [
+    1,
+    2,
+    3,
+    8,
+    9
+   ],
+   "bodies": [
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "cinnamon"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "xfce"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "cinnamon",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "xfce",
+     "setting": "school",
+     "role": "teacher",
+     "org": "33c7a63bc3604041"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "xfce",
+     "setting": "school",
+     "role": "student"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "cinnamon",
+     "setting": "business",
+     "role": "employee",
+     "org": "f1a4d6dacd516fa3"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "apt-busy",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "battery",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "boot-fat",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "disk",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "failed-before",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "gave-up",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "held",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "in-use",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "live",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "metered",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "no-network",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "not-downloaded",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "not-published",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "ota-busy",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "overlayroot",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "ppa-disabled",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "rollout",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "rollout-unreachable",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "time-limit",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "failed",
+     "setting": "home"
+    }
+   ],
+   "shown": {
+    "1.5.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.5.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.5.2 xfce idle": [
+     1,
+     2
+    ],
+    "1.5.2 xfce waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.7.0.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 xfce idle": [
+     1,
+     2,
+     9
+    ],
+    "1.7.0.2 xfce waiting": [
+     1,
+     2,
+     8,
+     9
+    ],
+    "2.0.0 cinnamon idle": [
+     1,
+     3
+    ],
+    "2.0.0 cinnamon waiting": [
+     1,
+     3
+    ],
+    "2.0.0 xfce idle": [
+     1,
+     3
+    ],
+    "2.0.0 xfce waiting": [
+     1,
+     3
+    ]
+   },
+   "reasons": [
+    "apt-busy",
+    "battery",
+    "boot-fat",
+    "disk",
+    "failed-before",
+    "gave-up",
+    "held",
+    "in-use",
+    "live",
+    "metered",
+    "no-network",
+    "not-downloaded",
+    "not-published",
+    "ota-busy",
+    "overlayroot",
+    "ppa-disabled",
+    "rollout",
+    "rollout-unreachable",
+    "time-limit"
+   ]
+  },
+  "caramos-1.7-handover-next": {
+   "commit": "aff90992391d",
+   "parsed": [
+    1,
+    2,
+    3,
+    8,
+    9
+   ],
+   "bodies": [
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "cinnamon"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "xfce"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "cinnamon",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "xfce",
+     "setting": "school",
+     "role": "teacher",
+     "org": "33c7a63bc3604041"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "xfce",
+     "setting": "school",
+     "role": "student"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "cinnamon",
+     "setting": "business",
+     "role": "employee",
+     "org": "f1a4d6dacd516fa3"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "apt-busy",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "battery",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "boot-fat",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "disk",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "failed-before",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "gave-up",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "half-installed",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "held",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "in-use",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "live",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "metered",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "no-network",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "not-downloaded",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "not-published",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "ota-busy",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "overlayroot",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "ppa-disabled",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "rollout",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "rollout-unreachable",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "time-limit",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "failed",
+     "setting": "home"
+    }
+   ],
+   "shown": {
+    "1.5.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.5.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.5.2 xfce idle": [
+     1,
+     2
+    ],
+    "1.5.2 xfce waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.7.0.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 xfce idle": [
+     1,
+     2,
+     9
+    ],
+    "1.7.0.2 xfce waiting": [
+     1,
+     2,
+     8,
+     9
+    ],
+    "2.0.0 cinnamon idle": [
+     1,
+     3
+    ],
+    "2.0.0 cinnamon waiting": [
+     1,
+     3
+    ],
+    "2.0.0 xfce idle": [
+     1,
+     3
+    ],
+    "2.0.0 xfce waiting": [
+     1,
+     3
+    ]
+   },
+   "reasons": [
+    "apt-busy",
+    "battery",
+    "boot-fat",
+    "disk",
+    "failed-before",
+    "gave-up",
+    "half-installed",
+    "held",
+    "in-use",
+    "live",
+    "metered",
+    "no-network",
+    "not-downloaded",
+    "not-published",
+    "ota-busy",
+    "overlayroot",
+    "ppa-disabled",
+    "rollout",
+    "rollout-unreachable",
+    "time-limit"
+   ]
+  },
+  "caramos-1.7-cures-next": {
+   "commit": "2d377a408233",
+   "parsed": [
+    1,
+    2,
+    3,
+    8,
+    9
+   ],
+   "bodies": [
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "cinnamon"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.5.2",
+     "edition": "xfce"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "cinnamon",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "xfce",
+     "setting": "school",
+     "role": "teacher",
+     "org": "33c7a63bc3604041"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "xfce",
+     "setting": "school",
+     "role": "student"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.7.0",
+     "edition": "cinnamon",
+     "setting": "business",
+     "role": "employee",
+     "org": "f1a4d6dacd516fa3"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "apt-busy",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "battery",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "boot-fat",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "disk",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "failed-before",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "gave-up",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "held",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "in-use",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "live",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "metered",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "no-network",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "not-downloaded",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "not-published",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "ota-busy",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "overlayroot",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "ppa-disabled",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "rollout",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "rollout-unreachable",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "time-limit",
+     "setting": "home"
+    },
+    {
+     "id": "28c90fd3b152784ab57ca44da3a5c9ce83d22b2672e9068ef27416132115462e",
+     "version": "1.6.0",
+     "edition": "cinnamon",
+     "wait": "failed",
+     "setting": "home"
+    }
+   ],
+   "shown": {
+    "1.5.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.5.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.5.2 xfce idle": [
+     1,
+     2
+    ],
+    "1.5.2 xfce waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 cinnamon idle": [
+     1,
+     2
+    ],
+    "1.7.0.2 cinnamon waiting": [
+     1,
+     2,
+     8
+    ],
+    "1.7.0.2 xfce idle": [
+     1,
+     2,
+     9
+    ],
+    "1.7.0.2 xfce waiting": [
+     1,
+     2,
+     8,
+     9
+    ],
+    "2.0.0 cinnamon idle": [
+     1,
+     3
+    ],
+    "2.0.0 cinnamon waiting": [
+     1,
+     3
+    ],
+    "2.0.0 xfce idle": [
+     1,
+     3
+    ],
+    "2.0.0 xfce waiting": [
+     1,
+     3
+    ]
+   },
+   "reasons": [
+    "apt-busy",
+    "battery",
+    "boot-fat",
+    "disk",
+    "failed-before",
+    "gave-up",
+    "held",
+    "in-use",
+    "live",
+    "metered",
+    "no-network",
+    "not-downloaded",
+    "not-published",
+    "ota-busy",
+    "overlayroot",
+    "ppa-disabled",
+    "rollout",
+    "rollout-unreachable",
+    "time-limit"
+   ]
+  }
+ }
+}

@@ -11,6 +11,9 @@ import { wayBackBlocks } from './way-back.js';
 import convertVi from './guides/convert.vi.md?raw';
 import convertEn from './guides/convert.en.md?raw';
 import wayBack from './guides/way-back.txt?raw';
+import { UPGRADE } from './upgrade-content.js';
+import upgradeVi from './guides/upgrade.vi.md?raw';
+import upgradeEn from './guides/upgrade.en.md?raw';
 
 const numbered = { vi: 'muc', en: 'section' };
 
@@ -43,5 +46,8 @@ export const guides = {
       vi: [...guide(convertVi, 'vi', 'convert', convertValues('vi')), ...wayBackBlocks(wayBack, 'vi', convertCopy.vi.ownFile)],
       en: [...guide(convertEn, 'en', 'convert', convertValues('en')), ...wayBackBlocks(wayBack, 'en', convertCopy.en.ownFile)],
     },
+  }),
+  ...(UPGRADE === 'closed' ? {} : {
+    upgrade: { vi: guide(upgradeVi, 'vi', 'upgrade'), en: guide(upgradeEn, 'en', 'upgrade') },
   }),
 };

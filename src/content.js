@@ -11,6 +11,7 @@ import { infoCopy } from './info-content.js';
 import { partPages, lookGallery } from './parts-content.js';
 import { guideCopy } from './guide-content.js';
 import { CONVERT, convertCopy, convertPaths } from './convert-content.js';
+import { UPGRADE, upgradeCopy, upgradePaths } from './upgrade-content.js';
 
 export { VERSION };
 
@@ -2358,6 +2359,12 @@ for (const lang of ['vi', 'en']) {
   if (CONVERT === 'open') {
     const help = copy[lang].menu.find(([, items]) => Array.isArray(items) && items.some(([, target]) => target === '#hoi-5'))[1];
     help.splice(1, 0, [convertCopy[lang].navName, convertPaths[lang]]);
+  }
+  // CaramOS 1.7 to 2 (src/GuidePage.jsx): in the menu right under how to upgrade, once the page is open
+  if (UPGRADE !== 'closed') copy[lang].upgrade = upgradeCopy[lang];
+  if (UPGRADE === 'open') {
+    const help = copy[lang].menu.find(([, items]) => Array.isArray(items) && items.some(([, target]) => target === '#hoi-5'))[1];
+    help.splice(1, 0, [upgradeCopy[lang].navName, upgradePaths[lang]]);
   }
 }
 
