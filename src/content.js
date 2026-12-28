@@ -279,6 +279,16 @@ export const copy = {
     releaseScrollHint: 'Cuộn để xem các bản trước ↓',
     initialRelease: ['1.0.1', 'Phát hành đầu tiên', ['Bản Open Beta đầu tiên của CaramOS dành cho người dùng Việt Nam.', 'Cung cấp nền tảng Linux Mint 22.3 Cinnamon với cấu hình tiếng Việt, branding CaramOS và bộ ứng dụng cơ bản.']],
     releaseNotes: [
+      // 1.7.0.4 (tag ota-1.7.0.4): packages only, no ISO of its own.
+      ['1.7.0.4', 'Sửa nhiều lỗi nhỏ, nhất là bản Xfce và phòng máy', [
+        'Bản Xfce: màn hình khóa tự tối sau một phút như trước, IBus gõ được cả trong chương trình GTK 3 và GTK 4, gõ "tẻm" vẫn ra Trình dòng lệnh.',
+        'Chụp màn hình bằng Super+Shift+S hay nút trong Control Center chạy được cả với Flameshot cài từ Flathub.',
+        'Từ lần cập nhật kernel tới: tắt máy ở màn hình đăng nhập thì lần sau menu khởi động chỉ chờ 10 giây. Logo lúc khởi động không làm màn hình đăng nhập hiện chậm trên máy yếu.',
+        'Ổ gần đầy: máy tự dọn gói tải về cũ trước khi báo thiếu chỗ.',
+        'Menu Start: giữ Ctrl rồi lăn chuột để đổi cỡ biểu tượng. Bản Xfce làm được cả trên màn hình nền.',
+        'Phòng máy: Veyon Master có tiếng Việt, không còn mở hai cửa sổ, chỉ phải mở lại khi phòng có máy mới.',
+        'Phòng máy: mỗi lần mở trang ghép nối là một mã mới. Máy giáo viên và máy học sinh cùng có bản này mới ghép được; phòng đã ghép vẫn như cũ.',
+      ]],
       // 1.7.0.3 (tag v1.7.0.3 with its own ISOs, or ota-1.7.0.3): no stages, every computer. Online only when
       // caramos-ota 1.7.0.3 can be installed from the PPA.
       ['1.7.0.3', 'Cài driver yên tâm hơn, sửa nhiều lỗi nhỏ', [
@@ -879,6 +889,15 @@ export const copy = {
     releaseScrollHint: 'Scroll for earlier releases ↓',
     initialRelease: ['1.0.1', 'First release', ['The first CaramOS Open Beta for Vietnamese users.', 'Provided a Linux Mint 22.3 Cinnamon base with Vietnamese defaults, CaramOS branding, and essential applications.']],
     releaseNotes: [
+      ['1.7.0.4', 'Many small fixes, mostly for Xfce and school labs', [
+        'Xfce: the lock screen goes dark after a minute again, IBus works in GTK 3 and GTK 4 programs, and "tẻm" in Start still finds the terminal.',
+        'Super+Shift+S and the Control Center’s screenshot button work with Flameshot from Flathub too.',
+        'From the next kernel update on, the boot menu waits only 10 seconds after a shutdown at the login screen. The boot logo no longer slows the login screen on weak computers.',
+        'A nearly full drive clears old downloads before reporting no room.',
+        'Start menu: hold Ctrl and turn the wheel to change the size of icons. On Xfce this works on the desktop too.',
+        'Computer lab: Veyon Master in Vietnamese, in one window, reopened only when a new computer joins the room.',
+        'Computer lab: the pairing page has a new code each time. Both computers need this version to pair; rooms already paired stay as they are.',
+      ]],
       ['1.7.0.3', 'Safer driver installs, and many small fixes', [
         'A driver that cannot be installed is now removed cleanly and no longer blocks other installs. Installing the NVIDIA driver no longer breaks other drivers either, such as VirtualBox’s or DisplayLink’s.',
         'A nearly full drive still gets the small fixes. If the drive is full or the update source is switched off, the Update Center says so, and a button turns the source back on.',
